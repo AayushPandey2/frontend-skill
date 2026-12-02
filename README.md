@@ -15,9 +15,9 @@ Build distinctive interfaces without unnecessary code, dependencies or complexit
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-24292f?style=for-the-badge&logo=github&logoColor=white)](https://agentskills.io/)
 [![MIT License](https://img.shields.io/badge/License-MIT-0F766E?style=for-the-badge)](LICENSE)
 
-[![Stars](https://img.shields.io/github/stars/AayushPandey2/frontend-design-skill?style=flat-square&color=A78BFA)](https://github.com/AayushPandey2/frontend-design-skill/stargazers)
-[![Forks](https://img.shields.io/github/forks/AayushPandey2/frontend-design-skill?style=flat-square&color=A78BFA)](https://github.com/AayushPandey2/frontend-design-skill/forks)
-[![Last commit](https://img.shields.io/github/last-commit/AayushPandey2/frontend-design-skill?style=flat-square&color=A78BFA)](https://github.com/AayushPandey2/frontend-design-skill/commits/main/)
+[![Stars](https://img.shields.io/github/stars/AayushPandey2/frontend-skill?style=flat-square&color=A78BFA)](https://github.com/AayushPandey2/frontend-design-skill/stargazers)
+[![Forks](https://img.shields.io/github/forks/AayushPandey2/frontend-skill?style=flat-square&color=A78BFA)](https://github.com/AayushPandey2/frontend-design-skill/forks)
+[![Last commit](https://img.shields.io/github/last-commit/AayushPandey2/frontend-skill?style=flat-square&color=A78BFA)](https://github.com/AayushPandey2/frontend-design-skill/commits/main/)
 
 [**Get started**](#-getting-started) &nbsp;·&nbsp; [Features](#-what-you-can-do) &nbsp;·&nbsp; [Modes](#-adaptive-design-modes) &nbsp;·&nbsp; [Examples](#-try-it-yourself)
 
