@@ -336,7 +336,7 @@ Released under the [MIT License](LICENSE).
 
 **Good design is intentional. Good engineering knows when to stop.**
 
-[![Star FORMFORGE](https://img.shields.io/badge/Star_FORMFORGE-24292f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AayushPandey2/frontend-design-skill)
+[![Star FORMFORGE](https://img.shields.io/badge/Star_FORMFORGE-24292f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AayushPandey2/frontend-skill)
 
 [Back to top](#f-o-r-m-f-o-r-g-e)
 
