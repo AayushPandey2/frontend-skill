@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #262119; background: #faf4e8; font: 1.05rem/1.55 system-ui, sans-serif; }
+main { width: min(100% - 2rem, 56rem); margin-inline: auto; }
+.intro, .outro { padding-block: clamp(2rem, 21vh, 13rem); }
+h1 { font: 500 clamp(2.4rem, 6vw, 5.4rem)/1 Georgia, serif; margin: 0; overflow-wrap: anywhere; }
+p, figcaption { max-inline-size: 56ch; }
+figure { margin: 0; }
+.plate { overflow: hidden; background: #efe5d1; }
+.plate img { display: block; inline-size: 100%; block-size: auto; }
+figcaption { padding-block: .75rem; }
+@supports (animation-timeline: view()) and (animation-range: entry 5% cover 48%) {
+  @media (prefers-reduced-motion: no-preference) {
+    figure { view-timeline-name: --plate; }
+    .plate img {
+      animation: inspect-plate 1s linear both;
+      animation-timeline: --plate;
+      animation-range: entry 5% cover 48%;
+    }
+    @keyframes inspect-plate { from { transform: scale(.94); } to { transform: scale(1); } }
+  }
+}

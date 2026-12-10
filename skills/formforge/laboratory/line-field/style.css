@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.1rem/1.55 system-ui, sans-serif; }
+.field {
+  --ground: #102d2a;
+  min-block-size: 100vh;
+  display: grid;
+  align-content: center;
+  padding: clamp(1.25rem, 7vw, 7rem);
+  color: #e5f3ea;
+  background: var(--ground) url("../../assets/line-field/field.svg") 82% center / cover no-repeat;
+}
+article { max-inline-size: 38ch; background: var(--ground); padding: clamp(1rem, 3vw, 2.75rem); border-inline-start: 2px solid #90c5ad; }
+h1 { font: 500 clamp(2.6rem, 7vw, 6rem)/1 Georgia, serif; margin: 0; overflow-wrap: anywhere; }
+p { margin-block: 1.25rem 0; }
+@media (forced-colors: active) { .field { background-image: none; } }
