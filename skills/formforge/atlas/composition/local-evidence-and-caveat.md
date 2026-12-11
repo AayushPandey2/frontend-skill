@@ -8,6 +8,7 @@ category: composition
 status: active
 compatibility: Fits reports, editorial comparisons and explanatory charts with a stated scope. Reuse the existing data definitions.
 entry_type: technique
+taste_theme: "T05 — Dark Telemetry & Command Deck"
 select_when:
 - A comparison needs an adjacent qualifier to prevent an unsupported inference.
 - The same content moves between lead and supporting positions or between different sizes of figure.
@@ -15,10 +16,10 @@ avoid_when:
 - Grouping two measures implies comparison across incompatible scopes or units.
 - Free arrangement would separate an essential limitation from the claim it qualifies.
 parameters:
-- 'Fixed: names, values, units, population, observation window, exclusions and a route to methodology.'
-- 'Variable: lead position, measure width, visual representation and detail level of supporting annotations.'
-- 'Fallback: a visible text comparison with the same qualifier when the chart or media is unavailable.'
-responsive: Keep the comparison and its qualifier together in reading order even when figures and supporting detail move into a single column.
+- 'Fixed: Keep names, units, population, observation window, exclusions and methodology route.'
+- 'Variable: Vary lead position, visual representation, measure and supporting detail.'
+- 'Fallback: Show a text comparison with the same qualifier when charts or media are absent.'
+responsive: "At 390px stack claim, measure and caveat as a unit. At 1440px align several units against the same annotation column."
 purposes: [INFORM, LEARN, OPERATE]
 ambition: [PRESERVE, RESTRAINED]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
@@ -26,7 +27,7 @@ scope: [COMPONENT, SECTION, SURFACE]
 technical_complexity: simple
 visual_complexity: moderate
 interaction: Keep methodology reachable by name. If scope changes, update the visible definition and qualifier together with the values.
-accessibility: Use explicit text labels and values with the qualifying statement available without hover or imagery.
+accessibility: "Use explicit text labels and values with the qualifying statement available without hover or imagery. Meet WCAG 2.2 AA for the actual colors and controls. Retain visible focus and a settled state under reduced motion."
 performance: Keep a native text representation. Add chart complexity only for a comparison the text and layout cannot serve on their own.
 relations:
   INSPIRED_BY: [FF-STUDY-0011, FF-STUDY-0031]
@@ -40,6 +41,12 @@ evidence:
 ---
 
 # Local evidence and caveat
+
+## Taste Signature
+
+Keep the evidence unit on a low-glare dark deck with tabular values and restrained rules.
+
+## Mechanism
 
 Group the finding, exact comparison and short qualifier before deciding which region leads. Use direct labels, a shared scale where appropriate, and a visible route to methods. For a wider follow-up comparison, state its new population and exclusions before the reader draws the next conclusion. [Claim, comparison and caveat](../../observatory/case-studies/editorial/claim-comparison-caveat.md) · [Portable metric definition](../../observatory/case-studies/computational/portable-metric-definition.md)
 

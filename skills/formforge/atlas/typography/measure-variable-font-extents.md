@@ -8,6 +8,7 @@ category: typography
 status: active
 compatibility: Requires an approved variable face with documented axes, plus a usable fallback for the same content.
 entry_type: technique
+taste_theme: "T01 — Swiss Precision Editorial"
 select_when:
 - A repeated label, campaign title or control needs a meaningful change of emphasis within one family.
 - A fontmaker documents stable advances across the intended axis range and the layout has a defined width budget.
@@ -15,10 +16,10 @@ avoid_when:
 - The role changes from proportional to mono inside a slot sized for proportional text.
 - Loading, script coverage or permissions for the exact face are unresolved and the brief cannot use the fallback.
 parameters:
-- 'Fixed: exact font version, font size, language, direction, spacing, text and shaping features.'
-- 'Variable: one chosen axis, then the axis combination used by the interface.'
-- 'Budget: widest shaped string plus room for wrap, fallback and text enlargement.'
-responsive: Test actual max strings at narrow widths and enlarged text. Let full labels grow, with a stable action and source order.
+- 'Fixed: Keep font version, string, size, language, script direction, spacing and shaping features fixed during comparison.'
+- 'Variable: Measure the chosen axis and actual combinations within the intended text measures.'
+- 'Fallback: Size for the widest shaped result, fallback, line wrap and enlargement.'
+responsive: "At 390px allow full labels to wrap. At 1440px check the same longest strings in their actual narrow slot."
 purposes: [INFORM, OPERATE, EXPERIENCE]
 ambition: [PRESERVE, RESTRAINED, EXPRESSIVE]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
@@ -26,7 +27,7 @@ scope: [ELEMENT, COMPONENT, SURFACE]
 technical_complexity: moderate
 visual_complexity: moderate
 interaction: Use axes when they support a change of emphasis. Keep a persistent text or control state, and give motion an immediate reduced-motion counterpart where applicable.
-accessibility: Preserve full names as live text, verify wrap and focus in both the chosen face and fallback, and keep status legible without a weight cue.
+accessibility: "Preserve full names as live text, verify wrap and focus in both the chosen face and fallback, and keep status legible without a weight cue. Meet WCAG 2.2 AA for the actual colors and controls. Retain visible focus and a settled state under reduced motion."
 performance: Compare the size of the exact variable file with the static weights actually needed. Measure real loading and fallback changes before making performance claims.
 relations:
   INSPIRED_BY: [FF-STUDY-0032]
@@ -40,6 +41,13 @@ evidence:
 ---
 
 # Measure variable font extents
+
+## Taste Signature
+
+Measure typography on a neutral Swiss specimen plate with aligned baselines and a single cobalt test
+mark.
+
+## Mechanism
 
 Use an axis to serve a role. Choose weight for emphasis, a posture for display tone, or monospacing for alignment. Keep the role's wording, language, size and plan for wrapping fixed while testing. Recursive supplies a useful example of coordinated widths within a subfamily, with a distinct axis for switching to Mono. [Recursive case study](../../observatory/case-studies/type/typographic-axes-and-extent.md)
 

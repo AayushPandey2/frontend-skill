@@ -105,8 +105,8 @@ direction. Form repairs may need component behavior and accessibility. Visual
 critique begins with critique guidance and evidence about the affected design.
 Removing a hover transition does not require motion physics.
 
-Advisory kernel-plus-reference estimates are QUICK 0.8–2k, STANDARD 2–4.5k,
-PREMIUM 4–8k, FLAGSHIP 7–12k. They exclude repository reads, tool outputs, provider
+Advisory kernel-plus-reference estimates are QUICK 1.6–2.6k, STANDARD 2.6–5.2k,
+PREMIUM 5.2–9k, FLAGSHIP 8–14k. They exclude repository reads, tool outputs, provider
 input/output and caching. Use scope and evidence needs to decide when to stop.
 After compaction, recover the authorized scope, current state and lost decisions
 from the smallest reliable sources. Avoid recursive loads through cross-links.

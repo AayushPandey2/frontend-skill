@@ -22,8 +22,8 @@ attribution: FORMFORGE Contributors
 provenance: Original FORMFORGE implementation.
 expected_behavior: A wide, tall layout draws the route along the reading chapter using a named
   view timeline. Scrolling back retraces the same transform.
-fallback: Short, narrow, reduced-motion and unsupported layouts show a complete static route
-  and visible notes.
+fallback: Short, narrow, reduced-motion and unsupported views show a complete static route.
+  Wide, tall layouts retain the sticky figure at either motion preference.
 verification:
 - Check forward, reverse and reduced motion, a short viewport, and the relationship of the sticky
   figure to its reading steps.
@@ -60,7 +60,7 @@ evidence:
 
 # Reversible survey chapter
 
-Open [demo.html](demo.html) directly. Adapt [style.css](style.css) to the existing design system. Short, narrow, reduced-motion and unsupported layouts show a complete static route and visible notes. Check forward, reverse and reduced motion, a short viewport, and the relationship of the sticky figure to its reading steps.
+Open [demo.html](demo.html) directly. Adapt [style.css](style.css) to the existing design system. Reduced-motion and unsupported views keep the full static route and notes. The figure stays sticky in wide, tall layouts and returns to the reading flow on short or narrow screens. Check forward, reverse and reduced motion, a short viewport, and the relationship of the sticky figure to its reading steps.
 
 ## Related knowledge
 

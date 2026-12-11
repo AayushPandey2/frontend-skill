@@ -8,6 +8,7 @@ category: visual-languages
 status: active
 compatibility: Works with native Grid and meaningful source order inside the existing design system.
 entry_type: visual-language
+taste_theme: "T01 — Swiss Precision Editorial"
 select_when:
 - A publication or program series needs recognition across different content structures.
 - Figures, arguments and comparisons take turns leading a reader through an edition.
@@ -15,10 +16,10 @@ avoid_when:
 - A stable interaction task depends on controls appearing in the same order and position.
 - Mandatory metadata or reading order cannot survive the proposed alignment changes.
 parameters:
-- 'Fixed: content edges, metadata roles and the alignment seam between primary and secondary measures.'
-- 'Variable: lead content, span, density and the role of supporting imagery.'
-- 'Exception: reconnect a caption to its figure with a local inset, returning to the normal edge in narrow flow.'
-responsive: Collapse into the edition's reading order and preserve the identity register and measure labels.
+- 'Fixed: Keep content edges, metadata roles and the shared alignment seam.'
+- 'Variable: Adjust lead, span, density and supporting image role within the modular grid.'
+- 'Fallback: Return inset captions to the common edge in ordinary document flow.'
+responsive: "At 390px use the edition’s source order. At 1440px reassign the lead across measured grid tracks with the same seam."
 purposes: [INFORM, LEARN, EXPERIENCE]
 ambition: [RESTRAINED, EXPRESSIVE]
 intents: [CREATE, REDESIGN, EXPLORE, ADAPT]
@@ -26,7 +27,7 @@ scope: [SURFACE, MULTI_SURFACE]
 technical_complexity: simple
 visual_complexity: moderate
 interaction: Keep routes, labels and focus order independent of composition.
-accessibility: Group counts with labels and caveats. Check reflow with long content, enlarged text and missing imagery.
+accessibility: "Group counts with labels and caveats. Check reflow with long content, enlarged text and missing imagery. Meet WCAG 2.2 AA for the actual colors and controls. Retain visible focus and a settled state under reduced motion."
 performance: Native layout needs no script, network font or duplicated wide and narrow markup per edition.
 relations:
   INSPIRED_BY: [FF-STUDY-0016, FF-STUDY-0001]
@@ -40,6 +41,13 @@ evidence:
 ---
 
 # Flexible editorial grid
+
+## Taste Signature
+
+Use sharp hairlines, a grotesque hierarchy and one cobalt register mark to hold the edition
+together.
+
+## Mechanism
 
 Use a small set of alignments to join editions with different reading needs. The Swiss modernist precedent is a designed series in which a grid allowed markedly different relationships between image and type. The specific dimensions and type of the original work are outside this adaptation. [Swiss Grid case study](../../observatory/case-studies/editorial/invariant-grid-variable-composition.md)
 

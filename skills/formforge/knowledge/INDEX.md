@@ -10,6 +10,8 @@ Start with the project and a focused domain reference. Open this index when a de
 | Usable media are needed | [Asset Library](../assets/INDEX.md) |
 | The task needs a specialized execution sequence | [Workflows](workflows.md) |
 | An authorized decision must survive another session | [Design decision note](project-decisions.md) |
+| Establishing audience, domain facts and constraints | [Product context template](product-context.md) |
+| Recording tokens, type roles and interaction conventions | [Design system memory template](design-system-memory.md) |
 | A suspected defect needs a confirming check | [Verification cases](verification-cases.md) |
 
 Scan the nearest category summaries. Reject conflicts with project authority, purpose, stack,

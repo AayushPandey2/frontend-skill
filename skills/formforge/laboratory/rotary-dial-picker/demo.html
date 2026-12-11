@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame rate — Rotary dial picker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1 id="rate-label">Frame rate</h1>
+    <div class="panel">
+      <label id="native-label">Frames per second
+        <select id="native">
+          <option>12</option><option>18</option><option selected>24</option>
+          <option>25</option><option>30</option><option>48</option><option>60</option>
+        </select>
+      </label>
+      <div class="instrument" hidden>
+        <p class="readout" aria-hidden="true"><strong>24</strong> <span>fps</span></p>
+        <div class="stage">
+          <div class="wheel" role="listbox" tabindex="0" aria-labelledby="rate-label" aria-describedby="instructions"
+            aria-orientation="horizontal" aria-activedescendant="rate-24">
+            <div id="rate-12" role="option" aria-selected="false"><span>12</span></div>
+            <div id="rate-18" role="option" aria-selected="false"><span>18</span></div>
+            <div id="rate-24" role="option" aria-selected="true"><span>24</span></div>
+            <div id="rate-25" role="option" aria-selected="false"><span>25</span></div>
+            <div id="rate-30" role="option" aria-selected="false"><span>30</span></div>
+            <div id="rate-48" role="option" aria-selected="false"><span>48</span></div>
+            <div id="rate-60" role="option" aria-selected="false"><span>60</span></div>
+          </div>
+        </div>
+        <p id="instructions">Frames per second. Drag, tap a value, or use the left and right arrow keys.</p>
+      </div>
+    </div>
+  </main>
+  <script>
+    const nativeSelect = document.querySelector('#native');
+    const wheel = document.querySelector('.wheel');
+    const readout = document.querySelector('.readout strong');
+    const options = [...wheel.querySelectorAll('[role="option"]')];
+    const offsets = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 };
+    let active = nativeSelect.selectedIndex;
+    let drag;
+    let dragged = false;
+    let frame = 0;
+
+    function centerFor(option) {
+      return option.offsetLeft + option.offsetWidth / 2;
+    }
+
+    function measureWheel() {
+      frame = 0;
+      let nearest = active;
+      let closest = Infinity;
+      const center = wheel.scrollLeft + wheel.clientWidth / 2;
+
+      options.forEach((option, index) => {
+        const distance = Math.abs(centerFor(option) - center);
+        option.style.setProperty('--falloff', Math.min(1, distance / (option.offsetWidth * 2.5)));
+        if (distance < closest) {
+          nearest = index;
+          closest = distance;
+        }
+      });
+
+      if (active !== nearest) {
+        options[active].setAttribute('aria-selected', 'false');
+        active = nearest;
+        options[active].setAttribute('aria-selected', 'true');
+        wheel.setAttribute('aria-activedescendant', options[active].id);
+        nativeSelect.selectedIndex = active;
+        readout.textContent = nativeSelect.value;
+      }
+    }
+
+    function moveTo(index) {
+      wheel.scrollLeft = centerFor(options[index]) - wheel.clientWidth / 2;
+      if (frame) cancelAnimationFrame(frame);
+      measureWheel();
+    }
+
+    wheel.addEventListener('scroll', () => {
+      if (!frame) frame = requestAnimationFrame(measureWheel);
+    }, { passive: true });
+
+    wheel.addEventListener('keydown', (event) => {
+      const { key } = event;
+      if (!(key in offsets) && key !== 'Home' && key !== 'End') return;
+      event.preventDefault();
+      const last = options.length - 1;
+      const next = key === 'Home' ? 0 : key === 'End' ? last : active + offsets[key];
+      moveTo(Math.max(0, Math.min(last, next)));
+    });
+
+    wheel.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || event.button !== 0) return;
+      dragged = false;
+      if (event.pointerType !== 'touch') {
+        drag = { id: event.pointerId, x: event.clientX, start: wheel.scrollLeft };
+      }
+    });
+
+    wheel.addEventListener('pointermove', (event) => {
+      if (drag?.id !== event.pointerId) return;
+      const distance = event.clientX - drag.x;
+      if (!dragged && Math.abs(distance) < 5) return;
+      if (!dragged) {
+        dragged = true;
+        wheel.setPointerCapture(event.pointerId);
+        wheel.classList.add('dragging');
+      }
+      wheel.scrollLeft = drag.start - distance;
+    });
+
+    function finishDrag(event) {
+      if (drag?.id !== event.pointerId) return;
+      drag = undefined;
+      if (!dragged) return;
+      measureWheel();
+      wheel.classList.remove('dragging');
+      moveTo(active);
+    }
+
+    wheel.addEventListener('pointerup', finishDrag);
+    wheel.addEventListener('pointercancel', finishDrag);
+    wheel.addEventListener('lostpointercapture', finishDrag);
+    wheel.addEventListener('pointerleave', (event) => {
+      if (!dragged) finishDrag(event);
+    });
+
+    wheel.addEventListener('click', (event) => {
+      if (dragged) return;
+      const option = event.target.closest('[role="option"]');
+      if (!option) return;
+      wheel.focus({ preventScroll: true });
+      moveTo(options.indexOf(option));
+    });
+
+    document.querySelector('.instrument').hidden = false;
+    document.querySelector('#native-label').hidden = true;
+    moveTo(active);
+    new ResizeObserver(() => moveTo(active)).observe(wheel);
+  </script>
+</body>
+</html>

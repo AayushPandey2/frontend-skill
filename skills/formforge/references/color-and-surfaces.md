@@ -19,3 +19,9 @@ Build dark mode only when requested or standard for the repo. **Never invert bli
 Apply flat surfaces, borders, shadows, overlays, blur, gradients, textures, and corner radii under one coherent rationale:
 - **Borders** for crisp separation; **shadows/elevation** for overlays/popovers; **blur/transparency** sparingly for layered chrome; **textures/gradients** only when reinforcing material character.
 - **Review contextually**: combined shadows, borders, blur and gradients should serve the direction; check nested radii and measure costly filters rather than banning expressive combinations.
+
+## 4. OKLCH & Relative Color Syntax
+
+- Use OKLCH lightness `L` to order surfaces and make a foreground lighter or darker as needed. Check the rendered, composited pairs with WCAG 2.2 contrast. Require 4.5:1 for ordinary text, 3:1 for large text, and 3:1 for essential control boundaries, graphical information and focus cues against adjacent colors. A fixed OKLCH lightness difference gives no reliable contrast ratio.
+- Declare an sRGB fallback before a state derived with `oklch(from var(--token) calc(l + 0.1) c h)`. When assigning a custom property, put the relative override inside `@supports (color: oklch(from red l c h))` so unsupported syntax keeps the fallback.
+- Convert tokens into each target gamut before shipping. Reduce chroma at fixed lightness and hue until the sRGB fallback is in gamut, then gate wider colors with `@media (color-gamut: p3)`. Check the actual sRGB and P3 pairs, gradient extrema and transparency over the darkest and lightest expected surfaces. [Evil Martians’ OKLCH notes](../observatory/sources/computational-data/oklch-relative-color.md)

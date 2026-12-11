@@ -8,6 +8,7 @@ category: typography
 status: active
 compatibility: Works with approved system or web fonts. Choose fallback names and generic families for the actual target platforms.
 entry_type: technique
+taste_theme: "T03 — Warm Tactile Paper & Print"
 select_when:
 - A product combines expressive titles, longer reading and repeated dates, counts or identifiers.
 - Localized content needs coordinated hierarchy across different scripts or font coverage.
@@ -15,11 +16,10 @@ avoid_when:
 - A second face has no useful role and the existing family already fits the content and platform.
 - Fixed title breaks, tight tracking or a bundled subset make essential localized text harder to read.
 parameters:
-- 'Display: choose a readable line measure and allow meaningful wrapping for long or localized titles.'
-- 'Prose: set line height and measure for the script, expected reading length and available width.'
-- 'Data: use tabular numerals for comparison, or monospace for identifiers and source literals.'
-- 'Fallback: preserve live text, language, direction, isolation of mixed-script tokens and readable controls.'
-responsive: Let long identifiers break or reflow, keep table relationships explicit, and stress-test metadata, actions and text enlargement.
+- 'Fixed: Display, prose and data roles stay meaningful and visible across scripts.'
+- 'Variable: Choose a script-specific measure and line height, keep tabular numerals for comparisons and monospace for identifiers or source literals.'
+- 'Fallback: Keep live text and correct language, direction and mixed-script isolation with approved fallbacks.'
+responsive: "At 390px stack metadata and allow long literals to wrap. At 1440px cap the prose measure and put data in its own aligned measure."
 purposes: [INFORM, LEARN, OPERATE, EXPERIENCE]
 ambition: [PRESERVE, RESTRAINED, EXPRESSIVE]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
@@ -27,7 +27,7 @@ scope: [SECTION, SURFACE, SYSTEM]
 technical_complexity: moderate
 visual_complexity: moderate
 interaction: Keep controls and event details in the same order across font choices. Test the fallback with the primary file deliberately unavailable.
-accessibility: Use appropriate lang and dir, isolate independent data in mixed-direction text, and review joined forms, marks, line breaks and clipping in the target scripts.
+accessibility: "Use appropriate lang and dir, isolate independent data in mixed-direction text, and review joined forms, marks, line breaks and clipping in the target scripts. Meet WCAG 2.2 AA for the actual colors and controls. Retain visible focus and a settled state under reduced motion."
 performance: Include the smallest justified approved files. Record notice, release, size and coverage, and observe loading and text fallback in the target browser.
 relations:
   INSPIRED_BY: [FF-STUDY-0033]
@@ -41,6 +41,13 @@ evidence:
 ---
 
 # Type roles and script fallbacks
+
+## Taste Signature
+
+Give a quiet archival text plane a distinct display serif and a readable companion face for each
+required script.
+
+## Mechanism
 
 Start with three jobs. Display type introduces a section or event. Body type carries the sentence and the next action. Data type supports comparison or preserves exact identifiers. Define each job's measure, alignment and wrapping before deciding whether it needs a separate family. Coordinated families illustrate how width and a Mono branch can serve different tasks. [Script and width case study](../../observatory/case-studies/type/widths-by-script-and-role.md)
 

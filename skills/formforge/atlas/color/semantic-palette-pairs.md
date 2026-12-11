@@ -8,6 +8,7 @@ category: color
 status: active
 compatibility: Reuse the host token and theme contracts. Works with CSS variables or equivalent semantic aliases.
 entry_type: technique
+taste_theme: "T05 — Dark Telemetry & Command Deck"
 select_when:
 - The same content and controls need to retain their hierarchy across palettes.
 - Text and interactive cues appear over independently themed surfaces.
@@ -15,10 +16,10 @@ avoid_when:
 - A fixed identity palette and surface already meet the brief and no additional theme is needed.
 - Color variants introduce a different semantic interpretation of an existing action, state or measure.
 parameters:
-- 'Roles: canvas, surface, primary text, secondary text, divider, action, focus, chart emphasis and chart context.'
-- 'Pairings: evaluate each foreground against every surface it actually touches.'
-- 'Fallback: inherit system colors for states and retain names, outlines and structure when custom colors disappear.'
-responsive: Keep the same semantic roles when objects reflow. Repeat measurements if reflow changes the adjacent background.
+- 'Fixed: Keep the semantic foreground and adjacent-surface role for every state.'
+- 'Variable: Evaluate every real pair of text, boundaries, focus and chart marks across renderings.'
+- 'Fallback: Use system colors and retain visible names and outlines in forced colors.'
+responsive: "At 390px keep readouts on the same solid tier while stacking. At 1440px separate rails and content with a neutral hairline."
 purposes: [INFORM, PERSUADE, OPERATE, EXPERIENCE]
 ambition: [PRESERVE, RESTRAINED]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
@@ -26,7 +27,7 @@ scope: [SURFACE, SYSTEM, MULTI_SURFACE]
 technical_complexity: simple
 visual_complexity: moderate
 interaction: Preserve visible focus, link affordance and native state feedback across palette changes.
-accessibility: Verify actual text, focus and meaningful graphic pairs in each theme. Keep textual cues and respect forced colors.
+accessibility: "Verify actual text, focus and meaningful graphic pairs in each theme. Keep textual cues and respect forced colors. Meet WCAG 2.2 AA for the actual colors and controls. Retain visible focus and a settled state under reduced motion."
 performance: Theme color aliases are enough for static tokens. Reuse the host theme control where one exists.
 relations:
   COMPLEMENTS: [FF-TECH-0007, FF-TECH-0008, FF-TECH-0009]
@@ -39,6 +40,12 @@ evidence:
 ---
 
 # Semantic palette pairs across themes
+
+## Taste Signature
+
+Build a low-glare slate ramp and reserve a brighter line for focus.
+
+## Mechanism
 
 List the foreground role, its adjacent surface and its purpose together. Start with body and secondary text on canvas and panel, linked text on its actual backing, and the focus outline on the surface surrounding the control. Treat a faint separator and a border essential to recognizing an input as different roles. Assign values to the pairings before making a shade ramp. [Color reference](../../references/color-and-surfaces.md)
 

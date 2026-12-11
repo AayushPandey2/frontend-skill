@@ -9,6 +9,8 @@ status: active
 compatibility: Reference only. Inspect current material before drawing new conclusions.
 url: https://www.w3.org/TR/scroll-animations-1/
 creator: W3C CSS Working Group
+purposes: [EXPERIENCE, INFORM]
+ambition: [EXPRESSIVE, EXPERIMENTAL]
 topics:
 - scroll-motion
 accessed_on: '2026-12-03'

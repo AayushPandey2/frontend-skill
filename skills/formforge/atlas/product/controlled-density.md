@@ -8,13 +8,16 @@ category: product
 status: active
 compatibility: Works with native HTML and CSS. Integrate with approved project tokens.
 entry_type: technique
+taste_theme: "T05 — Dark Telemetry & Command Deck"
 select_when:
 - Users scan several similar items to decide which needs attention first.
 avoid_when:
 - The hidden content is needed to decide whether to open the row.
 parameters:
-- Row roles, state labels, field order, wrapping, compactness and target size.
-responsive: Stack metadata before hiding fields. Keep record title and state visible.
+- 'Fixed: Record titles, actionable states and focus order stay visible.'
+- 'Variable: Adjust row spacing, compactness and secondary field wrapping within measured target sizes.'
+- 'Fallback: Use a simple stacked row and native inline disclosure for detail.'
+responsive: "At 390px move metadata under each title. At 1440px align state and timestamp as stable columns."
 purposes:
 - OPERATE
 - EXPLORE
@@ -33,7 +36,7 @@ scope:
 technical_complexity: moderate
 visual_complexity: moderate
 interaction: Native disclosure or existing accessible primitive when details are useful.
-accessibility: Keep textual status, visible focus and a name for every disclosure.
+accessibility: "Keep textual status, visible focus and a name for every disclosure. Meet WCAG 2.2 AA for the actual colors and controls. Retain visible focus and a settled state under reduced motion."
 performance: Avoid loading heavy detail before it is useful.
 relations:
   INSPIRED_BY:
@@ -51,6 +54,13 @@ evidence:
 ---
 
 # Controlled information density
+
+## Taste Signature
+
+An obsidian column, 1px hairlines and tabular metadata make the triage list feel like a quiet
+command deck.
+
+## Mechanism
 
 Give each row a title, state and owner or consequence. Make status textual and independent
 from color. Use disclosure for the explanation, with a consistent hit area and order.

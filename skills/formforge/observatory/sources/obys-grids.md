@@ -9,6 +9,8 @@ status: active
 compatibility: Reference only. Inspect current material before drawing new conclusions.
 url: https://grids.obys.agency/
 creator: Obys Agency
+purposes: [LEARN, INFORM, EXPERIENCE]
+ambition: [EXPRESSIVE]
 topics:
 - composition
 accessed_on: '2026-12-03'

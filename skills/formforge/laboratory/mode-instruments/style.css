@@ -5,7 +5,7 @@ h1,h2,p,figure { margin:0; }
 h1 { font:400 clamp(2rem,5vw,4rem)/1.05 Georgia,serif; }
 header p { margin-block:.5rem 1.3rem; }
 .samples { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem; }
-figure { display:grid; grid-template-rows:auto 1fr; padding:1rem; border:1px solid #acb6bd; background:#fff; }
+figure { display:grid; grid-template-rows:auto 1fr; padding:1rem; border:1px solid #6f7d86; background:#fff; }
 .instrument { box-sizing:border-box; position:relative; inline-size:min(62%,10rem); margin:1rem auto; aspect-ratio:1;
   border:clamp(.35rem,1vw,.75rem) solid currentColor; border-radius:50%; background:#e2e9ed; }
 .instrument::after { content:""; position:absolute; left:14%; top:45%; inline-size:72%; block-size:12%;
@@ -13,7 +13,7 @@ figure { display:grid; grid-template-rows:auto 1fr; padding:1rem; border:1px sol
 .open { --position:90deg; }
 .meter { --position:40deg; }
 .sealed { --position:0deg; }
-figcaption { border-block-start:1px solid #acb6bd; padding-block-start:.55rem; }
+figcaption { border-block-start:1px solid #6f7d86; padding-block-start:.55rem; }
 figcaption p, .note p { margin-block-start:.3rem; }
 .note { margin-block-start:1.35rem; }
 @media (forced-colors:active) { .instrument::after { border:2px solid CanvasText; box-sizing:border-box; } }

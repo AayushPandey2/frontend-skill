@@ -9,6 +9,8 @@ status: active
 compatibility: Reference only. Inspect current material before drawing new conclusions.
 url: https://linear.app/
 creator: Linear
+purposes: [PERSUADE, OPERATE]
+ambition: [RESTRAINED]
 topics:
 - product-interface
 accessed_on: '2026-12-03'

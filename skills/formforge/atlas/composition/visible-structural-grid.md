@@ -8,13 +8,16 @@ category: composition
 status: active
 compatibility: Works with native HTML and CSS. Integrate with approved project tokens.
 entry_type: technique
+taste_theme: "T01 — Swiss Precision Editorial"
 select_when:
 - Alignment explains a relationship between prose and a specimen.
 avoid_when:
 - Guide lines compete with text or controls.
 parameters:
-- Track count, gutter, content max-width, exposed seam weight.
-responsive: Collapse to natural flow on narrow screens. Retain one divider if it still helps.
+- 'Fixed: The figure, caption and prose preserve a single reading sequence.'
+- 'Variable: Expose at most two structural seams, with 1px rules and one quiet gutter token.'
+- 'Fallback: Use the same meaningful order with the decorative guides hidden.'
+responsive: "At 390px stack prose, figure and caption. At 1440px align them to a shared 12-track seam."
 purposes:
 - INFORM
 - EXPERIENCE
@@ -34,7 +37,7 @@ scope:
 technical_complexity: moderate
 visual_complexity: moderate
 interaction: No added interaction.
-accessibility: Keep guides decorative and away from content.
+accessibility: "Keep guides decorative and away from content. Meet WCAG 2.2 AA for the actual colors and controls. Retain visible focus and a settled state under reduced motion."
 performance: Static CSS lines or borders are sufficient.
 relations:
   INSPIRED_BY:
@@ -52,6 +55,13 @@ evidence:
 ---
 
 # Visible structural grid
+
+## Taste Signature
+
+Expose a single graphite seam on white stock and use one vermilion tick only when an alignment datum
+needs a label.
+
+## Mechanism
 
 Choose the seam that a reader should notice. A long figure rule can make a connection
 between a specimen and its caption, while an exposed grid on every unit may obscure the

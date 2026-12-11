@@ -32,10 +32,64 @@ Treat aesthetic languages as flexible toolkits, never templates:
 - **Contemporary SaaS / High-Density Tools / Enterprise**: Scannable hierarchy, predictable patterns, keyboard efficiency; skip marketing fluff.
 - **Brutalist / Experimental / Organic / Retro / Futuristic**: Use only when brand fits; WCAG contrast and keyboard clarity remain mandatory.
 
-**Contextual anti-generic check** (never enforce rigid blanket bans on gradients, cards, shadows, or centered heroes):
+**Contextual anti-generic check** (apply the design-dial thresholds to new direction):
 1. Could this layout belong to any unrelated product?
 2. Is composition shaped by real content rather than cloned card grids?
 3. Does every badge, icon, blur, gradient, or border serve hierarchy or meaning?
 4. Could decorative chrome be removed without losing clarity?
 
 For rendered inspection and multi-scale critique, load [visual-critique.md](visual-critique.md).
+
+## 5. Named Steering Moves
+
+### bolder
+
+- Increase the lead type one scale step or give its artifact one more grid track. Remove the strongest competing accent.
+- Check the lead and primary action at narrow width.
+
+### quieter
+
+- Remove secondary shadows, surface sheen and decorative motion. Lower background chroma while keeping text and focus contrast.
+- Keep a visible cue for the next action.
+
+### distill
+
+- List the inputs required for the primary task. Remove repeated labels and move optional detail into a named disclosure.
+- Exercise the default, empty and recovery paths with the shorter surface.
+
+### clarify
+
+- Use an action verb and object in each label. Put each measure alongside its unit, scope and caveat.
+- Read headings and focus targets in order to check the path.
+
+### typeset
+
+- Set size, line height and measure for display, body and data roles. Use tabular figures for comparisons.
+- Check headline wraps, the longest labels and fallback fonts at narrow width.
+
+### delight
+
+- Add one interruptible response to a meaningful event. Under reduced motion, use an instant text or shape cue.
+- Test repeat activation, keyboard parity and dismissal where applicable.
+
+### polish
+
+- Inspect rendered optical alignment, spacing and baselines. Exercise hover, focus, active, empty and error states where applicable.
+- Recheck the width and state that exposed the issue.
+
+## 6. Design Dials
+
+Score each dial from 1–10 for open direction. Use the starting values and adjust for the brief. The Ambition bands are PRESERVE (1–2, match incumbent), RESTRAINED (3–4), EXPRESSIVE (5–7) and EXPERIMENTAL (8–10) for DESIGN_VARIANCE. In PRESERVE work, inherit the incumbent motion and density. For RESTRAINED direction, cap motion intensity at 3. EXPRESSIVE can use 4–6 when the task calls for it, and reserve 7–10 for EXPERIMENTAL spatial work. Let purpose set density in every band.
+
+| Surface purpose | DESIGN_VARIANCE | MOTION_INTENSITY | VISUAL_DENSITY |
+| --- | --- | --- | --- |
+| OPERATE | 3 | 2 | 8 |
+| INFORM | 4 | 2 | 6 |
+| LEARN | 5 | 3 | 5 |
+| PERSUADE | 6 | 4 | 3 |
+| EXPLORE | 6 | 5 | 6 |
+| EXPERIENCE | 8 | 7 | 4 |
+
+- **DESIGN_VARIANCE** goes from incumbent geometry (1) to freeform composition (10). Above 4, forbid centered hero layouts. Align copy to a shared edge or use an asymmetric split.
+- **MOTION_INTENSITY** goes from instant states (1) to user-driven spatial choreography (10). Under `prefers-reduced-motion: reduce`, use instant state changes and complete settled views.
+- **VISUAL_DENSITY** goes from a single reading column (1) to a dense task or comparison surface (10). Above 7, replace generic card boxes with spacing and 1px dividers. Keep labels, focus outlines and target sizes.

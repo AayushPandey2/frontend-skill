@@ -8,13 +8,16 @@ category: motion
 status: active
 compatibility: CSS view timeline for motion. Static figure in unsupported or reduced-motion environments.
 entry_type: technique
+taste_theme: "T03 — Warm Tactile Paper & Print"
 select_when:
 - Readers benefit from paced inspection of a figure.
 avoid_when:
 - The action or meaning depends on completing an animation.
 parameters:
-- Subject and scroller, start/end range, transform origin, scale and static state.
-responsive: Keep the figure bounded, reserve dimensions and disable animation where it interferes.
+- 'Fixed: The complete image and caption remain present in normal flow.'
+- 'Variable: Set subject, scroll range, scale ceiling and transform origin.'
+- 'Fallback: Use the already complete plate under reduced motion, short viewports or unsupported timelines.'
+responsive: "At 390px use bounded natural proportions. At 1440px keep the wider mat and preserve caption alignment while its inset image alone scales."
 purposes:
 - EXPERIENCE
 - INFORM
@@ -34,7 +37,7 @@ scope:
 technical_complexity: moderate
 visual_complexity: moderate
 interaction: Scroll-linked enhancement with reversible progress.
-accessibility: Never hide information. Honor reduced motion and leave ordinary scroll control intact.
+accessibility: "Never hide information. Honor reduced motion and leave ordinary scroll control intact. Meet WCAG 2.2 AA for the actual colors and controls. Retain visible focus and a settled state under reduced motion."
 performance: Transform a single image at a time. Measure on target devices.
 relations:
   INSPIRED_BY:
@@ -50,6 +53,12 @@ evidence:
 ---
 
 # Scroll-linked framed reveal
+
+## Taste Signature
+
+A warm cotton frame and serif caption make the image read as a printed plate.
+
+## Mechanism
 
 Choose the figure as the view progress subject and animate the child inside a fixed frame.
 Use short travel and make the full meaning available before the animation begins. Reversing

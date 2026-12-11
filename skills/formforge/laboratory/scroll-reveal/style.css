@@ -8,11 +8,11 @@ figure { margin: 0; }
 .plate { overflow: hidden; background: #efe5d1; }
 .plate img { display: block; inline-size: 100%; block-size: auto; }
 figcaption { padding-block: .75rem; }
-@supports (animation-timeline: view()) and (animation-range: entry 5% cover 48%) {
+@supports (view-timeline-name: --plate) and (animation-timeline: --plate) and (animation-range: entry 5% cover 48%) {
   @media (prefers-reduced-motion: no-preference) {
     figure { view-timeline-name: --plate; }
     .plate img {
-      animation: inspect-plate 1s linear both;
+      animation: inspect-plate linear both;
       animation-timeline: --plate;
       animation-range: entry 5% cover 48%;
     }

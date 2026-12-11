@@ -8,6 +8,7 @@ category: visual-languages
 status: active
 compatibility: Use approved identity tokens and live text. Suits cultural, exhibition and seasonal programs.
 entry_type: visual-language
+taste_theme: "T10 — Playful Kinetic Toy & Campaign"
 select_when:
 - Distinct events need their own display treatment within a recognizable series.
 - Visitors must still find the date, venue and access information quickly.
@@ -15,10 +16,10 @@ avoid_when:
 - The surface is primarily a dense schedule, transaction or operational tool that benefits from uniform navigation.
 - Full titles cannot fit in real text with reliable wrap, adequate contrast and a usable fallback font.
 parameters:
-- 'Fixed: venue and program attribution, order of title and schedule, and position of the access control.'
-- 'Variable: title scale, line measure, spacing and weight within its reserved slot.'
-- 'Fallback: return to a regular wrapping title and keep the complete metadata and action.'
-responsive: Let longer titles occupy more lines and grow the card. Preserve action wording and DOM order at narrow widths.
+- 'Fixed: Preserve attribution, order of title and schedule, and location of the access control.'
+- 'Variable: Vary title scale, measure, spacing and weight within the reserved slot.'
+- 'Fallback: Keep regular wrapping titles, complete metadata and the same action.'
+responsive: "At 390px allow taller wrapping cards. At 1440px vary title span inside a stable track and keep schedule information aligned."
 purposes: [PERSUADE, EXPERIENCE, INFORM]
 ambition: [EXPRESSIVE, RESTRAINED]
 intents: [CREATE, REDESIGN, EXPLORE, ADAPT]
@@ -26,7 +27,7 @@ scope: [SURFACE, MULTI_SURFACE]
 technical_complexity: simple
 visual_complexity: moderate
 interaction: Reuse the same named event details path across treatments and preserve a clear focus state.
-accessibility: Keep dates and venue readable and full titles selectable. Use text and structure to distinguish events.
+accessibility: "Keep dates and venue readable and full titles selectable. Use text and structure to distinguish events. Meet WCAG 2.2 AA for the actual colors and controls. Retain visible focus and a settled state under reduced motion."
 performance: Local system fonts and native wrapping make a sufficient first specimen. Measure any added font payload.
 relations:
   INSPIRED_BY: [FF-STUDY-0021]
@@ -44,6 +45,13 @@ evidence:
 ---
 
 # Campaign identity with stable event information
+
+## Taste Signature
+
+Candy colors and oversized campaign titles give each event a different silhouette within one playful
+family.
+
+## Mechanism
 
 Give a series a recognizable signature using the same venue byline, schedule role and access control. Change how each event's title is composed within that frame. The Public Theater case study documents a contemporary identity that has kept an expressive typographic vocabulary through changes in structure. [Campaign typography case study](../../observatory/case-studies/objects/variable-campaign-typography.md)
 

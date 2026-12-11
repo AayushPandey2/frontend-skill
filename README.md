@@ -1,50 +1,52 @@
 # Formforge
 
-Formforge is a frontend-design skill for Codex and other agents that support the Agent Skills format. It helps with frontend design, implementation, redesign, UI repair, responsive behavior, components, interaction, motion, accessibility, performance, critique, and frontend education.
+Formforge is a compact frontend-design skill for Codex and compatible agent systems. It helps plan, build, refine, and critique accessible interfaces with maximum taste and minimum waste.
 
 ## Install
 
-Copy the `skills/formforge` directory into the agent's skills directory:
+Copy `skills/formforge/` into your agent skills directory:
 
 ```text
 .agents/skills/formforge/
 ```
 
-The installed directory must contain `SKILL.md` at its root. No runtime package manager, build step, or external dependency is required.
+Keep `SKILL.md` at the installed directory root. Formforge needs no package manager, build step, CDN, or runtime dependency.
 
-## What it includes
+## Use
 
-- `SKILL.md` — operating instructions and activation rules.
-- `references/` — focused guidance for layout, HTML/CSS, accessibility, typography, motion, performance, components, and audits.
-- `atlas/` — reusable design techniques and implementation patterns.
-- `laboratory/` — small frontend recipes and runnable examples.
-- `knowledge/` — verification cases, workflows, and project-memory templates.
-- `observatory/` — source and case-study references.
-- `assets/` — asset guidance and index.
-- `LICENSE` — MIT license.
-
-## How to use it
-
-Ask the agent for a frontend task in ordinary language, for example:
+Describe the frontend task in normal language:
 
 ```text
-Build a responsive settings page with keyboard-accessible disclosure sections.
+Design a responsive command palette with keyboard navigation and reduced-motion support.
 ```
+
+For a repair or review, include the relevant files and desired behavior:
 
 ```text
-Audit this interface for responsive, accessibility, and interaction problems.
+Audit this form for mobile layout, focus states, contrast, and error handling.
 ```
 
-Formforge applies only to the frontend portion of mixed tasks. It does not authorize writes, publication, external mutations, or destructive actions by itself.
+The skill routes the work by surface purpose and ambition, then uses the smallest suitable native HTML, CSS, SVG, and JavaScript solution.
 
-## Design principles
+## Find patterns
 
-- Preserve the user's actual content and intent.
-- Prefer clear structure, semantic HTML, and resilient CSS.
-- Treat responsive behavior, keyboard access, reduced motion, and failure states as part of the design.
-- Use the smallest useful implementation and avoid ornamental complexity.
-- Verify important behavior in the rendered interface, not only in source code.
+- `atlas/` — 110 concise techniques across 11 visual and product categories.
+- `laboratory/` — zero-dependency runnable recipes; open any `demo.html` directly in a browser.
+- `observatory/` — distilled external references and case studies.
+- `references/` — critique, motion, color, routing, and creative-direction rules.
+- `knowledge/` — lightweight `PRODUCT.md` and `DESIGN.md` templates.
+
+Start with the relevant category `INDEX.md`, then read the linked entry before implementing it.
+
+## Formforge rules
+
+- Use semantic HTML and preserve keyboard access.
+- Meet WCAG 2.2 AA contrast and provide visible focus states.
+- Gate motion with `prefers-reduced-motion: reduce`.
+- Design the mobile reflow deliberately; do not merely shrink desktop.
+- Include useful loading, empty, error, and success states.
+- Prefer native platform capabilities and avoid ornamental complexity.
 
 ## License
 
-Formforge is released under the MIT license. See [`skills/formforge/LICENSE`](skills/formforge/LICENSE).
+MIT. See [`skills/formforge/LICENSE`](skills/formforge/LICENSE).

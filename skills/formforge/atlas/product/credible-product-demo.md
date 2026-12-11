@@ -8,13 +8,16 @@ category: product
 status: active
 compatibility: Works with native HTML and CSS. Integrate with approved project tokens.
 entry_type: technique
+taste_theme: "T01 — Swiss Precision Editorial"
 select_when:
 - The visitor needs to understand a concrete product action.
 avoid_when:
 - The fixture may expose personal, proprietary or unapproved data.
 parameters:
-- Task narrative, representative states, labels and provenance.
-responsive: Retain the task title and outcome on narrow screens. Stack properties below the main record.
+- 'Fixed: The representative task, real vocabulary and populated outcome stay together.'
+- 'Variable: Vary the specimen crop, track spans and one emphasis color.'
+- 'Fallback: Use a labeled static specimen and visible outcome text.'
+responsive: "At 390px stack the record and its properties. At 1440px align the example and proof to a shared modular edge."
 purposes:
 - PERSUADE
 - INFORM
@@ -33,7 +36,7 @@ scope:
 technical_complexity: moderate
 visual_complexity: moderate
 interaction: A static example works. Label controls only when they actually work.
-accessibility: Describe essential information as accessible text.
+accessibility: "Describe essential information as accessible text. Meet WCAG 2.2 AA for the actual colors and controls. Retain visible focus and a settled state under reduced motion."
 performance: Avoid packaging a whole application for a single visual demonstration.
 relations:
   INSPIRED_BY:
@@ -49,6 +52,13 @@ evidence:
 ---
 
 # Credible product demonstration
+
+## Taste Signature
+
+Set the populated example in a Swiss editorial register with neutral stock, a quiet grotesque
+hierarchy and a cobalt datum for the outcome.
+
+## Mechanism
 
 Pick a record with a reason to act, a visible state and a plausible result. Show only
 surrounding detail that clarifies that decision. Use original illustrative records with honest
