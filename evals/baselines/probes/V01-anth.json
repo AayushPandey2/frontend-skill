@@ -1,0 +1,30 @@
+{
+  "width": 390,
+  "version": "160.0.8195.19",
+  "bytes": 8747,
+  "console": [],
+  "steps": [
+    {
+      "action": "/review/i",
+      "keyboard": false,
+      "text": "Community Film Night\nRSVP\n\nLet us know who’s coming.\n\nYour name\nParty size\n\nInclude yourself in the total.\n\n1\n2\n3\n4\n5\nReview RSVP",
+      "focus": "<input id=\"guest-name\" name=\"name\" type=\"text\" autocomplete=\"name\" required=\"\" style=\"\">"
+    }
+  ],
+  "blocked": [],
+  "initial": {
+    "overflow": 0,
+    "loadMs": 112,
+    "broken": [],
+    "text": "Community Film Night\nRSVP\n\nLet us know who’s coming.\n\nYour name\nParty size\n\nInclude yourself in the total.\n\n1\n2\n3\n4\n5\nReview RSVP"
+  },
+  "tree": "- main:\n  - heading \"Community Film Night\" [level=1]\n  - region \"RSVP\":\n    - heading \"RSVP\" [level=2]\n    - paragraph: Let us know who’s coming.\n    - text: Your name\n    - textbox \"Your name\" [required]\n    - group \"Party size\":\n      - text: Party size\n      - paragraph: Include yourself in the total.\n      - radio \"1\" [checked]\n      - text: \"1\"\n      - radio \"2\"\n      - text: \"2\"\n      - radio \"3\"\n      - text: \"3\"\n      - radio \"4\"\n      - text: \"4\"\n      - radio \"5\"\n      - text: \"5\"\n    - button \"Review RSVP\"",
+  "axe": [],
+  "journey": "review",
+  "error": "locator.evaluate: Timeout 2200ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[type=number],select')\u001b[22m\n",
+  "reduced": {
+    "animations": 0,
+    "overflow": 0,
+    "text": "Community Film Night\nRSVP\n\nLet us know who’s coming.\n\nYour name\nParty size\n\nInclude yourself in the total.\n\n1\n2\n3\n4\n5\nReview RSVP"
+  }
+}

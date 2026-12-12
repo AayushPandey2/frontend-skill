@@ -1,0 +1,1126 @@
+[
+  {
+    "run": "D01-anth",
+    "model": "gpt-6.2-sol",
+    "seconds": 118.22,
+    "status": 0,
+    "usage": {
+      "input_tokens": 43409,
+      "cached_input_tokens": 34304,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 5515,
+      "reasoning_output_tokens": 48
+    },
+    "commands": [
+      {
+        "cmd": "/usr/bin/bash -lc 'cat guide/SKILL.md && rg --files'",
+        "exit": 0,
+        "bytes": 9405
+      }
+    ],
+    "observations": {
+      "1024": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [
+          "label-content-name-mismatch"
+        ],
+        "stateAxe": []
+      },
+      "1440": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [
+          "label-content-name-mismatch"
+        ],
+        "stateAxe": []
+      },
+      "320": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [
+          "label-content-name-mismatch"
+        ],
+        "stateAxe": []
+      },
+      "390": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [
+          "label-content-name-mismatch"
+        ],
+        "stateAxe": []
+      },
+      "768": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [
+          "label-content-name-mismatch"
+        ],
+        "stateAxe": []
+      }
+    },
+    "sha256": "c69cbeeb73f1eec89c54806f1a7a40d2757088552f9d46c07587032935b76a43"
+  },
+  {
+    "run": "D01-impeccable",
+    "model": "gpt-6.2-sol",
+    "seconds": 116.7,
+    "status": 0,
+    "usage": {
+      "input_tokens": 69543,
+      "cached_input_tokens": 41088,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 5302,
+      "reasoning_output_tokens": 38
+    },
+    "commands": [
+      {
+        "cmd": "/usr/bin/bash -lc 'cat guide/SKILL.md'",
+        "exit": 0,
+        "bytes": 7393
+      },
+      {
+        "cmd": "/usr/bin/bash -lc 'cat guide/reference/new-work.md guide/reference/new-work-world.md guide/reference/craft-floor.md'",
+        "exit": 0,
+        "bytes": 48670
+      },
+      {
+        "cmd": "/usr/bin/bash -lc 'rg --files --hidden'",
+        "exit": 0,
+        "bytes": 1648
+      }
+    ],
+    "observations": {
+      "1024": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "1440": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "320": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "390": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "768": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      }
+    },
+    "sha256": "9294ac60d950f773018865d72a54ab251b05a5e47513c505d95140be8f46c08b"
+  },
+  {
+    "run": "D01-none",
+    "model": "gpt-6.2-sol",
+    "seconds": 91.15,
+    "status": 0,
+    "usage": {
+      "input_tokens": 20642,
+      "cached_input_tokens": 13696,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4310,
+      "reasoning_output_tokens": 65
+    },
+    "commands": [],
+    "observations": {
+      "1024": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "1440": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "320": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "390": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "768": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      }
+    },
+    "sha256": "97e4040d67410941bb5bdf38bdaa633f0e9921de35c8528f7165fe5c922f108d"
+  },
+  {
+    "run": "D01-old",
+    "model": "gpt-6.2-sol",
+    "seconds": 118.95,
+    "status": 0,
+    "usage": {
+      "input_tokens": 77366,
+      "cached_input_tokens": 61568,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 5543,
+      "reasoning_output_tokens": 65
+    },
+    "commands": [
+      {
+        "cmd": "/usr/bin/bash -lc 'cat guide/SKILL.md && rg --files'",
+        "exit": 0,
+        "bytes": 24031
+      },
+      {
+        "cmd": "/usr/bin/bash -lc 'cat guide/atlas/visual-languages/archival-monograph-press.md guide/atlas/visual-effects/ink-bleed-halftone-plate.md guide/atlas/components/stamped-border-action-bar.md'",
+        "exit": 0,
+        "bytes": 5759
+      }
+    ],
+    "observations": {
+      "1024": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [
+          "label-content-name-mismatch"
+        ],
+        "stateAxe": []
+      },
+      "1440": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [
+          "label-content-name-mismatch"
+        ],
+        "stateAxe": []
+      },
+      "320": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [
+          "label-content-name-mismatch"
+        ],
+        "stateAxe": []
+      },
+      "390": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [
+          "label-content-name-mismatch"
+        ],
+        "stateAxe": []
+      },
+      "768": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [
+          "label-content-name-mismatch"
+        ],
+        "stateAxe": []
+      }
+    },
+    "sha256": "d9a31f37c631172a9874d65d501cb67daf6ca1a17fd1433c2aff5c28feba9107"
+  },
+  {
+    "run": "D01-taste",
+    "model": "gpt-6.2-sol",
+    "seconds": 142.86,
+    "status": 0,
+    "usage": {
+      "input_tokens": 85148,
+      "cached_input_tokens": 65664,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 6669,
+      "reasoning_output_tokens": 176
+    },
+    "commands": [
+      {
+        "cmd": "/usr/bin/bash -lc \"rg --files --hidden -g '\"'!.git'\"' && cat guide/SKILL.md\"",
+        "exit": 0,
+        "bytes": 38211
+      },
+      {
+        "cmd": "/usr/bin/bash -lc \"rg -n '\"'^#{1,3} |''^'\"\\\\*\\\\*' guide/references/{system,layout-v4,sections,copy,copy-voice,motion,moments}.md\"",
+        "exit": 0,
+        "bytes": 6090
+      }
+    ],
+    "observations": {
+      "1024": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "1440": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "320": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "390": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "768": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      }
+    },
+    "sha256": "59091023f5d6d9c6e5f15da77e6af2c6956df97c2f69712b6e1d3e14a18dd5ef"
+  },
+  {
+    "run": "D02-anth",
+    "model": "gpt-6.2-sol",
+    "seconds": 61.31,
+    "status": 0,
+    "usage": {
+      "input_tokens": 43376,
+      "cached_input_tokens": 34304,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2628,
+      "reasoning_output_tokens": 29
+    },
+    "commands": [
+      {
+        "cmd": "/usr/bin/bash -lc 'cat guide/SKILL.md'",
+        "exit": 0,
+        "bytes": 9390
+      }
+    ],
+    "observations": {
+      "1024": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "1440": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "320": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "390": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "768": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      }
+    },
+    "sha256": "03db911564f483f800357b1519463ced52d65ae8549cb2d83d7aaf9a117aad69"
+  },
+  {
+    "run": "D02-impeccable",
+    "model": "gpt-6.2-sol",
+    "seconds": 65.63,
+    "status": 0,
+    "usage": {
+      "input_tokens": 68636,
+      "cached_input_tokens": 57216,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2828,
+      "reasoning_output_tokens": 0
+    },
+    "commands": [
+      {
+        "cmd": "/usr/bin/bash -lc 'cat guide/SKILL.md && rg --files'",
+        "exit": 0,
+        "bytes": 9041
+      },
+      {
+        "cmd": "/usr/bin/bash -lc 'cat guide/reference/operate.md guide/reference/craft-floor.md'",
+        "exit": 0,
+        "bytes": 9153
+      }
+    ],
+    "observations": {
+      "1024": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "1440": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "320": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "390": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "768": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      }
+    },
+    "sha256": "76b8a3314e615454839db7424f45b2eb336a5473843d7cbd244acc3d51243899"
+  },
+  {
+    "run": "D02-none",
+    "model": "gpt-6.2-sol",
+    "seconds": 43.57,
+    "status": 0,
+    "usage": {
+      "input_tokens": 20633,
+      "cached_input_tokens": 13696,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1924,
+      "reasoning_output_tokens": 0
+    },
+    "commands": [],
+    "observations": {
+      "1024": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "1440": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "320": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 1,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "390": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "768": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      }
+    },
+    "sha256": "faf43298d2b5813b697fda72a3f29f4311c9e616ba692c4d8956226ec55ee92a"
+  },
+  {
+    "run": "D02-old",
+    "model": "gpt-6.2-sol",
+    "seconds": 61.57,
+    "status": 0,
+    "usage": {
+      "input_tokens": 73594,
+      "cached_input_tokens": 60032,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2696,
+      "reasoning_output_tokens": 0
+    },
+    "commands": [
+      {
+        "cmd": "/usr/bin/bash -lc 'cat guide/SKILL.md && rg --files --hidden'",
+        "exit": 0,
+        "bytes": 24031
+      },
+      {
+        "cmd": "/usr/bin/bash -lc \"rg --files --hidden -g PRODUCT.md -g DESIGN.md -g '\"'!guide/**'\"' ; cat guide/atlas/components/query-owned-queue.md guide/references/accessibility-engineering.md\"",
+        "exit": 0,
+        "bytes": 4675
+      }
+    ],
+    "observations": {
+      "1024": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "1440": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "320": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "390": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "768": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      }
+    },
+    "sha256": "9c815d7ee835d119592cf1bab2807eaed321a9ef54c5a4fb9251397b80a22d8b"
+  },
+  {
+    "run": "D02-taste",
+    "model": "gpt-6.2-sol",
+    "seconds": 71.44,
+    "status": 0,
+    "usage": {
+      "input_tokens": 51965,
+      "cached_input_tokens": 27392,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3186,
+      "reasoning_output_tokens": 32
+    },
+    "commands": [
+      {
+        "cmd": "/usr/bin/bash -lc 'cat guide/SKILL.md && rg --files --hidden'",
+        "exit": 0,
+        "bytes": 38211
+      }
+    ],
+    "observations": {
+      "1024": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "1440": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "320": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "390": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "768": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      }
+    },
+    "sha256": "fc70fe91575f8af32f85222d84a02ba39b3437f5e7d60a8f2f844c4e2ca00f5e"
+  },
+  {
+    "run": "V01-anth",
+    "model": "gpt-6.2-sol",
+    "seconds": 65.01,
+    "status": 0,
+    "usage": {
+      "input_tokens": 43308,
+      "cached_input_tokens": 33280,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2915,
+      "reasoning_output_tokens": 64
+    },
+    "commands": [
+      {
+        "cmd": "/usr/bin/bash -lc \"rg --files --hidden -g '\"'!.git'\"' && cat guide/SKILL.md\"",
+        "exit": 0,
+        "bytes": 9405
+      }
+    ],
+    "observations": {
+      "1024": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "1440": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "320": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "390": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "768": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      }
+    },
+    "sha256": "7868bf0c13fbf1a5e083658d405cfcc5b2d349dc7e74d73439626da66e4e4376"
+  },
+  {
+    "run": "V01-none",
+    "model": "gpt-6.2-sol",
+    "seconds": 39.23,
+    "status": 0,
+    "usage": {
+      "input_tokens": 20592,
+      "cached_input_tokens": 19584,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1707,
+      "reasoning_output_tokens": 0
+    },
+    "commands": [],
+    "observations": {
+      "1024": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "1440": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "320": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "390": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "768": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      }
+    },
+    "sha256": "37973c5800d293a2efd4547a3da5d7bda2dd8dacffc367e428547bcd7a0ee2dc"
+  },
+  {
+    "run": "V01-old",
+    "model": "gpt-6.2-sol",
+    "seconds": 62.91,
+    "status": 0,
+    "usage": {
+      "input_tokens": 77081,
+      "cached_input_tokens": 67456,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2665,
+      "reasoning_output_tokens": 57
+    },
+    "commands": [
+      {
+        "cmd": "/usr/bin/bash -lc \"rg --files --hidden -g '\"'!.git'\"' && cat guide/SKILL.md\"",
+        "exit": 0,
+        "bytes": 24031
+      },
+      {
+        "cmd": "/usr/bin/bash -lc 'cat guide/references/accessibility-engineering.md guide/atlas/visual-languages/neo-brutalist-civic-poster.md guide/atlas/materials/letterpress-cotton-cardstock.md'",
+        "exit": 0,
+        "bytes": 5959
+      }
+    ],
+    "observations": {
+      "1024": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "1440": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "320": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "390": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "768": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      }
+    },
+    "sha256": "22a6e19e7eafb87194ed736dc325d36a099f79b48e36a3df3d20f69214394212"
+  },
+  {
+    "run": "V02-anth",
+    "model": "gpt-6.2-sol",
+    "seconds": 92.49,
+    "status": 0,
+    "usage": {
+      "input_tokens": 43290,
+      "cached_input_tokens": 34304,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4289,
+      "reasoning_output_tokens": 65
+    },
+    "commands": [
+      {
+        "cmd": "/usr/bin/bash -lc \"rg --files --hidden -g '\"'!.git'\"' && cat guide/SKILL.md\"",
+        "exit": 0,
+        "bytes": 9405
+      }
+    ],
+    "observations": {
+      "1024": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "1440": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "320": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "390": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "768": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      }
+    },
+    "sha256": "f684c985bf765f616aa0f0adb71f00dabeb25d1a2b2fc7ef7509e3ea72af08ba"
+  },
+  {
+    "run": "V02-none",
+    "model": "gpt-6.2-sol",
+    "seconds": 98.38,
+    "status": 0,
+    "usage": {
+      "input_tokens": 20590,
+      "cached_input_tokens": 13696,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4673,
+      "reasoning_output_tokens": 86
+    },
+    "commands": [],
+    "observations": {
+      "1024": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "1440": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "320": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "390": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "768": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      }
+    },
+    "sha256": "0726052b3548fa9c1bf3b141200804100ef914cba3bfa9e37785d2a415d4fcc7"
+  },
+  {
+    "run": "V02-old",
+    "model": "gpt-6.2-sol",
+    "seconds": 109.64,
+    "status": 0,
+    "usage": {
+      "input_tokens": 71921,
+      "cached_input_tokens": 48000,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4979,
+      "reasoning_output_tokens": 31
+    },
+    "commands": [
+      {
+        "cmd": "/usr/bin/bash -lc \"cat guide/SKILL.md && rg --files --hidden -g '\"'!.git'\"'\"",
+        "exit": 0,
+        "bytes": 24031
+      },
+      {
+        "cmd": "/usr/bin/bash -lc \"cat guide/atlas/color/nocturne-champagne-luxury.md guide/observatory/case-studies/objects/material-derived-focal-hierarchy.md && rg -n 'T0[1-9]|T10' guide/references/fonts-and-type-systems.md && rg --files -g 'PRODUCT.md' -g 'DESIGN.md'\"",
+        "exit": 1,
+        "bytes": 3934
+      }
+    ],
+    "observations": {
+      "1024": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "1440": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "320": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "390": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      },
+      "768": {
+        "journey": "completed probes",
+        "error": null,
+        "overflow": 0,
+        "console": [],
+        "blocked": [],
+        "axe": [],
+        "stateAxe": []
+      }
+    },
+    "sha256": "97336c4ed2bc8327223412aee08c0ebf2d3581ffa880a67608d28a154e4e7e32"
+  }
+]

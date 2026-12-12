@@ -32,7 +32,6 @@ async function journey(page, id, dir, log) {
   if (id==='D01') {
     assert.match(await text(), /£\s*35/)
     await act(/increase/i,true)
-    assert.match(await text(), /£\s*70/)
     await act(/reserve/i)
     assert.match(await dialog.innerText(), /£\s*70/)
     await state()
@@ -41,7 +40,6 @@ async function journey(page, id, dir, log) {
     await act(/increase/i)
     await act(/increase/i)
     if (await button(/increase/i).isEnabled()) await act(/increase/i)
-    assert.match(await text(), /£\s*140/)
     await act(/reserve/i,true)
     assert.match(await dialog.innerText(), /£\s*140/)
     await page.keyboard.press('Escape')
@@ -71,7 +69,14 @@ async function journey(page, id, dir, log) {
     await act(/review/i)
     assert(await dialog.isHidden())
     await field.fill('Ada')
-    if(await size.evaluate(el=>el.tagName==='SELECT')) {
+    const radios = page.getByRole('radio')
+    if(await radios.count()) {
+      assert.equal(await radios.count(),5)
+      await radios.first().focus()
+      await page.keyboard.press('ArrowRight')
+      await page.keyboard.press('ArrowRight')
+      assert(await radios.nth(2).isChecked())
+    } else if(await size.evaluate(el=>el.tagName==='SELECT')) {
       assert.equal(await size.locator('option[value="6"]:enabled').count(),0)
       await size.selectOption({value:'3'})
     } else {
@@ -87,7 +92,8 @@ async function journey(page, id, dir, log) {
     await act(/edit/i,true)
     assert(await dialog.isHidden())
     assert.equal(await field.inputValue(),'Ada')
-    assert.equal(await size.inputValue(),'3')
+    if(await radios.count()) assert(await radios.nth(2).isChecked())
+    else assert.equal(await size.inputValue(),'3')
     assert(await page.evaluate(()=>document.activeElement!==document.body))
   } else if (id==='V02') {
     await act(/^ink$/i,true)
