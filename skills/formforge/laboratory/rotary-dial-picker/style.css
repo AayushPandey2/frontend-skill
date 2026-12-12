@@ -33,16 +33,15 @@ select { display: block; margin-block-start: .5rem; min-height: 44px; font: inhe
   align-items: stretch;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
   border: 1px solid #92968a;
   border-radius: .5rem;
   background: #101612;
   color-scheme: dark;
   scrollbar-width: thin;
-  cursor: grab;
   user-select: none;
 }
 .wheel::before, .wheel::after { content: ""; flex: 0 0 calc(50% - var(--tick) / 2); }
-.wheel.dragging { scroll-snap-type: none; cursor: grabbing; }
 .wheel:focus-visible, select:focus-visible { outline: 3px solid #dceaa7; outline-offset: 4px; }
 
 [role="option"] {
@@ -60,11 +59,15 @@ select { display: block; margin-block-start: .5rem; min-height: 44px; font: inhe
   color: #f9f6e9;
   font: 500 1.6rem/1 ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
-  transform: scale(calc(1.12 - var(--falloff, 0) * .27));
-  opacity: calc(1 - var(--falloff, 0) * .32);
+  transform: scale(var(--tick-scale, .85));
+  opacity: var(--tick-opacity, .78);
 }
 [role="option"] span::before { content: ""; width: 1px; height: .55rem; margin-block-end: .3rem; background: currentColor; }
+[aria-selected="true"] { --tick-scale: 1.12; --tick-opacity: 1; }
+[role="option"]:has(+ [aria-selected="true"]),
+[aria-selected="true"] + [role="option"] { --tick-scale: .97; --tick-opacity: .9; }
 [aria-selected="true"] span { color: #dceaa7; font-weight: 800; }
+[aria-selected="true"] span::before { width: 3px; }
 #instructions { margin: 1rem 0 0; color: #e0e4d8; }
 @media (prefers-reduced-motion: no-preference) {
   [role="option"] span { transition: transform 140ms ease-out, opacity 140ms ease-out; }

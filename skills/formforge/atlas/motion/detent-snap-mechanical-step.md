@@ -5,10 +5,10 @@ kind: technique
 title: "Detent snap mechanical step"
 summary: "A short monotonic step settles a hardware lever into a visibly labeled detent."
 category: motion
-status: active
-compatibility: "Native HTML and CSS or local SVG. Place the lever directly into its settled state under reduced motion."
 entry_type: technique
-taste_theme: "T02 — Industrial Hardware Instrument"
+taste_theme: "T02 Industrial"
+status: active
+compatibility: "Native HTML and CSS or local SVG."
 select_when:
 - "A mode change has a fixed set of mechanical positions."
 - "The transition helps correlate the control and readout."
@@ -19,31 +19,39 @@ parameters:
 - 'Fixed: The system state updates immediately on activation.'
 - 'Variable: Use a 90ms monotonic deceleration with no overshoot.'
 - 'Fallback: Place the lever directly into its settled state under reduced motion.'
-responsive: "At 390px, use a compact horizontal marked step with the value below. At 1440px, align the lever detent with the value on an instrument scale."
+responsive: "390px: use a compact horizontal marked step with the value below. 1440px: align the lever detent with the value on an instrument scale."
 purposes: [OPERATE, LEARN]
 ambition: [RESTRAINED, EXPRESSIVE]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
 scope: [COMPONENT, SECTION]
 technical_complexity: simple
 visual_complexity: moderate
-interaction: "Native switch or radio activation updates the readout and retargets any pending transition."
-accessibility: "Meet WCAG 2.2 AA for applicable text, controls and graphics. Keep a static visible focus outline and label the selected position. Keep focus visible and preserve the settled state under reduced motion."
-performance: "Transition only the lever transform and preserve the hit box."
+source_url: https://teenage.engineering/products/op-1
+relations:
+  INSPIRED_BY:
+  - FF-SRC-0023
 ---
 
 # Detent snap mechanical step
 
-## Taste Signature
-
-A compact lever snaps into a machined notch with no bounce. The readout changes immediately and the
-mechanism catches up within one short beat.
-
 ## Mechanism
 
-Use CSS `transform` on an inner lever tied to `:checked` or DOM state. Add a 90ms critically damped-style easing such as `cubic-bezier(0.18, 0.72, 0.22, 1)`
-under `prefers-reduced-motion: no-preference`. Keep the hit target stationary.
+```css
+.lever { background: #E6E7E2; color: #18181B;
+  --angle: -30deg;
+  display: inline-grid; place-items: center;
+}
+.lever[aria-pressed="true"] { --angle: 30deg; }
+.lever::before { content: ""; block-size: 1.4rem; inline-size: .35rem; background: currentColor; rotate: var(--angle); transform-origin: bottom; }
+@media (prefers-reduced-motion: no-preference) {
+  .lever::before { transition: rotate 160ms steps(3, jump-end); }
+}
+```
 
-## Failure Modes & Guardrails
+## Verify
 
-- The lever hesitates before responding → commit the state before motion starts.
-- Rapid toggles leave an old position queued → let CSS retarget the current transform.
+Preserve the written detent position in every motion setting.
+
+## Sources
+
+[FF-SRC-0023](../../observatory/sources/brand-objects/te-product.md)

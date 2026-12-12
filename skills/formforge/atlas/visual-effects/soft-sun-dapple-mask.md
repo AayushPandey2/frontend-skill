@@ -5,10 +5,10 @@ kind: technique
 title: "Soft sun dapple mask"
 summary: "A static soft-edged SVG mask scatters warm botanical light into a quiet side margin."
 category: visual-effects
-status: active
-compatibility: "Use a small local SVG mask and native CSS. Use a flat linen trim when masks are unsupported or forced colors apply."
 entry_type: technique
-taste_theme: "T07 — Botanical / Organic Soft Surface"
+taste_theme: "T07 Botanical"
+status: active
+compatibility: "Use a small local SVG mask and native CSS."
 select_when:
 - "A garden or studio hero needs a gentle light cue."
 - "The dapple can remain beside live text on solid stock."
@@ -19,31 +19,39 @@ parameters:
 - 'Fixed: The reading surface stays plain and opaque.'
 - 'Variable: Use three to five broad irregular shapes and a single low-radius soft edge.'
 - 'Fallback: Use a flat linen trim when masks are unsupported or forced colors apply.'
-responsive: "At 390px, use one cropped patch below the content. At 1440px, place the full dapple group within an outer margin."
+responsive: "390px: use one cropped patch below the content. 1440px: place the full dapple group within an outer margin."
 purposes: [EXPERIENCE, PERSUADE]
 ambition: [RESTRAINED, EXPRESSIVE]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
 scope: [COMPONENT, SECTION]
 technical_complexity: moderate
 visual_complexity: moderate
-interaction: "Treat the dapple as decorative and keep links and buttons in ordinary flow."
-accessibility: "Meet WCAG 2.2 AA for applicable text, controls and graphics. Never cast the mask over focus outlines or live text and keep it static under reduced motion. Keep focus visible and preserve the settled state under reduced motion."
-performance: "Filter a small local SVG region once and skip per-frame work."
+source_url: https://www.fffuel.co/
+relations:
+  INSPIRED_BY:
+  - FF-SRC-0076
 ---
 
 # Soft sun dapple mask
 
-## Taste Signature
-
-Soft ochre patches look like light filtered through leaves. Sage and linen preserve calm away from
-the copy.
-
 ## Mechanism
 
-Use an SVG `mask` with irregular ellipses or organic paths, one bounded blur and a warm gradient
-fill behind it. Clip the result to the decorative margin.
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 96" aria-hidden="true">
+  <defs><radialGradient id="dapple">
+    <stop stop-color="#F9DE92" stop-opacity=".86"/><stop offset="1" stop-color="#F9DE92" stop-opacity="0"/>
+  </radialGradient></defs>
+  <path d="M0 0h180v96H0z" fill="#798C67"/>
+  <ellipse cx="34" cy="16" rx="36" ry="14" fill="url(#dapple)" transform="rotate(17 34 16)"/>
+  <ellipse cx="101" cy="57" rx="29" ry="13" fill="url(#dapple)" transform="rotate(29 101 57)"/>
+  <ellipse cx="12" cy="82" rx="19" ry="13" fill="url(#dapple)"/>
+</svg>
+```
 
-## Failure Modes & Guardrails
+## Verify
 
-- Blur spills into the type column → bound the SVG and shrink the filter region.
-- Identical dots look procedural → vary the size, spacing and shape of patches.
+Keep diffuse light out of the reading column.
+
+## Sources
+
+[FF-SRC-0076](../../observatory/sources/rights-materials/fffuel.md)

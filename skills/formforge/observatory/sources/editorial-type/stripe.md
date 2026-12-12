@@ -3,11 +3,9 @@ id: FF-SRC-0014
 schema_version: 1
 kind: source
 title: Stripe Press book catalog
-summary: The publisher presents numbered books by title and author in a collection, and places films, audio
-  and digital editions in their own group.
+summary: The publisher presents numbered books by title and author in a collection, and places films, audio and digital editions in their own group.
 category: website
 status: active
-compatibility: Research reference only. Published or static text evidence.
 url: https://stripe.press/
 creator: Stripe Press
 purposes:
@@ -21,41 +19,24 @@ topics:
 - catalog
 - objects
 accessed_on: '2026-12-03'
-availability: INSPECTED
-inspected_material: Publisher material on publishing, catalog, objects.
 license: Covers, photography, video, podcast audio and prose have distinct rights. No contents acquired.
 redistribution: REFERENCE_ONLY
-relations: {}
-evidence:
-- kind: source_inspected
-  method: Read the primary publisher’s public text and headings via direct HTML extraction
-  scope: The publisher presents numbered books by title and author in a collection, and places films, audio
-    and digital editions in their own group.
-  result: PASS
-  limitations: Public catalog and project links. No book detail flow, accessibility audit or media rights
-    assessment.
 ---
 
 # Stripe Press book catalog
 
-[Primary publisher](https://stripe.press/)
+## Formforge example
 
-## Observed in the source
+```css
+.monograph {
+  --stock: #F8EEDA; --ink: #2F291F; --rule: #8F704D;
+  color: var(--ink); background: var(--stock);
+  font: 400 1.05rem/1.62 Literata, Georgia, serif;
+  max-inline-size: 69ch; margin-inline: auto;
+}
+.monograph figure { margin-inline: 0; border-block-start: 1px solid var(--rule); }
+.monograph figcaption { font: 500 .82rem/1.4 "Source Sans 3", system-ui; }
+.monograph .plate-no { font-variant-numeric: tabular-nums; }
+```
 
-The publisher presents numbered books by title and author in a collection, and places films, audio and digital editions in their own group. This offers an editorial structure built around objects and selection rather than a single feature article.
-
-[Supporting publisher material 1](https://press.stripe.com/poor-charlies-almanack)
-
-**Browser observation.** The header and collection label rendered. Cover content was absent in the inspected frame. Catalog structure comes from publisher HTML. No cover loading, navigation or responsive catalog claims.
-
-## Transfer to original work
-
-Use each book, artifact or specimen as a navigable object. Keep catalog order and titles available independently of artwork, so collecting and finding remain possible at small widths.
-
-## Limits and rights
-
-Public catalog and project links. No book detail flow, accessibility audit or media rights assessment. Covers, photography, video, podcast audio and prose have distinct rights. No contents acquired.
-
-## Follow-up
-
-Can an object-led catalog stay recognizable on mobile when its cover artwork and browsing density change?
+[Original resource](https://stripe.press/) · [FF-TECH-0104](../../../atlas/visual-languages/archival-monograph-press.md)

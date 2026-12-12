@@ -6,7 +6,6 @@ title: NASA’s account of its worm logotype
 summary: NASA documents the red wordmark introduced in 1975, and its use on mission hardware.
 category: publication
 status: active
-compatibility: Research reference only. Published or static text evidence.
 url: https://www.nasa.gov/general/the-worm-is-back/
 creator: NASA, with logotype by Danne & Blackburn
 purposes:
@@ -20,37 +19,20 @@ topics:
 - visual-identity
 - graphic-history
 accessed_on: '2026-12-03'
-availability: INSPECTED
-inspected_material: Publisher material on industrial-graphics, visual-identity, graphic-history.
-license: Public agency authorship does not grant use of NASA insignia or marks. Publication researched as
-  reference only.
+license: Public agency authorship does not grant use of NASA insignia or marks. Publication researched as reference only.
 redistribution: REFERENCE_ONLY
-relations: {}
-evidence:
-- kind: source_inspected
-  method: Read the primary publisher’s public text and headings via direct HTML extraction
-  scope: NASA documents the red wordmark introduced in 1975, and its use on mission hardware.
-  result: PASS
-  limitations: NASA history text and photo descriptions. No sampling of brand colors or evaluation of NASA
-    interface layouts.
 ---
 
 # NASA’s account of its worm logotype
 
-[Primary publisher](https://www.nasa.gov/general/the-worm-is-back/)
+## Formforge example
 
-## Observed in the source
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 36" aria-hidden="true">
+  <path d="M9 27V10l18 17V10M41 26c0-21 19-21 19 0M74 10h16m-8 0v17"
+        fill="none" stroke="#A72B31" stroke-width="4" stroke-linecap="round"/>
+  <path d="M5 33h90" stroke="#1F2426"/>
+</svg>
+```
 
-NASA documents the red wordmark introduced in 1975, and its use on mission hardware. Its archive places the simplified mark in contexts where the earlier insignia also continued to have a role.
-
-## Transfer to original work
-
-Use distinct graphic marks only where each has an assigned communication role. Study how an industrial identity reads on a small identifier and across a large engineering object.
-
-## Limits and rights
-
-NASA history text and photo descriptions. No sampling of brand colors or evaluation of NASA interface layouts. Public agency authorship does not grant use of NASA insignia or marks. Publication researched as reference only.
-
-## Follow-up
-
-How can an original industrial graphic system distinguish a plain wordmark, a mission identifier and a technical label?
+[Original resource](https://www.nasa.gov/general/the-worm-is-back/)

@@ -5,10 +5,10 @@ kind: technique
 title: "Expandable accordion poster strips"
 summary: "Colorful full-height campaign slices expand into readable chapters through native disclosure controls."
 category: composition
-status: active
-compatibility: "Native HTML and CSS or local SVG. Use stacked disclosures, an instant state change under reduced motion and a complete static story without enhancements."
 entry_type: pattern
-taste_theme: "T10 — Playful Kinetic Toy & Campaign"
+taste_theme: "T10 Kinetic Campaign"
+status: active
+compatibility: "Native HTML and CSS or local SVG."
 select_when:
 - "Four or fewer campaigns can share a repeating chapter structure."
 - "Every slice has a short named title and summary."
@@ -19,31 +19,39 @@ parameters:
 - 'Fixed: Headings keep stable names and keyboard targets while width changes.'
 - 'Variable: Use 3:1 expanded-to-idle width, stable headline labels and 180–260ms expansion.'
 - 'Fallback: Use stacked disclosures, an instant state change under reduced motion and a complete static story without enhancements.'
-responsive: "At 390px, stack short horizontal disclosure rows with complete visible labels. At 1440px, lay out vertical poster slices with one wide active chapter."
+responsive: "390px: stack short horizontal disclosure rows with complete visible labels. 1440px: lay out vertical poster slices with one wide active chapter."
 purposes: [PERSUADE, EXPLORE, EXPERIENCE]
 ambition: [EXPRESSIVE]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
 scope: [SECTION, SURFACE]
 technical_complexity: moderate
 visual_complexity: moderate
-interaction: "Use focus or hover as a visual preview and click or Enter to pin the disclosure."
-accessibility: "Meet WCAG 2.2 AA for applicable text, controls and graphics. Expose expanded state with text and keep the focused control visible during reflow. Keep focus visible and preserve the settled state under reduced motion."
-performance: "Animate only a bounded strip and avoid measuring content per frame."
+source_url: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/
+relations:
+  INSPIRED_BY:
+  - FF-SRC-0009
 ---
 
 # Expandable accordion poster strips
 
-## Taste Signature
-
-Primary color and oversized campaign marks make the narrow slices read like toy packaging. The
-active chapter opens around an intact label.
-
 ## Mechanism
 
-Use `details` and `summary` in Grid. Enhance width via `:focus-within` or fine-pointer hover while
-keeping an explicit disclosure action. Limit decorative media to the open region.
+```html
+<section aria-label="Poster chapters">
+  <details name="posters"><summary>01 · Arrival</summary><p>Gather at the east gate.</p></details>
+  <details name="posters"><summary>02 · Assembly</summary><p>Follow the marked aisle.</p></details>
+</section>
+<style>
+details[name="posters"] { padding: 1rem; color: #181818; background: #F8CF43; border-block-end: 2px solid; }
+details[name="posters"]:nth-child(even) { background: #FFB2D0; }
+details[name="posters"] summary { min-block-size: 44px; font: 800 clamp(1.6rem, 4vi, 3rem)/1.1 system-ui; }
+</style>
+```
 
-## Failure Modes & Guardrails
+## Verify
 
-- Visual expansion makes labels jump out of focus → keep the summary in a stable strip.
-- A hover-only preview strands touch users → make every chapter open on explicit activation.
+Let open strips grow to their contents and keep each title focusable.
+
+## Sources
+
+[FF-SRC-0009](../../observatory/sources/operations/apg.md)

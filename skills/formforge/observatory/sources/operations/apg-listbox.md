@@ -2,13 +2,12 @@
 id: FF-SRC-0057
 schema_version: 1
 kind: source
-title: "W3C APG listbox pattern"
-summary: "APG distinguishes focus and selection and describes horizontal arrow behavior."
+title: W3C APG listbox pattern
+summary: APG distinguishes focus and selection and describes horizontal arrow behavior.
 category: documentation
 status: active
-compatibility: "Research reference only. Published material inspected."
 url: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/
-creator: "W3C WAI"
+creator: W3C WAI
 purposes:
 - OPERATE
 - INFORM
@@ -16,30 +15,26 @@ ambition:
 - PRESERVE
 - RESTRAINED
 topics:
-- "listbox"
-- "keyboard"
+- listbox
+- keyboard
 accessed_on: '2026-12-11'
-availability: INSPECTED
-inspected_material: "APG distinguishes focus and selection and describes horizontal arrow behavior."
-license: Reference only. Confirm the terms for the exact material before acquisition.
 redistribution: REFERENCE_ONLY
-relations: {}
-evidence:
-- kind: source_inspected
-  method: Read public primary publisher or maintainer material
-  scope: "APG distinguishes focus and selection and describes horizontal arrow behavior."
-  result: PASS
-  limitations: "Publisher text only. Live behavior, accessibility and performance were outside scope."
 ---
 
 # W3C APG listbox pattern
 
-[Primary publisher](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)
+## Formforge example
 
-## Observed in the source
+```html
+<label>Frame rate
+  <select name="fps"><option>12</option><option selected>24</option><option>48</option></select>
+</label>
+<style>
+.wheel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+.wheel::before, .wheel::after { content: ""; flex: 0 0 calc(50% - 2rem); }
+.wheel [role="option"] { flex: 0 0 4rem; scroll-snap-align: center; }
+.wheel [aria-selected="true"] { font-weight: 800; }
+</style>
+```
 
-APG distinguishes focus and selection and describes horizontal arrow behavior.
-
-## Formforge adaptation
-
-Prefer native select for ordinary choices. For the wheel, expose one named listbox and one selected option with matching active descendant. Keep every option visible when it becomes active.
+[Original resource](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) · [FF-TECH-0041](../../../atlas/components/rotary-dial-number-picker.md)

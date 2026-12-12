@@ -2,13 +2,12 @@
 id: FF-SRC-0058
 schema_version: 1
 kind: source
-title: "Inclusive Components on tooltips and toggletips"
-summary: "The article distinguishes supplementary tooltip text from information a control deliberately discloses."
+title: Inclusive Components on tooltips and toggletips
+summary: The article distinguishes supplementary tooltip text from information a control deliberately discloses.
 category: documentation
 status: active
-compatibility: "Research reference only. Published material inspected."
 url: https://inclusive-components.design/tooltips-toggletips/
-creator: "Heydon Pickering"
+creator: Heydon Pickering
 purposes:
 - OPERATE
 - INFORM
@@ -16,32 +15,25 @@ ambition:
 - PRESERVE
 - RESTRAINED
 topics:
-- "tooltip"
-- "disclosure"
+- tooltip
+- disclosure
 accessed_on: '2026-12-11'
-availability: INSPECTED
-inspected_material: "The article distinguishes supplementary tooltip text from information a control deliberately discloses."
-license: Reference only. Confirm the terms for the exact material before acquisition.
 redistribution: REFERENCE_ONLY
-relations: {}
-evidence:
-- kind: source_inspected
-  method: Read public primary publisher or maintainer material
-  scope: "The article distinguishes supplementary tooltip text from information a control deliberately discloses."
-  result: PASS
-  limitations: "Publisher text only. Live behavior, accessibility and performance were outside scope."
 ---
 
 # Inclusive Components on tooltips and toggletips
 
-[Primary publisher](https://inclusive-components.design/tooltips-toggletips/)
+## Formforge example
 
-[WCAG 2.2 hover or focus content](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html)
+```html
+<p>Stone samples came from the north slope.
+  <button type="button" popovertarget="note-1" aria-label="Source note 1">1</button>
+  <a href="#references">References</a>
+</p>
+<aside id="note-1" popover aria-label="Source note 1">
+  <p>Field log, 17 June, north transect.</p>
+</aside>
+<section id="references"><h2>References</h2><p>Field log, 17 June.</p></section>
+```
 
-## Observed in the source
-
-The article distinguishes supplementary tooltip text from information a control deliberately discloses.
-
-## Formforge adaptation
-
-Put essential instructions in visible text. Keep hover/focus previews supplementary and exercise pointer persistence and Escape.
+[Original resource](https://inclusive-components.design/tooltips-toggletips/) · [FF-TECH-0042](../../../atlas/components/margin-footnote-popover.md)

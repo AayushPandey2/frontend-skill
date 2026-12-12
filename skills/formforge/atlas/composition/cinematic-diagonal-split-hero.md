@@ -5,10 +5,10 @@ kind: technique
 title: "Cinematic diagonal split hero"
 summary: "An asymmetric matte diagonal joins a sculptural headline to one directionally lit photograph."
 category: composition
-status: active
-compatibility: "Native HTML and CSS or local SVG. Use an intact rectangular image without clip-path or on narrow screens."
 entry_type: pattern
-taste_theme: "T06 — Atmospheric Editorial Luxury"
+taste_theme: "T06 Editorial Luxury"
+status: active
+compatibility: "Native HTML and CSS or local SVG."
 select_when:
 - "The subject can survive a predictable edge crop."
 - "The page has one editorial headline and one action."
@@ -19,32 +19,40 @@ parameters:
 - 'Fixed: Text and actions stay outside the clipped layer.'
 - 'Variable: Use a 5:7 split, one 12–18° seam and a dark headline panel.'
 - 'Fallback: Use an intact rectangular image without clip-path or on narrow screens.'
-responsive: "At 390px, place the headline and action before an unmasked 4:5 frame. At 1440px, use the 5:7 split and clip only the media toward the copy edge."
+responsive: "390px: place the headline and action before an unmasked 4:5 frame. 1440px: use the 5:7 split and clip only the media toward the copy edge."
 purposes: [PERSUADE, EXPERIENCE]
 ambition: [EXPRESSIVE]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
 scope: [SECTION, SURFACE]
 technical_complexity: simple
 visual_complexity: moderate
-interaction: "Keep the image caption and action in source order and let the clip pass pointer events through."
-accessibility: "Meet WCAG 2.2 AA for applicable text, controls and graphics. Hold text on a solid matte panel and keep focus clear of the seam. Keep focus visible and preserve the settled state under reduced motion."
-performance: "Reserve image aspect ratio and use a static polygon."
+source_url: https://www.w3.org/TR/css-masking-1/
+relations:
+  INSPIRED_BY:
+  - FF-SRC-0083
 ---
 
 # Cinematic diagonal split hero
 
-## Taste Signature
-
-A deep matte panel frames a large high-contrast serif headline. The one diagonal cuts into lit
-photography like an angled gallery mat.
-
 ## Mechanism
 
-Use CSS Grid with two minmax tracks. Apply `clip-path: polygon()` to the image wrapper at a measured
-breakpoint. Keep the caption, button and hit area as siblings outside the clip. See
-[FF-REC-0012](../../laboratory/diagonal-split-hero/RECIPE.md).
+```css
+.hero { display: grid; background: #1F211D; color: #F8F1E0; }
+.hero-copy { padding: clamp(1rem, 5vi, 4rem); }
+.hero img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.hero-media { min-inline-size: 0; aspect-ratio: 4 / 3; }
+@media (min-width: 48rem) {
+  .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .hero-media { aspect-ratio: auto; clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%); }
+}
+```
 
-## Failure Modes & Guardrails
+## Verify
 
-- A translated heading encroaches on the seam → widen the copy track or stack early.
-- The subject crosses the cut → move the crop's object position or use a square seam.
+Clip the visual only and keep the headline and link in normal flow.
+
+The subject crosses the cut → move the crop's object position or use a square seam.
+
+## Sources
+
+[FF-REC-0012](../../laboratory/diagonal-split-hero/RECIPE.md) · [Resn’s launch-stage case study](https://assets.awwwards.com/awards/gallery/2020/10/resn-vanmoof.pdf) · [FF-SRC-0083](../../observatory/sources/motion-space/w3c-css-masking.md)

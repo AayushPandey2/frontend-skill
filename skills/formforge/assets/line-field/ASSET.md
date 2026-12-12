@@ -1,40 +1,44 @@
 ---
-id: FF-ASSET-0001
+id: FF-AST-0001
 schema_version: 1
 kind: asset
-title: Contour field
-summary: 21 cubic curves with gradually displaced control points.
-category: graphics
+title: Breathing line field
+summary: "Alternate contours drift across a ruled field in six-second cycles."
+category: assets
 status: active
-compatibility: Inert local SVG. Keep bundled under the skill’s MIT license.
-creator: FORMFORGE Contributors
-provenance: Original SVG authored for the FORMFORGE Phase 03 pilot.
-license: MIT
-attribution: Preserve the bundled MIT copyright and license notice.
-redistribution: ORIGINAL
-modification_allowed: true
-restrictions: MIT notice applies on redistribution.
+taste_theme: T01 Swiss
+animation_engine: css-keyframes
 file: field.svg
-bytes: 1431
-sha256: 427e4c7f732c4cc3eb797d295f2bfdf73a7a88dedcd80579fe4e772a7eb2a4f9
-relations:
-  COMPLEMENTS:
-  - FF-TECH-0005
-evidence:
-- kind: static_inspection
-  method: Original source and XML inspection
-  scope: Local geometry and package rights declaration
-  result: PASS
-  limitations: Visual inspection does not certify accessibility.
+source_url: https://www.w3.org/TR/css-animations-1/
+purposes: [INFORM, PERSUADE]
+ambition: [RESTRAINED]
 ---
 
-# Contour field
+# Breathing line field
 
-[SVG source](field.svg) uses fixed paths that follow a quadratic displacement across
-successive curves. Tune the number of paths, curve control points, stroke width and
-opacity. Crop it away from reading areas. Use it decoratively and retain a solid ground.
-It depicts a fictional material signal, not measurement data.
+## Color Tokens & Theme Hook
 
-## Related knowledge
+```css
+.ff-asset-line-field {
+  --asset-ink: #111111;
+  --asset-accent: #E11D48;
+  color: var(--asset-ink);
+}
+.ff-asset-line-field svg { display: block; width: 100%; height: auto; }
+```
 
-- COMPLEMENTS [FF-TECH-0005](../../atlas/materials/procedural-line-field.md).
+## Inline Usage
+
+Insert [field.svg](field.svg) inline.
+
+```html
+<figure class="ff-asset-line-field" aria-hidden="true">
+  <!-- Inline field.svg here. -->
+</figure>
+```
+
+## Accessibility & Performance
+
+- Decoration uses `aria-hidden="true"`. For meaning, remove both hidden attributes and add `role="img"` and `<title>` to the SVG.
+- Static under `prefers-reduced-motion: reduce`.
+- Put the field in a clipped margin beside a solid text column.

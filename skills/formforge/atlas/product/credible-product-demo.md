@@ -5,10 +5,10 @@ kind: technique
 title: Credible product demonstration
 summary: Use a populated example of one workflow to make a product’s value legible.
 category: product
+entry_type: technique
+taste_theme: "T01 Swiss"
 status: active
 compatibility: Works with native HTML and CSS. Integrate with approved project tokens.
-entry_type: technique
-taste_theme: "T01 — Swiss Precision Editorial"
 select_when:
 - The visitor needs to understand a concrete product action.
 avoid_when:
@@ -17,7 +17,7 @@ parameters:
 - 'Fixed: The representative task, real vocabulary and populated outcome stay together.'
 - 'Variable: Vary the specimen crop, track spans and one emphasis color.'
 - 'Fallback: Use a labeled static specimen and visible outcome text.'
-responsive: "At 390px stack the record and its properties. At 1440px align the example and proof to a shared modular edge."
+responsive: "390px: stack the record and its properties. 1440px: align the example and proof to a shared modular edge."
 purposes:
 - PERSUADE
 - INFORM
@@ -35,38 +35,35 @@ scope:
 - SURFACE
 technical_complexity: moderate
 visual_complexity: moderate
-interaction: A static example works. Label controls only when they actually work.
-accessibility: "Describe essential information as accessible text. Meet WCAG 2.2 AA for the actual colors and controls. Retain visible focus and a settled state under reduced motion."
-performance: Avoid packaging a whole application for a single visual demonstration.
+source_url: https://linear.app/
 relations:
   INSPIRED_BY:
   - FF-STUDY-0002
+  - FF-SRC-0002
   COMPLEMENTS:
   - FF-TECH-0004
-evidence:
-- kind: static_inspection
-  method: Editorial review
-  scope: Entry selection and adaptation guidance
-  result: PASS
-  limitations: No live-agent or browser evaluation.
 ---
 
 # Credible product demonstration
 
-## Taste Signature
-
-Set the populated example in a Swiss editorial register with neutral stock, a quiet grotesque
-hierarchy and a cobalt datum for the outcome.
-
 ## Mechanism
 
-Pick a record with a reason to act, a visible state and a plausible result. Show only
-surrounding detail that clarifies that decision. Use original illustrative records with honest
-labels, or approved anonymized data. Explain the consequence of the action near the example
-rather than relying on labels in a compressed screenshot. If the fixture is static, keep
-the interface semantic and leave simulated controls out of the keyboard order.
+```html
+<article aria-labelledby="sample">
+  <h2 id="sample">Example issue · Replace filter</h2>
+  <dl><dt>Status</dt><dd>Ready for review</dd><dt>Owner</dt><dd>Workshop</dd></dl>
+  <details>
+    <summary>Show activity</summary>
+    <ol><li>09:12 · Filter fitted</li><li>09:38 · Pressure verified</li></ol>
+  </details>
+</article>
+<style>article[aria-labelledby="sample"] { background: #FAF9F6; color: #111111; }</style>
+```
 
-## Related knowledge
+## Verify
 
-- INSPIRED_BY [FF-STUDY-0002](../../observatory/case-studies/linear-home.md).
-- COMPLEMENTS [FF-TECH-0004](controlled-density.md).
+Show one populated workflow with sample data and a way to inspect its details.
+
+## Sources
+
+[FF-SRC-0002](../../observatory/sources/operations/linear-home.md) · [FF-STUDY-0002](../../observatory/case-studies/operations/linear-issue-hierarchy.md) · [FF-TECH-0004](controlled-density.md)

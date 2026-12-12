@@ -5,10 +5,10 @@ kind: technique
 title: "Bitmap pixel display headers"
 summary: "Crisp bitmap-style headings mark terminal panes while body text stays comfortably readable."
 category: typography
-status: active
-compatibility: "Use live HTML headings and optional local SVG artwork. Use a legible system monospace if the display face is missing or zoom creates artifacts."
 entry_type: technique
-taste_theme: "T08 — Retro-Futurist Pixel & Terminal"
+taste_theme: "T08 Retro Terminal"
+status: active
+compatibility: "Use live HTML headings and optional local SVG artwork."
 select_when:
 - "A retro theme uses short display labels."
 - "A suitable licensed bitmap face or original vector title treatment is already available."
@@ -19,31 +19,40 @@ parameters:
 - 'Fixed: Heading text remains live and usable with any fallback.'
 - 'Variable: Use an integer-scaled 1-bit grid for short display roles and monospace body text.'
 - 'Fallback: Use a legible system monospace if the display face is missing or zoom creates artifacts.'
-responsive: "At 390px, limit pixel display to the title and use standard heading sizes below. At 1440px, allow a larger integer scale for primary pane headings only."
+responsive: "390px: limit pixel display to the title and use standard heading sizes below. 1440px: allow a larger integer scale for primary pane headings only."
 purposes: [EXPERIENCE, INFORM]
 ambition: [EXPRESSIVE]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
 scope: [COMPONENT, SECTION]
 technical_complexity: simple
 visual_complexity: moderate
-interaction: "Headings are inert unless associated with real link targets."
-accessibility: "Meet WCAG 2.2 AA for applicable text, controls and graphics. Keep semantic headings and use CSS to hide any duplicate decorative glyph art from AT. Keep focus visible and preserve the settled state under reduced motion."
-performance: "Use one authorized display face or a small SVG ornament with no extra effects."
+source_url: https://developers.google.com/fonts/docs/css2
+relations:
+  INSPIRED_BY:
+  - FF-SRC-0085
 ---
 
 # Bitmap pixel display headers
 
-## Taste Signature
-
-A limited bitmap grid makes pane headings look like cartridge title plates. Plain monospace body
-text preserves legibility between titles.
-
 ## Mechanism
 
-Use live HTML headings and an approved display face where available. For optional pixel artwork use
-integer-scaled local SVG with `shape-rendering="crispEdges"`, and keep it supplemental.
+```css
+.terminal {
+  --display: "Pixelify Sans", ui-monospace, monospace;
+  --body: "JetBrains Mono", ui-monospace, monospace;
+  color: #DAFAE0; background: #0D1813;
+  font: 400 .95rem/1.55 var(--body);
+}
+.terminal h2 { font: 600 clamp(1.5rem, 3vi, 2.75rem)/1.12 var(--display); }
+.terminal code { font-variant-numeric: tabular-nums; }
+```
 
-## Failure Modes & Guardrails
+## Verify
 
-- Thin pixel shapes blur at arbitrary zoom → rely on the live heading fallback.
-- A bitmap title looks like a disabled control → reserve the treatment for headings only.
+Use the bitmap face for short headings and let body text use a readable fallback.
+
+A bitmap title looks like a disabled control → reserve the treatment for headings only.
+
+## Sources
+
+[FF-SRC-0085](../../observatory/sources/editorial-type/google-fonts-css.md)

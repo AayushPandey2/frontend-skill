@@ -94,3 +94,7 @@ h2 { font: 400 clamp(1.9rem, 4.5vw, 3rem)/1.1 Georgia, serif; }
   a:focus-visible, #section:focus-visible { outline-color: Highlight; }
   figcaption { border: 1px solid CanvasText; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

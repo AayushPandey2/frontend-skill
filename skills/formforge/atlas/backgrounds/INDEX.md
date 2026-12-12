@@ -2,15 +2,15 @@
 
 # Backgrounds
 
-| Entry | Taste theme | Summary | Purpose / ambition | Constraints |
-| --- | --- | --- | --- | --- |
-| [FF-TECH-0017 Texture by structure](texture-by-structure.md) | T03 — Warm Tactile Paper & Print | Choose regions, soft variation or contours according to the message the surface must convey. | EXPERIENCE, INFORM / RESTRAINED, EXPRESSIVE | Adapt to approved project patterns and assets. Keep a text and native fallback. |
-| [FF-TECH-0024 Swiss baseline dot grid](swiss-baseline-dot-grid.md) | T01 — Swiss Precision Editorial | Sparse dots expose the same module that aligns editorial figures, dimensions and captions. | INFORM, LEARN / RESTRAINED | Native HTML and CSS or local SVG. Use a solid paper token if dots merge at zoom. |
-| [FF-TECH-0025 Anodized micro-grain plate](anodized-micro-grain-plate.md) | T02 — Industrial Hardware Instrument | Subtle anisotropic SVG noise gives a flat instrument chassis the finish of brushed metal. | OPERATE, EXPERIENCE / RESTRAINED, EXPRESSIVE | Use static CSS and a local SVG filter. Use flat neutral aluminum in forced colors or without SVG filters. |
-| [FF-TECH-0026 Raw hazard stripe band](raw-hazard-stripe-band.md) | T04 — Neo-Brutalist Kinetic Poster | A bounded black-and-acid diagonal band punctuates an exposed poster seam. | INFORM, EXPERIENCE / EXPRESSIVE | Native HTML and CSS or local SVG. Use a solid ink rule in forced colors. |
-| [FF-TECH-0027 Telemetry coordinate mesh](telemetry-coordinate-mesh.md) | T05 — Dark Telemetry & Command Deck | A dim coordinate mesh and west-weighted vignette establish a stable telemetry plane. | OPERATE, INFORM / RESTRAINED | Native HTML and CSS or local SVG. Retain labeled axes and remove decorative geometry in forced colors. |
-| [FF-TECH-0028 Chiaroscuro spotlight wash](chiaroscuro-spotlight-wash.md) | T06 — Atmospheric Editorial Luxury | An off-axis radial wash models gallery lighting behind a single framed subject. | PERSUADE, EXPERIENCE / EXPRESSIVE | Native HTML and CSS or local SVG. Render flat espresso behind one uncropped subject when the gradient is unavailable. |
-| [FF-TECH-0029 Organic topographic contours](organic-topographic-contours.md) | T07 — Botanical / Organic Soft Surface | Uneven hand-shaped contour paths suggest terrain around a quiet clay reading plane. | INFORM, EXPERIENCE / RESTRAINED, EXPRESSIVE | Native HTML and CSS or local SVG. Use a flat linen token in forced colors. |
-| [FF-TECH-0030 Dithered bitmap field](dithered-bitmap-field.md) | T08 — Retro-Futurist Pixel & Terminal | A tiled Bayer threshold pattern steps from sparse pixel dots to a dense retro edge. | EXPERIENCE, EXPLORE / EXPRESSIVE | Native HTML and CSS or local SVG. Use a solid charcoal border when pixels blur or forced colors apply. |
-| [FF-TECH-0031 Prismatic aurora mesh](prismatic-aurora-mesh.md) | T09 — Spatial Glass & Optical Refraction | Overlapping color lobes and a thin caustic give a fixed background optical depth beneath glass. | PERSUADE, EXPERIENCE / EXPRESSIVE, EXPERIMENTAL | Use native CSS gradients with optional OKLCH. Serve sRGB gradients and solid panels if advanced color or blur is unavailable. |
-| [FF-TECH-0032 Confetti geometric stage](confetti-geometric-stage.md) | T10 — Playful Kinetic Toy & Campaign | An irregular pattern of candy-colored circles and wedges surrounds opaque content islands. | PERSUADE, EXPERIENCE / EXPRESSIVE | Native HTML and CSS or local SVG. Keep the islands and frame on a single flat field in forced colors. |
+| Entry | Taste | Summary |
+| --- | --- | --- |
+| [FF-TECH-0017 Texture by structure](texture-by-structure.md) | T03 Archival Print | Choose regions, soft variation or contours according to the message the surface must |
+| [FF-TECH-0024 Swiss baseline dot grid](swiss-baseline-dot-grid.md) | T01 Swiss | Sparse dots expose the same module that aligns editorial figures, dimensions and captions. |
+| [FF-TECH-0025 Anodized micro-grain plate](anodized-micro-grain-plate.md) | T02 Industrial | Subtle anisotropic SVG noise gives a flat instrument chassis the finish of brushed metal. |
+| [FF-TECH-0026 Raw hazard stripe band](raw-hazard-stripe-band.md) | T04 Neo-Brutalist | A bounded black-and-acid diagonal band punctuates an exposed poster seam. |
+| [FF-TECH-0027 Telemetry coordinate mesh](telemetry-coordinate-mesh.md) | T05 Dark Telemetry | A dim coordinate mesh and west-weighted vignette establish a stable telemetry plane. |
+| [FF-TECH-0028 Chiaroscuro spotlight wash](chiaroscuro-spotlight-wash.md) | T06 Editorial Luxury | An off-axis radial wash models gallery lighting behind a single framed subject. |
+| [FF-TECH-0029 Organic topographic contours](organic-topographic-contours.md) | T07 Botanical | Uneven hand-shaped contour paths suggest terrain around a quiet clay reading plane. |
+| [FF-TECH-0030 Dithered bitmap field](dithered-bitmap-field.md) | T08 Retro Terminal | A tiled Bayer threshold pattern steps from sparse pixel dots to a dense retro edge. |
+| [FF-TECH-0031 Prismatic aurora mesh](prismatic-aurora-mesh.md) | T09 Spatial Glass | Overlapping color lobes and a thin caustic give a fixed background optical depth beneath glass. |
+| [FF-TECH-0032 Confetti geometric stage](confetti-geometric-stage.md) | T10 Kinetic Campaign | An irregular pattern of candy-colored circles and wedges surrounds opaque content islands. |

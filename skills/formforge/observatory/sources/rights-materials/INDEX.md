@@ -2,8 +2,11 @@
 
 # Rights Materials
 
-| Entry | Summary | Purpose / ambition | Constraints |
-| --- | --- | --- | --- |
-| [FF-SRC-0044 Poly Haven asset license boundaries](polyhaven.md) | The site distinguishes its declared CC0 assets from other site content and maintains separate website terms. | PERSUADE, EXPERIENCE / RESTRAINED, EXPRESSIVE, EXPERIMENTAL | Research reference only. Published or static text evidence. |
-| [FF-SRC-0045 The Met Open Access dataset and image marks](met-repo.md) | The museum repository distinguishes tabular dataset contents from relevant images on museum records, which are marked for applicable CC0 use. | INFORM, LEARN, EXPLORE / RESTRAINED, EXPRESSIVE | Research reference only. Published or static text evidence. |
-| [FF-SRC-0046 Lucide and inherited Feather icon licensing](lucide.md) | The license page gives an ISC notice and separately lists icons subject to the Feather MIT notice. | OPERATE, INFORM / PRESERVE, RESTRAINED | Research reference only. Published or static text evidence. |
+| Entry | Summary |
+| --- | --- |
+| [FF-SRC-0044 Poly Haven asset license boundaries](polyhaven.md) | The site distinguishes its declared CC0 assets from other site content and maintains separate website terms. |
+| [FF-SRC-0045 The Met Open Access dataset and image marks](met-repo.md) | The museum repository distinguishes tabular dataset contents from relevant images on museum records, which are marked for applicable CC0 use. |
+| [FF-SRC-0046 Lucide and inherited Feather icon licensing](lucide.md) | The license page gives an ISC notice and separately lists icons subject to the Feather MIT notice. |
+| [FF-SRC-0076 fffuel SVG tools](fffuel.md) | Generate procedural grain, blobs, doodles and gradients with adjustable geometry. |
+| [FF-SRC-0095 SVG Backgrounds](svgbackgrounds.md) | Adjust repeat distance, palette and animated gradient direction before export. |
+| [FF-SRC-0096 Haikei](haikei.md) | Generate waves, layered peaks and blobs for separate foreground and background planes. |

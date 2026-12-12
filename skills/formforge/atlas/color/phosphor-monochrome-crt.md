@@ -5,10 +5,10 @@ kind: technique
 title: "Phosphor monochrome palette"
 summary: "A single phosphor hue steps through three readable text levels on charcoal."
 category: color
-status: active
-compatibility: "Native HTML and CSS or local SVG. Use system text and borders in forced colors."
 entry_type: technique
-taste_theme: "T08 — Retro-Futurist Pixel & Terminal"
+taste_theme: "T08 Retro Terminal"
+status: active
+compatibility: "Native HTML and CSS or local SVG."
 select_when:
 - "A terminal-inspired pane needs a clear text hierarchy."
 - "The aesthetic is intentional and the output is real text."
@@ -19,31 +19,39 @@ parameters:
 - 'Fixed: Primary, secondary and focus pairs all have explicit contrast floors.'
 - 'Variable: Use one amber or emerald hue and three measured lightness levels.'
 - 'Fallback: Use system text and borders in forced colors.'
-responsive: "At 390px, drop any dim decorative hints and keep primary text for commands. At 1440px, give metadata the middle step and keep the dimmest step for inert decoration."
+responsive: "390px: drop any dim decorative hints and keep primary text for commands. 1440px: give metadata the middle step and keep the dimmest step for inert decoration."
 purposes: [OPERATE, EXPERIENCE]
 ambition: [RESTRAINED, EXPRESSIVE]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
 scope: [SURFACE]
 technical_complexity: simple
 visual_complexity: moderate
-interaction: "Show active rows with a bracket and a border as well as color."
-accessibility: "Meet WCAG 2.2 AA for applicable text, controls and graphics. Maintain 4.5:1 text contrast at the dimmest used text step. Keep focus visible and preserve the settled state under reduced motion."
-performance: "Use static colors and keep any optional glow off glyph edges."
+source_url: https://open-props.style/
+relations:
+  INSPIRED_BY:
+  - FF-SRC-0077
 ---
 
 # Phosphor monochrome palette
 
-## Taste Signature
-
-Phosphor amber or emerald evokes a single-channel terminal. Crisp glyph edges and steady intensity
-keep it readable without a CRT effect.
-
 ## Mechanism
 
-Define primary, secondary and marker foreground tokens against the same charcoal base. Reserve
-`text-shadow` for decorative marks outside the reading area when used at all.
+```css
+.crt {
+  --ground: #0D1811; --phosphor: #B5FFC5;
+  --secondary: #8FD8A1; --quiet: #78AA81;
+  background: var(--ground); color: var(--phosphor);
+  font-family: ui-monospace, monospace;
+}
+.crt label { color: var(--secondary); }
+.crt small { color: var(--quiet); }
+.crt a:focus-visible { outline: 2px solid var(--phosphor); }
+```
 
-## Failure Modes & Guardrails
+## Verify
 
-- Reduced opacity makes help text too dim → assign a measured foreground token.
-- State differences merge into one hue → add brackets or status words.
+Keep dim metadata readable on the base.
+
+## Sources
+
+[FF-SRC-0077](../../observatory/sources/computational-data/open-props.md)

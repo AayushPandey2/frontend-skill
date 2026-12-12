@@ -5,10 +5,10 @@ kind: technique
 title: "P3 translucent glass tints"
 summary: "A narrow set of optically tinted panels gains chroma on P3 while retaining sRGB contrast pairs."
 category: color
-status: active
-compatibility: "Use native CSS tokens and guarded Display-P3 colors. Use sRGB tokens, then an opaque panel where blur or transparency is unavailable."
 entry_type: technique
-taste_theme: "T09 — Spatial Glass & Optical Refraction"
+taste_theme: "T09 Spatial Glass"
+status: active
+compatibility: "Use native CSS tokens and guarded Display-P3 colors."
 select_when:
 - "A glass surface has known backdrop ranges and tested ink."
 - "The design benefits from one controlled wide-gamut glint."
@@ -19,32 +19,39 @@ parameters:
 - 'Fixed: Panels keep a stable minimum-opacity backing.'
 - 'Variable: Pair an sRGB neutral pane with one P3 cyan or rose glint and fixed edge opacity.'
 - 'Fallback: Use sRGB tokens, then an opaque panel where blur or transparency is unavailable.'
-responsive: "At 390px, use more opaque panels as their reading regions stack. At 1440px, allow translucent side panels over a controlled dark backdrop."
+responsive: "390px: use more opaque panels as their reading regions stack. 1440px: allow translucent side panels over a controlled dark backdrop."
 purposes: [PERSUADE, EXPERIENCE]
 ambition: [EXPRESSIVE, EXPERIMENTAL]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
 scope: [SURFACE]
 technical_complexity: moderate
 visual_complexity: rich
-interaction: "Controls retain the same meanings and focus rings in both gamuts."
-accessibility: "Meet WCAG 2.2 AA for applicable text, controls and graphics. Measure composited text and focus against the lightest and darkest allowed pixels. Keep focus visible and preserve the settled state under reduced motion."
-performance: "Override only two accent tokens and keep blur limited to one local pane."
+source_url: https://oklch.com/
+relations:
+  INSPIRED_BY:
+  - FF-SRC-0081
 ---
 
 # P3 translucent glass tints
 
-## Taste Signature
-
-Ice-blue and rose appear as narrow refractions on a neutral pane. The content layer reads with
-stable ink while color lives at the perimeter.
-
 ## Mechanism
 
-Use sRGB custom properties first. Add `color(display-p3 ...)` overrides only inside `@media
-(color-gamut: p3)` and a color syntax support check. Place a measured translucent scrim underneath
-text.
+```css
+.optic { --ink: #E9F5FF; --tint: #172D42; color: var(--ink); background: var(--tint); }
+@supports (backdrop-filter: blur(6px)) {
+  .optic { --tint: #172D42EB; backdrop-filter: blur(6px); }
+  @media (color-gamut: p3) {
+    @supports (color: color(display-p3 .08 .18 .27)) {
+      .optic { --tint: color(display-p3 .08 .18 .27 / .92); }
+    }
+  }
+}
+```
 
-## Failure Modes & Guardrails
+## Verify
 
-- P3 chroma makes an edge vibrate → reduce its chroma at the same lightness.
-- Photo detail creates a bright hole in the scrim → use an opaque backing for that panel.
+Check foreground contrast over every reachable backdrop.
+
+## Sources
+
+[FF-SRC-0081](../../observatory/sources/computational-data/oklch-picker.md)

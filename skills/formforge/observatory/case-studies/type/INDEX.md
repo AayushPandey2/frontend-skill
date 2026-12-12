@@ -2,7 +2,7 @@
 
 # Type
 
-| Entry | Summary | Purpose / ambition | Constraints |
-| --- | --- | --- | --- |
-| [FF-STUDY-0032 Recursive and stable label extents within selected axes](typographic-axes-and-extent.md) | Use weight or personality changes within a documented width condition; verify layout before changing the proportional-to-mono relationship. | INFORM, OPERATE, EXPERIENCE / EXPRESSIVE | Arrow Type specimen and documented axes. One preset selection exercised; independent axis effects on text layout remain unverified. |
-| [FF-STUDY-0033 GT America Intl and width allocation across scripts](widths-by-script-and-role.md) | Choose type width by role and script, with independent fallbacks and coordinated display, text and mono treatments. | INFORM, EXPERIENCE / EXPRESSIVE | Foundry specimen material, public control inventory and bounded render recovery. Live script metrics and type licensing beyond research remain open. |
+| Entry | Summary |
+| --- | --- |
+| [FF-STUDY-0032 Recursive and stable label extents within selected axes](typographic-axes-and-extent.md) | Use weight or personality changes within a documented width condition; verify layout before changing the proportional-to-mono relationship. |
+| [FF-STUDY-0033 GT America Intl and width allocation across scripts](widths-by-script-and-role.md) | Choose type width by role and script, with independent fallbacks and coordinated display, text and mono treatments. |

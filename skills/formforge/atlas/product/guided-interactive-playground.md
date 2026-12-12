@@ -5,10 +5,10 @@ kind: technique
 title: "Guided interactive playground"
 summary: "Preset pills and an immediate preview invite experimentation with a direct reset path."
 category: product
-status: active
-compatibility: "Native HTML and CSS with optional local JavaScript. Keep the instant preview and reset while disabling motion effects."
 entry_type: pattern
-taste_theme: "T10 — Playful Kinetic Toy & Campaign"
+taste_theme: "T10 Kinetic Campaign"
+status: active
+compatibility: "Native HTML and CSS with optional local JavaScript."
 select_when:
 - "A new feature is easier to learn through a safe local experiment."
 - "Two or three preset examples cover meaningful choices."
@@ -19,31 +19,45 @@ parameters:
 - 'Fixed: The playground uses safe sample state and has a clearly named Reset.'
 - 'Variable: Use bright preset pills, one short feedback animation and a stable result frame.'
 - 'Fallback: Keep the instant preview and reset while disabling motion effects.'
-responsive: "At 390px, put presets above the result and keep Reset within the same flow. At 1440px, use a two-track controls-and-preview layout with a stable result area."
+responsive: "390px: put presets above the result and keep Reset within the same flow. 1440px: use a two-track controls-and-preview layout with a stable result area."
 purposes: [LEARN, EXPLORE, EXPERIENCE]
 ambition: [EXPRESSIVE]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
 scope: [SURFACE]
 technical_complexity: moderate
 visual_complexity: moderate
-interaction: "Use native radios or buttons, update the preview from one state value and provide undo or reset."
-accessibility: "Meet WCAG 2.2 AA for applicable text, controls and graphics. Expose changes in labeled text and avoid announcing each decorative animation. Keep focus visible and preserve the settled state under reduced motion."
-performance: "Update scoped DOM only and animate decorative preview layers when permitted."
+source_url: https://motion-primitives.com/docs/animated-group
+relations:
+  USES_ASSET:
+  - FF-AST-0006
+  INSPIRED_BY:
+  - FF-SRC-0065
 ---
 
 # Guided interactive playground
 
-## Taste Signature
-
-Bright toy-like preset shapes contrast with a steady preview frame. One short cue confirms actual
-learning feedback.
-
 ## Mechanism
 
-Use a fieldset of presets and update a marked preview region from local state. Keep reset separate
-from any account setting and render the static result by default.
+```html
+<form id="preset">
+  <fieldset><legend>Preview lighting</legend>
+    <label><input type="radio" name="lighting" value="Soft" checked> Soft</label>
+    <label><input type="radio" name="lighting" value="Hard"> Hard</label>
+  </fieldset>
+  <output role="status">Soft</output><button type="reset">Reset</button>
+</form>
+<script>
+const form = document.querySelector('#preset'), output = form.querySelector('output');
+form.onchange = () => { output.value = form.elements.lighting.value; };
+form.onreset = () => { output.value = 'Soft'; };
+</script>
+<style>#preset { background: #FFFDF5; color: #1A1A2E; }</style>
+```
 
-## Failure Modes & Guardrails
+## Verify
 
-- The animation becomes the lesson → display a short textual explanation beside the output.
-- Reset leaves a stale example selected → derive both the preview and controls from the restored state.
+Use actual preset controls and keep a direct reset path.
+
+## Sources
+
+[FF-SRC-0065](../../observatory/sources/brand-objects/motion-primitives.md) · [FF-AST-0006](../../assets/gooey-metaball-loader/ASSET.md)

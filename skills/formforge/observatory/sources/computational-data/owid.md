@@ -6,7 +6,6 @@ title: Our World in Data annual CO₂ emissions
 summary: The chart identifies annual territorial fossil and industrial emissions.
 category: publication
 status: active
-compatibility: Research reference only. Published or static text evidence.
 url: https://ourworldindata.org/grapher/annual-co2-emissions-per-country
 creator: Our World in Data and the chart’s credited data sources
 purposes:
@@ -20,37 +19,24 @@ topics:
 - denominators
 - provenance
 accessed_on: '2026-12-03'
-availability: INSPECTED
-inspected_material: Publisher material on data-visualization, denominators, provenance.
-license: Chart publishing terms and underlying dataset terms need separate review. No chart data or image
-  acquired.
+license: Chart publishing terms and underlying dataset terms need separate review. No chart data or image acquired.
 redistribution: REFERENCE_ONLY
-relations: {}
-evidence:
-- kind: source_inspected
-  method: Read the primary publisher’s public text and headings via direct HTML extraction
-  scope: The chart identifies annual territorial fossil and industrial emissions.
-  result: PASS
-  limitations: Public chart text and source notes. Chart interactions and numerical reproduction are outside
-    this pass.
 ---
 
 # Our World in Data annual CO₂ emissions
 
-[Primary publisher](https://ourworldindata.org/grapher/annual-co2-emissions-per-country)
+## Formforge example
 
-## Observed in the source
+```html
+<figure aria-labelledby="evidence">
+  <figcaption id="evidence">East route had the largest count in March.</figcaption>
+  <table>
+    <caption>Observed trips, March</caption>
+    <thead><tr><th scope="col">Route</th><th scope="col">Trips</th></tr></thead>
+    <tbody><tr><th scope="row">East</th><td>74</td></tr><tr><th scope="row">West</th><td>57</td></tr></tbody>
+  </table>
+  <p>Counts exclude trips with missing route records.</p>
+</figure>
+```
 
-The chart identifies annual territorial fossil and industrial emissions. It keeps metric definition, source details and chart data presentation in the same research surface.
-
-## Transfer to original work
-
-Show the measurement definition and omissions alongside the chart. Separate measure selection from visual comparison controls so the data stays interpretable when screens or countries differ.
-
-## Limits and rights
-
-Public chart text and source notes. Chart interactions and numerical reproduction are outside this pass. Chart publishing terms and underlying dataset terms need separate review. No chart data or image acquired.
-
-## Follow-up
-
-Can readers recover the metric definition while comparing countries or switching to a table on a small viewport?
+[Original resource](https://ourworldindata.org/grapher/annual-co2-emissions-per-country) · [FF-TECH-0015](../../../atlas/composition/local-evidence-and-caveat.md)

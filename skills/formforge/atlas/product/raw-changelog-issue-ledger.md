@@ -5,10 +5,10 @@ kind: technique
 title: "Raw changelog issue ledger"
 summary: "A blunt chronological ledger exposes dates, issue titles and bold status stamps with minimal chrome."
 category: product
-status: active
-compatibility: "Native HTML and CSS or local SVG. Use plain date headings and stamped status words in forced colors."
 entry_type: pattern
-taste_theme: "T04 — Neo-Brutalist Kinetic Poster"
+taste_theme: "T04 Neo-Brutalist"
+status: active
+compatibility: "Native HTML and CSS or local SVG."
 select_when:
 - "The workflow is chronological and needs fast scanning."
 - "Issue state words are short and distinct."
@@ -19,31 +19,38 @@ parameters:
 - 'Fixed: Dates and issue links remain visible and source-ordered.'
 - 'Variable: Use thick ink dividers, one acid state stamp and direct item titles.'
 - 'Fallback: Use plain date headings and stamped status words in forced colors.'
-responsive: "At 390px, stack status and date next to each title in compact rows. At 1440px, use a fixed date track and align status stamps to the edge."
+responsive: "390px: stack status and date next to each title in compact rows. 1440px: use a fixed date track and align status stamps to the edge."
 purposes: [OPERATE, INFORM]
 ambition: [EXPRESSIVE]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
 scope: [SURFACE]
 technical_complexity: simple
 visual_complexity: moderate
-interaction: "Use date headings, real links and optional native status filters."
-accessibility: "Meet WCAG 2.2 AA for applicable text, controls and graphics. Keep state words visible and pair every stamp with an independently visible focus cue. Keep focus visible and preserve the settled state under reduced motion."
-performance: "Use static rows and update only the result list when filtering."
+source_url: https://github.com/nodejs/node/issues
+relations:
+  INSPIRED_BY:
+  - FF-SRC-0004
 ---
 
 # Raw changelog issue ledger
 
-## Taste Signature
-
-A black date rail and square stamps feel like a public works noticeboard. Bright acid calls
-attention to the current state only.
-
 ## Mechanism
 
-Use ordered sections with `time datetime` and short linked titles. Split each row with Grid and a
-hard 2px rule. Keep pagination or filter counts explicit for long lists.
+```html
+<ol class="ledger">
+  <li><time datetime="2026-06-09">9 June</time> <a href="/issues/18">#18 Preserve print headers</a> <strong>Released</strong></li>
+  <li><time datetime="2026-06-08">8 June</time> <a href="/issues/16">#16 Clarify save errors</a> <strong>In review</strong></li>
+</ol>
+<style>
+.ledger li { display: flex; flex-wrap: wrap; gap: .75rem; border-block-end: 1px solid #3A3833; padding-block: .65rem; }
+.ledger strong { border: 2px solid currentColor; padding-inline: .3rem; }
+</style>
+```
 
-## Failure Modes & Guardrails
+## Verify
 
-- The ledger looks like one giant notification → reserve accent for the highest priority state.
-- Dates wrap away from entries → keep each date with its row or section heading.
+Expose time, identifier and named status in each row.
+
+## Sources
+
+[FF-SRC-0004](../../observatory/sources/operations/github-issues.md)

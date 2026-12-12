@@ -5,10 +5,10 @@ kind: technique
 title: Visible structural grid
 summary: Expose a few composition seams to connect an editorial argument with its layout.
 category: composition
+entry_type: technique
+taste_theme: "T01 Swiss"
 status: active
 compatibility: Works with native HTML and CSS. Integrate with approved project tokens.
-entry_type: technique
-taste_theme: "T01 — Swiss Precision Editorial"
 select_when:
 - Alignment explains a relationship between prose and a specimen.
 avoid_when:
@@ -17,7 +17,7 @@ parameters:
 - 'Fixed: The figure, caption and prose preserve a single reading sequence.'
 - 'Variable: Expose at most two structural seams, with 1px rules and one quiet gutter token.'
 - 'Fallback: Use the same meaningful order with the decorative guides hidden.'
-responsive: "At 390px stack prose, figure and caption. At 1440px align them to a shared 12-track seam."
+responsive: "390px: stack prose, figure and caption. 1440px: align them to a shared 12-track seam."
 purposes:
 - INFORM
 - EXPERIENCE
@@ -36,41 +36,38 @@ scope:
 - SURFACE
 technical_complexity: moderate
 visual_complexity: moderate
-interaction: No added interaction.
-accessibility: "Keep guides decorative and away from content. Meet WCAG 2.2 AA for the actual colors and controls. Retain visible focus and a settled state under reduced motion."
-performance: Static CSS lines or borders are sufficient.
+source_url: https://grids.obys.agency/
 relations:
+  USES_ASSET:
+  - FF-AST-0002
   INSPIRED_BY:
   - FF-STUDY-0001
+  - FF-SRC-0001
   IMPLEMENTED_BY:
   - FF-REC-0001
   COMPLEMENTS:
   - FF-TECH-0002
-evidence:
-- kind: static_inspection
-  method: Editorial review
-  scope: Entry selection and adaptation guidance
-  result: PASS
-  limitations: No live-agent or browser evaluation.
 ---
 
 # Visible structural grid
 
-## Taste Signature
-
-Expose a single graphite seam on white stock and use one vermilion tick only when an alignment datum
-needs a label.
-
 ## Mechanism
 
-Choose the seam that a reader should notice. A long figure rule can make a connection
-between a specimen and its caption, while an exposed grid on every unit may obscure the
-page. Align to the real track boundaries so line placement remains true when the layout
-changes. Use a thin, quiet border and keep it outside the text column. Test with twice the
-caption length and let the figure return to normal flow below the working breakpoint.
+```css
+.spread {
+  --rule: #65717C; --tracks: 4;
+  display: grid; grid-template-columns: repeat(var(--tracks), minmax(0, 1fr));
+  gap: 1rem;
+}
+.spread > header { grid-column: 1 / -1; border-block-start: 1px solid var(--rule); }
+.spread > figure { margin: 0; grid-column: 2 / -1; padding-inline-start: .75rem; border-inline-start: 1px solid var(--rule); }
+@media (min-width: 48rem) { .spread { --tracks: 12; } .spread > figure { grid-column-start: 5; } }
+```
 
-## Related knowledge
+## Verify
 
-- INSPIRED_BY [FF-STUDY-0001](../../observatory/case-studies/obys-grids.md).
-- IMPLEMENTED_BY [FF-REC-0001](../../laboratory/editorial-grid/RECIPE.md).
-- COMPLEMENTS [FF-TECH-0002](asymmetric-type.md).
+Expose only seams that align real content.
+
+## Sources
+
+[FF-SRC-0001](../../observatory/sources/editorial-type/obys-grids.md) · [FF-STUDY-0001](../../observatory/case-studies/editorial/obys-grid-seams.md) · [FF-REC-0001](../../laboratory/editorial-grid/RECIPE.md) · [FF-TECH-0002](asymmetric-type.md) · [FF-AST-0002](../../assets/registration-plate/ASSET.md)

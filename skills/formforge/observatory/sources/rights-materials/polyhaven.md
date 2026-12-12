@@ -3,11 +3,9 @@ id: FF-SRC-0044
 schema_version: 1
 kind: source
 title: Poly Haven asset license boundaries
-summary: The site distinguishes its declared CC0 assets from other site content and maintains separate website
-  terms.
+summary: The site distinguishes its declared CC0 assets from other site content and maintains separate website terms.
 category: documentation
 status: active
-compatibility: Research reference only. Published or static text evidence.
 url: https://polyhaven.com/license
 creator: Poly Haven
 purposes:
@@ -22,37 +20,20 @@ topics:
 - material-textures
 - geometry
 accessed_on: '2026-12-03'
-availability: INSPECTED
-inspected_material: Publisher material on rights, material-textures, geometry.
-license: The publisher states CC0 for the assets it covers and excludes other site content. No particular
-  file is admitted.
+license: The publisher states CC0 for the assets it covers and excludes other site content. No particular file is admitted.
 redistribution: REFERENCE_ONLY
-relations: {}
-evidence:
-- kind: source_inspected
-  method: Read the primary publisher’s public text and headings via direct HTML extraction
-  scope: The site distinguishes its declared CC0 assets from other site content and maintains separate website
-    terms.
-  result: PASS
-  limitations: License and website terms inspected. No individual texture, HDRI or geometry acquired or verified.
 ---
 
 # Poly Haven asset license boundaries
 
-[Primary publisher](https://polyhaven.com/license)
+## Formforge example
 
-## Observed in the source
+```html
+<figure>
+  <svg viewBox="0 0 16 8" aria-hidden="true"><path d="M1 7 5 2l4 4 3-2 3 3Z" fill="#637B70"/></svg>
+  <figcaption>Sample ridge diagram. Environment textures are tracked in the asset record.</figcaption>
+</figure>
+<p><a href="https://polyhaven.com/license">Environment asset terms</a></p>
+```
 
-The site distinguishes its declared CC0 assets from other site content and maintains separate website terms. Texture, mesh and HDR lighting acquisition should record the matched original item and terms.
-
-## Transfer to original work
-
-For a material study, record exact item identity, license, size, type and substitutions before selecting a small version or making original derivatives.
-
-## Limits and rights
-
-License and website terms inspected. No individual texture, HDRI or geometry acquired or verified. The publisher states CC0 for the assets it covers and excludes other site content. No particular file is admitted.
-
-## Follow-up
-
-What metadata and asset weight are needed before testing a texture in an original material-led demonstration?
+[Original resource](https://polyhaven.com/license)

@@ -9,7 +9,7 @@
 <body>
   <main>
     <h1>Where the shore breaks</h1>
-    <p class="lede">On the exposed north shore, the <a href="#shelf">basalt shelf</a> holds even as waves round the stones above it. Farther inland, the <a href="#fan">tidal fan</a> maps the channels that empty when the water falls.</p>
+    <p class="lede">On the exposed north shore, the <a href="#shelf">basalt shelf<span class="preview" aria-hidden="true"><span class="art shelf"></span></span></a> holds even as waves round the stones above it. Farther inland, the <a href="#fan">tidal fan<span class="preview" aria-hidden="true"><span class="art fan"></span></span></a> maps the channels that empty when the water falls.</p>
     <section class="plates" aria-label="Field plates">
       <figure id="shelf" tabindex="-1">
         <div class="art shelf" role="img" aria-label="An abstract plate with near-vertical rust and cream bands"></div>
@@ -21,85 +21,40 @@
       </figure>
     </section>
   </main>
-  <div class="preview" aria-hidden="true" hidden>
-    <div class="art"></div>
-    <p></p>
-  </div>
   <script>
-    const preview = document.querySelector('.preview');
-    const links = document.querySelectorAll('.lede a');
-    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-    const inset = 12;
-    let anchor;
-    let entered = false;
-    let dismissTimer;
-    let pointerX;
+    const links = [...document.querySelectorAll('.lede a')];
+    const pointerMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 
-    function position() {
-      if (!anchor || preview.hidden) return;
-      const bounds = anchor.getBoundingClientRect();
-      const width = preview.offsetWidth;
-      const height = preview.offsetHeight;
-      const right = Math.max(inset, document.documentElement.clientWidth - width - inset);
-      const bottom = Math.max(inset, document.documentElement.clientHeight - height - inset);
-      const x = motion.matches && pointerX !== undefined ? pointerX - width / 2 : bounds.left;
-      const y = bounds.bottom <= bottom ? bounds.bottom : bounds.top - height;
-      preview.style.left = `${Math.max(inset, Math.min(right, x))}px`;
-      preview.style.top = `${Math.max(inset, Math.min(bottom, y))}px`;
-    }
-
-    function show(link, x) {
-      clearTimeout(dismissTimer);
-      const id = link.hash.slice(1);
-      const plate = document.getElementById(id);
-      anchor = link;
-      pointerX = x;
-      preview.firstElementChild.className = plate.firstElementChild.className;
-      preview.lastElementChild.textContent = link.textContent;
-      preview.hidden = false;
-      position();
-    }
-
-    function hide() {
-      clearTimeout(dismissTimer);
-      preview.hidden = true;
-      anchor = undefined;
-      entered = false;
-    }
-
-    function closeUnlessActive() {
-      clearTimeout(dismissTimer);
-      dismissTimer = setTimeout(() => {
-        if (!anchor || entered || anchor.matches(':hover, :focus-visible')) return;
-        hide();
-      }, 180);
+    function place(link, pointerX) {
+      const { left, bottom, top } = link.getBoundingClientRect();
+      const preview = link.querySelector('.preview');
+      const viewport = document.documentElement;
+      const x = pointerX === undefined ? left : pointerX - preview.offsetWidth / 2;
+      const y = bottom + preview.offsetHeight + 12 <= viewport.clientHeight
+        ? bottom : top - preview.offsetHeight;
+      link.style.setProperty('--x', `${x}px`);
+      link.style.setProperty('--y', `${y}px`);
+      link.style.setProperty('--right', `${viewport.clientWidth - preview.offsetWidth - 12}px`);
+      link.style.setProperty('--bottom', `${viewport.clientHeight - preview.offsetHeight - 12}px`);
     }
 
     for (const link of links) {
-      link.addEventListener('pointerenter', (event) => {
-        if (event.pointerType !== 'touch') show(link, event.clientX);
+      const reveal = () => { place(link); link.classList.remove('dismissed'); };
+      link.addEventListener('focus', reveal);
+      link.addEventListener('pointerenter', reveal);
+      link.addEventListener('pointermove', event => {
+        if (pointerMotion.matches && event.target === link) place(link, event.clientX);
       });
-      link.addEventListener('pointermove', (event) => {
-        if (anchor !== link || !motion.matches || event.pointerType === 'touch') return;
-        pointerX = event.clientX;
-        position();
-      });
-      link.addEventListener('pointerleave', closeUnlessActive);
-      link.addEventListener('focus', () => {
-        if (link.matches(':focus-visible')) show(link);
-      });
-      link.addEventListener('blur', closeUnlessActive);
-      link.addEventListener('click', hide);
+      link.addEventListener('click', () => link.classList.add('dismissed'));
     }
-
-    preview.addEventListener('pointerenter', () => { entered = true; });
-    preview.addEventListener('pointerleave', () => { entered = false; closeUnlessActive(); });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !preview.hidden) hide();
+    const reposition = () => links.forEach(link => place(link));
+    addEventListener('resize', reposition);
+    addEventListener('scroll', reposition, { passive: true });
+    addEventListener('keydown', event => {
+      if (event.key === 'Escape') links.forEach(link => link.classList.add('dismissed'));
     });
-    window.addEventListener('resize', position);
-    window.addEventListener('scroll', position, { passive: true });
-    motion.addEventListener('change', position);
+    reposition();
+    document.querySelector('.lede').classList.add('preview-ready');
   </script>
 </body>
 </html>

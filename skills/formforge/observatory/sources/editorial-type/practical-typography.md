@@ -2,13 +2,12 @@
 id: FF-SRC-0053
 schema_version: 1
 kind: source
-title: "Butterick’s Practical Typography"
-summary: "The introduction prioritizes body copy and connects point size, line spacing and line length."
+title: Butterick’s Practical Typography
+summary: The introduction prioritizes body copy and connects point size, line spacing and line length.
 category: documentation
 status: active
-compatibility: "Research reference only. Published material inspected."
 url: https://practicaltypography.com/typography-in-ten-minutes.html
-creator: "Matthew Butterick"
+creator: Matthew Butterick
 purposes:
 - INFORM
 - LEARN
@@ -16,30 +15,25 @@ ambition:
 - RESTRAINED
 - EXPRESSIVE
 topics:
-- "body type"
-- "reading measure"
+- body type
+- reading measure
 accessed_on: '2026-12-11'
-availability: INSPECTED
-inspected_material: "The introduction prioritizes body copy and connects point size, line spacing and line length."
-license: Reference only. Confirm the terms for the exact material before acquisition.
 redistribution: REFERENCE_ONLY
-relations: {}
-evidence:
-- kind: source_inspected
-  method: Read public primary publisher or maintainer material
-  scope: "The introduction prioritizes body copy and connects point size, line spacing and line length."
-  result: PASS
-  limitations: "Publisher text only. Live behavior, accessibility and performance were outside scope."
 ---
 
 # Butterick’s Practical Typography
 
-[Primary publisher](https://practicaltypography.com/typography-in-ten-minutes.html)
+## Formforge example
 
-## Observed in the source
+```css
+.reading {
+  --paper: #F7EFDF; --ink: #262420;
+  background: var(--paper); color: var(--ink);
+  font: 430 1.08rem/1.68 "Source Sans 3", system-ui, sans-serif;
+  max-inline-size: 62ch; margin-inline: auto;
+}
+.reading h1 { font: 600 clamp(2rem, 5vi, 4rem)/1.08 Literata, Georgia, serif; }
+.reading p { margin-block: 0 1.1em; }
+```
 
-The introduction prioritizes body copy and connects point size, line spacing and line length.
-
-## Formforge adaptation
-
-Tune the actual prose and fallback font together. Cap measure and check reflow with real paragraphs before locking display type.
+[Original resource](https://practicaltypography.com/typography-in-ten-minutes.html) · [FF-TECH-0090](../../../atlas/typography/humanist-warm-reading-rhythm.md)

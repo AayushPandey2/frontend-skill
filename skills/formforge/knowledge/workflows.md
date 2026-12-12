@@ -1,16 +1,37 @@
-# Specialized frontend workflows
+# Workflows
 
-Use the workflow that answers the current brief. The kernel sets scope, authority and the
-verification floor. The steps here help choose evidence and stop at a usable deliverable.
+Choose a repair, redesign, motion or audit workflow and define the evidence for completion.
 
-| Task | First decision | Work and verification |
-| --- | --- | --- |
-| Editorial or campaign | Decide what the first reading band must communicate. | Freeze required content across alternatives. Choose a reading path, then check the heading, caption, exact evidence, named link and narrow reading order. [Creative direction](../references/creative-direction.md) · [Composition](../atlas/composition/INDEX.md) |
-| Operational triage | Identify the first actionable record and the cohort that owns each count. | Model filters and selection from stable IDs. Exercise hidden selection, empty results, recovery focus and any bulk action before polishing the queue. [Query-owned queue](../atlas/components/query-owned-queue.md) |
-| Component extension | Identify the existing primitive, its callers and the variant axis that actually changes. | Preserve semantic roles and defaults. Cover the changed state, shared callers, keyboard, narrow fit and recovery. [Component engineering](../references/components-and-frameworks.md) |
-| Materials or product explanation | Identify the silhouette, part or material role that carries meaning. | Start with a still and an accessible label. Vary one property at a time. Change viewpoint or add computation when it answers a clear question. [Objects](../atlas/objects/INDEX.md) · [Materials](../atlas/materials/INDEX.md) |
-| Motion and interactive narrative | Verify that the first and last useful states work without motion. | Choose an optional effect. Test reversal, interruption, short viewports, focus and reduced motion before increasing complexity. [Chapter sequence](../atlas/motion/reversible-chapter-sequence.md) |
-| Repair or review | Establish the requested boundary, authorization and evidence needed to reproduce the defect. | Prioritize confirmed defects. Repair only when authorized. For review, report location, effect, severity and applicable evidence. [Verification](../references/verification-and-refinement.md) |
+| Rank | Task | Action | Pass | Fail |
+| --- | --- | --- | --- | --- |
+| P0 | Scoped repair | Reproduce, trace shared callers, patch, rerun | Target flow and baseline both work | The patch shifts a shared state |
+| P2 | Visual redesign | Choose direction, prototype, compare in real content, verify | Hierarchy holds at narrow and wide widths | The focal asset obscures the next action |
+| P1 | Accessible motion | Build settled fallback, add media-gated enhancement, exercise reversal | Static content and keyboard path remain complete | Reduced motion hides an animation endpoint |
+| P3 | Design audit | Capture representative states, prioritize by severity, record evidence | Findings identify concrete paths and checks | Unsupported claims are marked PASS |
 
-Skip steps that add no decision or evidence. If a route needs an implementation example, use the
-[Laboratory](../laboratory/INDEX.md) and inspect only the selected recipe and its resources.
+For a redesign, map this example to the [Stitch DESIGN.md](design-system-memory.md) tokens. Update the rationale only after the prototype passes review.
+
+```md
+## Overview
+Preserve the primary task and show its result in the same region.
+## Typography
+Set headings in Fraunces and output values in IBM Plex Mono.
+## Layout & Spacing
+Keep a single reading column until the result can fit beside its input.
+```
+
+```css
+:root {
+  --page: #FAF7F1; --text: #262622; --accent: #225B48;
+  --font-heading: Fraunces, Georgia, serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, monospace;
+}
+.prototype { color: var(--text); background: var(--page); }
+.prototype h1 { font: 650 clamp(2rem, 5vi, 4rem)/1.05 var(--font-heading); }
+.prototype output { font: 600 1rem/1.25 var(--font-data); color: var(--accent); }
+```
+
+Rank findings by their effect. Batch authorized P0/P1 repairs and recheck at 390px and 1440px. Start with [routing and modes](../references/routing-and-modes.md) and finish with [verification](../references/verification-and-critique.md). Record project facts only after the relevant authority or evidence confirms them.
+
+[Web Interface Guidelines](https://vercel.com/design/guidelines)

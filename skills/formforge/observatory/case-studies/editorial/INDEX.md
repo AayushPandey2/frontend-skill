@@ -2,12 +2,13 @@
 
 # Editorial
 
-| Entry | Summary | Purpose / ambition | Constraints |
-| --- | --- | --- | --- |
-| [FF-STUDY-0010 Stripe Press and the object-first catalog](object-first-catalog.md) | Separate shelf position, stable bibliographic identity and edition metadata so visitors can browse visually or arrive at a specific item. | EXPLORE, INFORM / EXPRESSIVE | Desktop shelf and one narrow book route. Complete responsive catalog reflow and cover controls remain unverified. |
-| [FF-STUDY-0011 The Pudding film dialogue and widening comparison](claim-comparison-caveat.md) | Start with a comprehensible comparison, then widen the population and keep the relevant qualifier beside each change of scope. | INFORM, EXPLORE / EXPRESSIVE | The Pudding article, opening captures and selected chart states. Broad interactive and accessibility coverage remains open. |
-| [FF-STUDY-0012 MIT Technology Review and one editorial crop operation](editorial-geometric-operation.md) | Repeat one geometric operation across pictures, display type and information callouts while leaving the reading structure legible. | INFORM, EXPERIENCE / EXPRESSIVE | Pentagram documentation and published cover frame. Live publication CSS, fonts and responsive navigation outside scope. |
-| [FF-STUDY-0013 The Creative Independent and a text-led editorial archive](topic-and-editorial-format.md) | Separate what an article addresses from how the publisher treats it, using descriptive titles as the first navigation layer. | INFORM, EXPLORE / EXPRESSIVE | Public text and archive taxonomy. Rendered navigation reflow and topic filtering behavior unverified. |
-| [FF-STUDY-0014 Rijksmuseum and two paths into one collection](browse-and-exact-lookup.md) | Pair exact lookup with task-led exploration and preserve object identity between the landing view and item page. | EXPLORE, LEARN / EXPRESSIVE | Collection entry with a scoped narrow capture. Consent overlay and missing item-route interaction limit claims. |
-| [FF-STUDY-0015 Miranda’s Paper Portfolio and artifact-led navigation](artifact-led-portfolio.md) | Use artifact vocabulary to organize projects, credits and edition rhythm; give the opening motion a readable settled state. | EXPERIENCE, EXPLORE / EXPRESSIVE | Portfolio renders and five Phase 05 zero-scroll frames. Gesture parity and full journey remain unverified. |
-| [FF-STUDY-0016 Poster House Swiss Grid and structural variation](invariant-grid-variable-composition.md) | Hold the alignment grammar steady while varying image weight, text mass and reading path across a series. | INFORM, LEARN / EXPRESSIVE | Poster House curatorial comparisons of printed work. No reconstructed grid dimensions or live site mechanics claimed. |
+| Entry | Summary |
+| --- | --- |
+| [FF-STUDY-0001 Obys Grids: visible alignment seams](obys-grid-seams.md) | An expressive educational project uses layout systems as the subject and the teaching device. |
+| [FF-STUDY-0010 Stripe Press and the object-first catalog](object-first-catalog.md) | Separate shelf position, stable bibliographic identity and edition metadata so visitors can browse visually or arrive at a specific item. |
+| [FF-STUDY-0011 The Pudding film dialogue and widening comparison](claim-comparison-caveat.md) | Start with a comprehensible comparison, then widen the population and keep the relevant qualifier beside each change of scope. |
+| [FF-STUDY-0012 MIT Technology Review and one editorial crop operation](editorial-geometric-operation.md) | Repeat one geometric operation across pictures, display type and information callouts while leaving the reading structure legible. |
+| [FF-STUDY-0013 The Creative Independent and a text-led editorial archive](topic-and-editorial-format.md) | Separate what an article addresses from how the publisher treats it, using descriptive titles as the first navigation layer. |
+| [FF-STUDY-0014 Rijksmuseum and two paths into one collection](browse-and-exact-lookup.md) | Pair exact lookup with task-led exploration and preserve object identity between the landing view and item page. |
+| [FF-STUDY-0015 Miranda’s Paper Portfolio and artifact-led navigation](artifact-led-portfolio.md) | Use artifact vocabulary to organize projects, credits and edition rhythm; give the opening motion a readable settled state. |
+| [FF-STUDY-0016 Poster House Swiss Grid and structural variation](invariant-grid-variable-composition.md) | Hold the alignment grammar steady while varying image weight, text mass and reading path across a series. |

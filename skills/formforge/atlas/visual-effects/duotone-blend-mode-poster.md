@@ -5,10 +5,10 @@ kind: technique
 title: "Duotone blend-mode poster"
 summary: "Isolated multiply and screen layers push a photograph into a hard ink-and-acid poster palette."
 category: visual-effects
-status: active
-compatibility: "Use native CSS with isolated blend layers. Show the approved monochrome or unmodified image without blend support."
 entry_type: technique
-taste_theme: "T04 — Neo-Brutalist Kinetic Poster"
+taste_theme: "T04 Neo-Brutalist"
+status: active
+compatibility: "Use native CSS with isolated blend layers."
 select_when:
 - "A silhouette or high-contrast photo survives threshold-like recoloring."
 - "A legal, approved photo can be altered for the campaign."
@@ -19,32 +19,41 @@ parameters:
 - 'Fixed: The original silhouette and live text stay readable.'
 - 'Variable: Use one acid ink color, one near-black shadow and a clear focal range.'
 - 'Fallback: Show the approved monochrome or unmodified image without blend support.'
-responsive: "At 390px, crop around the subject and keep text before the image. At 1440px, run the treated photo in a dedicated graphic block beside hard type."
+responsive: "390px: crop around the subject and keep text before the image. 1440px: run the treated photo in a dedicated graphic block beside hard type."
 purposes: [PERSUADE, EXPERIENCE, INFORM]
 ambition: [EXPRESSIVE]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
 scope: [COMPONENT, SECTION]
 technical_complexity: moderate
 visual_complexity: moderate
-interaction: "Keep photographic effects inert and the CTA independent of blend scopes."
-accessibility: "Meet WCAG 2.2 AA for applicable text, controls and graphics. Put labels on opaque color pairs and retain the informational image description. Keep focus visible and preserve the settled state under reduced motion."
-performance: "Limit blending to one isolated image group and avoid animating it."
+source_url: https://www.w3.org/TR/compositing-1/
+relations:
+  INSPIRED_BY:
+  - FF-SRC-0087
 ---
 
 # Duotone blend-mode poster
 
-## Taste Signature
-
-Acid midtones collide with dense black shadow like a two-ink street poster. The composition retains
-raw edge cuts and exposed borders.
-
 ## Mechanism
 
-Set `isolation: isolate` on the media wrapper. Use a grayscale media layer and add colored
-backgrounds with localized `mix-blend-mode: multiply` and `screen` where supported. Keep live labels
-outside the isolated group.
+```css
+.duotone {
+  --ink: #161519; --acid: #DFFF45;
+  position: relative; isolation: isolate; background: var(--acid);
+}
+.duotone img { display: block; inline-size: 100%; filter: grayscale(1) contrast(1.25); mix-blend-mode: multiply; }
+.duotone::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--ink); mix-blend-mode: screen;
+}
+```
 
-## Failure Modes & Guardrails
+## Verify
 
-- Blending leaks into the page → isolate the smallest media wrapper.
-- Important detail is crushed → adjust the photo midpoint or restore the unmodified version.
+Isolate the layers and keep the caption outside the blend group.
+
+Important detail is crushed → adjust the photo midpoint or restore the unmodified version.
+
+## Sources
+
+[FF-SRC-0087](../../observatory/sources/computational-data/w3c-compositing.md)

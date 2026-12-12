@@ -6,7 +6,6 @@ title: Grafana rule and instance state
 summary: The documentation distinguishes evaluation outcomes at rule level from state per alert instance.
 category: documentation
 status: active
-compatibility: Research reference only. Published or static text evidence.
 url: https://grafana.com/docs/grafana/latest/alerting/monitor-status/view-alert-state/
 creator: Grafana Labs
 purposes:
@@ -20,36 +19,27 @@ topics:
 - state-model
 - aggregation
 accessed_on: '2026-12-03'
-availability: INSPECTED
-inspected_material: Publisher material on incident-triage, state-model, aggregation.
 license: Research text only. Product UI and distribution rights for captured media were not established.
 redistribution: REFERENCE_ONLY
-relations: {}
-evidence:
-- kind: source_inspected
-  method: Read the primary publisher’s public text and headings via direct HTML extraction
-  scope: The documentation distinguishes evaluation outcomes at rule level from state per alert instance.
-  result: PASS
-  limitations: Official monitoring documentation only. Authenticated incident handling and keyboard behavior
-    remain untested.
 ---
 
 # Grafana rule and instance state
 
-[Primary publisher](https://grafana.com/docs/grafana/latest/alerting/monitor-status/view-alert-state/)
+## Formforge example
 
-## Observed in the source
+```html
+<p id="queue-count" role="status"></p>
+<ul id="queue"></ul>
+<script>
+const rows = [{ id: 'I-12', title: 'Verify receipt', state: 'open' },
+  { id: 'I-13', title: 'File receipt', state: 'done' }];
+const open = rows.filter(row => row.state === 'open');
+document.querySelector('#queue-count').textContent = open.length + ' open';
+document.querySelector('#queue').replaceChildren(...open.map(row => {
+  const item = document.createElement('li'); item.dataset.id = row.id;
+  item.textContent = row.title; return item;
+}));
+</script>
+```
 
-The documentation distinguishes evaluation outcomes at rule level from state per alert instance. It describes how instance outcomes contribute to rule status.
-
-## Transfer to original work
-
-When a summary sits above a queue, give it a different question to answer. Rule health, impacted instances and project totals can coexist if each level explains what it counts.
-
-## Limits and rights
-
-Official monitoring documentation only. Authenticated incident handling and keyboard behavior remain untested. Research text only. Product UI and distribution rights for captured media were not established.
-
-## Follow-up
-
-Can an operator identify why a group is unhealthy without rereading every row?
+[Original resource](https://grafana.com/docs/grafana/latest/alerting/monitor-status/view-alert-state/) · [FF-TECH-0021](../../../atlas/components/query-owned-queue.md)

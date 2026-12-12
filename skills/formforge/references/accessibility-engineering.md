@@ -1,16 +1,47 @@
-# Accessibility Engineering (WCAG 2.2 AA)
+# Accessibility engineering
 
-**Load when**: Implementing interactive controls, dialogs, forms, keyboard navigation, contrast fixes, or dynamic status updates.
+Prefer native semantics. Verify names, focus order, 200% text zoom, contrast, forced colors and reduced motion. Render live regions before updating them. Update status once per settled action.
 
-## 1. Accessible Names & Keyboard Interaction
+```html
+<div role="toolbar" aria-label="Document actions" id="actions">
+  <button type="button" tabindex="0">Bold</button>
+  <button type="button" tabindex="-1">Italic</button>
+  <button type="button" tabindex="-1">Underline</button>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script>
+  const toolbar = document.querySelector('#actions');
+  const buttons = [...toolbar.querySelectorAll('button')];
+  toolbar.addEventListener('keydown', event => {
+    const index = buttons.indexOf(event.target);
+    if (index < 0) return;
+    const direction = getComputedStyle(toolbar).direction === 'rtl' ? -1 : 1;
+    const last = buttons.length - 1;
+    const next = { ArrowLeft: (index - direction + buttons.length) % buttons.length,
+      ArrowRight: (index + direction + buttons.length) % buttons.length, Home: 0, End: last }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    event.target.tabIndex = -1;
+    buttons[next].tabIndex = 0;
+    buttons[next].focus();
+  });
+  toolbar.addEventListener('focusin', event => {
+    if (buttons.includes(event.target)) buttons.forEach(button => {
+      button.tabIndex = button === event.target ? 0 : -1;
+    });
+  });
+</script>
+```
 
-- Provide programmatic accessible names for every control (icon buttons, inputs, search, toggles, interactive images)—never rely on `placeholder` alone.
-- Use logical Tab order and visible focus that is not entirely obscured. Apply component-specific APG keys: buttons use Enter/Space, links Enter; tabs/listboxes/menus use their own arrow-key and selection patterns; comboboxes preserve text editing. Tooltips do not take focus; dismissal and focus restoration depend on the pattern.
+```css
+:focus-visible { outline: 3px solid #1551BD; outline-offset: 3px; }
+[id] { scroll-margin-block-start: var(--sticky-offset, 1rem); }
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+  [aria-pressed="true"] { border: 2px solid ButtonText; text-decoration: underline; }
+}
+```
 
-## 2. Dialogs, Forms, Contrast & Dynamic Content
+Use a visible label and text error per invalid input. For dialogs, choose initial focus, support Escape and return focus on close. In menus or toolbars with disabled items, define whether disabled items remain focusable according to the chosen pattern.
 
-- **Dialogs/overlays**: Prefer native `<dialog>` or existing accessible primitives. Modal dialogs require a name, deliberate initial focus, containment, inert background, dismissal and appropriate focus restoration. Nonmodal dialogs/popovers allow access outside; classify drawers by actual modality. Do not trap focus in ordinary tabs, menus, listboxes, comboboxes or tooltips.
-- **Forms & contrast**: Associate visible `<label>`, link errors via `aria-describedby` and `aria-invalid`, and pair color with text/icons. Meet WCAG 2.2 AA (`4.5:1` normal text, `3:1` large text (18pt, or 14pt bold) and required non-text UI/state indicators against adjacent colors; exceptions include inactive controls and unmodified user-agent appearance). Never claim compliance from automated checks alone.
-- **Dynamic content**: Use `aria-live="polite"`/`role="status"` or `role="alert"` sparingly for meaningful updates; support `200%` text scaling, reflow, and reduced-motion alternatives that preserve state feedback and functionality. Reflow ordinary content at 320 CSS px; permit necessary two-dimensional content exceptions.
-
-- **Pointer targets**: WCAG 2.2 AA SC 2.5.8 uses 24×24 CSS px, with spacing, equivalent-control, inline, user-agent and essential exceptions. 44×44 is an enhanced target and useful ergonomic preference, not the universal AA floor.
+[WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/)

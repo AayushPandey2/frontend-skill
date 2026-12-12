@@ -41,7 +41,10 @@ figcaption { margin-block-start: .7rem; max-width: 38ch; }
 .preview {
   position: fixed;
   z-index: 1;
+  left: clamp(12px, var(--x, 12px), max(12px, var(--right, 12px)));
+  top: clamp(12px, var(--y, 12px), max(12px, var(--bottom, 12px)));
   width: min(15rem, calc(100% - 24px));
+  visibility: hidden;
   padding: .5rem;
   border: 1px solid #6c7c70;
   border-radius: .65rem;
@@ -49,14 +52,18 @@ figcaption { margin-block-start: .7rem; max-width: 38ch; }
   color: #f9f5e9;
   box-shadow: 0 .7rem 2rem #27382538;
 }
-.preview .art { max-height: 42vh; border-radius: .3rem; }
-.preview p { margin: .4rem .25rem 0; }
+.preview .art { display: block; max-height: 42svh; border-radius: .3rem; }
+.preview-ready a:focus-within:not(.dismissed) .preview { visibility: visible; }
+@media (hover: hover) and (pointer: fine) {
+  .preview-ready a:hover:not(.dismissed) .preview { visibility: visible; }
+}
 @media (max-width: 36rem) {
   .plates { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .preview:not([hidden]) { animation: appear 150ms ease-out; }
-  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+  .preview { transition: opacity 150ms ease-out; opacity: 0; }
+  .preview-ready a:focus-within:not(.dismissed) .preview,
+  .preview-ready a:hover:not(.dismissed) .preview { opacity: 1; }
 }
 @media (forced-colors: active) {
   .preview { border-color: CanvasText; }

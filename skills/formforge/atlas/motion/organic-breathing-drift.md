@@ -5,10 +5,10 @@ kind: technique
 title: "Organic breathing drift"
 summary: "A near-static botanical silhouette gently changes position over one finite breathing cycle."
 category: motion
-status: active
-compatibility: "Use a static HTML or SVG layer with optional CSS transform keyframes. Keep a fully still silhouette under reduced motion and pause on user request if longer motion repeats."
 entry_type: technique
-taste_theme: "T07 — Botanical / Organic Soft Surface"
+taste_theme: "T07 Botanical"
+status: active
+compatibility: "Use a static HTML or SVG layer with optional CSS transform keyframes."
 select_when:
 - "A decorative organic form has room to drift without attracting attention."
 - "A single quiet cue reinforces the scene."
@@ -19,32 +19,42 @@ parameters:
 - 'Fixed: The content and controls never move.'
 - 'Variable: Use a 4–6s cycle and 2–4px translation with smooth reversible easing.'
 - 'Fallback: Keep a fully still silhouette under reduced motion and pause on user request if longer motion repeats.'
-responsive: "At 390px, use a still crop around the body of the form. At 1440px, allow one gentle cycle in a side margin away from prose."
+responsive: "390px: use a still crop around the body of the form. 1440px: allow one gentle cycle in a side margin away from prose."
 purposes: [EXPERIENCE, PERSUADE]
 ambition: [EXPRESSIVE]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
 scope: [COMPONENT, SECTION]
 technical_complexity: simple
 visual_complexity: moderate
-interaction: "Keep motion independent of input and provide Pause for repeating animation."
-accessibility: "Meet WCAG 2.2 AA for applicable text, controls and graphics. Use the settled static composition when motion is reduced and preserve the full visual outline. Keep focus visible and preserve the settled state under reduced motion."
-performance: "Transform one decorative layer and stop at the settled frame."
+source_url: https://emilkowal.ski/
+relations:
+  USES_ASSET:
+  - FF-AST-0005
+  INSPIRED_BY:
+  - FF-SRC-0086
 ---
 
 # Organic breathing drift
 
-## Taste Signature
-
-A soft leaf shadow shifts almost imperceptibly across linen. Slow movement reads as ambient light
-rather than a signaling animation.
-
 ## Mechanism
 
-Apply a small translate keyframe cycle under no-preference. Use rest poses at 0% and 100% with peak drift at 50% and easing on each half. Let it end once by default and keep it
-on a clipped pseudo-element. Expose a persistent stop control for any automatic motion that
-continues beyond five seconds.
+```css
+.botanical { background: #F4F1EA; color: #2C352D; transform: translateY(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .botanical[data-enter] { animation: breathe 2.4s ease-in-out 1; }
+  @keyframes breathe {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+}
+```
 
-## Failure Modes & Guardrails
+## Verify
 
-- Drift distracts from reading → reduce displacement and end after one cycle.
-- The shadow crosses type → move the layer entirely into the quiet margin.
+Trigger one cycle on deliberate entry and keep the final pose available.
+
+If using the linked blob, keep its static path and apply one CSS cycle to the wrapper.
+
+## Sources
+
+[FF-SRC-0086](../../observatory/sources/motion-space/emil-kowalski.md) · [FF-AST-0005](../../assets/liquid-morph-blob/ASSET.md)

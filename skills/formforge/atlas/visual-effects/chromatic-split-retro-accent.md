@@ -5,10 +5,10 @@ kind: technique
 title: "Chromatic split retro accent"
 summary: "A brief one-pixel RGB fringe adds CRT character to an interactive title without degrading the main glyph."
 category: visual-effects
-status: active
-compatibility: "Native HTML and CSS or local SVG. Use the steady core glyph without fringe under reduced motion or forced colors."
 entry_type: technique
-taste_theme: "T08 — Retro-Futurist Pixel & Terminal"
+taste_theme: "T08 Retro Terminal"
+status: active
+compatibility: "Native HTML and CSS or local SVG."
 select_when:
 - "One short terminal-themed title has a real interactive trigger."
 - "A visible solid state cue accompanies the fringe."
@@ -19,31 +19,38 @@ parameters:
 - 'Fixed: The underlying glyph stays crisp and its target fixed.'
 - 'Variable: Use 1px red/cyan edge offsets and at most 100–140ms local response.'
 - 'Fallback: Use the steady core glyph without fringe under reduced motion or forced colors.'
-responsive: "At 390px, limit the accent to a short display label. At 1440px, allow it on one interactive headline above the terminal pane."
+responsive: "390px: limit the accent to a short display label. 1440px: allow it on one interactive headline above the terminal pane."
 purposes: [EXPERIENCE, PERSUADE]
 ambition: [EXPRESSIVE]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
 scope: [COMPONENT, SECTION]
 technical_complexity: simple
 visual_complexity: moderate
-interaction: "Activate the accent via hover or focus-visible and retain a solid link cue."
-accessibility: "Meet WCAG 2.2 AA for applicable text, controls and graphics. Use no automatic flashing and preserve core text contrast and a visible focus outline. Keep focus visible and preserve the settled state under reduced motion."
-performance: "Translate small decorative duplicates without changing the font metrics."
+source_url: https://magicui.design/
+relations:
+  INSPIRED_BY:
+  - FF-SRC-0072
 ---
 
 # Chromatic split retro accent
 
-## Taste Signature
-
-A thin red/cyan separation recalls an imperfect screen alignment. The phosphor core stays sharp and
-the effect is brief.
-
 ## Mechanism
 
-Add two aria-hidden decorative outline layers offset by 1px around the live title and show them only
-under a motion-enabled interaction. Keep the real glyph above both with a solid foreground.
+```css
+.crt-title { color: #E8FFF0; background: #112015; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .crt-title:hover { animation: rgb-cut 180ms steps(1, end); }
+  @keyframes rgb-cut {
+    0% { text-shadow: -1px 0 #EF5A6A, 1px 0 #40E5F1; }
+    60%, 100% { text-shadow: none; }
+  }
+}
+```
 
-## Failure Modes & Guardrails
+## Verify
 
-- Color fringes make type unreadable → limit them to decorative edges or remove them.
-- A rapid toggle makes repeated flashes → use a steady interaction state without cycling.
+Keep the primary glyph sharp and avoid shifting its hit area.
+
+## Sources
+
+[FF-SRC-0072](../../observatory/sources/brand-objects/magic-ui.md)

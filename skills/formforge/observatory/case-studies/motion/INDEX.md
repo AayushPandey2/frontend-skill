@@ -2,7 +2,7 @@
 
 # Motion
 
-| Entry | Summary | Purpose / ambition | Constraints |
-| --- | --- | --- | --- |
-| [FF-STUDY-0027 Codrops Sticky Grid Scroll and assigning a purpose to each stage](scroll-chapter-choreography.md) | Separate entry, expansion, textual focus and settling, with scroll reversal that preserves a place in the chapter. | EXPERIENCE, INFORM / EXPRESSIVE | Public demonstration at sampled scroll positions and author's technical breakdown. Exact timeline, easing and keyboard behavior not audited. |
-| [FF-STUDY-0028 React Bits and preserving item identity in moving galleries](layered-collection-identity.md) | Treat stack order or visual curvature as presentation over stable item IDs and provide an explicit alternate path to each item. | EXPERIENCE, EXPLORE / EXPRESSIVE | Public motion component documentation and preview. Input parity and interruption remain unverified. |
+| Entry | Summary |
+| --- | --- |
+| [FF-STUDY-0027 Codrops Sticky Grid Scroll and assigning a purpose to each stage](scroll-chapter-choreography.md) | Separate entry, expansion, textual focus and settling, with scroll reversal that preserves a place in the chapter. |
+| [FF-STUDY-0028 React Bits and preserving item identity in moving galleries](layered-collection-identity.md) | Treat stack order or visual curvature as presentation over stable item IDs and provide an explicit alternate path to each item. |

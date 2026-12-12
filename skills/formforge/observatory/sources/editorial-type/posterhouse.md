@@ -3,12 +3,10 @@ id: FF-SRC-0047
 schema_version: 1
 kind: source
 title: Poster House’s Swiss Grid exhibition
-summary: 'The exhibition describes Müller-Brockmann’s Zürich Tonhalle poster sequence as three materially
-  different treatments sharing a flexible grid: measured images with columns, a dense text block and differently
-  weighted columns.'
+summary: 'The exhibition describes Müller-Brockmann’s Zürich Tonhalle poster sequence as three materially different treatments sharing a flexible grid: measured images with columns,
+  a dense text block and differently weighted columns.'
 category: publication
 status: active
-compatibility: Research reference only. Published or static text evidence.
 url: https://access.posterhouse.org/exhibition/swiss-grid-2/
 creator: Poster House with credited designers, educators and collection holders
 purposes:
@@ -23,40 +21,24 @@ topics:
 - poster-systems
 - composition
 accessed_on: '2026-12-03'
-availability: INSPECTED
-inspected_material: Publisher material on swiss-modernism, poster-systems, composition.
 license: Exhibition notes, poster artwork, credited images and archival reproductions remain reference only.
 redistribution: REFERENCE_ONLY
-relations: {}
-evidence:
-- kind: source_inspected
-  method: Read the primary publisher’s public text and headings via direct HTML extraction
-  scope: 'The exhibition describes Müller-Brockmann’s Zürich Tonhalle poster sequence as three materially
-    different treatments sharing a flexible grid: measured images with columns, a dense text block and differently
-    weighted columns.'
-  result: PASS
-  limitations: Publisher-curated notes and accessible archive text inspected. Typography and original posters
-    were not remeasured. Attribution of broader design history reflects the curators’ own interpretation.
 ---
 
 # Poster House’s Swiss Grid exhibition
 
-[Primary publisher](https://access.posterhouse.org/exhibition/swiss-grid-2/)
+## Formforge example
 
-## Observed in the source
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 76" role="img" aria-label="Isometric valve housing, with port 1 marked on top">
+  <g stroke="#243541" stroke-width="1.2" stroke-linejoin="round">
+    <path d="m14 27 30-17 30 17-30 17Z" fill="#DCE9EC"/>
+    <path d="M14 27v25l30 17V44Z" fill="#B5C8CF"/>
+    <path d="m44 44 30-17v25L44 69Z" fill="#95B8BF"/>
+    <path d="m47 28 26-15h18" fill="none"/>
+  </g>
+  <text x="95" y="17" font-size="11" fill="#243541">1</text>
+</svg>
+```
 
-The exhibition describes Müller-Brockmann’s Zürich Tonhalle poster sequence as three materially different treatments sharing a flexible grid: measured images with columns, a dense text block and differently weighted columns. It discusses where Hofmann relaxed alignment to connect image and type.
-
-[Supporting publisher material 1](https://swissgrid.posterhouse.org/) · [Supporting publisher material 2](https://syjmb.foundation/en/josef-mueller-brockmann/)
-
-## Transfer to original work
-
-Explore alternative page structures by holding the content grid constant and varying one meaningful relationship such as relative column weight or the link between caption and image. This extends the pilot’s named grid families with evidence from a series of actual commissions.
-
-## Limits and rights
-
-Publisher-curated notes and accessible archive text inspected. Typography and original posters were not remeasured. Attribution of broader design history reflects the curators’ own interpretation. Exhibition notes, poster artwork, credited images and archival reproductions remain reference only.
-
-## Follow-up
-
-Which rules survive across three compositions, and which purposeful alignment exceptions can teach adaptation?
+[Original resource](https://access.posterhouse.org/exhibition/swiss-grid-2/) · [FF-TECH-0070](../../../atlas/objects/swiss-isometric-diagram-plate.md)

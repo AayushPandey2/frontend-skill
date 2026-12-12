@@ -2,12 +2,12 @@
 
 # Objects
 
-| Entry | Summary | Purpose / ambition | Constraints |
-| --- | --- | --- | --- |
-| [FF-STUDY-0017 nendo’s serial objects and a shared comparison silhouette](serial-object-grammar.md) | Keep the base form and viewpoint stable, then vary one legible symbolic element per member of an object family. | EXPERIENCE, LEARN / EXPRESSIVE | Installation description and publisher photographs. Images show different objects, so no viewport causation is inferred. |
-| [FF-STUDY-0018 Beosound Level and product orientation as information](orientation-as-explanation.md) | Use each product orientation to explain a placement or use mode, anchoring variety in a stable identifying silhouette. | PERSUADE, INFORM / EXPRESSIVE | Bang & Olufsen product descriptions and gallery labels. Gallery mechanics and photographed details remain unverified. |
-| [FF-STUDY-0019 Snøhetta’s Aesop interior and material-derived hierarchy](material-derived-focal-hierarchy.md) | Use a repeated matte frame and one reflective focal structure to give a material-led experience direction and a destination. | EXPERIENCE, PERSUADE / EXPRESSIVE | Physical interior documented by Snøhetta, observed through published photography. Aesop website design outside scope. |
-| [FF-STUDY-0020 OP–1 field and instrument-oriented product explanation](instrument-explanation.md) | Stage an original instrument from whole silhouette to annotated controls to working modes, with stable spatial landmarks. | PERSUADE, LEARN / EXPRESSIVE | teenage engineering product page and field guide. Hardware operation and functional performance were not tested. |
-| [FF-STUDY-0021 The Public Theater and elastic campaign typography](variable-campaign-typography.md) | Vary show-level density and title relationships while maintaining stable venue identity and usable event information. | PERSUADE, EXPERIENCE / EXPRESSIVE | Pentagram campaign specimens and documentation. Live ticketing, event navigation and commercial type rights outside scope. |
-| [FF-STUDY-0022 MIT Media Lab and recognition across a shared glyph grammar](shared-geometry-identifiers.md) | Set a common construction and anchor identity, then vary silhouette enough for neighboring research groups to stay distinguishable. | INFORM, EXPERIENCE / EXPRESSIVE | Pentagram documentation and static application images. No exclusive geometry, mark paths or live navigation claims. |
-| [FF-STUDY-0034 Tactile hardware instrument controls and readout](tactile-instrument-ui.md) | Pair rotary input and a fixed annotated display with immediate feedback. | OPERATE, LEARN / EXPRESSIVE | Hands-on hardware feel and live web behavior were outside scope. |
+| Entry | Summary |
+| --- | --- |
+| [FF-STUDY-0017 nendo’s serial objects and a shared comparison silhouette](serial-object-grammar.md) | Keep the base form and viewpoint stable, then vary one legible symbolic element per member of an object family. |
+| [FF-STUDY-0018 Beosound Level and product orientation as information](orientation-as-explanation.md) | Use each product orientation to explain a placement or use mode, anchoring variety in a stable identifying silhouette. |
+| [FF-STUDY-0019 Snøhetta’s Aesop interior and material-derived hierarchy](material-derived-focal-hierarchy.md) | Use a repeated matte frame and one reflective focal structure to give a material-led experience direction and a destination. |
+| [FF-STUDY-0020 OP–1 field and instrument-oriented product explanation](instrument-explanation.md) | Stage an original instrument from whole silhouette to annotated controls to working modes, with stable spatial landmarks. |
+| [FF-STUDY-0021 The Public Theater and elastic campaign typography](variable-campaign-typography.md) | Vary show-level density and title relationships while maintaining stable venue identity and usable event information. |
+| [FF-STUDY-0022 MIT Media Lab and recognition across a shared glyph grammar](shared-geometry-identifiers.md) | Set a common construction and anchor identity, then vary silhouette enough for neighboring research groups to stay distinguishable. |
+| [FF-STUDY-0034 Tactile hardware instrument controls and readout](tactile-instrument-ui.md) | Pair rotary input and a fixed annotated display with immediate feedback. |

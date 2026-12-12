@@ -1,40 +1,44 @@
 ---
-id: FF-ASSET-0002
+id: FF-AST-0002
 schema_version: 1
 kind: asset
 title: Registration plate
-summary: An original printmaking diagram with crop, crosses and overlapping ink shapes.
-category: graphics
+summary: "Crosshairs pulse in two calibration steps around overlapping print plates."
+category: assets
 status: active
-compatibility: Inert local SVG. Keep bundled under the skill’s MIT license.
-creator: FORMFORGE Contributors
-provenance: Original SVG authored for the FORMFORGE Phase 03 pilot.
-license: MIT
-attribution: Preserve the bundled MIT copyright and license notice.
-redistribution: ORIGINAL
-modification_allowed: true
-restrictions: MIT notice applies on redistribution.
+taste_theme: T02 Industrial
+animation_engine: css-keyframes
 file: plate.svg
-bytes: 592
-sha256: 4e9616e3448f8853a885806dbc7560ed20c6bb20a049e254c7eaf55a652cf302
-relations:
-  COMPLEMENTS:
-  - FF-TECH-0001
-evidence:
-- kind: static_inspection
-  method: Original source and XML inspection
-  scope: Local geometry and package rights declaration
-  result: PASS
-  limitations: Visual inspection does not certify accessibility.
+source_url: https://www.w3.org/TR/css-animations-1/
+purposes: [INFORM, LEARN]
+ambition: [RESTRAINED]
 ---
 
 # Registration plate
 
-[SVG source](plate.svg) was built from rectangles, two polygonal paths and drawn cross
-marks. Change colors and scale together. Preserve the relationship between crosses and
-crop when the figure teaches registration. The consuming HTML owns its alternative
-text and captions. Reused by the editorial and scroll recipes.
+## Color Tokens & Theme Hook
 
-## Related knowledge
+```css
+.ff-asset-registration-plate {
+  --asset-ink: #18181B;
+  --asset-accent: #FF4D00;
+  color: var(--asset-ink);
+}
+.ff-asset-registration-plate svg { display: block; width: 100%; height: auto; }
+```
 
-- COMPLEMENTS [FF-TECH-0001](../../atlas/composition/visible-structural-grid.md).
+## Inline Usage
+
+Insert [plate.svg](plate.svg) inline.
+
+```html
+<figure class="ff-asset-registration-plate" aria-hidden="true">
+  <!-- Inline plate.svg here. -->
+</figure>
+```
+
+## Accessibility & Performance
+
+- Decoration uses `aria-hidden="true"`. For meaning, remove both hidden attributes and add `role="img"` and `<title>` to the SVG.
+- Static under `prefers-reduced-motion: reduce`.
+- Keep all four corners visible when comparing the two silhouettes.

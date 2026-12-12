@@ -5,10 +5,10 @@ kind: technique
 title: Procedural line field
 summary: Derive a quiet contour field from shared curves and reserve a solid reading area.
 category: materials
+entry_type: technique
+taste_theme: "T01 Swiss"
 status: active
 compatibility: Works with native HTML and CSS. Integrate with approved project tokens.
-entry_type: technique
-taste_theme: "T01 — Swiss Precision Editorial"
 select_when:
 - The product has a material or signal metaphor that the field can support.
 avoid_when:
@@ -17,7 +17,7 @@ parameters:
 - 'Fixed: The reading panel and meaningful marks are independent of the decorative field.'
 - 'Variable: Set stroke spacing, curvature, opacity and a crop that preserves hierarchy.'
 - 'Fallback: Use a solid stock token when the procedural field is hidden.'
-responsive: "At 390px expose a cropped contour strip. At 1440px show a generous field and keep the inset text plane opaque."
+responsive: "390px: expose a cropped contour strip. 1440px: show a generous field and keep the inset text plane opaque."
 purposes:
 - EXPERIENCE
 - INFORM
@@ -36,37 +36,39 @@ scope:
 - SURFACE
 technical_complexity: moderate
 visual_complexity: moderate
-interaction: Static pattern.
-accessibility: "Decorative in CSS. Test text contrast against the ground color. Meet WCAG 2.2 AA for the actual colors and controls. Retain visible focus and a settled state under reduced motion."
-performance: One compact local SVG, no continuous animation.
+source_url: https://www.fffuel.co/
 relations:
+  USES_ASSET:
+  - FF-AST-0001
   IMPLEMENTED_BY:
   - FF-REC-0003
   COMPLEMENTS:
   - FF-TECH-0001
-evidence:
-- kind: static_inspection
-  method: Editorial review
-  scope: Entry selection and adaptation guidance
-  result: PASS
-  limitations: No live-agent or browser evaluation.
+  INSPIRED_BY:
+  - FF-SRC-0076
 ---
 
 # Procedural line field
 
-## Taste Signature
-
-Set cool gray contours against neutral stock and align one measured edge to the opaque reading area.
-
 ## Mechanism
 
-Use a small family of curves with a consistent direction, then vary spacing or amplitude
-gradually. Let the field suggest a physical process without presenting it as data.
-Place type on an opaque surface so crop and contrast can be adjusted independently.
-Test low-density screens and zoom for distracting moiré patterns. If a line crosses an
-action area, move the field or quiet it, rather than reducing text contrast.
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 92">
+  <defs><path id="contour" d="M0 26C33 8 57 71 91 53s44-44 69-34"/></defs>
+  <rect width="160" height="92" fill="#102D2A"/>
+  <g fill="none" stroke="#73A899" stroke-width=".7">
+    <use href="#contour" y="-12"/>
+    <use href="#contour" y="0"/>
+    <use href="#contour" y="12"/>
+    <use href="#contour" y="24"/>
+  </g>
+</svg>
+```
 
-## Related knowledge
+## Verify
 
-- IMPLEMENTED_BY [FF-REC-0003](../../laboratory/line-field/RECIPE.md).
-- COMPLEMENTS [FF-TECH-0001](../composition/visible-structural-grid.md).
+Render shared paths through local use references and layer copy on a flat surface.
+
+## Sources
+
+[FF-REC-0003](../../laboratory/line-field/RECIPE.md) · [FF-TECH-0001](../composition/visible-structural-grid.md) · [FF-SRC-0076](../../observatory/sources/rights-materials/fffuel.md) · [FF-AST-0001](../../assets/line-field/ASSET.md)

@@ -1,23 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" fill="none" stroke="#80b49f" stroke-width="1.25" opacity=".52">
-  <path d="M0 12 C215 -30 338 66 560 -24 S826 -57 960 -1"/>
-  <path d="M0 35 C215 -7 338 89 560 -1 S826 -34 960 22"/>
-  <path d="M0 58 C215 16 338 112 560 22 S826 -11 960 45"/>
-  <path d="M0 81 C215 39 338 135 560 46 S826 13 960 69"/>
-  <path d="M0 104 C215 62 338 158 560 70 S826 37 960 93"/>
-  <path d="M0 127 C215 85 338 181 560 94 S826 61 960 117"/>
-  <path d="M0 150 C215 108 338 204 560 118 S826 85 960 141"/>
-  <path d="M0 173 C215 131 338 227 560 143 S826 110 960 166"/>
-  <path d="M0 196 C215 154 338 250 560 168 S826 135 960 191"/>
-  <path d="M0 219 C215 177 338 273 560 193 S826 160 960 216"/>
-  <path d="M0 242 C215 200 338 296 560 218 S826 185 960 241"/>
-  <path d="M0 265 C215 223 338 319 560 244 S826 211 960 267"/>
-  <path d="M0 288 C215 246 338 342 560 270 S826 237 960 293"/>
-  <path d="M0 311 C215 269 338 365 560 296 S826 263 960 319"/>
-  <path d="M0 334 C215 292 338 388 560 322 S826 289 960 345"/>
-  <path d="M0 357 C215 315 338 411 560 349 S826 316 960 372"/>
-  <path d="M0 380 C215 338 338 434 560 376 S826 343 960 399"/>
-  <path d="M0 403 C215 361 338 457 560 403 S826 370 960 426"/>
-  <path d="M0 426 C215 384 338 480 560 430 S826 397 960 453"/>
-  <path d="M0 449 C215 407 338 503 560 458 S826 425 960 481"/>
-  <path d="M0 472 C215 430 338 526 560 486 S826 453 960 509"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -45 960 580" class="ff1" aria-hidden="true">
+<style>
+:root.ff1 { color: var(--asset-ink, #111111); }
+.ff1 path:nth-child(12) { stroke: var(--asset-accent, #E11D48); stroke-width: 2; }
+@media (prefers-reduced-motion: no-preference) {
+.ff1 path:nth-child(even) { animation: ff-breathe 6s ease-in-out infinite; }
+.ff1 path:nth-child(4n) { animation-delay: -2s; }
+.ff1 path:nth-child(6n) { animation-delay: -4s; }
+@keyframes ff-breathe { 50% { transform: translateX(34px); } }
+}
+@scope (.ff1) {
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+}
+</style>
+<g fill="none" stroke="currentColor" stroke-width="1.4">
+<path d="M-40 16q186 95 348 0t348 0t348 0"/>
+<path d="M-40 39q186 86 348 0t348 0t348 0"/>
+<path d="M-40 62q186 77 348 0t348 0t348 0"/>
+<path d="M-40 85q186 68 348 0t348 0t348 0"/>
+<path d="M-40 108q186 59 348 0t348 0t348 0"/>
+<path d="M-40 131q186 50 348 0t348 0t348 0"/>
+<path d="M-40 154q186 41 348 0t348 0t348 0"/>
+<path d="M-40 177q186 32 348 0t348 0t348 0"/>
+<path d="M-40 200q186 23 348 0t348 0t348 0"/>
+<path d="M-40 223q186 14 348 0t348 0t348 0"/>
+<path d="M-40 246q186 5 348 0t348 0t348 0"/>
+<path d="M-40 269q186 -4 348 0t348 0t348 0"/>
+<path d="M-40 292q186 -13 348 0t348 0t348 0"/>
+<path d="M-40 315q186 -22 348 0t348 0t348 0"/>
+<path d="M-40 338q186 -31 348 0t348 0t348 0"/>
+<path d="M-40 361q186 -40 348 0t348 0t348 0"/>
+<path d="M-40 384q186 -49 348 0t348 0t348 0"/>
+<path d="M-40 407q186 -58 348 0t348 0t348 0"/>
+<path d="M-40 430q186 -67 348 0t348 0t348 0"/>
+<path d="M-40 453q186 -76 348 0t348 0t348 0"/>
+<path d="M-40 476q186 -85 348 0t348 0t348 0"/>
+</g>
 </svg>

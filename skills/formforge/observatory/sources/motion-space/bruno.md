@@ -6,7 +6,6 @@ title: Bruno Simon’s driveable portfolio
 summary: The author’s public page invites visitors to drive through a world to discover work and hidden content.
 category: website
 status: active
-compatibility: Research reference only. Published or static text evidence.
 url: https://bruno-simon.com/
 creator: Bruno Simon with collaborators including Kounine
 purposes:
@@ -20,41 +19,24 @@ topics:
 - input
 - three-dimensional
 accessed_on: '2026-12-03'
-availability: INSPECTED
-inspected_material: Publisher material on spatial-navigation, input, three-dimensional.
-license: Older repository terms cannot be carried forward to the current site or its soundtrack and models.
-  No assets or code reused.
+license: Older repository terms cannot be carried forward to the current site or its soundtrack and models. No assets or code reused.
 redistribution: REFERENCE_ONLY
-relations: {}
-evidence:
-- kind: source_inspected
-  method: Read the primary publisher’s public text and headings via direct HTML extraction
-  scope: The author’s public page invites visitors to drive through a world to discover work and hidden content.
-  result: PASS
-  limitations: The earlier repository is a separate revision. No source-level claim about the renderer of
-    the current site and no game performance measurement.
 ---
 
 # Bruno Simon’s driveable portfolio
 
-[Primary publisher](https://bruno-simon.com/)
+## Formforge example
 
-## Observed in the source
+```html
+<nav aria-label="Node list"><ul><li><a href="#intake">Intake</a></li><li><a href="#out">Output</a></li></ul></nav>
+<div class="camera" tabindex="0" role="region" aria-label="Node canvas">
+  <div class="nodes"><article id="intake" tabindex="-1">Intake</article><article id="out" tabindex="-1">Output</article></div>
+</div>
+<style>
+.camera { overflow: auto; max-block-size: 45dvh; border: 1px solid #647681; }
+.nodes { display: flex; min-inline-size: 40rem; gap: 9rem; padding: 3rem; }
+.nodes article:target { outline: 3px solid #196BB2; }
+</style>
+```
 
-The author’s public page invites visitors to drive through a world to discover work and hidden content. Its public text describes the concept and links development notes. An older public repository documents a separate portfolio revision.
-
-[Supporting publisher material 1](https://github.com/brunosimon/folio-2019)
-
-**Browser observation.** The captured page remained a dark field without the portfolio scene. Author text and separately versioned repository only. Controls and loading semantics are unverified.
-
-## Transfer to original work
-
-Use spatial navigation where exploration adds meaning. Preserve a direct textual inventory of essential destinations and give onboarding for each supported input.
-
-## Limits and rights
-
-The earlier repository is a separate revision. No source-level claim about the renderer of the current site and no game performance measurement. Older repository terms cannot be carried forward to the current site or its soundtrack and models. No assets or code reused.
-
-## Follow-up
-
-Can visitors locate projects and exit spatial exploration with touch, keyboard and a static view?
+[Original resource](https://bruno-simon.com/) · [FF-TECH-0084](../../../atlas/product/spatial-canvas-node-studio.md)

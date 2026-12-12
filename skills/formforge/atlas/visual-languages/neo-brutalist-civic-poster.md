@@ -5,10 +5,10 @@ kind: technique
 title: "Neo-brutalist civic poster"
 summary: "Exposed structure, thick ink rules and one stark accent make civic instructions immediately scannable."
 category: visual-languages
-status: active
-compatibility: "Native HTML and CSS or local SVG. Use a monochrome poster with text hierarchy and solid focus borders."
 entry_type: pattern
-taste_theme: "T04 — Neo-Brutalist Kinetic Poster"
+taste_theme: "T04 Neo-Brutalist"
+status: active
+compatibility: "Native HTML and CSS or local SVG."
 select_when:
 - "A civic program needs a direct time, place or action hierarchy."
 - "The content can be organized as strong verb-led blocks."
@@ -19,31 +19,38 @@ parameters:
 - 'Fixed: Primary instruction and eligibility details remain live text.'
 - 'Variable: Use 2–4px ink rules, a black-and-white baseline and a single acid accent.'
 - 'Fallback: Use a monochrome poster with text hierarchy and solid focus borders.'
-responsive: "At 390px, stack label, headline and action without decorative repositioning. At 1440px, expose an asymmetric seam and keep the action aligned to the main content edge."
+responsive: "390px: stack label, headline and action without decorative repositioning. 1440px: expose an asymmetric seam and keep the action aligned to the main content edge."
 purposes: [PERSUADE, INFORM, OPERATE]
 ambition: [EXPRESSIVE]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
 scope: [SURFACE]
 technical_complexity: simple
 visual_complexity: moderate
-interaction: "Use direct buttons or links and instant pressed-state feedback."
-accessibility: "Meet WCAG 2.2 AA for applicable text, controls and graphics. Retain visible focus and never rely on inverse color to communicate status alone. Keep focus visible and preserve the settled state under reduced motion."
-performance: "Use native Grid, flat CSS fills and hard offsets without expensive filters."
+source_url: https://www.niccolomiranda.com/
+relations:
+  INSPIRED_BY:
+  - FF-SRC-0019
 ---
 
 # Neo-brutalist civic poster
 
-## Taste Signature
-
-Black ink and an acid block recall an unexpectedly direct street notice. Raw lines reveal the
-structure that the words already imply.
-
 ## Mechanism
 
-Use semantic section headings in Grid and share one 2px seam token. Reserve the acid block for the
-most important action or deadline and keep legal context in ordinary reading order.
+```css
+.notice {
+  --ink: #161616; --paper: #FFFCED; --accent: #E7FC38;
+  color: var(--ink); background: var(--paper); border: 3px solid currentColor;
+}
+.notice h1 {
+  font: 900 clamp(2.4rem, 8vi, 6rem)/.92 "Archivo Black", system-ui; padding: .25em; }
+.notice .action { display: block; padding: .75rem; background: var(--accent); color: inherit; border-block-start: 3px solid; }
+.notice a:focus-visible { outline: 3px solid currentColor; outline-offset: -5px; }
+```
 
-## Failure Modes & Guardrails
+## Verify
 
-- Visual volume buries the instruction → remove all competing stamps above the fold.
-- A hard offset covers focus → leave a separate outline and perimeter.
+Keep deadline, place and action readable without decorative ink treatments.
+
+## Sources
+
+[FF-SRC-0019](../../observatory/sources/editorial-type/miranda.md)

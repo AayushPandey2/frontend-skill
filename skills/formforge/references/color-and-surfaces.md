@@ -1,27 +1,38 @@
-# Color, Contrast & Surface Intelligence
+# Color and surfaces
 
-**Load when**: Creating a palette, extending theme tokens, building dark mode, or designing elevation/surfaces.
+Test text, controls and focus against the adjacent surface in each theme. Composite translucent layers over their lightest and darkest reachable backdrops before measuring.
 
-## 1. Semantic Color System & Palette Workflow
+```css
+:root {
+  color-scheme: dark;
+  --bg: #101418;
+  --raised: #252A30;
+  --text: #F2F5F7;
+  --accent: #5EEAD4;
+  --cool-300: oklch(0.80 0.05 208);
+  --cool-500: oklch(0.64 0.09 208);
+  --cool-700: oklch(0.42 0.07 208);
+  --border: oklch(0.64 0.024 243);
+}
+.panel { background: var(--bg); color: var(--text); }
+.panel:hover { background: var(--raised); }
+@supports (color: oklch(from #101418 calc(l + 0.08) c h)) {
+  .panel:hover { background: oklch(from var(--bg) calc(l + 0.08) c h); }
+}
+@media (color-gamut: p3) {
+  @supports (color: color(display-p3 0.34 0.90 0.77)) {
+    :root { --accent: color(display-p3 0.34 0.90 0.77); }
+  }
+}
+.panel :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+```
 
-Map colors by functional role rather than raw hex names (`canvas`, `surface`, `elevated-surface`, `border`, `text-primary`/`secondary`/`muted`, `action-primary`/`secondary`, `accent`, `focus-ring`, `selection`, `success`/`warning`/`error`/`info`, `disabled`, `dataviz`). Reuse existing tokens; skip 10-step scales for single-use colors.
+| Pair | sRGB contrast |
+| --- | ---: |
+| #F2F5F7 on #101418 | 16.89:1 |
+| #F2F5F7 on #252A30 | 13.20:1 |
+| #5EEAD4 on #252A30 | 9.77:1 |
 
-**Palette steps**: 1. Product tone -> 2. Dominant neutral base -> 3. 1–2 intentional accents (no arbitrary color bans) -> 4. Semantic roles & interactive states -> 5. Contrast check (see [accessibility-engineering.md](accessibility-engineering.md)) -> 6. Prune unused colors. Never communicate status or chart series by color alone.
+AA thresholds are 4.5:1 for normal text, 3:1 for large text, and 3:1 for applicable control boundaries and graphics. Reserve tints for states with a text or shape signal. Separate elevation with a boundary and one light direction.
 
-Record each role with the surface it touches, including focus outside a control and chart marks against the plot. For a concrete design gap, use the [Atlas color entries](../atlas/color/INDEX.md) to check theme pairings or choose a chart emphasis that preserves directly labeled data under monochrome and forced colors.
-
-## 2. Light & Dark Modes
-
-Build dark mode only when requested or standard for the repo. **Never invert blindly**: step dark surfaces by elevation (higher = slightly lighter), reduce glare, soften harsh borders, desaturate bright accents slightly, and tune media/shadow contrast while preserving brand identity.
-
-## 3. Materiality, Elevation & Surfaces
-
-Apply flat surfaces, borders, shadows, overlays, blur, gradients, textures, and corner radii under one coherent rationale:
-- **Borders** for crisp separation; **shadows/elevation** for overlays/popovers; **blur/transparency** sparingly for layered chrome; **textures/gradients** only when reinforcing material character.
-- **Review contextually**: combined shadows, borders, blur and gradients should serve the direction; check nested radii and measure costly filters rather than banning expressive combinations.
-
-## 4. OKLCH & Relative Color Syntax
-
-- Use OKLCH lightness `L` to order surfaces and make a foreground lighter or darker as needed. Check the rendered, composited pairs with WCAG 2.2 contrast. Require 4.5:1 for ordinary text, 3:1 for large text, and 3:1 for essential control boundaries, graphical information and focus cues against adjacent colors. A fixed OKLCH lightness difference gives no reliable contrast ratio.
-- Declare an sRGB fallback before a state derived with `oklch(from var(--token) calc(l + 0.1) c h)`. When assigning a custom property, put the relative override inside `@supports (color: oklch(from red l c h))` so unsupported syntax keeps the fallback.
-- Convert tokens into each target gamut before shipping. Reduce chroma at fixed lightness and hue until the sRGB fallback is in gamut, then gate wider colors with `@media (color-gamut: p3)`. Check the actual sRGB and P3 pairs, gradient extrema and transparency over the darkest and lightest expected surfaces. [Evil Martians’ OKLCH notes](../observatory/sources/computational-data/oklch-relative-color.md)
+[OKLCH picker](https://oklch.com/) · [Open Props](https://open-props.style/) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/)

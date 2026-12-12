@@ -2,17 +2,19 @@
 
 # Creative Laboratory
 
-| Entry | Summary | Purpose / ambition | Constraints |
-| --- | --- | --- | --- |
-| [FF-REC-0001 Responsive editorial grid](editorial-grid/RECIPE.md) | Offset a figure on a 12-track composition that reads in order on mobile. | INFORM, LEARN, EXPERIENCE / RESTRAINED, EXPRESSIVE | Native grid with document-flow base. Requires the declared plate SVG. |
-| [FF-REC-0002 Operational disclosure queue](operational-queue/RECIPE.md) | Show actionable status in a compact list with native expandable notes. | OPERATE, EXPLORE / RESTRAINED, EXPRESSIVE | Native details and summary. No framework dependencies. |
-| [FF-REC-0003 Static line-field panel](line-field/RECIPE.md) | Layer a local contour background behind an opaque article surface. | INFORM, EXPERIENCE / RESTRAINED, EXPRESSIVE | Native CSS background with the declared decorative SVG. |
-| [FF-REC-0004 Progressive scroll-linked plate reveal](scroll-reveal/RECIPE.md) | Scale a local figure inside a stable frame with a fully visible static state. | EXPERIENCE, LEARN, INFORM / RESTRAINED, EXPRESSIVE | Native CSS view timeline when supported. No animation in reduced motion. |
-| [FF-REC-0005 Matte frame and contour samples](surface-study/RECIPE.md) | Compare a localized highlight with a quiet contour texture and solid caption panels. | INFORM, LEARN, EXPERIENCE / RESTRAINED, EXPRESSIVE | Self-contained HTML and CSS with a static baseline. |
-| [FF-REC-0006 Three sampler gate positions](mode-instruments/RECIPE.md) | Compare a fixed instrument housing across three labeled gate states. | INFORM, LEARN, EXPERIENCE / RESTRAINED, EXPRESSIVE | Self-contained HTML and CSS with a static baseline. |
-| [FF-REC-0007 Reversible survey chapter](scroll-chapter/RECIPE.md) | Use a static explanatory figure with a reversible scroll drawing on suitable layouts. | INFORM, LEARN, EXPERIENCE / RESTRAINED, EXPRESSIVE | Self-contained HTML and CSS with a static baseline. |
-| [FF-REC-0008 Progressive blur showcase rail](progressive-blur-rail/RECIPE.md) | Apply localized layered backdrop blur at both rail edges and behind readable artwork captions. | EXPERIENCE, EXPLORE / EXPRESSIVE | Local CSS layers enhance an ordinary horizontal scroll area. |
-| [FF-REC-0009 Pointer spotlight bento](spotlight-bento/RECIPE.md) | Light a 1px bento border from the pointer while keyboard focus keeps a static ring. | EXPERIENCE, EXPLORE / EXPRESSIVE | Native disclosures and one inline PointerEvent handler per card. |
-| [FF-REC-0010 Rotary wheel number picker](rotary-dial-picker/RECIPE.md) | Pick one frame rate on a scroll-snap dial with distance-based tick falloff. | OPERATE, EXPLORE / RESTRAINED, EXPRESSIVE | CSS scroll snap and inline JavaScript, with a native select baseline. |
-| [FF-REC-0011 Cursor media links](cursor-media-link/RECIPE.md) | Preview two linked field plates on hover or focus within viewport bounds. | INFORM, EXPLORE / EXPRESSIVE | Inline JavaScript positions an illustrated preview; ordinary links point to in-flow figures. |
-| [FF-REC-0012 Diagonal split hero](diagonal-split-hero/RECIPE.md) | Pair a diagonal media mask with oversized backdrop type and a clear reading order. | PERSUADE, EXPERIENCE / EXPRESSIVE | Native Grid and clip-path on the media only. |
+[Open the demo gallery](index.html).
+
+| Entry | Summary |
+| --- | --- |
+| [FF-REC-0001 Responsive editorial grid](editorial-grid/RECIPE.md) | Offset a figure on a 12-track composition that reads in order on mobile. |
+| [FF-REC-0002 Operational disclosure queue](operational-queue/RECIPE.md) | Review disclosures, filter a comparison table and preview a form with native validation. |
+| [FF-REC-0003 Static line-field panel](line-field/RECIPE.md) | Compare static contours with three pausable animated wallpaper scenes. |
+| [FF-REC-0004 Progressive scroll-linked plate reveal](scroll-reveal/RECIPE.md) | Combine a print reveal, reading progress, parallax and a keyboard-scrollable snap rail. |
+| [FF-REC-0005 Matte frame and contour samples](surface-study/RECIPE.md) | Compare a localized highlight with a quiet contour texture and solid caption panels. |
+| [FF-REC-0006 Three sampler gate positions](mode-instruments/RECIPE.md) | Compare three gate states and try switches, segmented controls and action feedback. |
+| [FF-REC-0007 Reversible survey chapter](scroll-chapter/RECIPE.md) | Use a static explanatory figure with a reversible scroll drawing on suitable layouts. |
+| [FF-REC-0008 Progressive blur showcase rail](progressive-blur-rail/RECIPE.md) | Apply localized layered backdrop blur at both rail edges and behind readable artwork captions. |
+| [FF-REC-0009 Pointer spotlight bento](spotlight-bento/RECIPE.md) | Combine pointer-lit disclosures with keyboard tabs, a popover and a confirmation dialog. |
+| [FF-REC-0010 Rotary wheel number picker](rotary-dial-picker/RECIPE.md) | Pick one frame rate on a scroll-snap dial with selected and neighboring tick states. |
+| [FF-REC-0011 Cursor media links](cursor-media-link/RECIPE.md) | Preview two linked field plates on hover or focus within viewport bounds. |
+| [FF-REC-0012 Diagonal split hero](diagonal-split-hero/RECIPE.md) | Pair a diagonal media mask with oversized backdrop type and a clear reading order. |

@@ -4,9 +4,3 @@
 
 - [Case Studies](case-studies/INDEX.md)
 - [Sources](sources/INDEX.md)
-- [Brand Objects](sources/brand-objects/INDEX.md)
-- [Computational Data](sources/computational-data/INDEX.md)
-- [Editorial Type](sources/editorial-type/INDEX.md)
-- [Motion Space](sources/motion-space/INDEX.md)
-- [Operations](sources/operations/INDEX.md)
-- [Rights Materials](sources/rights-materials/INDEX.md)

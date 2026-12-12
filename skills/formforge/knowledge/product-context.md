@@ -1,22 +1,37 @@
-# Product context template
+# Product context
 
-Copy into `PRODUCT.md` when the project authorizes shared memory. Record facts with a source and mark unknowns explicitly.
+On turn 1, find and read the project’s PRODUCT.md. Use verified project facts to fill missing fields. Record audience, primary task, domain vocabulary, authenticated roles, data provenance, device constraints and required recovery. Use approved task names in controls and preserve the user's navigation state across errors.
 
-## Audience and task
+Keep user and journey facts in PRODUCT.md. Transfer their visual implications to the [Stitch DESIGN.md](design-system-memory.md) overview.
 
-- Primary audience, device, environment and access needs
-- Main task, its trigger and observable success
-- Secondary audiences and where their needs diverge
+```md
+## Overview
+Reviewers need to identify failed deliveries and retry without losing the queue.
+## Colors
+Pair warning and error colors with explicit labels.
+## Typography
+Use a stable numeric face for tracking numbers and readable body type for notes.
+```
 
-## Domain truth
+```css
+:root {
+  --canvas: #F4F7F4; --content: #162721;
+  --warning: #783B14; --error: #962A28;
+  --font-heading: "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, monospace;
+}
+[data-state="warning"] { color: var(--warning); font-weight: 650; }
+[data-state="error"] { color: var(--error); border-inline-start: 2px solid currentColor; }
+```
 
-- Product concepts, statuses, units and the source of each
-- What the product can promise and which claims require evidence
-- Empty, error and recovery states the domain requires
+| Rank | Case | Pass | Fail |
+| --- | --- | --- | --- |
+| P0 | Required action | The primary journey works by keyboard and at narrow width | The user cannot complete a required step |
+| P1 | Recovery | Pending, empty, and error states give a next action | An error drops entered values |
+| P2 | Vocabulary | Labels match named domain objects | Different areas invent names for the same object |
+| P3 | Status copy | Short outcomes retain the action and object | A repeated word obscures the result |
 
-## Constraints and non-goals
+Choose durable task navigation and use disclosures for optional context. Select matching [components](../references/components-and-buttons.md) and record accepted departures from the existing system.
 
-- Brand authority, approved assets, stack and supported environments
-- Required accessibility, performance and operational constraints
-- Explicit non-goals and workflows outside the current scope
-- Open decisions, owner and date last checked
+[GOV.UK task list](https://design-system.service.gov.uk/components/task-list/)

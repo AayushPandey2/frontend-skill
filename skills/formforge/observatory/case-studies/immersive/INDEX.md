@@ -2,10 +2,10 @@
 
 # Immersive
 
-| Entry | Summary | Purpose / ambition | Constraints |
-| --- | --- | --- | --- |
-| [FF-STUDY-0023 Bruno Simon and spatial browsing with explicit recovery](spatial-navigation-contract.md) | Treat the exploratory world as a discovery layer, with destinations, camera control, recovery and input alternatives designed as a contract. | EXPERIENCE, EXPLORE / EXPRESSIVE | Partial live desktop scene and author control inventory. Driving, project arrival and touch remain unverified. |
-| [FF-STUDY-0024 NASA Eyes and independent time and viewpoint](independent-time-and-camera.md) | Keep simulation time, viewpoint, selection and narrative destinations separately controlled so one exploratory action has a clear consequence. | LEARN, EXPLORE / EXPRESSIVE | Live desktop simulation and scoped time and camera inputs. Object selection, touch and scientific accuracy outside the exercised scope. |
-| [FF-STUDY-0025 Of The Oak and carrying object hierarchy into runtime](branching-structures-and-fallback.md) | Preserve hierarchy and meaning through asset preparation, then choose instancing or simplified stills according to the viewing task. | EXPERIENCE, LEARN / EXPRESSIVE | Lusion breakdown, studio preview and recovered companion landing. Deeper sections and controls remain unverified. |
-| [FF-STUDY-0026 Synthetic Human and separating asset preparation from choreography](cinematic-asset-stage-boundaries.md) | Plan the mesh and material handoff before authoring real-time movement, then give the static and motion versions independent acceptance criteria. | EXPERIENCE, PERSUADE / EXPRESSIVE | Lusion with Fantasy, publisher documentation. Campaign motion, measured optimizations and implementation internals unverified. |
-| [FF-STUDY-0036 Spatial 3D gallery and scroll-driven editorial canvas](spatial-editorial-gallery.md) | Use depth to orient a collection while keeping a full in-flow reading path. | EXPERIENCE, EXPLORE / EXPERIMENTAL | Publisher articles inspected. Runtime motion, GPU load and accessibility of the reference demos were outside scope. |
+| Entry | Summary |
+| --- | --- |
+| [FF-STUDY-0023 Bruno Simon and spatial browsing with explicit recovery](spatial-navigation-contract.md) | Treat the exploratory world as a discovery layer, with destinations, camera control, recovery and input alternatives designed as a contract. |
+| [FF-STUDY-0024 NASA Eyes and independent time and viewpoint](independent-time-and-camera.md) | Keep simulation time, viewpoint, selection and narrative destinations separately controlled so one exploratory action has a clear consequence. |
+| [FF-STUDY-0025 Of The Oak and carrying object hierarchy into runtime](branching-structures-and-fallback.md) | Preserve hierarchy and meaning through asset preparation, then choose instancing or simplified stills according to the viewing task. |
+| [FF-STUDY-0026 Synthetic Human and separating asset preparation from choreography](cinematic-asset-stage-boundaries.md) | Plan the mesh and material handoff before authoring real-time movement, then give the static and motion versions independent acceptance criteria. |
+| [FF-STUDY-0036 Spatial 3D gallery and scroll-driven editorial canvas](spatial-editorial-gallery.md) | Use depth to orient a collection while keeping a full in-flow reading path. |

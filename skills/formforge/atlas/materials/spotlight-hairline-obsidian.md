@@ -5,10 +5,10 @@ kind: technique
 title: "Spotlight hairline obsidian"
 summary: "A restrained radial light travels only along a one-pixel obsidian card rim."
 category: materials
-status: active
-compatibility: "Native HTML and CSS with optional local JavaScript. Use a static rim on coarse pointers, in forced colors and under reduced motion."
 entry_type: technique
-taste_theme: "T05 — Dark Telemetry & Command Deck"
+taste_theme: "T05 Dark Telemetry"
+status: active
+compatibility: "Native HTML and CSS with optional local JavaScript."
 select_when:
 - "A dark group needs a pointer proximity cue."
 - "A static border can already mark the boundaries."
@@ -19,32 +19,38 @@ parameters:
 - 'Fixed: A solid neutral edge and independent focus remain visible.'
 - 'Variable: Use a 1px border, a 120–220px radial radius and a hard luminance ceiling.'
 - 'Fallback: Use a static rim on coarse pointers, in forced colors and under reduced motion.'
-responsive: "At 390px, use a stack and a static edge for touch-first reading. At 1440px, use a two- or three-track bento with localized fine-pointer lighting."
+responsive: "390px: use a stack and a static edge for touch-first reading. 1440px: use a two- or three-track bento with localized fine-pointer lighting."
 purposes: [OPERATE, EXPLORE]
 ambition: [EXPRESSIVE]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
 scope: [COMPONENT, SECTION]
 technical_complexity: moderate
 visual_complexity: moderate
-interaction: "Drive local CSS coordinates from fine-pointer movement and leave keyboard focus static."
-accessibility: "Meet WCAG 2.2 AA for applicable text, controls and graphics. Use an opaque focus ring with measured contrast and keep status inside the pad layer. Keep focus visible and preserve the settled state under reduced motion."
-performance: "Write pointer coordinates once per frame and never measure in the same write loop."
+source_url: https://linear.app/
+relations:
+  INSPIRED_BY:
+  - FF-SRC-0002
 ---
 
 # Spotlight hairline obsidian
 
-## Taste Signature
-
-A slate skin is pierced by a thin graphite seam. One cool highlight moves across the rim while text
-and status stay still.
-
 ## Mechanism
 
-Use an opaque padding-box fill above a border-box `radial-gradient()`. Set `--pointer-x` and
-`--pointer-y` relative to the hovered card only and disable that tracking when motion is reduced.
-See [FF-REC-0009](../../laboratory/spotlight-bento/RECIPE.md).
+```css
+.obsidian {
+  --ground: #14191E; --rim: #53636F; --spot: #AFE9FF;
+  color: #F0F6FA;
+  border: 1px solid transparent; border-radius: .6rem; padding: 1rem;
+  background: linear-gradient(var(--ground), var(--ground)) padding-box,
+    radial-gradient(circle at var(--x, 55%) var(--y, 0%), var(--spot), var(--rim) 50%) border-box;
+}
+@media (forced-colors: active) { .obsidian { border-color: CanvasText; } }
+```
 
-## Failure Modes & Guardrails
+## Verify
 
-- A hotspot washes out a status badge → lower peak luminance and clip to the outer rim.
-- Card leave leaves a stale bright point → restore the neutral border on exit.
+Paint the highlight in the border box and leave the content backing flat.
+
+## Sources
+
+[FF-SRC-0002](../../observatory/sources/operations/linear-home.md) · [FF-REC-0009](../../laboratory/spotlight-bento/RECIPE.md)

@@ -5,10 +5,10 @@ kind: technique
 title: "Scanline phosphor screen"
 summary: "Static two-pixel scanlines and a restrained halo distinguish a phosphor display surround."
 category: materials
-status: active
-compatibility: "Native HTML and CSS or local SVG. Remove texture and glow in forced colors."
 entry_type: technique
-taste_theme: "T08 — Retro-Futurist Pixel & Terminal"
+taste_theme: "T08 Retro Terminal"
+status: active
+compatibility: "Native HTML and CSS or local SVG."
 select_when:
 - "A terminal pane needs an authentic decorative edge."
 - "The display text sits above the scanline layer on a solid backing."
@@ -19,31 +19,38 @@ parameters:
 - 'Fixed: Text never relies on the scanline for a boundary.'
 - 'Variable: Use a 2px repeat and less than 8% alpha around an opaque charcoal reading box.'
 - 'Fallback: Remove texture and glow in forced colors.'
-responsive: "At 390px, use scanlines on the header strip only. At 1440px, use a full perimeter around one untextured console."
+responsive: "390px: use scanlines on the header strip only. 1440px: use a full perimeter around one untextured console."
 purposes: [OPERATE, EXPERIENCE]
 ambition: [RESTRAINED, EXPRESSIVE]
 intents: [CREATE, REDESIGN, REFINE, ADAPT]
 scope: [COMPONENT, SECTION]
 technical_complexity: simple
 visual_complexity: moderate
-interaction: "The perimeter is inert and the console preserves normal selection and Tab behavior."
-accessibility: "Meet WCAG 2.2 AA for applicable text, controls and graphics. Keep glyphs free of scanlines and use a static focus outline with visible status words. Keep focus visible and preserve the settled state under reduced motion."
-performance: "Keep one repeating gradient static and cap glow to the pane border."
+source_url: https://bg.ibelick.com/
+relations:
+  INSPIRED_BY:
+  - FF-SRC-0075
 ---
 
 # Scanline phosphor screen
 
-## Taste Signature
-
-A phosphor fringe and regular black spacing evoke screen hardware. The readable text area remains
-clean under the pixel texture.
-
 ## Mechanism
 
-Paint the frame with a `repeating-linear-gradient()` on a pseudo-element. Place an opaque layer
-around command and data text and use a faint border shadow outside it.
+```css
+.monitor {
+  --ground: #0C1C12; --phosphor: #A8F6B5;
+  color: var(--phosphor); font-family: ui-monospace, monospace;
+  background: repeating-linear-gradient(0deg, #153D23 0 1px, var(--ground) 1px 3px);
+  border: 2px solid #4A7F56;
+}
+.monitor strong { text-shadow: 0 0 .28rem #5CD68470; }
+@media (forced-colors: active) { .monitor strong { text-shadow: none; } }
+```
 
-## Failure Modes & Guardrails
+## Verify
 
-- Thin lines moiré at zoom → remove the texture when the repeat visibly beats.
-- Glow softens glyph edges → drop text-shadow and keep glow on the rim.
+Keep scanline contrast low and use crisp visible text.
+
+## Sources
+
+[FF-SRC-0075](../../observatory/sources/computational-data/bg-ibelick.md)
