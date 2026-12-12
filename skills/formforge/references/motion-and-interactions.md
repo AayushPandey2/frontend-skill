@@ -30,7 +30,7 @@ Build the settled state first. Use one cue for input acknowledgment, orientation
 
 Place animation on noninteractive media where possible. When a moving control is essential, preserve its hit area. Keep autoplay short or provide a pause control. Verify reversal, Escape, touch and the system motion preference.
 
-For [animated SVGs](../assets/INDEX.md), inline the art and scope its reset to the SVG. Give long-running effects a visible stop control. This switch also replaces the [SMIL blob](../assets/liquid-morph-blob/ASSET.md) with its static path.
+For animated SVGs, inline the art and scope its reset to the SVG. Give long-running effects a visible stop control. This switch also replaces the SMIL example with its static path.
 
 ```html
 <label><input id="still" type="checkbox"> Stop decorative motion</label>
@@ -42,6 +42,5 @@ For [animated SVGs](../assets/INDEX.md), inline the art and scope its reset to t
 </style>
 ```
 
-Try [scroll effects](../laboratory/scroll-reveal/RECIPE.md) and [animated wallpaper](../laboratory/line-field/RECIPE.md).
 
 [Emil Kowalski](https://emilkowal.ski/) · [Josh W. Comeau](https://www.joshwcomeau.com/animation/css-transitions/) · [Motion Primitives](https://motion-primitives.com/) · [Scroll-driven Animations](https://www.w3.org/TR/scroll-animations-1/)

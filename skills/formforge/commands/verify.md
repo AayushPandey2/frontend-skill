@@ -6,14 +6,14 @@
 
 ## Required Context Read
 
-Read the diff, baseline behavior and test instructions. Locate the Formforge checkout.
+Read the diff, baseline behavior and test instructions. Identify the target project’s test commands.
 [verification-and-critique](../references/verification-and-critique.md) · [verification-cases](../knowledge/verification-cases.md)
 
 ## Execution Steps
 
-1. From its root run `python3 scripts/validate.py --check` and `python3 scripts/validate.py --lint-ui skills/formforge/laboratory/`.
-2. Run target project checks too. Tab forward and back, activate, dismiss, check focus return and retry.
-3. Repeat at 390px and 1440px with reduced motion. Check the static endpoint and forced colors.
+1. Run permitted project tests and inspect the result. Check scope, data integrity and regressions.
+2. Tab forward and back, activate, dismiss, check focus return and retry.
+3. Repeat at 320, 390, 768, 1024 and 1440 CSS pixels with reduced motion. Check the static endpoint and forced colors.
 
 ## Hard Guardrails
 

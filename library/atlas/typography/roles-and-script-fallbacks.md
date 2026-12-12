@@ -58,4 +58,4 @@ Set lang in HTML and inspect native-script text at actual measure.
 
 ## Sources
 
-[Script and width case study](../../observatory/case-studies/type/widths-by-script-and-role.md) · [fonts and type systems](../../references/fonts-and-type-systems.md) · [FF-SRC-0085](../../observatory/sources/editorial-type/google-fonts-css.md)
+[Script and width case study](../../observatory/case-studies/type/widths-by-script-and-role.md) · [fonts and type systems](../../../skills/formforge/references/fonts-and-type-systems.md) · [FF-SRC-0085](../../observatory/sources/editorial-type/google-fonts-css.md)

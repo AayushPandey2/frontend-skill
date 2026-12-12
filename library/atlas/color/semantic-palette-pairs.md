@@ -60,4 +60,4 @@ Check text and focus against both surface roles under each theme.
 
 ## Sources
 
-[Color reference](../../references/color-and-surfaces.md) · [FF-SRC-0077](../../observatory/sources/computational-data/open-props.md)
+[Color reference](../../../skills/formforge/references/color-and-surfaces.md) · [FF-SRC-0077](../../observatory/sources/computational-data/open-props.md)

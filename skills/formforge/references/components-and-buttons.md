@@ -62,6 +62,5 @@ Use native disclosure and popover semantics where they fit. For custom composite
 <div id="shortcut-help" popover><kbd>Esc</kbd> closes this hint.</div>
 ```
 
-Try [action states](../laboratory/mode-instruments/RECIPE.md), [navigation and overlays](../laboratory/spotlight-bento/RECIPE.md), [form elements](../laboratory/operational-queue/RECIPE.md), and [data display](../laboratory/operational-queue/RECIPE.md).
 
 [Base UI](https://base-ui.com/) · [Radix Primitives](https://www.radix-ui.com/primitives) · [shadcn/ui](https://ui.shadcn.com/) · [Origin UI](https://originui.com/) · [Uiverse](https://uiverse.io/) · [Magic UI](https://magicui.design/)

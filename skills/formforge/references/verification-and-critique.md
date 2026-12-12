@@ -11,11 +11,11 @@ Record task scope, state, viewport and check result. Use PASS, FAIL, UNVERIFIED 
 | P2 | Consistency or token drift | Duplicate state colors or divergent component spacing |
 | P3 | Optical polish | Misaligned icon, uneven letter spacing, or one-pixel seam |
 
-Rank audit and critique findings P0 through P3. Record the file, viewport, state, evidence and proposed correction. For authorized implementation, fix all P0/P1 issues in one batch. Re-inspect the affected journeys at 390px and 1440px, then handle remaining in-scope P2/P3 work. Apply Brief Wins to pinned aesthetic choices and keep accessibility checks active.
+Rank audit and critique findings P0 through P3. Record the file, viewport, state, evidence and proposed correction. For authorized implementation, fix all P0/P1 issues in one batch. Re-inspect the affected journeys at 320, 390, 768, 1024 and 1440 CSS pixels, then handle remaining in-scope P2/P3 work. Respect pinned aesthetic choices and keep accessibility checks active.
 
 | Gate | Execute and record |
 | --- | --- |
-| G01 Requirements | Compare each requested deliverable and format with the diff and run the repository validator. |
+| G01 Requirements | Compare each requested deliverable and format with the diff and run applicable project checks. |
 | G02 Functionality | Activate the changed controls by pointer and keyboard. Exercise success, empty, error and retry paths. |
 | G03 Accessibility | Run the heading probe, tab the flow, measure foreground/background and check reduced motion and forced colors. |
 | G04 Responsiveness | Run the overflow probe at narrow and wide widths and with long labels and 200% zoom. |
@@ -24,13 +24,7 @@ Rank audit and critique findings P0 through P3. Record the file, viewport, state
 | G07 Design fidelity | Compare representative states at actual size and apply the 12-item checklist. |
 | G08 Evidence | Attach command output, screenshots or observations and mark unsupported claims UNVERIFIED. |
 
-Run these Python commands from the Formforge repository. For other projects, give the linter a target HTML or CSS path and run the project’s own tests. A standalone skill installation can lack the checkout. Mark missing checks UNVERIFIED.
-
-```sh
-python3 scripts/validate.py --check
-python3 scripts/validate.py --lint-ui skills/formforge/laboratory/
-git diff --check
-```
+Use the project’s build, test and lint commands within scope. Missing tooling leaves the corresponding result UNVERIFIED. Check the console and inspect the accessibility tree in both resting and changed states. Compare visible labels with names including changing values. Keyboard-test focus after a row is removed, a panel collapses or a request fails.
 
 ```javascript
 // Run in the browser console after opening the affected state.
@@ -39,8 +33,6 @@ document.documentElement.scrollWidth > document.documentElement.clientWidth;
 [...document.querySelectorAll('img')].filter(img => img.complete && !img.naturalWidth);
 getComputedStyle(document.querySelector('main')).getPropertyValue('--surface').trim();
 ```
-
-The Python scanner emits UI001–UI008 for typography, gradients, headings, viewport sizing, focus, motion, label spacing and card or inline-style sprawl. Use a file or directory path. Treat its results as static clues and confirm functional behavior in a browser.
 
 ```css
 :root { --focus: #1657B8; --surface: #FAF9F6; --ink: #111111; }

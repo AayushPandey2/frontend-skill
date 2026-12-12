@@ -7,7 +7,7 @@
 ## Required Context Read
 
 Identify the trigger, endpoint, interruption path and affected controls.
-[motion-and-interactions](../references/motion-and-interactions.md) · [animated assets](../assets/INDEX.md)
+[motion-and-interactions](../references/motion-and-interactions.md)
 
 ## Execution Steps
 

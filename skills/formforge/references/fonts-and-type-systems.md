@@ -1,6 +1,6 @@
 # Fonts and type systems
 
-Choose one T01–T10 pairing for the surface. Paste its CSS at the top of the adopting project's stylesheet. These requests are optional delivery examples. Use the given fallback stacks or equivalent licensed local WOFF2 files offline. Use accent tokens for emphasis and check their role before setting text on them.
+Treat these as optional studies. Start from existing type roles and approved delivery methods. Never overwrite global tokens or import remote fonts by default. Use the given fallback stacks or equivalent licensed local WOFF2 files offline. Use accent tokens for emphasis and check their role before setting text on them.
 
 ## T01 Swiss
 

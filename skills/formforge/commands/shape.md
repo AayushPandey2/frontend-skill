@@ -12,7 +12,7 @@ Find the audience, entry point, constraints and successful exit.
 ## Execution Steps
 
 1. Map information architecture, decision points, back navigation and recovery.
-2. Compare two Challenger Tastes from T01–T10 with the same copy. Choose one and explain why.
+2. For open creative work, compare compositions. For routine workflows, justify the shortest familiar path.
 3. Specify content-driven breakpoints and the loading, empty, error and success layouts.
 
 ## Hard Guardrails

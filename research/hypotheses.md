@@ -7,3 +7,5 @@ Frozen tasks and gates at 33d8f39. D01 and D02 each passed the narrow journey pr
 3. C, remove exploratory directions from B while holding other text fixed. Expect less compositional distinction on the editorial task. Risk of no effect. Compare same frozen D01 independently, one 300 s exploratory trial. Do not infer causation from a single draw.
 
 Separate engineering controls for link integrity, clean installation and live evidence must demonstrate a failure first. None can substitute for website evaluation.
+
+4. D, physically separate optional collections. A used 74,602 input tokens for D02 despite a 1,787-byte entry. Instructing the agent to limit reading did not prevent file enumeration. Move four interlinked catalogs together to the source checkout, with no mandatory CLI and no broken links from the installed skill. Resolve the contradictory taste and audit routes before testing. Expect fewer tokens than old across both development tasks. Risk of less specific artwork or lost access to examples. Run two fresh repetitions per development task and two validation samples. Treat this as a bundled architecture test. No component-level attribution.

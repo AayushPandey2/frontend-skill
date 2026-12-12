@@ -2,11 +2,6 @@
 
 # Knowledge discovery
 
-- [Design Atlas](../atlas/INDEX.md)
-- [Animated SVG library](../assets/INDEX.md)
-- [Creative Laboratory](../laboratory/INDEX.md)
-- [Design Observatory](../observatory/INDEX.md)
-
 | Entry | Summary |
 | --- | --- |
 | [Design system memory](design-system-memory.md) | On turn 1, read the project’s DESIGN.md or inspect its existing CSS and primitives. |

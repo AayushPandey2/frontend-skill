@@ -11,9 +11,9 @@ Read the brief, shared components, data contract and project test scripts.
 
 ## Execution Steps
 
-1. Select one winning taste from T01–T10. Commit its type, color and surface roles to project tokens.
+1. Preserve existing tokens. For open design work, compare distinct arrangements using the same content.
 2. Implement semantic content, the primary action and recovery. Reflow from narrow to wide.
-3. Run G01–G08, batch P0/P1 repairs and repeat affected checks at 390px and 1440px.
+3. Run G01–G08, batch P0/P1 repairs and repeat affected checks at affected widths.
 
 ## Hard Guardrails
 
