@@ -31,8 +31,11 @@ for case in ['D01','D02','V01','V02']:
             parent=dest/str(alias)/path.parent.name
             parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(path,parent/path.name)
-        if name!='B':
-            pairs.append(rng.sample([alias,aliases['B']],2))
+    comparisons = [('B','A'), ('B','C'), ('B','old'), ('B','B2'), ('D','B')]
+    comparisons += [(arm,rival) for arm in ('D','D2') for rival in ('old','none','anth','taste','impeccable')]
+    for left,right in comparisons:
+        if left in aliases and right in aliases:
+            pairs.append(rng.sample([aliases[left],aliases[right]],2))
     rng.shuffle(pairs)
     (dest/'brief.txt').write_text(cases[case]+'\n'+json.dumps(pairs))
 args.output.with_suffix('.key').write_text(json.dumps(key,indent=2))

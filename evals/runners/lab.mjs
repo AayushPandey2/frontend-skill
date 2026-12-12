@@ -3,7 +3,7 @@ import axe from 'axe-core'
 import {readdir} from 'node:fs/promises'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
-const lab=resolve(process.argv[2] || 'skills/formforge/laboratory')
+const lab=resolve(process.argv[2] || 'library/laboratory')
 const browser=await chromium.launch()
 const files=(await readdir(lab,{withFileTypes:true})).filter(f=>f.isDirectory()).map(f=>f.name+'/demo.html')
 try {
