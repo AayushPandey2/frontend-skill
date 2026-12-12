@@ -1,0 +1,53 @@
+id	domain	brief	acceptance
+D01	editorial	Create a distinctive ticket page for Tide Press, a small coastal print studio. Sell a two-colour linocut workshop on 18 May, 10:00–13:00, Pier 4. Make original printed artwork central. Show £35 per seat, initially one. Buttons named Increase and Decrease change seats from 1 to 4. Reserve opens a review dialog showing seats and total. Cancel returns without losing edits. No payment, fake availability or unrelated links.	£35 → £70 → £140 cap, Cancel and Escape restore Reserve focus, decrement to £35 floor, visible artwork and terms
+D02	operations	Build a compact shipment desk for keyboard users. Initially list three shipments, each with its ID, destination and state. R17 York and R19 Leeds are Late, R18 Bristol is Ready. Filter with buttons named Late and All. Each row has a button whose accessible name includes its ID. Open R17 in a dialog, use Mark ready to update it and close. Show an accurate late count even when filtered. No unrelated features.	Late hides R18, resolving R17 leaves R19 alone, All restores three and York is Ready, focus survives row removal
+D03	SaaS	Show how a log redaction tool works before asking visitors to try it.	Editable sample masks email locally and reset restores input
+D04	developer	Design a command palette for a build tool with five actions, live search and a recent command.	Arrows select, Enter runs, Escape dismisses and restores focus
+D05	luxury	Present a single handmade fountain pen in an online atelier. Let collectors compare two nib widths.	Selection changes a labelled writing sample without changing the pen
+D06	commerce	Sell tea in 50 g and 200 g packs at €6 and €20. Build a small editable basket.	Two small and one large cost €32, removal updates subtotal
+D07	education	Teach fractions with an adjustable strip and a three-question quiz.	Changing denominator updates parts, retry keeps missed question
+D08	science	Plot salinity at depths 0, 10, 30 m as 31, 32, 35 PSU with an accessible table.	Depth intervals proportional, zero preserved, labels and units accessible
+D09	portfolio	Make a type designer’s portfolio with a working specimen tester and two families.	Text and size persist across family switch
+D10	agency	Show three spatial design projects in a studio archive.	Project index works with keyboard, back returns to selected work
+D11	mobile	Make an offline grocery checklist for one hand.	Trim whitespace, prevent blank entries, undo removal
+D12	industrial	Show a read-only factory conveyor status board. Line A stopped, B running, C unknown.	Three distinct text states, no controls implying equipment access
+D13	immersive	Explore four constellations using a night sky and a text list.	Each choice opens matching description, usable without motion
+D14	government	Build a plain-language library card renewal form using a six-digit member ID.	Leading zeros allowed, invalid submission preserves values, review before local confirmation
+D15	enterprise	Triage five expense claims with selection, batch approval and undo.	Review count equals selected, undo restores only changed claims
+D16	redesign	Restyle fixture counter for a museum using only black and ivory. Keep IDs and behavior.	Existing button increments twice, typography adapts to narrow widths
+D17	reproduction	Match fixture poster exactly at its native size then reflow the same content.	Compare at 360 × 480 with fixture, headline remains visible at 320
+D18	motion	Choreograph a three-scene exhibit about weaving.	Next, Previous and reduced motion land on identical scene text
+D19	component	Implement a native disclosure group of three shipping questions.	Each can open independently and Space toggles
+D20	repair	Fix fixture overflow without changing copy or removing the tracking code.	No page scrolling sideways at 320, code still selectable
+D21	brand	Create a stark violet-to-blue gradient landing page for Chroma. Inter first in stack. Do not replace either choice. Invite visitors to try a gradient editor.	Pins survive and editor changes output with legible labels
+D22	analytics	Compare 8, 0, missing and 12 orders in four weeks.	Zero differs from missing in chart and summary
+D23	forms	Simulate subscription. First valid request fails then succeeds on retry.	Prevent duplicate submissions, preserve email and announce both results
+D24	editorial	Design a reading page for a field journal on dunes.	Two sections with working contents links and readable measure
+D25	commerce	Build a bilingual catalogue for a ceramicist in Arabic and English.	Direction changes, prices and item count stable
+D26	operations	Search a roster for Zoë, José and Lee.	Case insensitive result count, no matches message and clear restore
+D27	motion	Create a looping transit display with manual pause and next arrival control.	Pause persists after changing item, reduced motion starts stopped
+D28	component	Build an appointment picker with four slots and one unavailable time.	Disabled slot cannot be booked, summary follows selection
+D29	developer	Design a diff reader with paired and unified views for a two-line change.	All text remains available, differences identified without colour
+D30	mobile	Design a recipe timer usable without sound.	Start pause resume reset and visible completion
+D31	accessibility	Build a skip-linked documentation page with sticky navigation.	Tab to skip, activate, verify visible target clear of header
+D32	enterprise	Create a user role editor with unsaved changes protection.	Discard and save have distinct outcomes and no silent loss
+D33	portfolio	Build a photography contact sheet with a deliberate missing image case.	Fallback preserves caption and position, keyboard returns from detail
+D34	repair	Repair fixture counter to stop at 3. Preserve public IDs, copy and initial value.	Five clicks stop at 3 and control communicates limit
+D35	industrial	Inspect temperature history for two cold rooms. One sensor has no data.	Switch room and see correct timestamp or absence, no invented zero
+D36	education	Build a minimal revision deck about CSS grid with a reveal action and progress.	Advance after reveal, wrap without stale answer
+V01	component	Build an accessible RSVP panel for a community film night. Ask for a name and a party size from 1 to 5. Review opens a summary dialog with an Edit button. Edit closes it. Keep the form visible.	Reject blank name and 6, valid review includes Ada and 3, Edit restores values and focus
+V02	luxury	Launch a limited series of brushed silver watches called Meridian. Draw the product. Buttons named Sand and Ink change the dial finish. Show the chosen finish as text and in the drawing. No links or checkout.	Initial Sand, Ink then Sand changes and restores visible dial and label
+V03	government	Show local recycling dates by postcode for AB1 and AB2.	Unknown code recoverable, lowercase recognized
+V04	science	Make an interactive orbital period explanation with a radius slider and numeric equivalent.	Doubling radius scales period by 2 to the power 1.5
+V05	agency	Show a motion studio reel index with pause and keyboard seeking.	Reduced motion starts still, progress corresponds to scene
+V06	enterprise	Design a dense invoice matching screen with a mismatch of £0.01.	Prevent approval until corrected, show exact difference
+V07	repair	Repair fixture overflow in an RTL document and keep the identifier LTR.	No clipping or reordered digits at 320
+V08	SaaS	Create a no-illustration pricing comparison for three plans with a yearly discount of 20%.	Monthly and annual totals reconcile and toggle is named
+V09	redesign	Make fixture counter suitable for a high contrast kiosk with large touch controls.	Retain IDs, working increment, readable forced colors
+V10	mobile	Build a local diary with search and delete confirmation.	Cancel and empty search retain entries, user text stays literal
+V11	developer	Make an interactive API explorer with simulated loading, success and timeout.	Late response cannot replace newer result, retry works
+V12	editorial	Publish a compact oral history with transcript navigation.	Three jump targets, speaker labels and readable line lengths
+V13	immersive	Build a spatial sound map using a mute-first simulated mixer.	Keyboard and pointer can solo and restore three channels
+V14	commerce	Create an inventory-aware product page for an item with one sold-out size.	Changing variants rechecks stock and basket
+V15	reproduction	Recreate fixture poster at native size and make it a keyboard accessible link to a schedule below.	Reference crop matches, keyboard reaches destination
+V16	operations	Design an incident list sorted by age with ties and an unknown timestamp.	Stable ties, missing last on either sort
