@@ -16,6 +16,12 @@ Design around the most important artifact or decision. Set reading order, type r
 
 Verify the outcome by pointer and keyboard. Inspect narrow and wide renders, text zoom, contrast, reduced motion, console and project tests. Fix in-scope defects and repeat affected checks. Report what changed and cite observed evidence. Mark missing checks UNVERIFIED. Never infer a working feature from source alone.
 
+## Carry the design through the task
+
+Compose the most consequential changed state alongside the initial view. Keep the same information prominent across both. Reuse a meaningful cue such as the type contrast, alignment edge, material detail or state treatment. Let the next decision set the scale of the controls. On a narrow screen, preserve the connection between a choice, its consequence and the next action. Inspect where a label wraps, a column floats away from its heading or an overlay loses essential context.
+
+For example, in a schedule editor, keep the event name and time zone visible when confirming a move. Align old and new times for comparison. In a compact picker with one obvious value, a direct update and undo can replace a confirmation step. Follow the requested interaction and established conventions.
+
 ## Route by the unresolved decision
 
 Avoid listing the entire skill. Use one relevant path at a time and stop when the decision is settled. A small repair needs its reproducer and a regression test, no new aesthetic.
