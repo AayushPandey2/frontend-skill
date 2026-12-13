@@ -1,0 +1,1029 @@
+{
+  "attempts": [
+    {
+      "run": "D05-noprobe",
+      "case": "D05",
+      "arm": "noprobe",
+      "rep": 1,
+      "returncode": 0,
+      "status": 0,
+      "ok": true,
+      "seconds": 221.93,
+      "errors": [],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D05-probe",
+      "case": "D05",
+      "arm": "probe",
+      "rep": 1,
+      "returncode": 0,
+      "status": 0,
+      "ok": true,
+      "seconds": 287.86,
+      "errors": [],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D05-old",
+      "case": "D05",
+      "arm": "old",
+      "rep": 1,
+      "returncode": 0,
+      "status": 0,
+      "ok": true,
+      "seconds": 299.6,
+      "errors": [],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D05-parity",
+      "case": "D05",
+      "arm": "parity",
+      "rep": 1,
+      "returncode": 0,
+      "status": 0,
+      "ok": true,
+      "seconds": 92.86,
+      "errors": [],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D08-probe",
+      "case": "D08",
+      "arm": "probe",
+      "rep": 1,
+      "returncode": 0,
+      "status": 0,
+      "ok": true,
+      "seconds": 117.84,
+      "errors": [],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D08-old",
+      "case": "D08",
+      "arm": "old",
+      "rep": 1,
+      "returncode": 0,
+      "status": 0,
+      "ok": true,
+      "seconds": 157.96,
+      "errors": [],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D05-none",
+      "case": "D05",
+      "arm": "none",
+      "rep": 1,
+      "returncode": 0,
+      "status": 0,
+      "ok": true,
+      "seconds": 200.55,
+      "errors": [],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D08-parity",
+      "case": "D08",
+      "arm": "parity",
+      "rep": 1,
+      "returncode": 0,
+      "status": 0,
+      "ok": true,
+      "seconds": 71.79,
+      "errors": [],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D08-noprobe",
+      "case": "D08",
+      "arm": "noprobe",
+      "rep": 1,
+      "returncode": 0,
+      "status": 0,
+      "ok": true,
+      "seconds": 112.11,
+      "errors": [],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D08-none",
+      "case": "D08",
+      "arm": "none",
+      "rep": 1,
+      "returncode": 0,
+      "status": 0,
+      "ok": true,
+      "seconds": 96.71,
+      "errors": [],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D14-probe",
+      "case": "D14",
+      "arm": "probe",
+      "rep": 1,
+      "returncode": 0,
+      "status": 0,
+      "ok": true,
+      "seconds": 141.58,
+      "errors": [],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D14-old",
+      "case": "D14",
+      "arm": "old",
+      "rep": 1,
+      "returncode": 0,
+      "status": 0,
+      "ok": true,
+      "seconds": 164.41,
+      "errors": [],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D14-noprobe",
+      "case": "D14",
+      "arm": "noprobe",
+      "rep": 1,
+      "returncode": 0,
+      "status": 0,
+      "ok": true,
+      "seconds": 138.24,
+      "errors": [],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D14-parity",
+      "case": "D14",
+      "arm": "parity",
+      "rep": 1,
+      "returncode": 0,
+      "status": 0,
+      "ok": true,
+      "seconds": 79.92,
+      "errors": [],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D14-none",
+      "case": "D14",
+      "arm": "none",
+      "rep": 1,
+      "returncode": 0,
+      "status": 0,
+      "ok": true,
+      "seconds": 123.92,
+      "errors": [],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D15-noprobe",
+      "case": "D15",
+      "arm": "noprobe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.72,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D15-parity",
+      "case": "D15",
+      "arm": "parity",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 5.21,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D15-none",
+      "case": "D15",
+      "arm": "none",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 5.4,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D20-old",
+      "case": "D20",
+      "arm": "old",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.73,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D20-probe",
+      "case": "D20",
+      "arm": "probe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 5.19,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D20-noprobe",
+      "case": "D20",
+      "arm": "noprobe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 5.51,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D20-parity",
+      "case": "D20",
+      "arm": "parity",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.62,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D20-none",
+      "case": "D20",
+      "arm": "none",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 5.33,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D27-old",
+      "case": "D27",
+      "arm": "old",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.68,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D27-probe",
+      "case": "D27",
+      "arm": "probe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 6.4,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D27-noprobe",
+      "case": "D27",
+      "arm": "noprobe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 5.51,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D27-parity",
+      "case": "D27",
+      "arm": "parity",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 5.51,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D15-old",
+      "case": "D15",
+      "arm": "old",
+      "rep": 1,
+      "returncode": 1,
+      "status": "pass2_failed:1",
+      "ok": false,
+      "seconds": 155.58,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D15-probe",
+      "case": "D15",
+      "arm": "probe",
+      "rep": 1,
+      "returncode": 1,
+      "status": "pass2_failed:1",
+      "ok": false,
+      "seconds": 113.81,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D27-none",
+      "case": "D27",
+      "arm": "none",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.5,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 1
+    },
+    {
+      "run": "D15-parity",
+      "case": "D15",
+      "arm": "parity",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.11,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 2
+    },
+    {
+      "run": "D15-noprobe",
+      "case": "D15",
+      "arm": "noprobe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.13,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 2
+    },
+    {
+      "run": "D15-none",
+      "case": "D15",
+      "arm": "none",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.84,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 2
+    },
+    {
+      "run": "D20-old",
+      "case": "D20",
+      "arm": "old",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 5.04,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 2
+    },
+    {
+      "run": "D20-probe",
+      "case": "D20",
+      "arm": "probe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 5.32,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 2
+    },
+    {
+      "run": "D20-noprobe",
+      "case": "D20",
+      "arm": "noprobe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 6.01,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 2
+    },
+    {
+      "run": "D20-parity",
+      "case": "D20",
+      "arm": "parity",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.51,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 2
+    },
+    {
+      "run": "D20-none",
+      "case": "D20",
+      "arm": "none",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.21,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 2
+    },
+    {
+      "run": "D27-old",
+      "case": "D27",
+      "arm": "old",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.19,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 2
+    },
+    {
+      "run": "D27-probe",
+      "case": "D27",
+      "arm": "probe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.08,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 2
+    },
+    {
+      "run": "D27-noprobe",
+      "case": "D27",
+      "arm": "noprobe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.36,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 2
+    },
+    {
+      "run": "D27-parity",
+      "case": "D27",
+      "arm": "parity",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.02,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 2
+    },
+    {
+      "run": "D15-old",
+      "case": "D15",
+      "arm": "old",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 5.7,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 2
+    },
+    {
+      "run": "D15-probe",
+      "case": "D15",
+      "arm": "probe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 5.44,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 2
+    },
+    {
+      "run": "D27-none",
+      "case": "D27",
+      "arm": "none",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 6.45,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 2
+    },
+    {
+      "run": "D15-noprobe",
+      "case": "D15",
+      "arm": "noprobe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.28,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 3
+    },
+    {
+      "run": "D15-parity",
+      "case": "D15",
+      "arm": "parity",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.59,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 3
+    },
+    {
+      "run": "D15-none",
+      "case": "D15",
+      "arm": "none",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 32.55,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 3
+    },
+    {
+      "run": "D20-old",
+      "case": "D20",
+      "arm": "old",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 28.49,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 3
+    },
+    {
+      "run": "D20-probe",
+      "case": "D20",
+      "arm": "probe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 28.18,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 3
+    },
+    {
+      "run": "D20-noprobe",
+      "case": "D20",
+      "arm": "noprobe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.59,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 3
+    },
+    {
+      "run": "D20-none",
+      "case": "D20",
+      "arm": "none",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.24,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 3
+    },
+    {
+      "run": "D20-parity",
+      "case": "D20",
+      "arm": "parity",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.25,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 3
+    },
+    {
+      "run": "D27-noprobe",
+      "case": "D27",
+      "arm": "noprobe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.62,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 3
+    },
+    {
+      "run": "D27-probe",
+      "case": "D27",
+      "arm": "probe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.77,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 3
+    },
+    {
+      "run": "D27-parity",
+      "case": "D27",
+      "arm": "parity",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.79,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 3
+    },
+    {
+      "run": "D27-old",
+      "case": "D27",
+      "arm": "old",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 9.53,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 3
+    },
+    {
+      "run": "D15-old",
+      "case": "D15",
+      "arm": "old",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 5.76,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 3
+    },
+    {
+      "run": "D15-probe",
+      "case": "D15",
+      "arm": "probe",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 4.98,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 3
+    },
+    {
+      "run": "D27-none",
+      "case": "D27",
+      "arm": "none",
+      "rep": 1,
+      "returncode": 1,
+      "status": 1,
+      "ok": false,
+      "seconds": 6.14,
+      "errors": [
+        "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM.",
+        {
+          "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 10:24 PM."
+        }
+      ],
+      "stderr": "",
+      "attempt": 3
+    }
+  ],
+  "notes": [
+    "Codex CLI (gpt-6.2-sol) hit hard usage limit after completing 15/30 Wave 1 runs (D05, D08, D14 across all 5 arms: old, probe, noprobe, parity, none). D15, D20, D27 and Wave 2 remain UNVERIFIED until usage limit resets."
+  ],
+  "completedRuns": [
+    "D05-none",
+    "D05-noprobe",
+    "D05-old",
+    "D05-parity",
+    "D05-probe",
+    "D08-none",
+    "D08-noprobe",
+    "D08-old",
+    "D08-parity",
+    "D08-probe",
+    "D14-none",
+    "D14-noprobe",
+    "D14-old",
+    "D14-parity",
+    "D14-probe"
+  ]
+}

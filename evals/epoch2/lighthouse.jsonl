@@ -1,0 +1,15 @@
+{"run":"D05-none","version":"13.8.0","warnings":[],"scores":{"performance":1,"accessibility":1},"largest-contentful-paint":818.098,"cumulative-layout-shift":0,"total-blocking-time":6.5}
+{"run":"D05-noprobe","version":"13.8.0","warnings":[],"scores":{"performance":1,"accessibility":1},"largest-contentful-paint":830.432,"cumulative-layout-shift":0,"total-blocking-time":0}
+{"run":"D05-old","version":"13.8.0","warnings":[],"scores":{"performance":1,"accessibility":1},"largest-contentful-paint":872.254,"cumulative-layout-shift":0,"total-blocking-time":0}
+{"run":"D05-parity","version":"13.8.0","warnings":[],"scores":{"performance":1,"accessibility":1},"largest-contentful-paint":716.229,"cumulative-layout-shift":0,"total-blocking-time":0}
+{"run":"D05-probe","version":"13.8.0","warnings":[],"scores":{"performance":1,"accessibility":1},"largest-contentful-paint":861.434,"cumulative-layout-shift":0,"total-blocking-time":28}
+{"run":"D08-none","version":"13.8.0","warnings":[],"scores":{"performance":1,"accessibility":1},"largest-contentful-paint":683.078,"cumulative-layout-shift":0,"total-blocking-time":14.5}
+{"run":"D08-noprobe","version":"13.8.0","warnings":[],"scores":{"performance":1,"accessibility":1},"largest-contentful-paint":704.121,"cumulative-layout-shift":0,"total-blocking-time":0}
+{"run":"D08-old","version":"13.8.0","warnings":[],"scores":{"performance":1,"accessibility":1},"largest-contentful-paint":814.07,"cumulative-layout-shift":0,"total-blocking-time":0}
+{"run":"D08-parity","version":"13.8.0","warnings":[],"scores":{"performance":1,"accessibility":1},"largest-contentful-paint":663.524,"cumulative-layout-shift":0,"total-blocking-time":0.5}
+{"run":"D08-probe","version":"13.8.0","warnings":[],"scores":{"performance":1,"accessibility":1},"largest-contentful-paint":677.165,"cumulative-layout-shift":0,"total-blocking-time":5}
+{"run":"D14-none","version":"13.8.0","warnings":[],"scores":{"performance":1,"accessibility":1},"largest-contentful-paint":715.515,"cumulative-layout-shift":0,"total-blocking-time":23.5}
+{"run":"D14-noprobe","version":"13.8.0","warnings":[],"scores":{"performance":1,"accessibility":1},"largest-contentful-paint":705.964,"cumulative-layout-shift":0,"total-blocking-time":27}
+{"run":"D14-old","version":"13.8.0","warnings":[],"scores":{"performance":1,"accessibility":1},"largest-contentful-paint":746.444,"cumulative-layout-shift":0,"total-blocking-time":37.5}
+{"run":"D14-parity","version":"13.8.0","warnings":[],"scores":{"performance":1,"accessibility":1},"largest-contentful-paint":690.851,"cumulative-layout-shift":0,"total-blocking-time":0}
+{"run":"D14-probe","version":"13.8.0","warnings":[],"scores":{"performance":1,"accessibility":1},"largest-contentful-paint":688.579,"cumulative-layout-shift":0,"total-blocking-time":0}

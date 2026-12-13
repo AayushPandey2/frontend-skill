@@ -1,0 +1,15 @@
+{"run":"D05-none","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D05-noprobe","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D05-old","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D05-parity","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D05-probe","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D08-none","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D08-noprobe","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D08-old","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D08-parity","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":382,"clipped":[],"probe":[]}}
+{"run":"D08-probe","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D14-none","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D14-noprobe","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D14-old","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D14-parity","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":342,"clipped":[],"probe":[]}}
+{"run":"D14-probe","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
