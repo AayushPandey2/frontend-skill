@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidal Almanac · North Sea Lighthouses &amp; Fog Signals</title>
+<style>
+:root {
+  --paper: #F5F1E8;
+  --paper-alt: #EBE5D8;
+  --ink: #14242E;
+  --muted: #3F4E57;
+  --rule: #C8C0B0;
+  --ochre-text: #855200;
+  --ochre-bright: #E5A93B;
+  --slate: #101D26;
+  --focus: #855200;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', monospace;
+  --ease-editorial: cubic-bezier(.22, 1, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.62 var(--sans);
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  padding: .6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 .875rem var(--mono);
+  z-index: 60;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.compare-stage :focus-visible, .slate-panel :focus-visible { outline-color: var(--ochre-bright); }
+
+.wrap { width: min(1240px, calc(100% - 2rem)); margin-inline: auto; }
+
+/* Masthead */
+.masthead {
+  border-bottom: 1px solid var(--rule);
+  padding-block: .95rem;
+}
+.mast-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem 1.5rem;
+}
+.folio {
+  font: 700 .8125rem/1 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ochre-text);
+  text-decoration: none;
+}
+.mast-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font: 600 .875rem/1 var(--serif);
+}
+.mast-links a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: .15rem;
+}
+.mast-links a:hover { border-bottom-color: var(--ochre-text); }
+
+/* Swiss Asymmetric Hero */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  padding-block: clamp(1.75rem, 4vw, 3.5rem);
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+.kicker {
+  margin: 0 0 .6rem;
+  font: 700 .78rem/1.2 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ochre-text);
+}
+h1 {
+  margin: 0;
+  font: 400 clamp(2.5rem, 4.6vw, 4.25rem)/.98 var(--serif);
+  letter-spacing: -.03em;
+  max-width: 12ch;
+}
+h1 em { font-style: italic; color: var(--ochre-text); }
+.hero-lead {
+  margin: 1.1rem 0 1.4rem;
+  max-width: 42ch;
+  color: var(--muted);
+}
+
+/* Kinetic Vertical Text-Roll Swap Button */
+.roll-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: 1.5rem;
+}
+.roll-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .65rem 1.35rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 .875rem/1 var(--mono);
+  letter-spacing: .04em;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 3px 0 #8E8777;
+}
+.roll-btn.secondary {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--rule);
+}
+.roll-viewport {
+  position: relative;
+  display: block;
+  height: 1.15em;
+  overflow: hidden;
+}
+.roll-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(0);
+}
+.roll-track span {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15em;
+  text-align: center;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roll-track { transition: transform 320ms var(--ease-editorial); }
+  .roll-btn { transition: transform 180ms var(--ease-editorial), box-shadow 180ms ease; }
+  .roll-btn:hover .roll-track,
+  .roll-btn:focus-visible .roll-track { transform: translateY(-50%); }
+  .roll-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--rule); }
+}
+
+.marginalia {
+  border-top: 1px solid var(--rule);
+  padding-top: .9rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  font-size: .875rem;
+}
+.marginalia dt {
+  font: 700 .72rem/1.2 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ochre-text);
+}
+.marginalia dd { margin: .25rem 0 0; font-weight: 600; }
+
+/* Signature Before/After Fog Visibility Comparison Stage */
+.compare-stage {
+  background: var(--slate);
+  color: var(--paper);
+  border: 1px solid #0B141B;
+  padding: 1.15rem;
+}
+.stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding-bottom: .8rem;
+  border-bottom: 1px solid #2A3C49;
+}
+.stage-title {
+  font: 700 .78rem/1.2 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #D7D1C4;
+}
+.stage-reading {
+  font: 700 .875rem/1 var(--mono);
+  color: var(--ochre-bright);
+}
+.viewport-frame {
+  position: relative;
+  margin-top: .95rem;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid #324857;
+  background: #0D1922;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+}
+.layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.layer-fog {
+  clip-path: inset(0 calc(100% - var(--fog, 50%)) 0 0);
+}
+.divider-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--fog, 50%);
+  width: 2px;
+  background: var(--ochre-bright);
+  pointer-events: none;
+}
+.divider-knob {
+  position: absolute;
+  top: 50%;
+  left: var(--fog, 50%);
+  transform: translate(-50%, -50%);
+  padding: .25rem .45rem;
+  border-radius: 99px;
+  background: var(--ochre-bright);
+  color: #101D26;
+  font: 700 .72rem/1 var(--mono);
+  pointer-events: none;
+}
+.stage-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-top: .55rem;
+  font: 600 .72rem/1.2 var(--mono);
+  color: #C7C1B5;
+}
+.slider-controls {
+  margin-top: .95rem;
+  display: grid;
+  gap: .7rem;
+}
+.range-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .75rem;
+  align-items: center;
+  font: 600 .78rem/1 var(--mono);
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--ochre-bright);
+  min-height: 36px;
+  cursor: pointer;
+}
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.preset-pill {
+  min-height: 40px;
+  padding: .45rem .85rem;
+  border: 1px solid #3A5262;
+  background: #172A37;
+  color: var(--paper);
+  font: 600 .78rem/1 var(--mono);
+  cursor: pointer;
+}
+.preset-pill[aria-pressed="true"] {
+  background: var(--ochre-bright);
+  color: #101D26;
+  border-color: var(--ochre-bright);
+}
+
+/* Scrollytelling Chapter Rail + Curtain Reveals */
+.chapters {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding-block: clamp(2.25rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+.rail {
+  position: sticky;
+  top: 1.5rem;
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
+}
+.rail-title {
+  margin: 0 0 .85rem;
+  font: 700 .78rem/1.2 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ochre-text);
+}
+.rail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .45rem;
+}
+.rail-link {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .55rem .65rem;
+  border-left: 3px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+  font: 600 .9375rem/1.25 var(--serif);
+}
+.rail-link[aria-current="true"] {
+  border-left-color: var(--ochre-text);
+  background: var(--paper-alt);
+  color: var(--ink);
+}
+
+.essay-flow {
+  display: grid;
+  gap: 2.25rem;
+}
+.chapter-card {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.chapter-num {
+  margin: 0 0 .35rem;
+  font: 700 .78rem/1 var(--mono);
+  color: var(--ochre-text);
+}
+.chapter-card h2 {
+  margin: 0 0 .65rem;
+  font: 400 clamp(1.65rem, 2.5vw, 2.2rem)/1.12 var(--serif);
+  letter-spacing: -.02em;
+}
+.chapter-card p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 56ch;
+}
+.chapter-aside {
+  background: var(--paper-alt);
+  border-left: 3px solid var(--ink);
+  padding: .95rem 1.05rem;
+  font-size: .9rem;
+}
+.chapter-aside strong {
+  display: block;
+  margin-bottom: .3rem;
+  font: 700 .78rem/1.2 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .curtain {
+    position: relative;
+    transform: translateY(0);
+    transition: transform 520ms var(--ease-editorial);
+  }
+  .curtain::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--ochre-text);
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 620ms var(--ease-editorial);
+  }
+  .curtain.pending {
+    transform: translateY(10px);
+  }
+  .curtain.pending::after {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+.footer {
+  padding-block: 1.5rem 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font: 600 .8125rem/1.4 var(--mono);
+  color: var(--muted);
+}
+
+@media (max-width: 920px) {
+  .hero { grid-template-columns: 1fr; padding-block: 1.35rem 2rem; }
+  .chapters { grid-template-columns: 1fr; }
+  .rail { position: static; }
+  .chapter-card { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .mast-row { gap: .6rem; }
+  .mast-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem .85rem; width: 100%; }
+  .marginalia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .roll-actions { flex-direction: column; }
+  .roll-btn { width: 100%; }
+  .preset-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .preset-pill { padding: .45rem .35rem; font-size: .72rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to almanac essay</a>
+
+<header class="masthead">
+  <div class="wrap mast-row">
+    <a class="folio" href="#top">Tidal Almanac · Monograph IV</a>
+    <nav class="mast-links" aria-label="Sections">
+      <a href="#visibility">Visibility Study</a>
+      <a href="#ch-1">Fresnel Optics</a>
+      <a href="#ch-2">Air Diaphones</a>
+      <a href="#ch-3">Sea Attenuation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="kicker">North Sea Trinity Station · Archive 1912–1958</p>
+      <h1 id="hero-title">Light through <em>salt haze</em> and gale</h1>
+      <p class="hero-lead">Before radar, shoal pilots judged range by the decay of a rotated catadioptric flash and the low baritone drop of a compressed-air fog horn.</p>
+      <div class="roll-actions">
+        <button type="button" class="roll-btn" id="toggle-fog-btn" data-primary-control>
+          <span class="roll-viewport">
+            <span class="roll-track" id="toggle-track">
+              <span>Inspect Heavy Sea Fog</span>
+              <span>Switch to Thick Fog (0.8 NM)</span>
+            </span>
+          </span>
+        </button>
+        <a class="roll-btn secondary" href="#ch-1">
+          <span class="roll-viewport">
+            <span class="roll-track">
+              <span>Read Chapter I ↓</span>
+              <span>Open Optics Notes ↓</span>
+            </span>
+          </span>
+        </a>
+      </div>
+      <dl class="marginalia">
+        <div><dt>Nominal Range</dt><dd>18.4 Nautical Miles</dd></div>
+        <div><dt>Horn Fundamental</dt><dd>185 Hz · Two-Tone Drop</dd></div>
+      </dl>
+    </div>
+
+    <aside class="compare-stage" id="visibility" aria-labelledby="compare-heading">
+      <div class="stage-bar">
+        <span class="stage-title" id="compare-heading">Beacon Range · Fog Density vs. Visibility</span>
+        <span class="stage-reading" id="vis-readout">FOG 50% · 9.6 NM EFFECTIVE</span>
+      </div>
+
+      <div class="viewport-frame" id="viewport-frame">
+        <!-- Clear Night SVG -->
+        <div class="layer layer-clear">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Clear night beacon beam sweeping above calm shoals">
+            <rect width="640" height="400" fill="#102230"/>
+            <path d="M0 300 Q160 284 320 302 T640 296 V400 H0 Z" fill="#193446"/>
+            <polygon points="318,128 640,42 640,185" fill="#E5A93B" opacity=".36"/>
+            <polygon points="318,128 0,72 0,162" fill="#E5A93B" opacity=".24"/>
+            <rect x="298" y="138" width="40" height="170" fill="#EBE5D8"/>
+            <rect x="298" y="190" width="40" height="32" fill="#A66E12"/>
+            <rect x="293" y="114" width="50" height="24" fill="#14242E" stroke="#E5A93B" stroke-width="2"/>
+            <circle cx="318" cy="126" r="9" fill="#FFF3C4"/>
+            <path d="M262 308 L298 292 H338 L374 308 Z" fill="#2A3E4C"/>
+          </svg>
+        </div>
+
+        <!-- Thick Sea Fog SVG (masked from left as fog percentage rises) -->
+        <div class="layer layer-fog" id="fog-layer">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Thick advection sea fog diffusing the beacon into a pale amber halo">
+            <rect width="640" height="400" fill="#5A666B"/>
+            <ellipse cx="318" cy="134" rx="195" ry="96" fill="#B8B3A6" opacity=".46"/>
+            <ellipse cx="318" cy="126" rx="82" ry="48" fill="#EED39B" opacity=".62"/>
+            <rect x="298" y="138" width="40" height="170" fill="#8D9596" opacity=".82"/>
+            <rect x="298" y="190" width="40" height="32" fill="#8B6F47" opacity=".78"/>
+            <rect x="293" y="114" width="50" height="24" fill="#3B4850" stroke="#E5A93B" stroke-width="1.5" opacity=".85"/>
+            <circle cx="318" cy="126" r="10" fill="#FFF0C2" opacity=".9"/>
+            <path d="M0 295 Q180 286 360 298 T640 292 V400 H0 Z" fill="#465257"/>
+            <rect width="640" height="400" fill="#C4CAC6" opacity=".2"/>
+          </svg>
+        </div>
+
+        <div class="divider-line" id="divider-line"></div>
+        <span class="divider-knob" id="divider-knob" aria-hidden="true">50%</span>
+      </div>
+
+      <div class="stage-labels">
+        <span>LEFT: SEA FOG (0.8 NM)</span>
+        <span>RIGHT: CLEAR HORIZON (18.4 NM)</span>
+      </div>
+
+      <div class="slider-controls">
+        <label class="range-row">
+          <span>Clear</span>
+          <input type="range" id="fog-range" min="15" max="85" value="50" aria-label="Sea fog percentage">
+          <span>Fog</span>
+        </label>
+        <div class="preset-bar" role="group" aria-label="Visibility presets">
+          <button type="button" class="preset-pill" data-split="15" aria-pressed="false">Clear (18.4 NM)</button>
+          <button type="button" class="preset-pill" data-split="50" aria-pressed="true">Mist (9.6 NM)</button>
+          <button type="button" class="preset-pill" data-split="85" aria-pressed="false">Thick Fog (0.8 NM)</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="chapters" aria-label="Almanac Monograph Chapters">
+    <aside class="rail">
+      <p class="rail-title">Station Index</p>
+      <ul class="rail-list">
+        <li><a class="rail-link" href="#ch-1" aria-current="true"><span>I. Dioptric Fresnel</span><span>1912</span></a></li>
+        <li><a class="rail-link" href="#ch-2"><span>II. Air Diaphone</span><span>1924</span></a></li>
+        <li><a class="rail-link" href="#ch-3"><span>III. Fog Attenuation</span><span>1958</span></a></li>
+      </ul>
+    </aside>
+
+    <div class="essay-flow">
+      <article class="chapter-card curtain" id="ch-1">
+        <div>
+          <p class="chapter-num">CHAPTER I · OPTICS</p>
+          <h2>First-order bull’s-eye rings floating in mercury</h2>
+          <p>A five-ton brass and crown-glass assembly rotated effortlessly on a circular trough of liquid mercury. By concentrating an incandescent oil mantle into four horizontal pencils, a 1.8-meter drum produced a crisp double-flash every fifteen seconds.</p>
+        </div>
+        <aside class="chapter-aside">
+          <strong>Optical Spec</strong>
+          Focal length 920 mm · Four-panel rotating clockwork · Weight-driven 6-hour rewind.
+        </aside>
+      </article>
+
+      <article class="chapter-card curtain" id="ch-2">
+        <div>
+          <p class="chapter-num">CHAPTER II · ACOUSTICS</p>
+          <h2>The unmistakable drop at the tail of a diaphone blast</h2>
+          <p>When sea fog erased the horizon beam within half a mile, watchkeepers started diesel air compressors at 40 psi. A reciprocating slotted piston emitted a resonant 185 Hz blast ending in a characteristic descending grunt heard six miles upwind.</p>
+        </div>
+        <aside class="chapter-aside">
+          <strong>Signal Character</strong>
+          Blast 2.5 s · Silent 2.5 s · Blast 2.5 s · Silent 52.5 s per minute cycle.
+        </aside>
+      </article>
+
+      <article class="chapter-card curtain" id="ch-3">
+        <div>
+          <p class="chapter-num">CHAPTER III · METEOROLOGY</p>
+          <h2>Why amber scattering outperforms cold white arc lamps</h2>
+          <p>Droplets between four and twelve microns scatter short blue wavelengths indiscriminately, creating a blinding white wall around the lantern gallery. Lower-temperature mantle oil preserved longer amber wavelengths that kept bearing contrast legible through mist.</p>
+        </div>
+        <aside class="chapter-aside">
+          <strong>Visibility Log</strong>
+          Clear air 18.4 NM · Light mist 6.2 NM · Dense advection fog 0.8 NM.
+        </aside>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span>TIDAL ALMANAC · NORTH SEA ARCHIVE</span>
+  <span>MONOGRAPH IV · OFFLINE EDITION</span>
+</footer>
+
+<script>
+(() => {
+  const range = document.getElementById('fog-range');
+  const fogLayer = document.getElementById('fog-layer');
+  const line = document.getElementById('divider-line');
+  const knob = document.getElementById('divider-knob');
+  const readout = document.getElementById('vis-readout');
+  const toggleBtn = document.getElementById('toggle-fog-btn');
+  const presets = [...document.querySelectorAll('[data-split]')];
+  const railLinks = [...document.querySelectorAll('.rail-link')];
+
+  function setSplit(val) {
+    const clamped = Math.min(85, Math.max(15, Number(val)));
+    range.value = String(clamped);
+    fogLayer.style.setProperty('--fog', `${clamped}%`);
+    line.style.setProperty('--fog', `${clamped}%`);
+    knob.style.setProperty('--fog', `${clamped}%`);
+    knob.textContent = `${clamped}%`;
+    const nm = Math.max(0.8, 18.4 - ((clamped - 15) / 70) * 17.6).toFixed(1);
+    const label = clamped >= 70 ? 'THICK FOG' : clamped >= 35 ? 'MIST' : 'CLEAR';
+    readout.textContent = `${label} ${clamped}% · ${nm} NM EFFECTIVE`;
+    presets.forEach((p) => p.setAttribute('aria-pressed', String(Number(p.dataset.split) === clamped)));
+  }
+
+  range.addEventListener('input', (e) => setSplit(e.target.value));
+  presets.forEach((btn) => btn.addEventListener('click', () => setSplit(btn.dataset.split)));
+
+  toggleBtn.addEventListener('click', () => {
+    const next = Number(range.value) < 70 ? 85 : 15;
+    setSplit(next);
+    const spans = document.querySelectorAll('#toggle-track span');
+    if (next === 85) {
+      spans[0].textContent = 'Restore Clear Horizon';
+      spans[1].textContent = 'Switch to Clear (18.4 NM)';
+    } else {
+      spans[0].textContent = 'Inspect Heavy Sea Fog';
+      spans[1].textContent = 'Switch to Thick Fog (0.8 NM)';
+    }
+  });
+
+  // Update active chapter rail link on click/scroll
+  railLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      railLinks.forEach((l) => l.removeAttribute('aria-current'));
+      link.setAttribute('aria-current', 'true');
+    });
+  });
+
+  // Curtain reveal only when reduced-motion is off
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced && 'IntersectionObserver' in window) {
+    const chapters = [...document.querySelectorAll('.curtain')];
+    chapters.slice(1).forEach((el) => el.classList.add('pending'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('pending');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    chapters.slice(1).forEach((el) => io.observe(el));
+  }
+
+  setSplit(50);
+})();
+</script>
+</body>
+</html>

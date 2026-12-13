@@ -1,8 +1,9 @@
 {
-  "iteration": 1,
+  "iteration": 2,
   "activePromptVersion": "v001",
   "championsByDomain": {
-    "hardware-launch": "iter-001"
+    "hardware-launch": "iter-001",
+    "editorial-monograph": "iter-002"
   },
   "recentVectors": [
     [
@@ -10,6 +11,12 @@
       "tactile-keycaps",
       "rotary-gain-dial-canvas-oscilloscope",
       "snappy-detent-spring"
+    ],
+    [
+      "high-contrast-editorial-serif-swiss-grid",
+      "kinetic-vertical-text-roll",
+      "fog-comparison-slider-pinned-rail",
+      "decorative-curtain-rule-wipe"
     ]
   ],
   "outerLoopTriggerInterval": 3,

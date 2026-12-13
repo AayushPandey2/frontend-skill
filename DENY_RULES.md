@@ -21,4 +21,5 @@ Every build must pass all rules below before visual scoring.
 ## Motion & Copy Clichés
 - **NO uniform fade-up slop:** Ban applying identical `opacity: 0, y: 20` scroll reveals to every section.
 - **NO layout-thrashing animations:** Animate GPU-composited properties (`transform`, `opacity`, `clip-path`) instead of `width`, `height`, `top`, or `left`.
+- **NO text-clipping pre-scroll reveals:** Never apply low `opacity` (`< 0.9`) or `clip-path: inset(...)` directly to un-scrolled readable prose containers; restrict curtain wipes to decorative accents or keep text 100% legible at rest.
 - **NO AI buzzword copy:** Ban `"Unleash"`, `"Elevate"`, `"Supercharge"`, `"Next-Gen"`, `"Revolutionize"`, `"Seamless"`, `"Cutting-edge"`, `"Built for the future"`, and fake personas like `"Sarah Jenkins"` or `"TechCorp"`.
