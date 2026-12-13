@@ -1,10 +1,11 @@
 {
-  "iteration": 3,
+  "iteration": 4,
   "activePromptVersion": "v002",
   "championsByDomain": {
     "hardware-launch": "iter-001",
     "editorial-monograph": "iter-002",
-    "developer-tool": "iter-003"
+    "developer-tool": "iter-003",
+    "fintech-operations": "iter-004"
   },
   "recentVectors": [
     [
@@ -24,6 +25,12 @@
       "pointer-spotlight-border-beam",
       "cmdk-palette-syscall-diff-inspector",
       "micro-spring-segmented-indicator"
+    ],
+    [
+      "geometric-neo-grotesque-tabular-ledger",
+      "morphing-segmented-currency-pill",
+      "multi-currency-waterfall-batch-undo",
+      "ledger-micro-spring"
     ]
   ],
   "outerLoopTriggerInterval": 3,

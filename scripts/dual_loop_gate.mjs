@@ -62,9 +62,10 @@ async function runAxe(page) {
 async function exercisePrimaryControl(page) {
   const beforeHtml = await page.evaluate(() => document.body.innerHTML)
   // Prefer explicit primary interactive control if present, else first non-skip interactive control
-  const target = page.locator(
-    '[data-primary-control], main button:not([disabled]), main [role="tab"], main [role="radio"], main input[type="range"], button:not([disabled])'
-  ).first()
+  const explicit = page.locator('[data-primary-control]')
+  const target = (await explicit.count())
+    ? explicit.first()
+    : page.locator('main button:not([disabled]), main [role="tab"], main [role="radio"], main input[type="range"], button:not([disabled])').first()
   const count = await target.count()
   if (!count) return { exercised: false, changed: false, reason: 'no interactive control found' }
   const tag = await target.evaluate(el => `${el.tagName.toLowerCase()}${el.type ? `[${el.type}]` : ''}`)

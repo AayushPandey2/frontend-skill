@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Treasury · Multi-Currency Settlement Ledger</title>
+<style>
+:root {
+  --ivory: #F7F6F1;
+  --paper: #FFFFFF;
+  --tint: #ECEAE0;
+  --ink: #1A2126;
+  --muted: #465058;
+  --rule: #C8C4B8;
+  --royal: #1D4E89;
+  --royal-deep: #133660;
+  --ok: #155E42;
+  --ok-bg: #E2F2EB;
+  --warn: #8B4E00;
+  --warn-bg: #FDF0D5;
+  --focus: #1D4E89;
+  --sans: 'Plus Jakarta Sans', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font: 400 .9375rem/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  padding: .6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 .875rem var(--mono);
+  z-index: 60;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.wrap { width: min(1240px, calc(100% - 2rem)); margin-inline: auto; }
+
+/* Compact Single-Row Masthead (<= 64px even at 390px) */
+.topbar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  height: 58px;
+  display: flex;
+  align-items: center;
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font: 700 .95rem/1 var(--sans);
+  letter-spacing: -.01em;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--royal);
+  color: #FFFFFF;
+  font: 700 .75rem/1 var(--mono);
+}
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  font: 600 .8125rem/1 var(--mono);
+}
+.top-nav a { color: var(--ink); text-decoration: none; white-space: nowrap; padding: .35rem .5rem; border-radius: 4px; }
+.top-nav a:hover { color: var(--royal); background: var(--ivory); }
+.desk-pill {
+  padding: .3rem .6rem;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  background: var(--ivory);
+  font: 700 .72rem/1 var(--mono);
+  color: var(--royal-deep);
+  white-space: nowrap;
+}
+
+/* Hero + Interactive Waterfall Exposure Control */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr);
+  gap: 1.1rem 2rem;
+  padding-block: clamp(1rem, 2.2vw, 1.75rem);
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+.eyebrow {
+  margin: 0 0 .35rem;
+  font: 700 .74rem/1.2 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--royal);
+}
+h1 {
+  margin: 0;
+  font: 700 clamp(1.85rem, 3.1vw, 3rem)/1.04 var(--sans);
+  letter-spacing: -.03em;
+  max-width: 18ch;
+}
+.hero-copy {
+  margin: .6rem 0 .9rem;
+  max-width: 46ch;
+  color: var(--muted);
+}
+
+/* Morphing Segmented Currency Switcher (unified 6px ledger radius) */
+.ccy-bar {
+  display: inline-grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  position: relative;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  margin-bottom: .8rem;
+}
+.ccy-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 4);
+  border-radius: 4px;
+  background: var(--royal);
+  transform: translateX(calc(var(--idx, 0) * 100%));
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ccy-thumb { transition: transform 220ms cubic-bezier(.22, 1, .36, 1); }
+}
+.ccy-btn {
+  position: relative;
+  z-index: 1;
+  min-height: 36px;
+  min-width: 58px;
+  padding: .3rem .7rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: 700 .8rem/1 var(--mono);
+  cursor: pointer;
+}
+.ccy-btn[aria-pressed="true"] { color: #FFFFFF; }
+.ccy-btn:focus-visible { outline-offset: -1px; }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-bottom: .95rem;
+}
+.btn-primary {
+  min-height: 44px;
+  padding: .55rem 1.1rem;
+  border-radius: 6px;
+  border: 1px solid var(--royal-deep);
+  background: linear-gradient(180deg, #2561AB 0%, var(--royal) 100%);
+  color: #FFFFFF;
+  font: 600 .83rem/1 var(--mono);
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 2px 0 var(--royal-deep), 0 3px 6px rgba(19, 54, 96, .16);
+}
+.btn-primary:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
+.btn-secondary {
+  min-height: 44px;
+  padding: .55rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #9E9B90;
+  background: linear-gradient(180deg, #FFFFFF 0%, #EFECE3 100%);
+  color: var(--ink);
+  font: 600 .83rem/1 var(--mono);
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 0 #B6B2A6;
+}
+.btn-secondary:hover:not(:disabled) { border-color: var(--ink); background: var(--tint); }
+@media (prefers-reduced-motion: no-preference) {
+  .btn-primary, .btn-secondary { transition: transform 140ms ease, box-shadow 140ms ease; }
+  .btn-primary:hover:not(:disabled), .btn-secondary:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn-primary:active:not(:disabled), .btn-secondary:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 2px 3px rgba(0,0,0,.22); }
+}
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.kpi-cell {
+  padding: .6rem .75rem;
+  border-right: 1px solid var(--rule);
+}
+.kpi-cell:last-child { border-right: 0; }
+.kpi-cell dt {
+  font: 600 .7rem/1.2 var(--mono);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.kpi-cell dd {
+  margin: .2rem 0 0;
+  font: 700 1.02rem/1.2 var(--mono);
+}
+
+/* Waterfall Exposure Panel */
+.waterfall-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--royal);
+  border-radius: 6px;
+  padding: .9rem 1.05rem;
+}
+.wf-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid var(--rule);
+}
+.wf-head h2 {
+  margin: 0;
+  font: 700 .9rem/1.2 var(--mono);
+  text-transform: uppercase;
+}
+.wf-total {
+  font: 700 .95rem/1.2 var(--mono);
+  color: var(--royal-deep);
+}
+.wf-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: .75rem;
+}
+.threshold-box {
+  margin-top: .85rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: .45rem;
+}
+.threshold-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  font: 600 .8rem/1.2 var(--mono);
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--royal);
+  min-height: 36px;
+  cursor: pointer;
+}
+
+/* Settlement Queue Ledger */
+.ledger-section {
+  padding-block: 1.5rem 2.5rem;
+}
+.ledger-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: .9rem;
+}
+.ledger-head h2 {
+  margin: 0;
+  font: 700 1.25rem/1.15 var(--sans);
+}
+.batch-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+}
+.status-chip {
+  padding: .35rem .65rem;
+  border-radius: 4px;
+  background: var(--tint);
+  font: 600 .8rem/1.2 var(--mono);
+}
+.table-box {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  padding: .72rem .85rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+th {
+  background: var(--tint);
+  font: 700 .74rem/1.2 var(--mono);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+td.num, th.num { text-align: right; font-family: var(--mono); font-weight: 700; white-space: nowrap; }
+tr.settled { background: #F1F7F4; }
+.pill {
+  display: inline-block;
+  padding: .2rem .5rem;
+  border-radius: 3px;
+  font: 700 .74rem/1 var(--mono);
+}
+.pill-pending { background: var(--warn-bg); color: var(--warn); }
+.pill-settled { background: var(--ok-bg); color: var(--ok); }
+.pill-held { background: var(--tint); color: var(--ink); }
+
+.footer {
+  padding-block: 1.35rem 2.25rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem;
+  font: 600 .78rem/1.4 var(--mono);
+  color: var(--muted);
+}
+
+@media (max-width: 920px) {
+  .hero { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .top-nav a { display: none; }
+  .hero { padding-block: .85rem 1.15rem; gap: .85rem; }
+  .hero-copy { font-size: .875rem; margin: .45rem 0 .7rem; }
+  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-bottom: .75rem; }
+  .hero-actions button { width: 100%; padding: .5rem .45rem; font-size: .75rem; }
+  .ccy-bar { width: 100%; margin-bottom: .65rem; }
+  .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-cell:nth-child(2) { border-right: 0; }
+  .kpi-cell:nth-child(3) { grid-column: 1 / -1; border-top: 1px solid var(--rule); }
+  .kpi-cell { padding: .5rem .65rem; }
+  .kpi-cell dd { font-size: .92rem; }
+  .batch-bar { width: 100%; display: grid; grid-template-columns: 1fr; gap: .5rem; }
+  .batch-bar .btn-primary, .batch-bar .btn-secondary { width: 100%; }
+  table, tbody { display: block; width: 100%; }
+  thead { display: none; }
+  tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: .35rem .65rem;
+    align-items: center;
+    padding: .65rem .75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  td { border: 0; padding: 0; }
+  td.num { text-align: right; }
+  td[data-col="counterparty"] { grid-column: 2 / 4; font-size: .85rem; color: var(--muted); }
+  td[data-col="status"] { grid-column: 2; }
+  td[data-col="amount"] { grid-column: 3; }
+}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to settlement ledger</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top"><span class="brand-badge" aria-hidden="true">MT</span><span>Meridian Treasury</span></a>
+    <nav class="top-nav" aria-label="Ledger sections">
+      <a href="#waterfall">Exposure Waterfall</a>
+      <a href="#ledger">Settlement Queue</a>
+      <span class="desk-pill">DESK · LONDON</span>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow">FX Clearing Window · T+1 Batch 19:00 UTC</p>
+      <h1 id="hero-title">Clear cross-border batches before cutoff</h1>
+      <p class="hero-copy">Monitor net exposure across four liquidity corridors, adjust auto-release thresholds, and settle verified treasury obligations with selective batch undo.</p>
+
+      <div class="ccy-bar" role="group" aria-label="Reporting currency">
+        <div class="ccy-thumb" id="ccy-thumb" aria-hidden="true"></div>
+        <button type="button" class="ccy-btn" data-ccy="USD" data-idx="0" aria-pressed="true">USD</button>
+        <button type="button" class="ccy-btn" data-ccy="EUR" data-idx="1" aria-pressed="false">EUR</button>
+        <button type="button" class="ccy-btn" data-ccy="GBP" data-idx="2" aria-pressed="false">GBP</button>
+        <button type="button" class="ccy-btn" data-ccy="JPY" data-idx="3" aria-pressed="false">JPY</button>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" id="auto-select-btn">Select Below Cap</button>
+        <button type="button" class="btn-secondary" id="clear-sel-btn">Clear Selection</button>
+      </div>
+
+      <dl class="kpi-row">
+        <div class="kpi-cell"><dt>Net Outflow</dt><dd id="kpi-outflow">$412,500</dd></div>
+        <div class="kpi-cell"><dt>Selected</dt><dd id="kpi-selected">2 batches</dd></div>
+        <div class="kpi-cell"><dt>Threshold</dt><dd id="kpi-thresh">$150,000</dd></div>
+      </dl>
+    </div>
+
+    <aside class="waterfall-card" id="waterfall" aria-labelledby="wf-title">
+      <div class="wf-head">
+        <h2 id="wf-title">Currency Exposure Waterfall</h2>
+        <span class="wf-total" id="wf-total">USD Equivalent · $412,500</span>
+      </div>
+      <svg class="wf-svg" id="wf-svg" viewBox="0 0 540 162" role="img" aria-label="Multi-currency settlement exposure waterfall chart"></svg>
+      <div class="threshold-box">
+        <div class="threshold-row">
+          <label for="thresh-slider">Auto-Approval Cap</label>
+          <span id="thresh-readout">$150,000 USD</span>
+        </div>
+        <input id="thresh-slider" type="range" min="50000" max="300000" step="25000" value="150000">
+      </div>
+    </aside>
+  </section>
+
+  <section class="ledger-section" id="ledger" aria-labelledby="ledger-title">
+    <div class="ledger-head">
+      <h2 id="ledger-title">Pending Settlement Batches</h2>
+      <div class="batch-bar">
+        <span class="status-chip" id="batch-summary" aria-live="polite">2 selected · $114,000 USD</span>
+        <button type="button" class="btn-primary" id="settle-btn" data-primary-control>Settle Selected (2) →</button>
+        <button type="button" class="btn-secondary" id="undo-btn" hidden>Undo Last Batch</button>
+      </div>
+    </div>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Select</th>
+            <th scope="col">Batch ID</th>
+            <th scope="col">Corridor</th>
+            <th scope="col">Status</th>
+            <th scope="col" class="num">Amount</th>
+          </tr>
+        </thead>
+        <tbody id="ledger-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span>MERIDIAN TREASURY · OFFLINE SETTLEMENT LEDGER</span>
+  <span>FX RATES LOCKED AT 16:00 UTC FIX</span>
+</footer>
+
+<script>
+(() => {
+  const rates = { USD: 1, EUR: 0.92, GBP: 0.79, JPY: 151.4 };
+  const symbols = { USD: '$', EUR: '€', GBP: '£', JPY: '¥' };
+  const batches = [
+    { id: 'TR-401', corridor: 'Zurich · CHF->USD', usd: 62000, status: 'Pending', selected: true },
+    { id: 'TR-402', corridor: 'Rotterdam · EUR->USD', usd: 52000, status: 'Pending', selected: true },
+    { id: 'TR-403', corridor: 'Tokyo · JPY->USD', usd: 138500, status: 'Pending', selected: false },
+    { id: 'TR-404', corridor: 'Toronto · CAD->USD', usd: 94000, status: 'Pending', selected: false },
+    { id: 'TR-405', corridor: 'Singapore · SGD->USD', usd: 66000, status: 'Settled', selected: false }
+  ];
+
+  let ccy = 'USD';
+  let thresholdUsd = 150000;
+  let lastChangedIds = [];
+
+  const fmt = (usd) => {
+    const val = Math.round(usd * rates[ccy]);
+    return `${symbols[ccy]}${val.toLocaleString('en-US')}`;
+  };
+
+  const thumb = document.getElementById('ccy-thumb');
+  const wfSvg = document.getElementById('wf-svg');
+  const tbody = document.getElementById('ledger-body');
+  const settleBtn = document.getElementById('settle-btn');
+  const undoBtn = document.getElementById('undo-btn');
+  const threshSlider = document.getElementById('thresh-slider');
+
+  function renderWaterfall() {
+    const maxVal = 200000;
+    const settledUsd = batches.filter((b) => b.status === 'Settled').reduce((s, b) => s + b.usd, 0);
+    const selectedUsd = batches.filter((b) => b.selected && b.status === 'Pending').reduce((s, b) => s + b.usd, 0);
+    const queuedUsd = batches.filter((b) => !b.selected && b.status === 'Pending').reduce((s, b) => s + b.usd, 0);
+    const bars = [
+      { label: 'Settled', val: settledUsd, color: '#155E42' },
+      { label: 'Selected', val: selectedUsd, color: '#1D4E89' },
+      { label: 'Remaining', val: queuedUsd, color: '#8B4E00' },
+    ];
+    const barW = 104;
+    const baseLine = 132;
+    const capY = Math.max(24, baseLine - Math.min(1, thresholdUsd / maxVal) * 102);
+    let svg = `<line x1="20" y1="${baseLine}" x2="520" y2="${baseLine}" stroke="#C8C4B8" stroke-width="1"/>`;
+    svg += `<line x1="20" y1="${capY.toFixed(1)}" x2="520" y2="${capY.toFixed(1)}" stroke="#8B4E00" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    bars.forEach((b, i) => {
+      const h = Math.max(8, Math.min(102, (b.val / (maxVal * 1.4)) * 102));
+      const x = 32 + i * 124;
+      const y = baseLine - h;
+      svg += `<rect x="${x}" y="${y.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" rx="4" fill="${b.color}"/>`;
+      svg += `<rect x="${x + barW / 2 - 36}" y="${(y - 20).toFixed(1)}" width="72" height="16" rx="3" fill="#FFFFFF" opacity=".94"/>`;
+      svg += `<text x="${x + barW / 2}" y="${(y - 8).toFixed(1)}" text-anchor="middle" fill="#1A2126" font-family="monospace" font-size="11.5" font-weight="700">${fmt(b.val)}</text>`;
+      svg += `<text x="${x + barW / 2}" y="152" text-anchor="middle" fill="#465058" font-family="monospace" font-size="11.5" font-weight="600">${b.label}</text>`;
+    });
+    const badgeY = Math.max(6, capY - 11);
+    svg += `<rect x="406" y="${badgeY.toFixed(1)}" width="114" height="22" rx="4" fill="#FFFDF9" stroke="#8B4E00" stroke-width="1.2"/>`;
+    svg += `<text x="463" y="${(badgeY + 15).toFixed(1)}" text-anchor="middle" fill="#8B4E00" font-family="monospace" font-size="10.5" font-weight="700">Cap ${fmt(thresholdUsd)}</text>`;
+    wfSvg.innerHTML = svg;
+  }
+
+  function render() {
+    const pendingTotal = batches.filter((b) => b.status === 'Pending').reduce((s, b) => s + b.usd, 0);
+    const selList = batches.filter((b) => b.selected && b.status === 'Pending');
+    const selSum = selList.reduce((s, b) => s + b.usd, 0);
+
+    document.getElementById('kpi-outflow').textContent = fmt(pendingTotal);
+    document.getElementById('kpi-selected').textContent = `${selList.length} ${selList.length === 1 ? 'batch' : 'batches'}`;
+    document.getElementById('kpi-thresh').textContent = fmt(thresholdUsd);
+    document.getElementById('wf-total').textContent = `${ccy} Equivalent · ${fmt(pendingTotal)}`;
+    document.getElementById('thresh-readout').textContent = `${fmt(thresholdUsd)} ${ccy}`;
+    document.getElementById('batch-summary').textContent = `${selList.length} selected · ${fmt(selSum)} ${ccy}`;
+    settleBtn.textContent = `Settle Selected (${selList.length}) →`;
+    settleBtn.disabled = selList.length === 0;
+    undoBtn.hidden = lastChangedIds.length === 0;
+
+    tbody.innerHTML = batches.map((b) => {
+      const pillCls = b.status === 'Settled' ? 'pill-settled' : 'pill-pending';
+      return `<tr class="${b.status === 'Settled' ? 'settled' : ''}">
+        <td><input type="checkbox" data-id="${b.id}" aria-label="Select ${b.id}" ${b.selected ? 'checked' : ''} ${b.status === 'Settled' ? 'disabled' : ''}></td>
+        <td data-col="id"><strong>${b.id}</strong></td>
+        <td data-col="counterparty">${b.corridor}</td>
+        <td data-col="status"><span class="pill ${pillCls}">${b.status}</span></td>
+        <td data-col="amount" class="num">${fmt(b.usd)}</td>
+      </tr>`;
+    }).join('');
+
+    tbody.querySelectorAll('input[type="checkbox"]').forEach((box) => {
+      box.addEventListener('change', () => {
+        const item = batches.find((x) => x.id === box.dataset.id);
+        if (item) item.selected = box.checked;
+        render();
+      });
+    });
+
+    renderWaterfall();
+  }
+
+  document.querySelectorAll('.ccy-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      ccy = btn.dataset.ccy;
+      thumb.style.setProperty('--idx', btn.dataset.idx);
+      document.querySelectorAll('.ccy-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      render();
+    });
+  });
+
+  threshSlider.addEventListener('input', (e) => {
+    thresholdUsd = Number(e.target.value);
+    render();
+  });
+
+  document.getElementById('auto-select-btn').addEventListener('click', () => {
+    batches.forEach((b) => {
+      if (b.status === 'Pending') b.selected = b.usd <= thresholdUsd;
+    });
+    render();
+  });
+
+  document.getElementById('clear-sel-btn').addEventListener('click', () => {
+    batches.forEach((b) => { b.selected = false; });
+    render();
+  });
+
+  settleBtn.addEventListener('click', () => {
+    lastChangedIds = batches.filter((b) => b.selected && b.status === 'Pending').map((b) => b.id);
+    batches.forEach((b) => {
+      if (lastChangedIds.includes(b.id)) {
+        b.status = 'Settled';
+        b.selected = false;
+      }
+    });
+    render();
+    undoBtn.focus();
+  });
+
+  undoBtn.addEventListener('click', () => {
+    batches.forEach((b) => {
+      if (lastChangedIds.includes(b.id)) {
+        b.status = 'Pending';
+        b.selected = true;
+      }
+    });
+    lastChangedIds = [];
+    render();
+    settleBtn.focus();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

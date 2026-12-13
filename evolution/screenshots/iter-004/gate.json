@@ -1,0 +1,67 @@
+{
+  "buildDir": "builds/iter-004",
+  "shotDir": "evolution/screenshots/iter-004",
+  "bytes": 20620,
+  "staticViolations": [],
+  "widths": {
+    "390": {
+      "overflowPx": 0,
+      "scrollHeight": 1576,
+      "bodyFontPx": 15,
+      "h1FontPx": 29.6,
+      "h1Ratio": 1.97,
+      "brokenImages": 0,
+      "consoleErrors": [],
+      "blockedRequests": [],
+      "axeInitial": [],
+      "axeState": [],
+      "midscrollCaptured": false,
+      "focusOk": null,
+      "stateResult": {
+        "exercised": true,
+        "tag": "button[button]",
+        "changed": true
+      }
+    },
+    "768": {
+      "overflowPx": 0,
+      "scrollHeight": 1317,
+      "bodyFontPx": 15,
+      "h1FontPx": 29.6,
+      "h1Ratio": 1.97,
+      "brokenImages": 0,
+      "consoleErrors": [],
+      "blockedRequests": [],
+      "axeInitial": [],
+      "axeState": [],
+      "midscrollCaptured": false,
+      "focusOk": null,
+      "stateResult": null
+    },
+    "1440": {
+      "overflowPx": 0,
+      "scrollHeight": 979,
+      "bodyFontPx": 15,
+      "h1FontPx": 44.64,
+      "h1Ratio": 2.98,
+      "brokenImages": 0,
+      "consoleErrors": [],
+      "blockedRequests": [],
+      "axeInitial": [],
+      "axeState": [],
+      "midscrollCaptured": true,
+      "focusOk": true,
+      "stateResult": {
+        "exercised": true,
+        "tag": "button[button]",
+        "changed": true
+      }
+    }
+  },
+  "reducedMotion": {
+    "runningAnimations": 0,
+    "overflowPx": 0
+  },
+  "passed": true,
+  "failures": []
+}

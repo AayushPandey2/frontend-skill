@@ -18,6 +18,7 @@ Every build must pass all rules below before visual scoring.
 - **NO icon-in-a-tinted-box cards:** Ban placing a stock icon inside a small colored rounded square above a bold title and 2 lines of muted gray text.
 - **NO lifeless buttons:** Ban plain solid-color hover-darken buttons with zero tactile depth, micro-interaction, or state craft.
 - **NO un-scoped mobile full-width button rules:** Never apply global `button { width: 100%; }` inside narrow media queries—scope full-width stacking strictly to hero action groups so modal/toolbar buttons never crush sibling inputs.
+- **NO unbacked chart reference labels:** Never float bare SVG threshold or bar-value text over dashed lines or bars without an opaque backing pill or dedicated gutter.
 
 ## Motion & Copy Clichés
 - **NO uniform fade-up slop:** Ban applying identical `opacity: 0, y: 20` scroll reveals to every section.
