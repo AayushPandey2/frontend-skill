@@ -2,6 +2,7 @@ import csv
 import hashlib
 import json
 import shutil
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -31,6 +32,19 @@ class Portable(unittest.TestCase):
         (self.copy/'new.md').write_text('[bad](../outside.md)')
         self.assertIn('outside.md', str(list(v.package_errors(self.copy))))
 
+    def test_installed_fragments(self):
+        sample = self.copy/'demo.md'
+        sample.write_text('# Test\n[ok](#test) [bad](#absent) [also bad](SKILL.md#absent)')
+        errors = list(v.package_errors(self.copy))
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(all('#absent' in message for message in errors))
+
+    def test_router_contract(self):
+        body = (self.copy/'SKILL.md').read_text()
+        self.assertIn('exactly', body)
+        self.assertIn('required context', body)
+        self.assertNotIn('open only the matching file', body)
+
     def test_metadata(self):
         path = self.copy/'SKILL.md'
         for name,desc in [('other','ok'),('formforge',''),('formforge','x'*1025)]:
@@ -57,9 +71,34 @@ class Evidence(unittest.TestCase):
         self.assertTrue(all(all(r.values()) for r in rows))
 
     def test_archives(self):
-        for manifest in (v.ROOT/'evals').glob('*/sites/manifest.json'):
-            for row in json.loads(manifest.read_text()):
-                data = (manifest.parent/(row['run']+'.tar.gz')).read_bytes()
-                self.assertEqual(hashlib.sha256(data).hexdigest(), row['sha256'])
-                if row['status']==0:
+        for suite in ('baselines', 'reports'):
+            directory = v.ROOT/'evals'/suite/'sites'
+            records = json.loads((directory/'manifest.json').read_text())
+            self.assertTrue(records)
+            self.assertEqual(len(records), len({row['run'] for row in records}))
+            self.assertEqual({p.name[:-7] for p in directory.glob('*.tar.gz')},
+                             {row['run'] for row in records})
+            for row in records:
+                run = row['run']
+                path = directory/(run+'.tar.gz')
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), row['sha256'])
+                with tarfile.open(path) as archive:
+                    names = {m.name for m in archive if m.isfile() and m.size > 0}
+                    for name in ('run.json', 'prompt.txt', 'trace.json'):
+                        self.assertIn(f'{run}/{name}', names)
+                    meta = json.load(archive.extractfile(f'{run}/run.json'))
+                    self.assertEqual(meta['status'], row['status'])
+                    self.assertEqual(meta['usage'], row['usage'])
+                    if row['status'] != 0:
+                        continue
+                    self.assertIn(f'{run}/index.html', names)
+                    self.assertIn(f'{run}/390/interaction.webm', names)
                     self.assertEqual(set(row['observations']), {'320','390','768','1024','1440'})
+                    for width, observation in row['observations'].items():
+                        for name in ('full.jpg', 'viewport.jpg', 'log.json'):
+                            self.assertIn(f'{run}/{width}/{name}', names)
+                        log = json.load(archive.extractfile(f'{run}/{width}/log.json'))
+                        self.assertEqual(log['width'], int(width))
+                        self.assertEqual(log.get('journey','UNVERIFIED'), observation['journey'])
+                        if log.get('journey')=='completed probes':
+                            self.assertIn(f'{run}/{width}/state.jpg', names)

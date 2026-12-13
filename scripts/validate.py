@@ -444,6 +444,27 @@ def markdown_anchors(content):
     return seen
 
 
+def link_errors(doc, text, root):
+    label = doc.relative_to(root)
+    for url in links(doc, text):
+        if re.match(r"^(?:[a-z][a-z0-9+.-]*:|//)", url, re.I):
+            continue
+        page = local_target(doc, url) or doc.resolve()
+        if not page.is_relative_to(root.resolve()) or not page.is_file():
+            yield f"{label} broken link {url}"
+            continue
+        anchor = url.partition("#")[2]
+        if not anchor:
+            continue
+        if page.suffix == ".md":
+            if anchor not in markdown_anchors(page.read_text(encoding="utf-8")):
+                yield f"{label} missing fragment {url}"
+        elif page.suffix == ".html":
+            ids = {html_attributes(attrs).get("id") for attrs in TAG.findall(page.read_text(encoding="utf-8"))}
+            if anchor not in ids:
+                yield f"{label} missing fragment {url}"
+
+
 def package_errors(directory):
     """Check our portable subset. The upstream validator remains authoritative for YAML."""
     path = directory / "SKILL.md"
@@ -458,10 +479,7 @@ def package_errors(directory):
     if "\n---\n" not in text or not 1 <= len(meta.get("description", "")) <= 1024:
         yield "expected closed frontmatter and a description of 1–1024 characters"
     for doc in directory.rglob("*.md"):
-        for url in links(doc, doc.read_text(encoding="utf-8")):
-            target = local_target(doc, url)
-            if target is not None and (not target.is_relative_to(directory.resolve()) or not target.is_file()):
-                yield f"{doc.relative_to(directory)} unavailable in standalone install: {url}"
+        yield from link_errors(doc, doc.read_text(encoding="utf-8"), directory)
 
 
 def check():
@@ -477,7 +495,7 @@ def check():
                 errors.append(f"{index} missing link to {child.parent.name}/INDEX.md")
 
     kernel = SKILL / "SKILL.md"
-    router = kernel.read_text(encoding="utf-8")
+    router = kernel.read_text(encoding="utf-8") if kernel.is_file() else ""
     errors.extend(package_errors(SKILL))
     commands = SKILL / "commands"
     if {p.stem for p in commands.glob("*.md")} != set(COMMANDS) | {"INDEX"}:
@@ -493,18 +511,8 @@ def check():
             continue
         text = path.read_bytes().decode("utf-8") if path.suffix == ".svg" else path.read_text(encoding="utf-8")
         rel = path.relative_to(ROOT)
-        for url in links(path, text):
-            target = local_target(path, url)
-            if target is not None and (not target.is_relative_to(ROOT) or not target.is_file()):
-                errors.append(f"{rel} broken link {url}")
-            elif "#" in url and not re.match(r"^(?:[a-z]+:|//)", url, re.I):
-                page = target or path
-                anchor = url.partition("#")[2]
-                if page.suffix == ".md" and anchor and anchor not in markdown_anchors(page.read_text(encoding="utf-8")):
-                    errors.append(f"{rel} missing fragment {url}")
-                if page.suffix == ".html" and anchor and not re.search(
-                        r"""\bid\s*=\s*['"]""" + re.escape(anchor) + """['"]""", page.read_text(encoding="utf-8")):
-                    errors.append(f"{rel} missing fragment {url}")
+        if not (path.is_relative_to(SKILL) and path.suffix == ".md"):
+            errors.extend(link_errors(path, text, ROOT))
         if path.suffix == ".svg":
             errors.extend(f"{rel} {message}" for message in svg_errors(text, artwork=path.is_relative_to(LIBRARY / "assets")))
         if path.suffix != ".md" or path.name == "INDEX.md":

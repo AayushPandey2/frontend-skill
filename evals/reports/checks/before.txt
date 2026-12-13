@@ -1,0 +1,14 @@
+test_archives (test_validate.Evidence.test_archives) ... ok
+test_frozen_tasks (test_validate.Evidence.test_frozen_tasks) ... ok
+test_clean_install (test_validate.Portable.test_clean_install) ... ok
+test_escaping_reference_even_if_present (test_validate.Portable.test_escaping_reference_even_if_present) ... ok
+test_installed_fragments (test_validate.Portable.test_installed_fragments) ... FAIL
+test_metadata (test_validate.Portable.test_metadata) ... ok
+test_missing_reference_in_copy (test_validate.Portable.test_missing_reference_in_copy) ... ok
+test_repeated_headings (test_validate.Portable.test_repeated_headings) ... ok
+test_router_contract (test_validate.Portable.test_router_contract) ... FAIL
+test_static_fixture_still_checked (test_validate.Portable.test_static_fixture_still_checked) ... ok
+FAIL: test_installed_fragments (test_validate.Portable.test_installed_fragments)
+FAIL: test_router_contract (test_validate.Portable.test_router_contract)
+Ran 10 tests in 0.590s
+FAILED (failures=2)
