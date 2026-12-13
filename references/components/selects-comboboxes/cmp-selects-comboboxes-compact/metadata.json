@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://opensource.org/license/MIT",
-    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "license_notice": "Copyright (c) 2026 Formforge \u2014 MIT License (ORIGINAL_ADAPTATION)",
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "1cc3ee18b3de40bd720eba87100d93314f8ee9efc5f1ba5c5ad506e96c65620e",
@@ -93,8 +93,9 @@
     "interaction": "PASS",
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
-    "screenshot": "references/components/selects-comboboxes/cmp-selects-comboboxes-compact/preview/preview.png",
-    "verified_at": "2026-12-13"
+    "screenshot": null,
+    "verified_at": "2026-12-13",
+    "live_preview": "references/components/selects-comboboxes/cmp-selects-comboboxes-compact/preview/index.html"
   },
   "applied_in": []
 }

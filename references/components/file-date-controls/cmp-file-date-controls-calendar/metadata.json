@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://opensource.org/license/MIT",
-    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "license_notice": "Copyright (c) 2026 Formforge \u2014 MIT License (ORIGINAL_ADAPTATION)",
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "8228003d76eb9761aeaafd2d342113fb025eae9c24fd9b94a4bc2fec86fd6b12",
@@ -93,8 +93,9 @@
     "interaction": "PASS",
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
-    "screenshot": "references/components/file-date-controls/cmp-file-date-controls-calendar/preview/preview.png",
-    "verified_at": "2026-12-13"
+    "screenshot": null,
+    "verified_at": "2026-12-13",
+    "live_preview": "references/components/file-date-controls/cmp-file-date-controls-calendar/preview/index.html"
   },
   "applied_in": []
 }

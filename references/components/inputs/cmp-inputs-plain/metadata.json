@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Inputs/0xnihilism_calm-baboon-55.html",
     "raw_source_sha256": "47628c5ff4a0c3f038bff463456933fd4fda01b6fe5dcd573d9f029ddc326bfe",
@@ -93,8 +93,9 @@
     "interaction": "PASS",
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
-    "screenshot": "references/components/inputs/cmp-inputs-plain/preview/preview.png",
-    "verified_at": "2026-12-13"
+    "screenshot": null,
+    "verified_at": "2026-12-13",
+    "live_preview": "references/components/inputs/cmp-inputs-plain/preview/index.html"
   },
   "applied_in": []
 }

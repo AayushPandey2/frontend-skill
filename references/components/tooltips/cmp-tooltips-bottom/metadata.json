@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Tooltips/Dyls00_afraid-newt-19.html",
     "raw_source_sha256": "2c32da07b4f18efb406493fd68f90800465662a71191b5af245991b5ccc099bb",
@@ -93,8 +93,9 @@
     "interaction": "PASS",
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
-    "screenshot": "references/components/tooltips/cmp-tooltips-bottom/preview/preview.png",
-    "verified_at": "2026-12-13"
+    "screenshot": null,
+    "verified_at": "2026-12-13",
+    "live_preview": "references/components/tooltips/cmp-tooltips-bottom/preview/index.html"
   },
   "applied_in": []
 }

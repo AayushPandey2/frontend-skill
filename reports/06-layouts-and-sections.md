@@ -1,6 +1,6 @@
 # Report 06 — Design Directions, Layouts & Section Recipes
 
-Sample Entries: [`product-led.json`](../references/design-directions/product-led.json), [`product-led-split.json`](../references/layouts/product-led-split.json), [`hero.json`](../references/sections/hero.json)
+Sample Entries: [`product-led.json`](../references/visual/design-directions/product-led.json), [`product-led-split.json`](../references/visual/layouts/product-led-split.json), [`hero.json`](../references/visual/sections/hero.json)
 
 ## 1. Layout Configurations (10 / 10 Accepted)
 

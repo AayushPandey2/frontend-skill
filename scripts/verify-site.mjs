@@ -11,8 +11,8 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const { chromium } = require(path.join(ROOT, 'evals/node_modules/playwright'));
-const axeSource = fs.readFileSync(path.join(ROOT, 'evals/node_modules/axe-core/axe.min.js'), 'utf8');
+const { chromium } = require(path.join(ROOT, 'node_modules/playwright'));
+const axeSource = fs.readFileSync(path.join(ROOT, 'node_modules/axe-core/axe.min.js'), 'utf8');
 const inspectSource = fs.readFileSync(path.join(ROOT, 'skills/formforge/scripts/inspect.js'), 'utf8');
 
 const MIME = {

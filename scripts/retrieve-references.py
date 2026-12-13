@@ -61,8 +61,9 @@ def main():
     tokens = [w for w in re.findall(r"[a-z0-9]+", args.brief.lower()) if len(w) > 2]
 
     # Resolve design direction from explicit flag or brief domain keywords
+    vdir = REF / "visual"
     dir_slug = args.direction.lower()
-    if dir_slug == "auto" or not (REF / "design-directions" / f"{dir_slug}.json").is_file():
+    if dir_slug == "auto" or not (vdir / "design-directions" / f"{dir_slug}.json").is_file():
         b_low = args.brief.lower()
         if any(k in b_low for k in ("incident", "dashboard", "cluster", "console")): dir_slug = "dashboard"
         elif any(k in b_low for k in ("shop", "cart", "commerce", "roasters", "catalog")): dir_slug = "commerce"
@@ -71,7 +72,7 @@ def main():
         elif any(k in b_low for k in ("mobile", "onboarding", "workspace setup")): dir_slug = "mobile"
         elif any(k in b_low for k in ("intake", "scheduling", "clinic")): dir_slug = "minimal"
         else: dir_slug = "product-led"
-    dir_file = REF / "design-directions" / f"{dir_slug}.json"
+    dir_file = vdir / "design-directions" / f"{dir_slug}.json"
     direction = json.loads(dir_file.read_text(encoding="utf-8"))
 
     pal_slug = direction["recommended_palette"].replace("pal-", "")
@@ -80,10 +81,10 @@ def main():
 
     visual_bundle = {
         "direction": direction,
-        "palette": json.loads((REF / "palettes" / f"{pal_slug}.json").read_text(encoding="utf-8")),
-        "typography": json.loads((REF / "typography" / f"{direction['recommended_typography'].replace('type-', '')}.json").read_text(encoding="utf-8")),
-        "background": json.loads((REF / "backgrounds" / f"{direction['recommended_background'].replace('bg-', '')}.json").read_text(encoding="utf-8")),
-        "layout": json.loads((REF / "layouts" / f"{direction['recommended_layout'].replace('lay-', '')}.json").read_text(encoding="utf-8")),
+        "palette": json.loads((vdir / "palettes" / f"{pal_slug}.json").read_text(encoding="utf-8")),
+        "typography": json.loads((vdir / "typography" / f"{direction['recommended_typography'].replace('type-', '')}.json").read_text(encoding="utf-8")),
+        "background": json.loads((vdir / "backgrounds" / f"{direction['recommended_background'].replace('bg-', '')}.json").read_text(encoding="utf-8")),
+        "layout": json.loads((vdir / "layouts" / f"{direction['recommended_layout'].replace('lay-', '')}.json").read_text(encoding="utf-8")),
     }
 
     req_fams = [f.strip() for f in args.families.split(",") if f.strip()]

@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Tooltips/MohamedAboSeada_bitter-skunk-14.html",
     "raw_source_sha256": "5a9ebcc3ab82abf4922dd28eb320661be2184139f4d6c08f3055a74049fa64b7",
@@ -93,8 +93,9 @@
     "interaction": "PASS",
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
-    "screenshot": "references/components/tooltips/cmp-tooltips-multiline/preview/preview.png",
-    "verified_at": "2026-12-13"
+    "screenshot": null,
+    "verified_at": "2026-12-13",
+    "live_preview": "references/components/tooltips/cmp-tooltips-multiline/preview/index.html"
   },
   "applied_in": []
 }

@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Buttons/AKAspidey01_moody-moose-26.html",
     "raw_source_sha256": "29572568776d1e8790b51482ea6fdd42c2d5d3f8e81ddd5bf0d4bc3d468aab4a",
@@ -94,8 +94,9 @@
     "interaction": "PASS",
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
-    "screenshot": "references/components/buttons/cmp-buttons-loading/preview/preview.png",
-    "verified_at": "2026-12-13"
+    "screenshot": null,
+    "verified_at": "2026-12-13",
+    "live_preview": "references/components/buttons/cmp-buttons-loading/preview/index.html"
   },
   "applied_in": []
 }

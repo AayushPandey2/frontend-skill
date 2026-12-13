@@ -37,8 +37,8 @@ def validate():
             if not prov.get("license") or not prov.get("license_notice") or not prov.get("raw_source_sha256"):
                 errors.append(f"{cid}: incomplete provenance/license")
             if prov.get("provenance_type") == "UPSTREAM_MIT_ADAPTED":
-                if not (cdir / "source/upstream.source.txt").is_file() or not (cdir / "source/LICENSE.txt").is_file():
-                    errors.append(f"{cid}: missing verbatim upstream MIT archive files (upstream.source.txt + LICENSE.txt)")
+                if not (cdir / "source/upstream.source.txt").is_file() or not (REF / "licenses/uiverse-galaxy-MIT-LICENSE.txt").is_file():
+                    errors.append(f"{cid}: missing verbatim upstream MIT archive files (upstream.source.txt or canonical MIT license)")
             elif prov.get("provenance_type") == "ORIGINAL_ADAPTATION":
                 if not (cdir / "source/ORIGIN.md").is_file():
                     errors.append(f"{cid}: missing ORIGIN.md for ORIGINAL_ADAPTATION")

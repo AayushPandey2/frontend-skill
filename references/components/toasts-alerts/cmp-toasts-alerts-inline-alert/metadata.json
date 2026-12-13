@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Notifications/ahmed150up_terrible-shrimp-45.html",
     "raw_source_sha256": "21cce9810f4297622e40d3c833d5b0d88fcbc434c786877f1b6a63b56bfe248c",
@@ -93,8 +93,9 @@
     "interaction": "PASS",
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
-    "screenshot": "references/components/toasts-alerts/cmp-toasts-alerts-inline-alert/preview/preview.png",
-    "verified_at": "2026-12-13"
+    "screenshot": null,
+    "verified_at": "2026-12-13",
+    "live_preview": "references/components/toasts-alerts/cmp-toasts-alerts-inline-alert/preview/index.html"
   },
   "applied_in": []
 }

@@ -44,12 +44,15 @@ def build():
     visual = {}
     for sec in ("design-directions", "backgrounds", "palettes", "typography", "layouts", "sections", "motion"):
         rows = []
-        sdir = REF / sec
+        sdir = REF / "visual" / sec
         if sdir.is_dir():
             for p in sorted(sdir.glob("*.json")):
                 d = json.loads(p.read_text(encoding="utf-8"))
                 rows.append({"id": d["id"], "title": d["title"], "slug": d.get("slug", p.stem), "path": str(p.relative_to(ROOT)), "status": d.get("status", "accepted")})
         visual[sec] = rows
+
+    svg_assets = sorted(str(p.relative_to(ROOT)) for p in (REF / "assets").glob("*/ASSET.md"))
+    lab_recipes = sorted(str(p.relative_to(ROOT)) for p in (REF / "laboratory").glob("*/RECIPE.md"))
 
     manifest = {
         "schema_version": "2.0.0",
@@ -57,10 +60,14 @@ def build():
             "components_accepted": len(components["accepted"]),
             "components_candidate": len(components["candidate"]),
             "components_rejected": len(components["rejected"]),
+            "assets_svg": len(svg_assets),
+            "laboratory_recipes": len(lab_recipes),
             **{f"visual_{k}": len(v) for k, v in visual.items()},
         },
         "components": components,
         "visual": visual,
+        "assets_svg": svg_assets,
+        "laboratory_recipes": lab_recipes,
     }
     (REF / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 

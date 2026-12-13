@@ -12,8 +12,8 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const { chromium } = require(path.join(ROOT, 'evals/node_modules/playwright'));
-const axeSource = fs.readFileSync(path.join(ROOT, 'evals/node_modules/axe-core/axe.min.js'), 'utf8');
+const { chromium } = require(path.join(ROOT, 'node_modules/playwright'));
+const axeSource = fs.readFileSync(path.join(ROOT, 'node_modules/axe-core/axe.min.js'), 'utf8');
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml' };
 
@@ -131,12 +131,9 @@ async function verifyOne(page, item) {
   await page.keyboard.press('Tab');
   const keyboardOk = await page.evaluate(() => document.activeElement !== document.body && document.activeElement !== null);
 
-  // Mobile 360px overflow check + screenshot
+  // Mobile 360px overflow check
   await page.setViewportSize({ width: 360, height: 844 });
   const ov360 = await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth));
-  await page.setViewportSize({ width: 820, height: 700 });
-  const shotPath = path.join(item.cdir, 'preview/preview.png');
-  await page.locator('.preview-shell').screenshot({ path: shotPath });
 
   // Reduced motion check in separate context? Quick check via CSS rule verification + reduced context for animations
   const noConsoleErrors = consoleErrs.length === 0;
@@ -159,7 +156,8 @@ async function verifyOne(page, item) {
     interaction: interactionOk ? 'PASS' : 'FAIL',
     keyboard: keyboardOk ? 'PASS' : 'FAIL',
     reduced_motion_css: reducedMotionOk ? 'PASS' : 'FAIL',
-    screenshot: `references/components/${item.fam}/${item.cid}/preview/preview.png`,
+    screenshot: null,
+    live_preview: `references/components/${item.fam}/${item.cid}/preview/index.html`,
     verified_at: '2026-12-13'
   };
   fs.writeFileSync(item.metaPath, JSON.stringify(meta, null, 2) + '\n');

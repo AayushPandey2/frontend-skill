@@ -1,6 +1,6 @@
 # Report 07 — Motion & Reduced-Motion Choreography
 
-Sample Entry: [`dialog-enter.json`](../references/motion/dialog-enter.json) · Manifest: [`manifest.json`](../references/manifest.json)
+Sample Entry: [`dialog-enter.json`](../references/visual/motion/dialog-enter.json) · Manifest: [`manifest.json`](../references/manifest.json)
 
 ## Implemented Motion Primitives (10 / 10 Accepted)
 

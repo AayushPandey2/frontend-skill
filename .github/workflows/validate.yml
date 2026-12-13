@@ -11,13 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/validate.py --check
-      - run: python3 scripts/validate.py --lint-ui library/laboratory/
+      - run: python3 scripts/validate.py --lint-ui references/laboratory/
+      - run: python3 scripts/validate-catalog.py
       - run: python3 -m unittest discover -s tests -v
   browser:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: evals
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,4 +23,4 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
-      - run: npm test
+      - run: node scripts/verify-backgrounds.mjs

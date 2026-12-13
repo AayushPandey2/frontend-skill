@@ -4,6 +4,8 @@
     "components_accepted": 200,
     "components_candidate": 0,
     "components_rejected": 0,
+    "assets_svg": 15,
+    "laboratory_recipes": 12,
     "visual_design-directions": 10,
     "visual_backgrounds": 10,
     "visual_palettes": 10,
@@ -11327,70 +11329,70 @@
         "id": "dir-commerce",
         "title": "Tactile Single-Origin & Retail Catalog",
         "slug": "commerce",
-        "path": "references/design-directions/commerce.json",
+        "path": "references/visual/design-directions/commerce.json",
         "status": "accepted"
       },
       {
         "id": "dir-dashboard",
         "title": "Dark-Surface Operational Console",
         "slug": "dashboard",
-        "path": "references/design-directions/dashboard.json",
+        "path": "references/visual/design-directions/dashboard.json",
         "status": "accepted"
       },
       {
         "id": "dir-documentation",
         "title": "Dense Readable Technical Documentation",
         "slug": "documentation",
-        "path": "references/design-directions/documentation.json",
+        "path": "references/visual/design-directions/documentation.json",
         "status": "accepted"
       },
       {
         "id": "dir-editorial",
         "title": "Warm Editorial & Print Monograph",
         "slug": "editorial",
-        "path": "references/design-directions/editorial.json",
+        "path": "references/visual/design-directions/editorial.json",
         "status": "accepted"
       },
       {
         "id": "dir-expressive",
         "title": "Bold Display & Kinetic Studio",
         "slug": "expressive",
-        "path": "references/design-directions/expressive.json",
+        "path": "references/visual/design-directions/expressive.json",
         "status": "accepted"
       },
       {
         "id": "dir-immersive",
         "title": "Atmospheric Image-First Showcase",
         "slug": "immersive",
-        "path": "references/design-directions/immersive.json",
+        "path": "references/visual/design-directions/immersive.json",
         "status": "accepted"
       },
       {
         "id": "dir-minimal",
         "title": "Minimal High-Clarity Utilitarian",
         "slug": "minimal",
-        "path": "references/design-directions/minimal.json",
+        "path": "references/visual/design-directions/minimal.json",
         "status": "accepted"
       },
       {
         "id": "dir-mobile",
         "title": "Touch-First Progressive Flow",
         "slug": "mobile",
-        "path": "references/design-directions/mobile.json",
+        "path": "references/visual/design-directions/mobile.json",
         "status": "accepted"
       },
       {
         "id": "dir-product-led",
         "title": "Product-Led Interactive Tour",
         "slug": "product-led",
-        "path": "references/design-directions/product-led.json",
+        "path": "references/visual/design-directions/product-led.json",
         "status": "accepted"
       },
       {
         "id": "dir-technical",
         "title": "Precision Technical & Infrastructure",
         "slug": "technical",
-        "path": "references/design-directions/technical.json",
+        "path": "references/visual/design-directions/technical.json",
         "status": "accepted"
       }
     ],
@@ -11399,70 +11401,70 @@
         "id": "bg-concentric-rings",
         "title": "Radial Drafting Rings",
         "slug": "concentric-rings",
-        "path": "references/backgrounds/concentric-rings.json",
+        "path": "references/visual/backgrounds/concentric-rings.json",
         "status": "accepted"
       },
       {
         "id": "bg-diagonal-hatching",
         "title": "45-Degree Micro Hatching",
         "slug": "diagonal-hatching",
-        "path": "references/backgrounds/diagonal-hatching.json",
+        "path": "references/visual/backgrounds/diagonal-hatching.json",
         "status": "accepted"
       },
       {
         "id": "bg-dot-matrix",
         "title": "Precision Dot Matrix Field",
         "slug": "dot-matrix",
-        "path": "references/backgrounds/dot-matrix.json",
+        "path": "references/visual/backgrounds/dot-matrix.json",
         "status": "accepted"
       },
       {
         "id": "bg-fine-grid",
         "title": "Architectural 1px Drafting Grid",
         "slug": "fine-grid",
-        "path": "references/backgrounds/fine-grid.json",
+        "path": "references/visual/backgrounds/fine-grid.json",
         "status": "accepted"
       },
       {
         "id": "bg-layered-mesh",
         "title": "Tonal Layered Dual Mesh",
         "slug": "layered-mesh",
-        "path": "references/backgrounds/layered-mesh.json",
+        "path": "references/visual/backgrounds/layered-mesh.json",
         "status": "accepted"
       },
       {
         "id": "bg-monochrome-grain",
         "title": "Inline CSS Repeating Tactile Grain",
         "slug": "monochrome-grain",
-        "path": "references/backgrounds/monochrome-grain.json",
+        "path": "references/visual/backgrounds/monochrome-grain.json",
         "status": "accepted"
       },
       {
         "id": "bg-radial-halo",
         "title": "Subtle Top-Edge Lighting Halo",
         "slug": "radial-halo",
-        "path": "references/backgrounds/radial-halo.json",
+        "path": "references/visual/backgrounds/radial-halo.json",
         "status": "accepted"
       },
       {
         "id": "bg-soft-corner-glow",
         "title": "Focused Ambient Corner Highlight",
         "slug": "soft-corner-glow",
-        "path": "references/backgrounds/soft-corner-glow.json",
+        "path": "references/visual/backgrounds/soft-corner-glow.json",
         "status": "accepted"
       },
       {
         "id": "bg-subtle-checker",
         "title": "Low-Contrast Structural Checker",
         "slug": "subtle-checker",
-        "path": "references/backgrounds/subtle-checker.json",
+        "path": "references/visual/backgrounds/subtle-checker.json",
         "status": "accepted"
       },
       {
         "id": "bg-topographic-lines",
         "title": "Repeating Contour Lines",
         "slug": "topographic-lines",
-        "path": "references/backgrounds/topographic-lines.json",
+        "path": "references/visual/backgrounds/topographic-lines.json",
         "status": "accepted"
       }
     ],
@@ -11471,70 +11473,70 @@
         "id": "pal-botanical",
         "title": "Botanical Clay",
         "slug": "botanical",
-        "path": "references/palettes/botanical.json",
+        "path": "references/visual/palettes/botanical.json",
         "status": "accepted"
       },
       {
         "id": "pal-dark-graphite",
         "title": "Dark Graphite Ops",
         "slug": "dark-graphite",
-        "path": "references/palettes/dark-graphite.json",
+        "path": "references/visual/palettes/dark-graphite.json",
         "status": "accepted"
       },
       {
         "id": "pal-deep-violet",
         "title": "Deep Violet Studio",
         "slug": "deep-violet",
-        "path": "references/palettes/deep-violet.json",
+        "path": "references/visual/palettes/deep-violet.json",
         "status": "accepted"
       },
       {
         "id": "pal-industrial",
         "title": "Industrial Cast Iron",
         "slug": "industrial",
-        "path": "references/palettes/industrial.json",
+        "path": "references/visual/palettes/industrial.json",
         "status": "accepted"
       },
       {
         "id": "pal-ink-and-paper",
         "title": "Ink and Archive Paper",
         "slug": "ink-and-paper",
-        "path": "references/palettes/ink-and-paper.json",
+        "path": "references/visual/palettes/ink-and-paper.json",
         "status": "accepted"
       },
       {
         "id": "pal-ocean",
         "title": "Ocean Coastal Instrument",
         "slug": "ocean",
-        "path": "references/palettes/ocean.json",
+        "path": "references/visual/palettes/ocean.json",
         "status": "accepted"
       },
       {
         "id": "pal-quiet-monochrome",
         "title": "Quiet Monochrome",
         "slug": "quiet-monochrome",
-        "path": "references/palettes/quiet-monochrome.json",
+        "path": "references/visual/palettes/quiet-monochrome.json",
         "status": "accepted"
       },
       {
         "id": "pal-rose-editorial",
         "title": "Rose Monograph",
         "slug": "rose-editorial",
-        "path": "references/palettes/rose-editorial.json",
+        "path": "references/visual/palettes/rose-editorial.json",
         "status": "accepted"
       },
       {
         "id": "pal-technical-blue",
         "title": "Technical Blue",
         "slug": "technical-blue",
-        "path": "references/palettes/technical-blue.json",
+        "path": "references/visual/palettes/technical-blue.json",
         "status": "accepted"
       },
       {
         "id": "pal-warm-editorial",
         "title": "Warm Editorial Paper",
         "slug": "warm-editorial",
-        "path": "references/palettes/warm-editorial.json",
+        "path": "references/visual/palettes/warm-editorial.json",
         "status": "accepted"
       }
     ],
@@ -11543,70 +11545,70 @@
         "id": "type-condensed-display-neutral",
         "title": "Condensed Poster + Neutral Body",
         "slug": "condensed-display-neutral",
-        "path": "references/typography/condensed-display-neutral.json",
+        "path": "references/visual/typography/condensed-display-neutral.json",
         "status": "accepted"
       },
       {
         "id": "type-display-serif-text-serif",
         "title": "High-Contrast Display + Text Serif",
         "slug": "display-serif-text-serif",
-        "path": "references/typography/display-serif-text-serif.json",
+        "path": "references/visual/typography/display-serif-text-serif.json",
         "status": "accepted"
       },
       {
         "id": "type-editorial-serif-sans",
         "title": "Editorial Serif + Crisp Sans",
         "slug": "editorial-serif-sans",
-        "path": "references/typography/editorial-serif-sans.json",
+        "path": "references/visual/typography/editorial-serif-sans.json",
         "status": "accepted"
       },
       {
         "id": "type-geometric-sans",
         "title": "Geometric Architectural Sans",
         "slug": "geometric-sans",
-        "path": "references/typography/geometric-sans.json",
+        "path": "references/visual/typography/geometric-sans.json",
         "status": "accepted"
       },
       {
         "id": "type-humanist-sans",
         "title": "Humanist Sans",
         "slug": "humanist-sans",
-        "path": "references/typography/humanist-sans.json",
+        "path": "references/visual/typography/humanist-sans.json",
         "status": "accepted"
       },
       {
         "id": "type-monospace-accent-sans",
         "title": "Technical Monospace + Clean UI Sans",
         "slug": "monospace-accent-sans",
-        "path": "references/typography/monospace-accent-sans.json",
+        "path": "references/visual/typography/monospace-accent-sans.json",
         "status": "accepted"
       },
       {
         "id": "type-neo-grotesk",
         "title": "Neo-Grotesk Operational",
         "slug": "neo-grotesk",
-        "path": "references/typography/neo-grotesk.json",
+        "path": "references/visual/typography/neo-grotesk.json",
         "status": "accepted"
       },
       {
         "id": "type-rounded-sans",
         "title": "Friendly Mobile UI Rounded Stack",
         "slug": "rounded-sans",
-        "path": "references/typography/rounded-sans.json",
+        "path": "references/visual/typography/rounded-sans.json",
         "status": "accepted"
       },
       {
         "id": "type-slab-sans",
         "title": "Documentary Slab + Readable Sans",
         "slug": "slab-sans",
-        "path": "references/typography/slab-sans.json",
+        "path": "references/visual/typography/slab-sans.json",
         "status": "accepted"
       },
       {
         "id": "type-system-native",
         "title": "Zero-Latency System Stack",
         "slug": "system-native",
-        "path": "references/typography/system-native.json",
+        "path": "references/visual/typography/system-native.json",
         "status": "accepted"
       }
     ],
@@ -11615,70 +11617,70 @@
         "id": "lay-bento-feature",
         "title": "Asymmetric 7/5 + 4/4/4 Bento",
         "slug": "bento-feature",
-        "path": "references/layouts/bento-feature.json",
+        "path": "references/visual/layouts/bento-feature.json",
         "status": "accepted"
       },
       {
         "id": "lay-catalog",
         "title": "Filter Rail + Responsive Product Grid",
         "slug": "catalog",
-        "path": "references/layouts/catalog.json",
+        "path": "references/visual/layouts/catalog.json",
         "status": "accepted"
       },
       {
         "id": "lay-centered-visual-below",
         "title": "Focused Thesis + Wide Tour Stage",
         "slug": "centered-visual-below",
-        "path": "references/layouts/centered-visual-below.json",
+        "path": "references/visual/layouts/centered-visual-below.json",
         "status": "accepted"
       },
       {
         "id": "lay-documentation",
         "title": "Sticky 248px Docs Nav + 72ch Prose",
         "slug": "documentation",
-        "path": "references/layouts/documentation.json",
+        "path": "references/visual/layouts/documentation.json",
         "status": "accepted"
       },
       {
         "id": "lay-editorial-asymmetric",
         "title": "Editorial 4/8 Asymmetric Grid",
         "slug": "editorial-asymmetric",
-        "path": "references/layouts/editorial-asymmetric.json",
+        "path": "references/visual/layouts/editorial-asymmetric.json",
         "status": "accepted"
       },
       {
         "id": "lay-image-first-immersive",
         "title": "Full-Bleed Thesis Panel",
         "slug": "image-first-immersive",
-        "path": "references/layouts/image-first-immersive.json",
+        "path": "references/visual/layouts/image-first-immersive.json",
         "status": "accepted"
       },
       {
         "id": "lay-minimal-one-page",
         "title": "Centered Single-Column Essay Flow",
         "slug": "minimal-one-page",
-        "path": "references/layouts/minimal-one-page.json",
+        "path": "references/visual/layouts/minimal-one-page.json",
         "status": "accepted"
       },
       {
         "id": "lay-modular-dashboard",
         "title": "240px Rail + 12-Col Ops Grid",
         "slug": "modular-dashboard",
-        "path": "references/layouts/modular-dashboard.json",
+        "path": "references/visual/layouts/modular-dashboard.json",
         "status": "accepted"
       },
       {
         "id": "lay-product-led-split",
         "title": "Product-Led 5/7 Split",
         "slug": "product-led-split",
-        "path": "references/layouts/product-led-split.json",
+        "path": "references/visual/layouts/product-led-split.json",
         "status": "accepted"
       },
       {
         "id": "lay-typographic-feature",
         "title": "Poster Headline + Hairline Index",
         "slug": "typographic-feature",
-        "path": "references/layouts/typographic-feature.json",
+        "path": "references/visual/layouts/typographic-feature.json",
         "status": "accepted"
       }
     ],
@@ -11687,70 +11689,70 @@
         "id": "sec-bento",
         "title": "Bento Section Pattern",
         "slug": "bento",
-        "path": "references/sections/bento.json",
+        "path": "references/visual/sections/bento.json",
         "status": "accepted"
       },
       {
         "id": "sec-cta",
         "title": "Cta Section Pattern",
         "slug": "cta",
-        "path": "references/sections/cta.json",
+        "path": "references/visual/sections/cta.json",
         "status": "accepted"
       },
       {
         "id": "sec-dashboard-shell",
         "title": "Dashboard Shell Section Pattern",
         "slug": "dashboard-shell",
-        "path": "references/sections/dashboard-shell.json",
+        "path": "references/visual/sections/dashboard-shell.json",
         "status": "accepted"
       },
       {
         "id": "sec-faq",
         "title": "Faq Section Pattern",
         "slug": "faq",
-        "path": "references/sections/faq.json",
+        "path": "references/visual/sections/faq.json",
         "status": "accepted"
       },
       {
         "id": "sec-features",
         "title": "Features Section Pattern",
         "slug": "features",
-        "path": "references/sections/features.json",
+        "path": "references/visual/sections/features.json",
         "status": "accepted"
       },
       {
         "id": "sec-footer",
         "title": "Footer Section Pattern",
         "slug": "footer",
-        "path": "references/sections/footer.json",
+        "path": "references/visual/sections/footer.json",
         "status": "accepted"
       },
       {
         "id": "sec-hero",
         "title": "Hero Section Pattern",
         "slug": "hero",
-        "path": "references/sections/hero.json",
+        "path": "references/visual/sections/hero.json",
         "status": "accepted"
       },
       {
         "id": "sec-navbar",
         "title": "Navbar Section Pattern",
         "slug": "navbar",
-        "path": "references/sections/navbar.json",
+        "path": "references/visual/sections/navbar.json",
         "status": "accepted"
       },
       {
         "id": "sec-pricing",
         "title": "Pricing Section Pattern",
         "slug": "pricing",
-        "path": "references/sections/pricing.json",
+        "path": "references/visual/sections/pricing.json",
         "status": "accepted"
       },
       {
         "id": "sec-social-proof",
         "title": "Social Proof Section Pattern",
         "slug": "social-proof",
-        "path": "references/sections/social-proof.json",
+        "path": "references/visual/sections/social-proof.json",
         "status": "accepted"
       }
     ],
@@ -11759,72 +11761,103 @@
         "id": "mot-button-press",
         "title": "Tactile Button Press",
         "slug": "button-press",
-        "path": "references/motion/button-press.json",
+        "path": "references/visual/motion/button-press.json",
         "status": "accepted"
       },
       {
         "id": "mot-checkbox-draw",
         "title": "SVG Path Draw-On",
         "slug": "checkbox-draw",
-        "path": "references/motion/checkbox-draw.json",
+        "path": "references/visual/motion/checkbox-draw.json",
         "status": "accepted"
       },
       {
         "id": "mot-dialog-enter",
         "title": "Top-Layer Modal Settling",
         "slug": "dialog-enter",
-        "path": "references/motion/dialog-enter.json",
+        "path": "references/visual/motion/dialog-enter.json",
         "status": "accepted"
       },
       {
         "id": "mot-hover-feedback",
         "title": "Restrained Surface Hover",
         "slug": "hover-feedback",
-        "path": "references/motion/hover-feedback.json",
+        "path": "references/visual/motion/hover-feedback.json",
         "status": "accepted"
       },
       {
         "id": "mot-loading-progress",
         "title": "Determinate/Busy Indicator",
         "slug": "loading-progress",
-        "path": "references/motion/loading-progress.json",
+        "path": "references/visual/motion/loading-progress.json",
         "status": "accepted"
       },
       {
         "id": "mot-menu-popover",
         "title": "Anchored Menu Drop",
         "slug": "menu-popover",
-        "path": "references/motion/menu-popover.json",
+        "path": "references/visual/motion/menu-popover.json",
         "status": "accepted"
       },
       {
         "id": "mot-scroll-reveal",
         "title": "Progressive View-Timeline Reveal",
         "slug": "scroll-reveal",
-        "path": "references/motion/scroll-reveal.json",
+        "path": "references/visual/motion/scroll-reveal.json",
         "status": "accepted"
       },
       {
         "id": "mot-tab-indicator",
         "title": "Immediate Panel Switch + Indicator",
         "slug": "tab-indicator",
-        "path": "references/motion/tab-indicator.json",
+        "path": "references/visual/motion/tab-indicator.json",
         "status": "accepted"
       },
       {
         "id": "mot-toggle-thumb",
         "title": "Spring Switch Thumb",
         "slug": "toggle-thumb",
-        "path": "references/motion/toggle-thumb.json",
+        "path": "references/visual/motion/toggle-thumb.json",
         "status": "accepted"
       },
       {
         "id": "mot-tooltip-reveal",
         "title": "Fast Intent Tooltip Reveal",
         "slug": "tooltip-reveal",
-        "path": "references/motion/tooltip-reveal.json",
+        "path": "references/visual/motion/tooltip-reveal.json",
         "status": "accepted"
       }
     ]
-  }
+  },
+  "assets_svg": [
+    "references/assets/anodized-shimmer-grain/ASSET.md",
+    "references/assets/circuit-signal-trace/ASSET.md",
+    "references/assets/fluted-glass-sheen/ASSET.md",
+    "references/assets/gooey-metaball-loader/ASSET.md",
+    "references/assets/kinetic-stamp-seal/ASSET.md",
+    "references/assets/line-field/ASSET.md",
+    "references/assets/liquid-morph-blob/ASSET.md",
+    "references/assets/living-mesh-aurora/ASSET.md",
+    "references/assets/magnetic-spark-burst/ASSET.md",
+    "references/assets/orbital-radar-reticle/ASSET.md",
+    "references/assets/pixel-pulse-grid/ASSET.md",
+    "references/assets/registration-plate/ASSET.md",
+    "references/assets/self-drawing-signature/ASSET.md",
+    "references/assets/topographic-contour-wave/ASSET.md",
+    "references/assets/waveform-equalizer-bars/ASSET.md"
+  ],
+  "laboratory_recipes": [
+    "references/laboratory/cursor-media-link/RECIPE.md",
+    "references/laboratory/diagonal-split-hero/RECIPE.md",
+    "references/laboratory/editorial-grid/RECIPE.md",
+    "references/laboratory/line-field/RECIPE.md",
+    "references/laboratory/mode-instruments/RECIPE.md",
+    "references/laboratory/operational-queue/RECIPE.md",
+    "references/laboratory/progressive-blur-rail/RECIPE.md",
+    "references/laboratory/rotary-dial-picker/RECIPE.md",
+    "references/laboratory/scroll-chapter/RECIPE.md",
+    "references/laboratory/scroll-reveal/RECIPE.md",
+    "references/laboratory/spotlight-bento/RECIPE.md",
+    "references/laboratory/surface-study/RECIPE.md"
+  ]
 }

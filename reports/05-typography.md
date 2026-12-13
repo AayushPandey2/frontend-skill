@@ -1,6 +1,6 @@
 # Report 05 — Typography Systems Registry
 
-Sample Entry: [`humanist-sans.json`](../references/typography/humanist-sans.json) · Manifest: [`manifest.json`](../references/manifest.json)
+Sample Entry: [`humanist-sans.json`](../references/visual/typography/humanist-sans.json) · Manifest: [`manifest.json`](../references/manifest.json)
 
 ## Complete Type Systems (10 / 10 Accepted)
 

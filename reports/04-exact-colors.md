@@ -1,6 +1,6 @@
 # Report 04 — Exact Colors & WCAG Contrast Matrix
 
-Sample Entry: [`quiet-monochrome.json`](../references/palettes/quiet-monochrome.json) · Validator check: [`scripts/validate-catalog.py`](../scripts/validate-catalog.py)
+Sample Entry: [`quiet-monochrome.json`](../references/visual/palettes/quiet-monochrome.json) · Validator check: [`scripts/validate-catalog.py`](../scripts/validate-catalog.py)
 
 ## Observed Upstream Tokens vs. Adapted Semantic Tokens
 - **Directly observed upstream Uiverse tokens**: `https://uiverse.io/namecho/quiet-panther-93` declares `#cccccc` and `#4296f4` (tracked separately under `observed_upstream_reference_tokens` in every palette JSON without polluting production tokens).
