@@ -1,12 +1,12 @@
 {
-  "epoch": 1,
+  "epoch": 2,
   "releaseReady": false,
   "converged": false,
   "visualReference": "f4021c4908d01ea28b1e0172868a4d57c12a57bb",
   "visualWinner": null,
   "experimentalPackage": "2a1b87aa73e982bcb890945c2fc6072f816461ab",
   "runtimeTree": "fa95150c69cf54eae63d9cfbdd77d8272f96a1ca",
-  "integratedArm": "J",
+  "integratedArm": "probe",
   "engineeringBase": "D",
   "acceptedTooling": [
     "CI",
@@ -24,9 +24,11 @@
     "D",
     "E",
     "F",
-    "J"
+    "J",
+    "M (partial)"
   ],
-  "comparison": "evals/reports/ballots.md",
-  "reason": "No replicated visual superiority with complete gates. Retain original as control.",
-  "integratedTestCommit": "b6d320c2de605762b17fa2f13669f99b3a4e857a"
+  "comparison": "evals/epoch2/ballots.md",
+  "reason": "Partial Wave 1 (15/60 runs across D05, D08, D14): probe lost 1/0/5 visually to old and tied 3/0/3 against noprobe. Retain original f4021c4 as visual control.",
+  "integratedTestCommit": "6cd28830ff6ab8f7413e5b97ade73ab54db17eae",
+  "epoch2Freeze": "370af7fe8791b41a6b534d7803c490d48fff119c"
 }

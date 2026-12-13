@@ -1,39 +1,51 @@
 {
-  "epoch": 1,
-  "branch": "evolution/epoch1-evidence",
+  "epoch": 2,
+  "branch": "experiment/epoch2-browser-feedback",
   "baseline": "f4021c4908d01ea28b1e0172868a4d57c12a57bb",
   "freeze": "33d8f39dee2ed8ca5418de19040c37f6f58aaf58",
+  "epoch2Freeze": "370af7fe8791b41a6b534d7803c490d48fff119c",
   "pilotArchive": "9ff014930663caf953e551dc30eca1aa096d8d19",
   "package": "2a1b87aa73e982bcb890945c2fc6072f816461ab",
-  "evidence": "evals/README.md",
+  "evidence": "evals/epoch2/report.md",
   "ledger": "evolution/experiments.jsonl",
   "summary": "evolution/README.md",
-  "records": 14,
+  "records": 15,
   "developmentSample": [
     "D01",
-    "D02"
+    "D02",
+    "D05",
+    "D08",
+    "D14"
   ],
-  "unusedDevelopment": "D03–D36",
+  "epoch2Completed": [
+    "D05",
+    "D08",
+    "D14"
+  ],
+  "epoch2Pending": [
+    "D15 (Rep 1)",
+    "D20 (Rep 1)",
+    "D27 (Rep 1)",
+    "D05, D08, D14, D15, D20, D27 (Rep 2)"
+  ],
+  "unusedDevelopment": "D03–D04, D06–D07, D09–D13, D16–D19, D21–D26, D28–D36",
   "publicValidation": "V01–V16 original and E, V01 and V02 for J",
-  "publicPages": 88,
-  "publicWidths": 440,
-  "extraRecoveredPagesIncluded": 1,
-  "attemptsWithNoPage": 17,
+  "publicPages": 103,
+  "epoch2Pages": 15,
+  "attemptsWithNoPage": 62,
   "holdoutUsed": 2,
   "holdoutRemaining": 4,
   "holdoutCommitment": "676aecf199a4161f21623ebfe05a1666d3b78ea7332b58a4a23a0f888fadc3fe",
   "holdoutPolicy": "Independent custodian only. Do not access private cases.",
-  "paused": "Frozen pilot and repeats finished after interrupted batches and five quota failures. Broader closed-loop comparison needs a separately reviewed epoch. Human calibration and additional hosts unavailable. No unattended job.",
+  "paused": "Epoch 2 Mode B study completed 15/30 Wave 1 runs (D05, D08, D14 across old, probe, noprobe, parity, none) before Codex CLI (gpt-6.2-sol) hit its hard usage limit. D15, D20, D27 and Wave 2 remain UNVERIFIED.",
   "next": [
-    "New agent: follow AGENT-HANDOFF.md, review the browser-enabled epoch design and freeze controls before editing the runtime.",
-    "Carry the enlarged-text finding into independent methods review. Preserve the original results.",
-    "Review end-to-end protocol independently",
-    "Freeze new browser-enabled epoch and rebaseline",
-    "Test whether diagnostic-guided repairs improve blind outcomes on unused domains",
-    "Compare alternate hosts and a no-probe ablation"
+    "Resume missing Wave 1 runs (D15, D20, D27) and Wave 2 (Rep 2 across all 6 tasks) on experiment/epoch2-browser-feedback after Codex usage limit resets.",
+    "Verify evals/rubrics/epoch1.sha256 and evals/rubrics/epoch2.sha256 remain intact before generating.",
+    "Evaluate, archive, and run blind review (seeds 203/204 for Rep 2, re-run Wave 1 packet once D15/D20/D27 finish).",
+    "Score hard gates before subjective votes and keep f4021c4 unless all promotion criteria in evals/rubrics/epoch2.md pass."
   ],
   "gate": "UNVERIFIED",
   "plateau": 0,
-  "integratedTestCommit": "b6d320c2de605762b17fa2f13669f99b3a4e857a",
+  "integratedTestCommit": "6cd28830ff6ab8f7413e5b97ade73ab54db17eae",
   "handoff": "evolution/AGENT-HANDOFF.md"
 }
