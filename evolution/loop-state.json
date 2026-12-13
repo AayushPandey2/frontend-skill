@@ -1,20 +1,15 @@
 {
-  "iteration": 5,
+  "iteration": 6,
   "activePromptVersion": "v002",
   "championsByDomain": {
     "hardware-launch": "iter-001",
     "editorial-monograph": "iter-002",
     "developer-tool": "iter-003",
     "fintech-operations": "iter-004",
-    "architecture-studio": "iter-005"
+    "architecture-studio": "iter-005",
+    "artisan-ecommerce": "iter-006"
   },
   "recentVectors": [
-    [
-      "high-contrast-editorial-serif-swiss-grid",
-      "kinetic-vertical-text-roll",
-      "fog-comparison-slider-pinned-rail",
-      "decorative-curtain-rule-wipe"
-    ],
     [
       "system-ui-sans-tabular-dev-mono",
       "pointer-spotlight-border-beam",
@@ -32,6 +27,12 @@
       "magnetic-cursor-pull",
       "specimen-deck-svg-acoustic-section",
       "scroll-rail-magnetic-pull"
+    ],
+    [
+      "humanist-warm-serif-small-caps",
+      "ceramic-pill-morphing-crate-cta",
+      "glaze-inspector-live-crate-undo",
+      "organic-spring-glaze-crossfade"
     ]
   ],
   "outerLoopTriggerInterval": 3,

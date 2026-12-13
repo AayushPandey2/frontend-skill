@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiln &amp; Salt — Wood-Fired Stoneware Catalog</title>
+<style>
+:root {
+  --clay-bg: #F6F0E8;
+  --linen: #FBF8F3;
+  --warm-stone: #EAE0D2;
+  --soot: #231C18;
+  --ash: #594D46;
+  --rule: #D3C5B4;
+  --iron: #9B3F22;
+  --iron-deep: #7B2F17;
+  --celadon: #2D5346;
+  --serif: Georgia, 'Liberation Serif', Cambria, serif;
+  --sans: 'Optima', 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--clay-bg); color: var(--soot); }
+body {
+  margin: 0;
+  font: 400 16px/1.55 var(--sans);
+  background: var(--clay-bg);
+  color: var(--soot);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--iron);
+  outline-offset: 2px;
+}
+.kiln-panel :focus-visible {
+  outline-color: #F4C983;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--soot);
+  color: var(--linen);
+  padding: .65rem 1rem;
+  font: 600 .85rem/1 var(--mono);
+  z-index: 60;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+.wrap {
+  width: min(1240px, calc(100% - 2.25rem));
+  margin-inline: auto;
+}
+
+/* Masthead */
+.masthead {
+  border-bottom: 1px solid var(--rule);
+  background: var(--linen);
+}
+.mast-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: .8rem;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .6rem;
+  text-decoration: none;
+  color: var(--soot);
+}
+.brand-name {
+  font: 700 1.05rem/1 var(--serif);
+  letter-spacing: -.01em;
+}
+.brand-sub {
+  font: 600 .7rem/1 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.mast-right {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+.mast-right a {
+  font: 600 .75rem/1 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ash);
+}
+.mast-right a:hover { color: var(--soot); }
+.crate-badge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 38px;
+  padding: .4rem .8rem;
+  border-radius: 999px;
+  border: 1px solid var(--soot);
+  background: var(--clay-bg);
+  color: var(--soot);
+  font: 600 .74rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.crate-badge-btn[aria-expanded="true"] {
+  background: var(--soot);
+  color: var(--linen);
+}
+.crate-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--iron);
+  color: #FFFFFF;
+  font-size: .72rem;
+}
+
+/* Fold Hero + Glaze Studio */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr);
+  gap: 1.5rem 2.25rem;
+  padding-block: clamp(1.1rem, 2.5vw, 2rem);
+  border-bottom: 1px solid var(--rule);
+  align-items: stretch;
+}
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.small-caps {
+  margin: 0 0 .45rem;
+  font: 600 .74rem/1.2 var(--sans);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--iron-deep);
+}
+h1 {
+  margin: 0;
+  font: 400 clamp(2.05rem, 3.3vw, 3.05rem)/1.06 var(--serif);
+  letter-spacing: -.02em;
+  max-width: 16ch;
+}
+.hero-lede {
+  margin: .75rem 0 1.05rem;
+  max-width: 44ch;
+  color: var(--ash);
+}
+
+/* Selector + Tactile Morphing Crate Button */
+.piece-select-label {
+  display: block;
+  margin-bottom: .4rem;
+  font: 600 .7rem/1.2 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.piece-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .45rem;
+  margin-bottom: 1rem;
+}
+.piece-pill {
+  min-height: 42px;
+  padding: .45rem .55rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--linen);
+  color: var(--soot);
+  font: 600 .78rem/1.15 var(--sans);
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(35, 28, 24, .08);
+}
+.piece-pill[aria-pressed="true"] {
+  background: var(--soot);
+  border-color: var(--soot);
+  color: var(--linen);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  margin-bottom: 1rem;
+}
+.crate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 46px;
+  min-width: 196px;
+  padding: .65rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--iron-deep);
+  background: linear-gradient(180deg, #AA4829 0%, var(--iron) 100%);
+  color: #FFFFFF;
+  font: 600 .82rem/1 var(--sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 242, 232, .32), 0 3px 0 var(--soot);
+}
+.crate-btn:hover { background: var(--iron-deep); }
+.crate-btn.added {
+  background: var(--celadon);
+  border-color: #1F3C32;
+}
+.ghost-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: .65rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--soot);
+  background: var(--linen);
+  color: var(--soot);
+  font: 600 .78rem/1 var(--sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.ghost-link:hover { background: var(--warm-stone); }
+
+.firing-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--rule);
+  background: var(--linen);
+}
+.firing-cell {
+  padding: .55rem .75rem;
+  border-right: 1px solid var(--rule);
+}
+.firing-cell:last-child { border-right: 0; }
+.firing-cell dt {
+  font: 600 .68rem/1.2 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.firing-cell dd {
+  margin: .18rem 0 0;
+  font: 700 .96rem/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Component: Glaze Inspector + Live Crate Tray */
+.kiln-panel {
+  background: var(--soot);
+  color: var(--linen);
+  border: 1px solid #16110E;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .8rem;
+}
+.kiln-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid #3D322B;
+}
+.kiln-kicker {
+  font: 600 .74rem/1.2 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #DDD0C1;
+}
+.kiln-price {
+  font: 700 .95rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: #F4C983;
+  white-space: nowrap;
+}
+.vessel-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  gap: 1rem;
+  align-items: center;
+}
+.vessel-frame {
+  background: #1A1411;
+  border: 1px solid #3D322B;
+  padding: .5rem;
+}
+.vessel-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.glaze-meta h2 {
+  margin: 0 0 .35rem;
+  font: 400 1.25rem/1.15 var(--serif);
+  color: var(--linen);
+}
+.glaze-desc {
+  margin: 0 0 .75rem;
+  font-size: .88rem;
+  color: #DDD0C1;
+}
+.glaze-swatches {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .4rem;
+}
+.swatch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 40px;
+  padding: .35rem .65rem;
+  border-radius: 8px;
+  border: 1px solid #4A3D35;
+  background: #2D241F;
+  color: var(--linen);
+  font: 600 .76rem/1.1 var(--sans);
+  cursor: pointer;
+}
+.swatch-btn[aria-pressed="true"] {
+  border-color: #F4C983;
+  background: #3A2E27;
+}
+.swatch-left {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.swatch-chip {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .45);
+  flex-shrink: 0;
+}
+.swatch-cone {
+  font: 600 .7rem/1 var(--mono);
+  color: #E8C78D;
+}
+
+/* Live Crate Drawer Inside Panel */
+.crate-tray {
+  border-top: 1px solid #3D322B;
+  padding-top: .7rem;
+}
+.crate-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .45rem;
+}
+.crate-title {
+  font: 700 .74rem/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #DDD0C1;
+}
+.crate-subtotal {
+  font: 700 .86rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: #F4C983;
+}
+.crate-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+.crate-empty {
+  margin: 0;
+  font-size: .84rem;
+  color: #C9BBB0;
+}
+.crate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .38rem .55rem;
+  background: #2C231E;
+  border: 1px solid #453931;
+  font-size: .82rem;
+}
+.crate-item-name {
+  font-weight: 600;
+  color: var(--linen);
+}
+.crate-item-sub {
+  font: 500 .72rem/1.2 var(--mono);
+  color: #D2C4B7;
+}
+.crate-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+.qty-btn, .undo-btn {
+  min-width: 30px;
+  min-height: 30px;
+  padding: .2rem .45rem;
+  border-radius: 6px;
+  border: 1px solid #665549;
+  background: #1E1814;
+  color: var(--linen);
+  font: 700 .75rem/1 var(--mono);
+  cursor: pointer;
+}
+.qty-btn:hover, .undo-btn:hover { background: #3D3129; }
+.qty-val {
+  min-width: 20px;
+  text-align: center;
+  font: 700 .78rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.undo-bar {
+  margin-top: .45rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .35rem .55rem;
+  background: #25342E;
+  border: 1px solid #486B5E;
+  font-size: .78rem;
+  color: #E7F2ED;
+}
+[hidden] { display: none !important; }
+
+/* Below Fold: Kiln Log & Ash Chemistry */
+.catalog-section {
+  padding-block: clamp(1.75rem, 4vw, 2.75rem);
+  border-bottom: 1px solid var(--rule);
+}
+.section-head {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: end;
+  margin-bottom: 1.25rem;
+}
+.section-head h2 {
+  margin: 0;
+  font: 400 clamp(1.6rem, 2.5vw, 2.15rem)/1.12 var(--serif);
+  letter-spacing: -.02em;
+}
+.section-note {
+  margin: 0;
+  color: var(--ash);
+  max-width: 50ch;
+}
+.ledger-wrap {
+  border: 1px solid var(--rule);
+  background: var(--linen);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.ledger-wrap:focus-visible {
+  outline: 3px solid var(--iron);
+  outline-offset: 2px;
+}
+.kiln-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font: 500 .84rem/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.kiln-table caption {
+  text-align: left;
+  padding: .65rem .9rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--warm-stone);
+  font: 700 .72rem/1.2 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--iron-deep);
+}
+.kiln-table th, .kiln-table td {
+  padding: .62rem .9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+.kiln-table th[scope="col"] {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.kiln-table th[scope="row"] { font-weight: 700; color: var(--soot); }
+.kiln-table tbody tr:last-child th,
+.kiln-table tbody tr:last-child td { border-bottom: 0; }
+.num { text-align: right; }
+
+.footer {
+  padding-block: 1.3rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem;
+  font: 600 .76rem/1.4 var(--mono);
+  color: var(--ash);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .crate-btn { transition: transform 180ms cubic-bezier(.22, 1, .36, 1), background-color 180ms ease; }
+  .crate-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--soot); }
+  .vessel-svg path, .vessel-svg ellipse { transition: fill 240ms ease, stroke 240ms ease; }
+}
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; }
+  .section-head { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .mast-right a { display: none; }
+  .hero { padding-block: .75rem 1.05rem; gap: .8rem; }
+  .hero-copy { gap: .75rem; }
+  .small-caps { font-size: .68rem; letter-spacing: .12em; }
+  h1 { font-size: 2.02rem; }
+  .hero-lede { margin: .5rem 0 .75rem; font-size: .92rem; line-height: 1.45; }
+  .piece-pills { margin-bottom: .7rem; }
+  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin-bottom: .25rem; }
+  .hero-actions .crate-btn, .hero-actions .ghost-link { min-width: 0; width: 100%; min-height: 42px; padding: .5rem .4rem; font-size: .72rem; }
+  .piece-pill { min-height: 38px; font-size: .72rem; padding: .35rem .3rem; }
+  .firing-cell { padding: .42rem .4rem; }
+  .firing-cell dd { font-size: .8rem; white-space: nowrap; }
+  .kiln-top { gap: .45rem; }
+  .kiln-kicker { font-size: .68rem; letter-spacing: .07em; }
+  .kiln-price { font-size: .82rem; }
+  .vessel-stage { grid-template-columns: 1fr; gap: .7rem; }
+}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to stoneware inspector</a>
+
+<header class="masthead">
+  <div class="wrap mast-inner">
+    <a class="brand-mark" href="#top">
+      <span class="brand-name">Kiln &amp; Salt</span>
+      <span class="brand-sub">Anagama Batch 14</span>
+    </a>
+    <nav class="mast-right" aria-label="Catalog navigation">
+      <a href="#inspector">Glaze Studio</a>
+      <a href="#kiln-ledger">Kiln Log</a>
+      <button type="button" class="crate-badge-btn" id="toggle-crate-btn" aria-expanded="true" aria-controls="crate-tray">
+        <span>Crate</span>
+        <span class="crate-count-pill" id="crate-count">1</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div>
+        <p class="small-caps">Wood-Fired Stoneware · Kyoto &amp; Mashiko</p>
+        <h1 id="hero-title">Wheel-thrown vessels kissed by wood ash</h1>
+        <p class="hero-lede">Fired for ninety-six hours in a climbing pine-wood kiln where natural fly ash fuses with raw iron stoneware into irreproducible glazes.</p>
+
+        <span class="piece-select-label" id="piece-group-label">Select Vessel Form</span>
+        <div class="piece-pills" role="group" aria-labelledby="piece-group-label">
+          <button type="button" class="piece-pill" data-piece="chawan" aria-pressed="true">01 Chawan</button>
+          <button type="button" class="piece-pill" data-piece="pitcher" aria-pressed="false">02 Pitcher</button>
+          <button type="button" class="piece-pill" data-piece="caddy" aria-pressed="false">03 Tea Caddy</button>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="crate-btn" id="add-crate-btn" data-primary-control>Add to Crate · $96</button>
+          <a class="ghost-link" href="#kiln-ledger">Firing Chemistry</a>
+        </div>
+      </div>
+
+      <dl class="firing-specs">
+        <div class="firing-cell"><dt>Kiln Peak</dt><dd id="spec-cone">C10 · 1,290&nbsp;°C</dd></div>
+        <div class="firing-cell"><dt>Clay Body</dt><dd id="spec-clay">Coarse Iron</dd></div>
+        <div class="firing-cell"><dt>Batch Stock</dt><dd id="spec-stock">6 Available</dd></div>
+      </dl>
+    </div>
+
+    <aside class="kiln-panel" id="inspector" aria-labelledby="inspector-title">
+      <div class="kiln-top">
+        <span class="kiln-kicker" id="inspector-title">Glaze &amp; Vessel Inspector</span>
+        <span class="kiln-price" id="inspector-price">CHAWAN · $96</span>
+      </div>
+
+      <div class="vessel-stage">
+        <div class="vessel-frame">
+          <svg class="vessel-svg" id="vessel-svg" viewBox="0 0 260 190" role="img" aria-label="Stoneware vessel glaze preview"></svg>
+        </div>
+        <div class="glaze-meta">
+          <h2 id="glaze-title">Warm Shino Ash</h2>
+          <p class="glaze-desc" id="glaze-desc">Creamy feldspathic crawl pinned with orange-peel carbon traps along the unglazed foot ring.</p>
+          <div class="glaze-swatches" role="group" aria-label="Wood-ash glaze finish">
+            <button type="button" class="swatch-btn" data-glaze="shino" aria-pressed="true">
+              <span class="swatch-left"><span class="swatch-chip" style="background:#D9C2A3"></span>Shino Ash</span>
+              <span class="swatch-cone">CONE 10</span>
+            </button>
+            <button type="button" class="swatch-btn" data-glaze="celadon" aria-pressed="false">
+              <span class="swatch-left"><span class="swatch-chip" style="background:#567D6D"></span>Nuka Celadon</span>
+              <span class="swatch-cone">REDUCTION</span>
+            </button>
+            <button type="button" class="swatch-btn" data-glaze="tenmoku" aria-pressed="false">
+              <span class="swatch-left"><span class="swatch-chip" style="background:#5D3422"></span>Iron Tenmoku</span>
+              <span class="swatch-cone">EMBER ZONE</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="crate-tray" id="crate-tray">
+        <div class="crate-head">
+          <span class="crate-title">Shipping Crate · Cedar Boxed</span>
+          <span class="crate-subtotal" id="crate-subtotal">Subtotal $96</span>
+        </div>
+        <ul class="crate-list" id="crate-list"></ul>
+        <div class="undo-bar" id="undo-bar" hidden>
+          <span id="undo-text">Removed item from crate.</span>
+          <button type="button" class="undo-btn" id="undo-btn">Undo</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="catalog-section" id="kiln-ledger" aria-labelledby="ledger-title">
+    <div class="section-head">
+      <div>
+        <p class="small-caps">Kiln Telemetry &amp; Silica Matrix</p>
+        <h2 id="ledger-title">Chamber zones determine mineral melt</h2>
+      </div>
+      <p class="section-note">Pieces stacked near the firebox collect heavy pine-ash drips; rear flue shelves yield quiet toasted iron blushes.</p>
+    </div>
+
+    <div class="ledger-wrap" tabindex="0" role="region" aria-label="Anagama kiln batch firing ledger">
+      <table class="kiln-table">
+        <caption>Anagama Batch 14 · Glaze Chemistry &amp; Shrinkage Schedule</caption>
+        <thead>
+          <tr>
+            <th scope="col">Glaze Coat</th>
+            <th scope="col">Ash Source</th>
+            <th scope="col">Atmosphere</th>
+            <th scope="col" class="num">Peak Temp</th>
+            <th scope="col" class="num">Shrinkage</th>
+            <th scope="col" class="num">Unit Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Warm Shino Ash</th>
+            <td>Red Pine + Feldspar</td>
+            <td>Light Reduction</td>
+            <td class="num">1,290 °C</td>
+            <td class="num">12.4%</td>
+            <td class="num">$96</td>
+          </tr>
+          <tr>
+            <th scope="row">Nuka Celadon</th>
+            <td>Rice Husk Silica</td>
+            <td>Heavy Reduction</td>
+            <td class="num">1,305 °C</td>
+            <td class="num">13.1%</td>
+            <td class="num">$108</td>
+          </tr>
+          <tr>
+            <th scope="row">Iron Tenmoku</th>
+            <td>Oak Ember + Red Ochre</td>
+            <td>Ember Bed</td>
+            <td class="num">1,320 °C</td>
+            <td class="num">13.8%</td>
+            <td class="num">$114</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span>KILN &amp; SALT STUDIO · WOOD-FIRED TABLEWARE</span>
+  <span>ANAGAMA BATCH 14 · MASHIKO</span>
+</footer>
+
+<script>
+(() => {
+  const pieces = {
+    chawan: {
+      label: '01 Chawan',
+      name: 'Matcha Chawan',
+      base: 96,
+      stock: 6,
+      path: 'M65 62 C62 128 84 150 105 154 L155 154 C176 150 198 128 195 62 Z',
+      foot: 'M98 152 L162 152 L156 161 L104 161 Z',
+      drip: 'M65 62 Q130 92 195 62 Q178 118 142 114 Q98 108 65 62 Z',
+      ribs: ['M72 96 Q130 106 188 96', 'M82 124 Q130 132 178 124'],
+      rimY: 62,
+      rimRx: 65,
+      rimRy: 11,
+      extra: ''
+    },
+    pitcher: {
+      label: '02 Pitcher',
+      name: 'Pouring Pitcher',
+      base: 118,
+      stock: 4,
+      path: 'M78 44 L90 78 C75 104 72 132 86 154 L164 154 C178 132 175 104 164 76 L168 44 Z',
+      foot: 'M86 152 L164 152 L158 161 L92 161 Z',
+      drip: 'M76 44 Q124 72 172 44 Q166 106 132 102 Q92 98 76 44 Z',
+      ribs: ['M80 92 Q125 100 168 92', 'M77 122 Q125 130 173 122'],
+      rimY: 44,
+      rimRx: 45,
+      rimRy: 9,
+      handle: true,
+      spout: true
+    },
+    caddy: {
+      label: '03 Tea Caddy',
+      name: 'Lidded Tea Caddy',
+      base: 84,
+      stock: 9,
+      path: 'M90 64 C70 86 70 134 94 154 L166 154 C190 134 190 86 170 64 Z',
+      foot: 'M96 152 L164 152 L158 161 L102 161 Z',
+      drip: 'M82 64 Q130 96 178 64 Q168 118 136 112 Q96 108 82 64 Z',
+      ribs: ['M76 100 Q130 108 184 100', 'M82 128 Q130 135 178 128'],
+      rimY: 64,
+      rimRx: 40,
+      rimRy: 8,
+      lid: true
+    }
+  };
+  const glazes = {
+    shino: {
+      name: 'Warm Shino Ash',
+      delta: 0,
+      cone: 'C10 · 1,290\u00A0°C',
+      clay: 'Coarse Iron',
+      desc: 'Creamy feldspathic crawl pinned with orange-peel carbon traps along the unglazed foot ring.',
+      body: '#E8D4B7',
+      bodyShade: '#C8A57E',
+      drip: '#BA6B3F',
+      dripDark: '#884323',
+      rim: '#F6EBD9',
+      foot: '#8B5A3C'
+    },
+    celadon: {
+      name: 'Nuka Celadon',
+      delta: 12,
+      cone: 'C10 · 1,305\u00A0°C',
+      clay: 'Porcelaneous Stone',
+      desc: 'Translucent pale sea-green ash pool that deepens along hand-thrown throwing ribs.',
+      body: '#8EB0A0',
+      bodyShade: '#5C8271',
+      drip: '#3E6555',
+      dripDark: '#264338',
+      rim: '#C8DCD2',
+      foot: '#745B49'
+    },
+    tenmoku: {
+      name: 'Iron Tenmoku',
+      delta: 18,
+      cone: 'C11 · 1,320\u00A0°C',
+      clay: 'Dark Basalt Grog',
+      desc: 'Lustrous oil-spot iron glaze breaking russet-red over sharp rim flutes and kiln scars.',
+      body: '#7A422B',
+      bodyShade: '#3E2016',
+      drip: '#2A1812',
+      dripDark: '#160D09',
+      rim: '#B55733',
+      foot: '#4B3A32'
+    }
+  };
+
+  let curPiece = 'chawan';
+  let curGlaze = 'shino';
+  let crate = [{ key: 'chawan:shino', title: 'Matcha Chawan', glaze: 'Warm Shino Ash', price: 96, qty: 1 }];
+  let lastRemoved = null;
+  let crateOpen = true;
+
+  const svg = document.getElementById('vessel-svg');
+  const addBtn = document.getElementById('add-crate-btn');
+  const countEl = document.getElementById('crate-count');
+  const subtotalEl = document.getElementById('crate-subtotal');
+  const listEl = document.getElementById('crate-list');
+  const trayEl = document.getElementById('crate-tray');
+  const toggleBtn = document.getElementById('toggle-crate-btn');
+  const undoBar = document.getElementById('undo-bar');
+  const undoText = document.getElementById('undo-text');
+
+  function unitPrice() {
+    return pieces[curPiece].base + glazes[curGlaze].delta;
+  }
+
+  function renderStudio() {
+    const p = pieces[curPiece];
+    const g = glazes[curGlaze];
+    const price = unitPrice();
+
+    document.getElementById('spec-cone').textContent = g.cone;
+    document.getElementById('spec-clay').textContent = g.clay;
+    document.getElementById('spec-stock').textContent = `${p.stock} Available`;
+    document.getElementById('inspector-price').textContent = `${p.name.toUpperCase()} · $${price}`;
+    document.getElementById('glaze-title').textContent = g.name;
+    document.getElementById('glaze-desc').textContent = g.desc;
+    if (!addBtn.classList.contains('added')) {
+      addBtn.textContent = `Add to Crate · $${price}`;
+    }
+
+    document.querySelectorAll('.piece-pill').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.piece === curPiece));
+    });
+    document.querySelectorAll('.swatch-btn').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.glaze === curGlaze));
+    });
+
+    const handleMarkup = p.handle
+      ? `<path d="M165 66 C204 66 206 126 168 128" fill="none" stroke="${g.bodyShade}" stroke-width="10" stroke-linecap="round"/><path d="M165 66 C200 66 202 126 168 128" fill="none" stroke="${g.rim}" stroke-width="3" stroke-linecap="round"/>`
+      : '';
+    const spoutMarkup = p.spout
+      ? `<path d="M80 44 L64 49 L85 60 Z" fill="${g.body}" stroke="${g.rim}" stroke-width="2" stroke-linejoin="round"/>`
+      : '';
+    const lidMarkup = p.lid
+      ? `<path d="M90 62 C92 48 168 48 170 62 Z" fill="${g.body}" stroke="${g.rim}" stroke-width="2.2"/><ellipse cx="130" cy="48" rx="11" ry="6" fill="${g.foot}" stroke="${g.rim}" stroke-width="1.6"/>`
+      : `<ellipse cx="130" cy="${p.rimY}" rx="${p.rimRx}" ry="${p.rimRy}" fill="#241B17" stroke="${g.rim}" stroke-width="2.2"/>`;
+
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="body-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="${g.bodyShade}"/>
+          <stop offset="32%" stop-color="${g.body}"/>
+          <stop offset="72%" stop-color="${g.body}"/>
+          <stop offset="100%" stop-color="${g.bodyShade}"/>
+        </linearGradient>
+        <linearGradient id="drip-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${g.drip}"/>
+          <stop offset="100%" stop-color="${g.dripDark}"/>
+        </linearGradient>
+        <clipPath id="vessel-clip"><path d="${p.path}"/></clipPath>
+      </defs>
+      <ellipse cx="130" cy="164" rx="68" ry="10" fill="#0F0B09"/>
+      ${handleMarkup}
+      <path d="${p.foot}" fill="${g.foot}"/>
+      <path d="${p.path}" fill="url(#body-grad)" stroke="${g.rim}" stroke-width="2.3"/>
+      <g clip-path="url(#vessel-clip)">
+        <path d="${p.drip}" fill="url(#drip-grad)" opacity="0.86"/>
+        ${p.ribs.map((r) => `<path d="${r}" fill="none" stroke="${g.rim}" stroke-opacity="0.32" stroke-width="1.4"/>`).join('')}
+        <circle cx="102" cy="118" r="1.8" fill="#1F1612" opacity="0.55"/>
+        <circle cx="149" cy="108" r="1.5" fill="#1F1612" opacity="0.5"/>
+        <circle cx="122" cy="134" r="2.1" fill="#1F1612" opacity="0.45"/>
+      </g>
+      ${spoutMarkup}
+      ${lidMarkup}
+    `;
+  }
+
+  function renderCrate() {
+    const totalCount = crate.reduce((s, item) => s + item.qty, 0);
+    const subtotal = crate.reduce((s, item) => s + item.price * item.qty, 0);
+    countEl.textContent = String(totalCount);
+    subtotalEl.textContent = `Subtotal $${subtotal}`;
+
+    if (crate.length === 0) {
+      listEl.innerHTML = '<li class="crate-empty">Your wood shipping crate is currently empty.</li>';
+      return;
+    }
+
+    listEl.innerHTML = crate.map((item, i) => `
+      <li class="crate-row">
+        <div>
+          <div class="crate-item-name">${item.title}</div>
+          <div class="crate-item-sub">${item.glaze} · $${item.price} ea</div>
+        </div>
+        <div class="crate-row-actions">
+          <button type="button" class="qty-btn" data-act="dec" data-idx="${i}" aria-label="Decrease ${item.title} quantity">−</button>
+          <span class="qty-val">${item.qty}</span>
+          <button type="button" class="qty-btn" data-act="inc" data-idx="${i}" aria-label="Increase ${item.title} quantity">+</button>
+        </div>
+      </li>
+    `).join('');
+  }
+
+  document.querySelectorAll('.piece-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      curPiece = btn.dataset.piece;
+      addBtn.classList.remove('added');
+      renderStudio();
+    });
+  });
+
+  document.querySelectorAll('.swatch-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      curGlaze = btn.dataset.glaze;
+      addBtn.classList.remove('added');
+      renderStudio();
+    });
+  });
+
+  addBtn.addEventListener('click', () => {
+    const p = pieces[curPiece];
+    const g = glazes[curGlaze];
+    const price = unitPrice();
+    const key = `${curPiece}:${curGlaze}`;
+    const existing = crate.find((c) => c.key === key);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      crate.push({ key, title: p.name, glaze: g.name, price, qty: 1 });
+    }
+    undoBar.hidden = true;
+    lastRemoved = null;
+    addBtn.classList.add('added');
+    addBtn.textContent = `Added ✓ · $${price}`;
+    crateOpen = true;
+    trayEl.hidden = false;
+    toggleBtn.setAttribute('aria-expanded', 'true');
+    renderCrate();
+  });
+
+  listEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const i = Number(btn.dataset.idx);
+    const item = crate[i];
+    if (!item) return;
+    if (btn.dataset.act === 'inc') {
+      item.qty += 1;
+    } else if (btn.dataset.act === 'dec') {
+      if (item.qty > 1) {
+        item.qty -= 1;
+      } else {
+        lastRemoved = { index: i, item: { ...item } };
+        crate.splice(i, 1);
+        undoText.textContent = `Removed ${item.title} (${item.glaze}).`;
+        undoBar.hidden = false;
+      }
+    }
+    renderCrate();
+  });
+
+  document.getElementById('undo-btn').addEventListener('click', () => {
+    if (!lastRemoved) return;
+    crate.splice(lastRemoved.index, 0, lastRemoved.item);
+    lastRemoved = null;
+    undoBar.hidden = true;
+    renderCrate();
+  });
+
+  toggleBtn.addEventListener('click', () => {
+    crateOpen = !crateOpen;
+    trayEl.hidden = !crateOpen;
+    toggleBtn.setAttribute('aria-expanded', String(crateOpen));
+  });
+
+  renderStudio();
+  renderCrate();
+})();
+</script>
+</body>
+</html>
