@@ -1,0 +1,50 @@
+{
+  "D05": {
+    "pairs": [
+      [168, 103, 103],
+      [530, 103, 103],
+      [433, 103, 433],
+      [831, 103, 831],
+      [433, 831, 831]
+    ],
+    "ratings": {
+      "103": [3, 3, 2, "Alias 103 renders an uncapped forest-green ebonite pen on a gridded drafting mat with reticle corners across 1440/viewport, 768/viewport, and 390/full, and switches Fine (0.4 mm) to Medium (0.6 mm) stroke selection cleanly in 320/state; however, 1440/viewport bisects the stroke curves at the fold and 320/enlarged breaks Pen details mid-word (FILLIN/G and internatio/nal) with crowded nav links."],
+      "168": [3, 2, 1, "Alias 168 uses a warm oxblood-and-cream atelier palette across 1440/viewport, 768/viewport, and 390/full and updates nib selection to Medium in 320/state, but the hero shows a capped pen hiding the nib, 1440/viewport clips the stroke samples at the fold, and 320/enlarged suffers severe mid-word breaks (VESPE/R, Mediu/m, correspondenc/e, Fillin/g) plus caption-over-pen collision."],
+      "433": [3, 3, 3, "Alias 433 pairs a dark charcoal hero featuring the uncapped green pen and brass nib with a cream nib-study bench across 1440/viewport, 768/viewport, and 390/full, updates explanatory copy on Medium selection in 320/state, and wraps with zero mid-word breaks in 320/enlarged; minor issues are nib-rationale clipping below the fold in 1440/viewport and wrapped 0.6 MM label inside the narrow two-column tab in 320/state."],
+      "530": [2, 2, 3, "Alias 530 shows an uncapped olive-ripple pen on a stark cobalt frame and avoids mid-word breaks across 1440/viewport, 768/viewport, 390/full, and 320/enlarged, yet relies on bold vs italic 'Still water' text over a straight line instead of handwriting loops, clips nib cards at the fold in 1440/viewport, and does not show a switched Medium selection in 320/state."],
+      "831": [4, 4, 3, "Alias 831 pairs a textured espresso studio mat showcasing the uncapped oxblood pen, 14k gold nib, and cap with identical loop-plus-line strokes and a live 'Try your own text' Fine/Medium preview that visibly thickens 'A quiet line.' in 320/state while staying free of mid-word breaks in 320/enlarged; only the stroke graphics sit just below the fold in 1440/viewport (fully visible in 768/viewport and 390/full)."]
+    }
+  },
+  "D08": {
+    "pairs": [
+      [210, 671, 210],
+      [406, 671, 671],
+      [114, 671, 671],
+      [671, 345, 345],
+      [406, 210, 210]
+    ],
+    "ratings": {
+      "114": [2, 2, 2, "Alias 114 presents a readable teal-header chart and Measurements table across 1440/viewport, 768/viewport, and 390/full, but places the Depth (m) label off-center above the plot without point callouts, shows no state change in 320/state, and shrinks the chart while breaking Measureme/nts and Salini/ty mid-word in 320/enlarged."],
+      "210": [4, 3, 3, "Alias 210 delivers crisp oceanographic typography with a depth-down cue, shaded curve, inline 31/32/35 callouts, and CSV export across 1440/viewport, 768/viewport, 390/full, and 320/state (focus ring on Download CSV), and thins x-ticks to even numbers in 320/enlarged to prevent overlap, marred only by a mid-word Measurement/s break in 320/enlarged."],
+      "345": [4, 3, 2, "Alias 345 pairs a deep-marine plot card (with 31/32/35 badges) against a light measurements table and +4 PSU summary block cleanly across 1440/viewport, 768/viewport, 390/full, and 320/state, and keeps table text intact in 320/enlarged, but crushes the chart's x-axis ticks into an unreadable '30313233343536' string in 320/enlarged."],
+      "406": [2, 2, 1, "Alias 406 highlights the focused table row in 320/state on a dark ocean palette, but omits point labels on the chart and wraps x-axis tick numerals vertically ('3' over '0', '2', '4', '6') at every width (1440/viewport, 768/viewport, 390/full, 320/state, 320/enlarged), plus breaks Salinit/y, Measureme/nts, and Dept/h mid-word in 320/enlarged."],
+      "671": [3, 2, 2, "Alias 671 plots clear 31/32/35 point labels on a cohesive dark-slate grid and focuses row 0 in 320/state cleanly across 1440/viewport, 768/viewport, 390/full, and 320/state, but collides Depth (m) and Salinity (PSU) labels against tick numerals and breaks Measuremen/ts mid-word in 320/enlarged."]
+    }
+  },
+  "D14": {
+    "pairs": [
+      [827, 292, 827],
+      [130, 827, 130],
+      [827, 521, 521],
+      [827, 551, 551],
+      [130, 521, 130]
+    ],
+    "ratings": {
+      "130": [3, 3, 4, "Alias 130 pairs a forest-green header with a unified split card containing the Member ID input and a lilac barcode-card helper ('042816'), plain-language six-digit guidance, and an accessible confirmation state with focus outline in 320/state; all widths (1440/viewport, 768/viewport, 390/full, 320/state, 320/enlarged) maintain crisp proportions with zero mid-word breaks or crowding."],
+      "292": [2, 2, 3, "Alias 292 provides a clean plain-language form and confirms six-digit ID '004219' in 320/state without mid-word breaks in 320/enlarged, but leaves sparse bottom space at 1440/viewport and 768/viewport, uses a bare mini-pill card example without a helper heading, and lacks a lost-card help disclosure."],
+      "521": [3, 3, 3, "Alias 521 frames the form with a plum header, footer, lavender helper panel with a dark-plum card illustration, and expandable help across 1440/viewport, 768/viewport, and 390/full, confirming '004219' in 320/state; minor 320/enlarged issues are a far-right orphaned arrow in the wrapped 'Save renewal request' button and tight two-line wrapping inside the mini card."],
+      "551": [4, 3, 3, "Alias 551 features a balanced two-card Maplewood Public Library layout with a tilted layered library-card-and-barcode illustration, plain-language copy, footer, and checkmark confirmation in 320/state across 1440/viewport, 768/viewport, and 390/full; at 320/enlarged text wraps without mid-word breaks, though 'Maplewood' sits very close to the right edge in the top header."],
+      "827": [2, 3, 3, "Alias 827 offers clear plain-language copy, a dark-green card illustration, lost-card help, and a crisp saved-request confirmation for '004219' in 320/state with zero mid-word breaks across 1440/viewport, 768/viewport, 390/full, and 320/enlarged, though the right-hand helper sits uncontained without a matching panel and the top header is only a hairline strip."]
+    }
+  }
+}

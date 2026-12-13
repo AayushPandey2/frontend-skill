@@ -1,0 +1,23 @@
+{
+  "D05": {
+    "none": 882,
+    "noprobe": 494,
+    "old": 760,
+    "parity": 580,
+    "probe": 519
+  },
+  "D08": {
+    "none": 989,
+    "noprobe": 511,
+    "old": 434,
+    "parity": 587,
+    "probe": 231
+  },
+  "D14": {
+    "none": 366,
+    "noprobe": 111,
+    "old": 281,
+    "parity": 318,
+    "probe": 306
+  }
+}

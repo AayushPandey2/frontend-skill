@@ -1,0 +1,50 @@
+{
+  "D05": {
+    "pairs": [
+      [760, 494, 494],
+      [519, 760, 760],
+      [580, 519, 519],
+      [882, 519, 519],
+      [494, 519, 494]
+    ],
+    "ratings": {
+      "494": [4, 4, 4, "Alias 494 pairs a warm cream paper ground and oxblood/gold studio pen render (1440 viewport, 768 viewport) with an interactive 'Try your own text' and 'Preview nib' switcher whose weight changes visibly from Fine to Medium across 390 full and 320 state; in 320 enlarged, all headings, spec columns, stroke cards, and preview text wrap cleanly with zero mid-word breaks or clipping."],
+      "519": [3, 3, 2, "Alias 519 uses a dark green reticle mat for the uncapped pen at 1440 viewport and 768 viewport and clean radio-selected Fine/Medium stroke cards with updated status in 390 full and 320 state, but in 320 enlarged the two-column details table breaks 'FILLING' as 'FILLIN/G' and 'international' as 'internatio/nal' mid-word."],
+      "580": [3, 2, 2, "Alias 580 frames the pen on a cobalt specimen mat at 1440 viewport and 768 viewport, but compares nib widths using typed 'Still water' italic text and a single line rather than handwritten stroke loops; at 320 state and 320 enlarged, the Fine/Medium cards stay side-by-side with mismatched label wrapping and an active bottom border floating above an uneven blank strip."],
+      "760": [4, 3, 3, "Alias 760 contrasts a charcoal-forest hero slab with warm cream paper across 1440 viewport, 768 viewport, and 390 full, and switches between Fine and Medium stroke tabs cleanly with a crisp focus outline in 320 state; at 320 state the two-column tab row wraps 'Medium / ≈ 0.6 MM' unevenly, though 320 enlarged stacks to one column with zero mid-word breaks."],
+      "882": [2, 2, 1, "Alias 882 renders the pen capped (hiding the nib) and floats an '01' index outside the frame at 1440 viewport and onto the border at 768 viewport; in 320 enlarged, 'VESPER', 'Medium', 'correspondence', and 'Filling' split mid-word while the collapsed hero frame forces the caption and '01' to collide directly over the pen."]
+    }
+  },
+  "D08": {
+    "pairs": [
+      [587, 231, 587],
+      [434, 511, 434],
+      [989, 231, 231],
+      [434, 231, 434],
+      [231, 511, 231]
+    ],
+    "ratings": {
+      "231": [3, 2, 2, "Alias 231 presents a clean dark marine chart with direct '31', '32', '35' point labels and aligned table at 1440 viewport, 768 viewport, 390 full, and 320 state (showing a crisp row focus ring), but in 320 enlarged the 'Depth (m)' and 'Salinity (PSU)' labels collide with axis ticks and 'Measurements' splits mid-word as 'Measuremen/ts'."],
+      "434": [4, 3, 3, "Alias 434 places 'SALINITY (PSU)' along the top water-column axis with white '31', '32', '35' data pills and a focused 'Download CSV' action across 1440 viewport, 768 viewport, 390 full, and 320 state; in 320 enlarged the chart cleanly reduces x-ticks to 2-PSU intervals without overlap, though 'Measurements' splits mid-word as 'Measurement/s'."],
+      "511": [2, 2, 1, "Alias 511 omits data labels on plotted nodes and wraps x-axis ticks vertically ('3' over '0/2/4/6') across every width (1440 viewport, 768 viewport, 390 full, 320 state, and 320 enlarged), while 320 enlarged also crushes the plot width and breaks 'Salinity', 'Measurements', and 'Depth' mid-word."],
+      "587": [4, 4, 3, "Alias 587 pairs a deep ocean-teal plot panel and '+4 PSU' change summary card across 1440 viewport, 768 viewport, 390 full, and 320 state with zero mid-word breaks in 320 enlarged, though in 320 enlarged the 30-36 x-axis ticks crowd together and the dark chart card slightly clips the right edge."],
+      "989": [2, 2, 2, "Alias 989 offers a legible dark-banner dashboard card layout at 1440 viewport, 768 viewport, 390 full, and 320 state, but omits value labels on the plotted points, misaligns the bold 'Depth (m)' column relative to its header, and splits 'Measurements' and 'Salinity' mid-word in 320 enlarged."]
+    }
+  },
+  "D14": {
+    "pairs": [
+      [306, 281, 306],
+      [306, 366, 306],
+      [306, 111, 306],
+      [281, 111, 281],
+      [306, 318, 306]
+    ],
+    "ratings": {
+      "111": [3, 3, 3, "Alias 111 includes a realistic barcode card ('042816'), plain-language copy, and clear 'Member ID format checked' confirmation in 320 state with clean wrapping in 320 enlarged, though the green header bar clashes slightly with the lavender card panel and leaves excess empty space in the form column at 1440 viewport and 768 viewport."],
+      "281": [4, 3, 3, "Alias 281 unifies a deep plum header and matching 'Linden Public Library' card graphic across 1440 viewport, 768 viewport, 390 full, 320 state ('Renewal request saved'), and 320 enlarged with zero clipping or mid-word breaks, though the full-width CTA left-aligns text with a distant right arrow and repeats 'Enter your member ID' / 'Member ID'."],
+      "306": [4, 4, 4, "Alias 306 delivers cohesive forest-green and warm-paper civic styling, a crisp 'Library card / Member ID 012345' graphic, honest local-save copy, and a 'Lost your library card?' disclosure across 1440 viewport, 768 viewport, 390 full, and 320 state ('Renewal request saved'), maintaining spotless card margins and wrapping in 320 enlarged."],
+      "318": [4, 3, 2, "Alias 318 features a polished fanned library card illustration and checkmark 'Demo renewal complete' state at 1440 viewport, 768 viewport, 390 full, and 320 state, but uses '123456' placeholder digits inside the input and clips the right card borders against the viewport edge while crowding the button arrow in 320 enlarged."],
+      "366": [3, 2, 4, "Alias 366 maintains clean proportions, balanced 2-column alignment at 1440 viewport and 768 viewport, crisp 'Member ID checked' state at 320 state, and zero clipping across 390 full and 320 enlarged, though its minimal card badge and omission of a lost-card help disclosure make the workflow sparser."]
+    }
+  }
+}
