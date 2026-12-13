@@ -19,6 +19,7 @@ Every build must pass all rules below before visual scoring.
 - **NO lifeless buttons:** Ban plain solid-color hover-darken buttons with zero tactile depth, micro-interaction, or state craft.
 - **NO un-scoped mobile full-width button rules:** Never apply global `button { width: 100%; }` inside narrow media queries—scope full-width stacking strictly to hero action groups so modal/toolbar buttons never crush sibling inputs.
 - **NO unbacked chart reference labels:** Never float bare SVG threshold or bar-value text over dashed lines or bars without an opaque backing pill or dedicated gutter.
+- **NO tiny scaled SVG axis captions or unfocusable overflow tables:** Move primary diagram axis/legend labels into HTML text (`>= 11px`) or backed SVG badges, and give any `overflow-x: auto` data table container `tabindex="0"`, `role="region"`, and an accessible label.
 
 ## Motion & Copy Clichés
 - **NO uniform fade-up slop:** Ban applying identical `opacity: 0, y: 20` scroll reveals to every section.

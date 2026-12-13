@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuroda &amp; Holm · Timber Acoustics Archive</title>
+<style>
+:root {
+  --cedar-cream: #F3EFE6;
+  --linen: #FAF8F3;
+  --bark: #E5DED0;
+  --espresso: #231C16;
+  --umber: #54473B;
+  --rule: #C9BFAE;
+  --moss: #2B5B3F;
+  --moss-deep: #1D412C;
+  --amber: #8E5611;
+  --focus: #2B5B3F;
+  --display: 'Syne', 'Avenir Next', 'Trebuchet MS', sans-serif;
+  --body: 'Charter', 'Georgia', serif;
+  --mono: ui-monospace, 'SFMono-Regular', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--cedar-cream);
+  color: var(--espresso);
+  font: 400 1rem/1.55 var(--body);
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  padding: .6rem 1rem;
+  background: var(--espresso);
+  color: var(--linen);
+  font: 600 .85rem var(--mono);
+  z-index: 70;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.deck-stage :focus-visible { outline-color: #E7C37A; }
+
+.scroll-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--moss);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll, 0));
+  z-index: 65;
+  pointer-events: none;
+}
+
+.wrap { width: min(1240px, calc(100% - 2rem)); margin-inline: auto; }
+
+/* Single-Row Header <= 64px */
+.masthead {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  background: var(--linen);
+}
+.mast-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.studio-mark {
+  font: 700 .95rem/1 var(--display);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--espresso);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mast-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  font: 600 .78rem/1 var(--mono);
+  text-transform: uppercase;
+}
+.mast-nav a {
+  color: var(--espresso);
+  text-decoration: none;
+  padding: .3rem .4rem;
+  white-space: nowrap;
+}
+.mast-nav a:hover { color: var(--moss); }
+.archive-tag {
+  padding: .28rem .55rem;
+  border: 1px solid var(--rule);
+  font: 700 .72rem/1 var(--mono);
+  color: var(--umber);
+  white-space: nowrap;
+}
+
+/* Architectural Hero + Interactive Specimen Deck */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.18fr);
+  gap: 1.25rem 2.25rem;
+  padding-block: clamp(1.1rem, 2.5vw, 2.1rem);
+  border-bottom: 1px solid var(--rule);
+  align-items: stretch;
+}
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.eyebrow {
+  margin: 0 0 .45rem;
+  font: 700 .75rem/1.2 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+h1 {
+  margin: 0;
+  font: 700 clamp(2.05rem, 3.2vw, 3rem)/1.03 var(--display);
+  letter-spacing: -.03em;
+  max-width: 17ch;
+}
+.hero-lede {
+  margin: .7rem 0 1rem;
+  max-width: 44ch;
+  color: var(--umber);
+}
+
+/* Magnetic Pull Trigger + Architectural Index Controls */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  margin-bottom: 1.1rem;
+}
+.mag-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .6rem 1.25rem;
+  border: 1px solid var(--moss-deep);
+  background: var(--moss);
+  color: #FFFFFF;
+  font: 600 .8125rem/1 var(--mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: translate(var(--tx, 0px), var(--ty, 0px));
+  box-shadow: 3px 3px 0 var(--espresso);
+}
+.mag-btn:hover { background: var(--moss-deep); }
+@media (prefers-reduced-motion: no-preference) {
+  .mag-btn { transition: transform 180ms cubic-bezier(.22, 1, .36, 1), background-color 180ms ease; }
+  .mag-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--espresso); }
+}
+.outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .6rem 1.1rem;
+  border: 1px solid var(--espresso);
+  background: var(--linen);
+  color: var(--espresso);
+  font: 600 .8125rem/1 var(--mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+.outline-btn:hover { background: var(--bark); }
+
+.datum-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--rule);
+  background: var(--linen);
+}
+.datum-cell {
+  padding: .6rem .75rem;
+  border-right: 1px solid var(--rule);
+}
+.datum-cell:last-child { border-right: 0; }
+.datum-cell dt {
+  font: 700 .7rem/1.2 var(--mono);
+  text-transform: uppercase;
+  color: var(--umber);
+}
+.datum-cell dd {
+  margin: .2rem 0 0;
+  font: 700 .98rem/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Component: Timber Specimen Deck + Acoustic Section Viewer */
+.deck-stage {
+  background: var(--espresso);
+  color: var(--linen);
+  border: 1px solid #140F0B;
+  padding: 1rem 1.15rem;
+}
+.deck-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  padding-bottom: .7rem;
+  border-bottom: 1px solid #41352B;
+}
+.deck-kicker {
+  font: 700 .75rem/1.2 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #D9CFC2;
+}
+.deck-counter {
+  font: 700 .8rem/1 var(--mono);
+  color: #E7C37A;
+}
+.section-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: .8rem;
+  background: #17120E;
+  border: 1px solid #41352B;
+}
+.section-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding: .42rem .65rem;
+  background: #1D1712;
+  border: 1px solid #41352B;
+  border-top: 0;
+  font: 600 .72rem/1.2 var(--mono);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #D9CFC2;
+}
+.legend-axis { color: #E7C37A; }
+.deck-controls {
+  margin-top: .85rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .65rem;
+}
+.deck-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.deck-tab {
+  min-height: 38px;
+  padding: .4rem .75rem;
+  border: 1px solid #57483A;
+  background: #2E251D;
+  color: var(--linen);
+  font: 600 .76rem/1 var(--mono);
+  cursor: pointer;
+}
+.deck-tab[aria-selected="true"] {
+  background: #E7C37A;
+  border-color: #E7C37A;
+  color: #1A140F;
+}
+.step-pair {
+  display: flex;
+  gap: .4rem;
+}
+.step-btn {
+  min-width: 44px;
+  min-height: 38px;
+  padding: .35rem .65rem;
+  border: 1px solid #6E5D4E;
+  background: transparent;
+  color: var(--linen);
+  font: 700 .78rem/1 var(--mono);
+  cursor: pointer;
+}
+.step-btn:hover { background: #362C23; }
+.deck-caption {
+  margin: .75rem 0 0;
+  padding-top: .65rem;
+  border-top: 1px solid #41352B;
+  font-size: .9rem;
+  color: #E2D9CE;
+}
+
+/* Archive Material Ledger */
+.archive-section {
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--rule);
+}
+.archive-head {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.35rem;
+  align-items: end;
+}
+h2 {
+  margin: 0;
+  font: 700 clamp(1.6rem, 2.6vw, 2.2rem)/1.08 var(--display);
+  letter-spacing: -.02em;
+}
+.archive-note { margin: 0; color: var(--umber); max-width: 52ch; }
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.spec-card {
+  background: var(--linen);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--moss);
+  padding: 1.05rem;
+}
+.spec-card h3 {
+  margin: .25rem 0 .45rem;
+  font: 700 1.05rem/1.2 var(--display);
+}
+.spec-card p { margin: 0; color: var(--umber); font-size: .92rem; }
+.spec-num {
+  font: 700 .75rem/1 var(--mono);
+  color: var(--moss);
+}
+.ledger-wrap {
+  margin-top: 1.25rem;
+  border: 1px solid var(--rule);
+  background: var(--linen);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.ledger-wrap:focus-visible {
+  outline: 3px solid var(--moss);
+  outline-offset: 2px;
+}
+.ledger-table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  font: 500 .84rem/1.35 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.ledger-table caption {
+  text-align: left;
+  padding: .65rem .9rem;
+  border-bottom: 1px solid var(--rule);
+  font: 700 .74rem/1.2 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--moss);
+  background: var(--bark);
+}
+.ledger-table th,
+.ledger-table td {
+  padding: .62rem .9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+.ledger-table th[scope="col"] {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--umber);
+}
+.ledger-table th[scope="row"] {
+  font-weight: 700;
+  color: var(--espresso);
+}
+.ledger-table tbody tr:last-child th,
+.ledger-table tbody tr:last-child td { border-bottom: 0; }
+.ledger-num { text-align: right; }
+
+.footer {
+  padding-block: 1.35rem 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem;
+  font: 600 .78rem/1.4 var(--mono);
+  color: var(--umber);
+}
+
+@media (max-width: 920px) {
+  .hero { grid-template-columns: 1fr; }
+  .archive-head { grid-template-columns: 1fr; }
+  .spec-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .mast-nav a { display: none; }
+  .hero { padding-block: .9rem 1.25rem; gap: .9rem; }
+  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .hero-actions .mag-btn, .hero-actions .outline-btn { width: 100%; padding: .5rem .45rem; font-size: .74rem; }
+  .datum-cell { padding: .5rem .5rem; }
+  .datum-cell dd { font-size: .85rem; }
+  .deck-controls { flex-direction: column; align-items: stretch; gap: .45rem; }
+  .deck-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+  .deck-tab { padding: .4rem .25rem; font-size: .72rem; text-align: center; }
+  .step-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+  .section-legend { font-size: .7rem; padding: .38rem .5rem; }
+}
+</style>
+</head>
+<body id="top">
+<div class="scroll-rail" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to timber archive</a>
+
+<header class="masthead">
+  <div class="wrap mast-inner">
+    <a class="studio-mark" href="#top">Kuroda &amp; Holm</a>
+    <nav class="mast-nav" aria-label="Archive navigation">
+      <a href="#deck">Section Deck</a>
+      <a href="#materials">Timber Ledger</a>
+      <span class="archive-tag">OSLO · KYOTO</span>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div>
+        <p class="eyebrow">Acoustic Monograph · 2019–2026</p>
+        <h1 id="hero-title">Resonant halls shaped in cross-laminated timber</h1>
+        <p class="hero-lede">We shape load-bearing timber ribs and slotted Helmholtz chambers so unamplified strings and voices carry cleanly to the back balcony.</p>
+
+        <div class="hero-actions">
+          <button type="button" class="mag-btn" id="next-specimen-btn" data-primary-control>
+            <span>Next Specimen</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 7h9.5M8 3.5L11.5 7 8 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+            </svg>
+          </button>
+          <a class="outline-btn" href="#materials">Acoustic Data</a>
+        </div>
+      </div>
+
+      <dl class="datum-strip">
+        <div class="datum-cell"><dt>Target RT60</dt><dd id="datum-rt60">1.42 s</dd></div>
+        <div class="datum-cell"><dt>Rib Pitch</dt><dd id="datum-pitch">18 deg</dd></div>
+        <div class="datum-cell"><dt>Span Width</dt><dd id="datum-span">28.4 m</dd></div>
+      </dl>
+    </div>
+
+    <aside class="deck-stage" id="deck" aria-labelledby="deck-title">
+      <div class="deck-top">
+        <span class="deck-kicker" id="deck-title">Acoustic Cross-Section Deck</span>
+        <span class="deck-counter" id="deck-counter">01 / 03 · CEDAR SHELL PAVILION</span>
+      </div>
+
+      <svg class="section-svg" id="section-svg" viewBox="0 0 560 198" role="img" aria-label="Timber hall acoustic ray-tracing cross-section"></svg>
+      <div class="section-legend">
+        <span>STAGE SOURCE (1.2 M)</span>
+        <span class="legend-axis" id="legend-span">CLEAR SPAN · 28.4 M</span>
+        <span>BALCONY ROWS</span>
+      </div>
+
+      <div class="deck-controls">
+        <div class="deck-tabs" role="tablist" aria-label="Archive projects">
+          <button type="button" class="deck-tab" role="tab" data-idx="0" aria-selected="true">01 Cedar</button>
+          <button type="button" class="deck-tab" role="tab" data-idx="1" aria-selected="false">02 Bergen</button>
+          <button type="button" class="deck-tab" role="tab" data-idx="2" aria-selected="false">03 Salt</button>
+        </div>
+        <div class="step-pair" role="group" aria-label="Specimen step controls">
+          <button type="button" class="step-btn" id="prev-btn">Prev</button>
+          <button type="button" class="step-btn" id="next-btn">Next</button>
+        </div>
+      </div>
+
+      <p class="deck-caption" id="deck-caption" aria-live="polite"></p>
+    </aside>
+  </section>
+
+  <section class="archive-section" id="materials" aria-labelledby="mat-title">
+    <div class="archive-head">
+      <div>
+        <p class="eyebrow">Material Calibration</p>
+        <h2 id="mat-title">Timber species matched to frequency bands</h2>
+      </div>
+      <p class="archive-note">Density, moisture equilibrium, and kerf slot spacing govern whether sound reflects crisply or decays into warm absorption.</p>
+    </div>
+
+    <div class="spec-grid">
+      <article class="spec-card">
+        <span class="spec-num">01 / RED CEDAR</span>
+        <h3>Low-mass quarter-sawn ceiling ribs</h3>
+        <p>Kiln-dried to 9% equilibrium with 14 mm shadow slots tuned to damp 250 Hz chamber modes.</p>
+      </article>
+      <article class="spec-card">
+        <span class="spec-num">02 / NORDIC SPRUCE</span>
+        <h3>High-stiffness stage reflector canopy</h3>
+        <p>Steam-bent 45 mm laminations redirect early string reflections (18–32 ms) toward mid-hall seating rows.</p>
+      </article>
+      <article class="spec-card">
+        <span class="spec-num">03 / SMOKED ASH</span>
+        <h3>Heavy stepped side-wall diffusers</h3>
+        <p>Quadratic-residue blocks milled from dense ash scatter upper harmonics without bleaching room warmth.</p>
+      </article>
+    </div>
+
+    <div class="ledger-wrap" tabindex="0" role="region" aria-label="Timber acoustic calibration ledger">
+      <table class="ledger-table">
+        <caption>Timber Acoustic Calibration Ledger · Reverberation &amp; Slot Schedule</caption>
+        <thead>
+          <tr>
+            <th scope="col">Species</th>
+            <th scope="col" class="ledger-num">Density</th>
+            <th scope="col" class="ledger-num">Moisture</th>
+            <th scope="col" class="ledger-num">125 Hz α</th>
+            <th scope="col" class="ledger-num">500 Hz α</th>
+            <th scope="col" class="ledger-num">2 kHz α</th>
+            <th scope="col" class="ledger-num">Kerf Slot</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Japanese Red Cedar</th>
+            <td class="ledger-num">375 kg/m³</td>
+            <td class="ledger-num">9.0%</td>
+            <td class="ledger-num">0.14</td>
+            <td class="ledger-num">0.32</td>
+            <td class="ledger-num">0.26</td>
+            <td class="ledger-num">14 mm</td>
+          </tr>
+          <tr>
+            <th scope="row">Nordic Norway Spruce</th>
+            <td class="ledger-num">445 kg/m³</td>
+            <td class="ledger-num">8.5%</td>
+            <td class="ledger-num">0.08</td>
+            <td class="ledger-num">0.11</td>
+            <td class="ledger-num">0.15</td>
+            <td class="ledger-num">4 mm</td>
+          </tr>
+          <tr>
+            <th scope="row">Kiln-Smoked Ash</th>
+            <td class="ledger-num">690 kg/m³</td>
+            <td class="ledger-num">10.2%</td>
+            <td class="ledger-num">0.19</td>
+            <td class="ledger-num">0.24</td>
+            <td class="ledger-num">0.41</td>
+            <td class="ledger-num">22 mm</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span>KURODA &amp; HOLM ARCHITECTS · TIMBER ACOUSTICS</span>
+  <span>ARCHIVE EDITION 2026</span>
+</footer>
+
+<script>
+(() => {
+  const projects = [
+    {
+      code: '01 / 03 · CEDAR SHELL PAVILION',
+      rt60: '1.42 s',
+      pitch: '18 deg',
+      span: '28.4 m',
+      caption: 'Curved red-cedar ribs focus unamplified cello reflections across a 28.4 m clear-span timber shell in Nagano.',
+      roofPath: 'M40 165 Q280 28 520 165',
+      rays: ['M115 152 L220 74 L415 162', 'M115 152 L310 64 L480 164', 'M115 152 L168 96 L312 162']
+    },
+    {
+      code: '02 / 03 · BERGEN CHOIR HALL',
+      rt60: '1.88 s',
+      pitch: '24 deg',
+      span: '34.0 m',
+      caption: 'Stepped Nordic spruce canopies balance choral blend (1.88 s RT60) while keeping consonant articulation crisp.',
+      roofPath: 'M40 168 L175 62 L385 52 L520 168',
+      rays: ['M105 154 L195 62 L370 160', 'M105 154 L285 58 L465 164', 'M105 154 L365 60 L495 164']
+    },
+    {
+      code: '03 / 03 · SALTMARSH CHAMBER ROOM',
+      rt60: '1.12 s',
+      pitch: '12 deg',
+      span: '19.5 m',
+      caption: 'Compact smoked-ash quadratic diffusers tame coastal wind noise and maintain intimate 1.12 s spoken clarity.',
+      roofPath: 'M40 166 L150 96 L410 88 L520 166',
+      rays: ['M120 152 L210 92 L345 160', 'M120 152 L295 90 L445 162', 'M120 152 L375 90 L490 162']
+    }
+  ];
+
+  let idx = 0;
+  const svg = document.getElementById('section-svg');
+  const counter = document.getElementById('deck-counter');
+  const caption = document.getElementById('deck-caption');
+  const rt60El = document.getElementById('datum-rt60');
+  const pitchEl = document.getElementById('datum-pitch');
+  const spanEl = document.getElementById('datum-span');
+  const legendSpanEl = document.getElementById('legend-span');
+  const tabs = [...document.querySelectorAll('.deck-tab')];
+
+  function renderProject(nextIdx) {
+    idx = (nextIdx + projects.length) % projects.length;
+    const p = projects[idx];
+    counter.textContent = p.code;
+    caption.textContent = p.caption;
+    rt60El.textContent = p.rt60;
+    pitchEl.textContent = p.pitch;
+    spanEl.textContent = p.span;
+    legendSpanEl.textContent = `CLEAR SPAN · ${p.span.toUpperCase()}`;
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(Number(t.dataset.idx) === idx)));
+
+    const halfSpan = (parseFloat(p.span) / 2).toFixed(1) + ' m';
+    let markup = '';
+    for (let x = 60; x < 540; x += 60) {
+      markup += `<line x1="${x}" y1="16" x2="${x}" y2="174" stroke="#2D241C" stroke-width="1"/>`;
+    }
+    markup += `<line x1="30" y1="168" x2="530" y2="168" stroke="#6E5D4E" stroke-width="2"/>`;
+    markup += `<path d="${p.roofPath}" fill="none" stroke="#E7C37A" stroke-width="4" stroke-linecap="round"/>`;
+    p.rays.forEach((d) => {
+      markup += `<path d="${d}" fill="none" stroke="#76B08E" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+    });
+    markup += `<circle cx="115" cy="152" r="6" fill="#E7C37A"/>`;
+    const markers = [
+      { x: 42, label: '0 m' },
+      { x: 280, label: halfSpan },
+      { x: 516, label: p.span }
+    ];
+    markers.forEach((m) => {
+      const w = 48;
+      markup += `<rect x="${m.x - w / 2}" y="175" width="${w}" height="17" rx="3" fill="#2A211A" stroke="#57483A" stroke-width="1"/>`;
+      markup += `<text x="${m.x}" y="187" text-anchor="middle" fill="#F2ECE1" font-family="monospace" font-size="11" font-weight="700">${m.label}</text>`;
+    });
+    svg.innerHTML = markup;
+  }
+
+  tabs.forEach((t) => t.addEventListener('click', () => renderProject(Number(t.dataset.idx))));
+  document.getElementById('prev-btn').addEventListener('click', () => renderProject(idx - 1));
+  document.getElementById('next-btn').addEventListener('click', () => renderProject(idx + 1));
+  document.getElementById('next-specimen-btn').addEventListener('click', () => renderProject(idx + 1));
+
+  // Magnetic pointer pull (disabled when reduced motion requested)
+  const magBtn = document.getElementById('next-specimen-btn');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced) {
+    magBtn.addEventListener('pointermove', (e) => {
+      const r = magBtn.getBoundingClientRect();
+      const dx = ((e.clientX - (r.left + r.width / 2)) / r.width) * 10;
+      const dy = ((e.clientY - (r.top + r.height / 2)) / r.height) * 6;
+      magBtn.style.setProperty('--tx', `${dx.toFixed(1)}px`);
+      magBtn.style.setProperty('--ty', `${dy.toFixed(1)}px`);
+    });
+    magBtn.addEventListener('pointerleave', () => {
+      magBtn.style.setProperty('--tx', '0px');
+      magBtn.style.setProperty('--ty', '0px');
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    document.documentElement.style.setProperty('--scroll', String(Math.min(1, window.scrollY / maxScroll)));
+  }, { passive: true });
+
+  renderProject(0);
+})();
+</script>
+</body>
+</html>

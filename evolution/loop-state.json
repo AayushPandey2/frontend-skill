@@ -1,19 +1,14 @@
 {
-  "iteration": 4,
+  "iteration": 5,
   "activePromptVersion": "v002",
   "championsByDomain": {
     "hardware-launch": "iter-001",
     "editorial-monograph": "iter-002",
     "developer-tool": "iter-003",
-    "fintech-operations": "iter-004"
+    "fintech-operations": "iter-004",
+    "architecture-studio": "iter-005"
   },
   "recentVectors": [
-    [
-      "condensed-industrial-grotesk-tabular-mono",
-      "tactile-keycaps",
-      "rotary-gain-dial-canvas-oscilloscope",
-      "snappy-detent-spring"
-    ],
     [
       "high-contrast-editorial-serif-swiss-grid",
       "kinetic-vertical-text-roll",
@@ -31,6 +26,12 @@
       "morphing-segmented-currency-pill",
       "multi-currency-waterfall-batch-undo",
       "ledger-micro-spring"
+    ],
+    [
+      "wide-architectural-display-hairline-mono",
+      "magnetic-cursor-pull",
+      "specimen-deck-svg-acoustic-section",
+      "scroll-rail-magnetic-pull"
     ]
   ],
   "outerLoopTriggerInterval": 3,
