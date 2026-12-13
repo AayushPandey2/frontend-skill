@@ -1,0 +1,99 @@
+{
+  "siteDir": "benchmarks/baseline/T6-mobile-onboarding",
+  "verifiedAt": "2026-12-13T17:06:56.665Z",
+  "viewports": {
+    "360": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 32
+    },
+    "768": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 32
+    },
+    "1280": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 32
+    },
+    "1440": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 32
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "keyboard": {
+    "tabStopsTested": 7,
+    "focusVisibleFound": true,
+    "trapDetected": false
+  },
+  "reducedMotion": {
+    "pass": true,
+    "runningAnimations": 0
+  },
+  "interactions": [
+    {
+      "step": {
+        "type": "click_first",
+        "selector": "[data-role-radio]",
+        "expect_checked": true
+      },
+      "pass": true,
+      "detail": "checked=true"
+    },
+    {
+      "step": {
+        "type": "click_selector",
+        "selector": "#next-step-btn",
+        "expect_text": "Sync & Alerts"
+      },
+      "pass": true,
+      "detail": "Found \"Sync & Alerts\""
+    },
+    {
+      "step": {
+        "type": "click_first",
+        "selector": "[data-toggle-switch]",
+        "expect_aria_checked": "true"
+      },
+      "pass": true,
+      "detail": "aria-checked=true"
+    },
+    {
+      "step": {
+        "type": "click_selector",
+        "selector": "#next-step-btn",
+        "expect_text": "Workspace Identity"
+      },
+      "pass": true,
+      "detail": "Found \"Workspace Identity\""
+    },
+    {
+      "step": {
+        "type": "fill_submit",
+        "form": "#onboarding-form",
+        "fields": {
+          "#workspace-name": "Arctic Field Lab"
+        },
+        "expect_text": "Workspace configured"
+      },
+      "pass": true,
+      "detail": "Found \"Workspace configured\""
+    }
+  ],
+  "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "violations": []
+  },
+  "pass": true
+}

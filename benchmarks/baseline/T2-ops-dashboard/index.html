@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DispatchGrid Console</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #ffffff; color: #1f2937; line-height: 1.5; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px; }
+  header { border-bottom: 1px solid #e5e7eb; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  nav a { color: #374151; text-decoration: none; margin-right: 12px; font-size: 14px; }
+  button, input, select, textarea { font: inherit; }
+  button { padding: 8px 14px; border: 1px solid #d1d5db; background: #f9fafb; color: #111827; border-radius: 6px; cursor: pointer; }
+  button.primary { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; background: #ffffff; }
+  [hidden] { display: none !important; }
+  .muted { color: #4b5563; font-size: 14px; }
+  .err { color: #b91c1c; font-size: 13px; margin-top: 6px; }
+  .ok { color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 10px 12px; border-radius: 6px; margin-top: 10px; }
+  dialog { border: 1px solid #d1d5db; border-radius: 8px; padding: 20px; max-width: 480px; width: calc(100% - 32px); }
+</style>
+</head>
+<body>
+
+<header><strong>DispatchGrid</strong><span class="muted">5 total clusters monitored</span></header>
+<main class="wrap">
+  <h1 style="margin:0 0 12px;">Active Incidents</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+    <button type="button" onclick="setSev('all')">All</button>
+    <button type="button" onclick="setSev('critical')">Critical</button>
+    <label for="incident-search" style="position:absolute;left:-9999px;">Search</label>
+    <input id="incident-search" type="search" placeholder="Filter cluster or region..." oninput="renderRows()" style="padding:8px;border:1px solid #d1d5db;border-radius:6px;">
+    <button type="button" onclick="clearFilters()">Clear filter</button>
+  </div>
+  <div id="rows" class="grid"></div>
+  <div id="empty" class="card" hidden><p>No matching incidents.</p><button type="button" onclick="clearFilters()">Clear filter</button></div>
+  <dialog id="incident-dialog" aria-labelledby="dlg-title">
+    <h2 id="dlg-title">Incident Detail</h2>
+    <p id="dlg-body" class="muted"></p>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </dialog>
+</main>
+<script>
+const ITEMS = [
+  {id:'INC-101', region:'eu-west-1', sev:'critical', title:'Ingress shard latency > 800ms'},
+  {id:'INC-102', region:'eu-west-2', sev:'degraded', title:'Replica lag on read pool'},
+  {id:'INC-103', region:'us-east-1', sev:'critical', title:'Worker queue retry spike'},
+  {id:'INC-104', region:'ap-south-1', sev:'degraded', title:'Cache eviction elevation'},
+  {id:'INC-105', region:'us-west-2', sev:'degraded', title:'Webhook delivery backoff'}
+];
+let sev = 'all';
+function setSev(s){ sev = s; renderRows(); }
+function clearFilters(){ sev = 'all'; document.getElementById('incident-search').value = ''; renderRows(); }
+function openDlg(id){
+  const item = ITEMS.find(x => x.id === id);
+  document.getElementById('dlg-body').textContent = item.id + ' (' + item.region + '): ' + item.title;
+  document.getElementById('incident-dialog').showModal();
+}
+function renderRows(){
+  const q = document.getElementById('incident-search').value.trim().toLowerCase();
+  const list = ITEMS.filter(x => (sev === 'all' || x.sev === sev) && (!q || (x.region + ' ' + x.title).toLowerCase().includes(q)));
+  const el = document.getElementById('rows');
+  el.innerHTML = list.map(x => `<div class="card incident-row"><label><input type="checkbox"> ${x.id}</label><div>${x.region} — ${x.title}</div><button type="button" data-open-incident="${x.id}" onclick="openDlg('${x.id}')" style="margin-top:8px;">Inspect</button></div>`).join('');
+  document.getElementById('empty').hidden = list.length > 0;
+}
+renderRows();
+</script></body></html>

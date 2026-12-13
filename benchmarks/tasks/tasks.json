@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "frozen_date": "2026-12-13",
+  "viewports": [360, 768, 1280, 1440],
+  "tasks": [
+    {
+      "id": "T1-saas-landing",
+      "title": "Kestrel Telemetry — SaaS Landing Page",
+      "domain": "SaaS landing",
+      "direction": "product-led",
+      "theme": "light",
+      "density": "balanced",
+      "required_families": ["buttons", "tabs-segments", "cards", "accordions", "forms", "toasts-alerts", "navigation-primitives", "badges-chips"],
+      "brief": "Create the marketing & interactive product tour page for Kestrel Telemetry, a CI/CD flake & latency profiler. Include a responsive header nav, pricing billing-cycle segmented toggle (Monthly / Annual -20%) updating all plan prices, interactive FAQ accordions, a live trace-filter tab preview, and a request-demo form with validation + toast confirmation.",
+      "assertions": [
+        { "type": "click_text", "text": "Annual", "expect_text": "$39" },
+        { "type": "click_text", "text": "Pipeline", "expect_text": "p95 Duration" },
+        { "type": "submit_empty", "form": "#demo-form", "expect_invalid": true },
+        { "type": "fill_submit", "form": "#demo-form", "fields": { "#demo-email": "eng@kestrel.dev", "#demo-team": "45 engineers" }, "expect_text": "Demo request logged" }
+      ]
+    },
+    {
+      "id": "T2-ops-dashboard",
+      "title": "DispatchGrid — Operations Incident Dashboard",
+      "domain": "functional dashboard",
+      "theme": "dark",
+      "density": "compact",
+      "required_families": ["navigation-primitives", "badges-chips", "inputs", "tabs-segments", "checkboxes", "menus-popovers", "dialogs-drawers", "feedback-identity"],
+      "brief": "Build an incident & cluster deployment dashboard for DispatchGrid. Include sidebar navigation, severity filter tabs (All / Critical / Degraded), live search input, batch row checkboxes with an action bar, a details drawer/modal (with Escape close & focus restore), an alert banner, and an empty-state reset when search matches nothing.",
+      "assertions": [
+        { "type": "type", "selector": "#incident-search", "value": "eu-west", "expect_count_selector": ".incident-row", "expect_count": 2 },
+        { "type": "type", "selector": "#incident-search", "value": "no-such-node", "expect_text": "No matching incidents" },
+        { "type": "click_text", "text": "Clear filter", "expect_count_selector": ".incident-row", "expect_count": 5 },
+        { "type": "click_first", "selector": "[data-open-incident]", "expect_visible": "#incident-dialog", "press_escape_closes": true }
+      ]
+    },
+    {
+      "id": "T3-commerce-catalog",
+      "title": "Kanso Roasters — E-Commerce Collection",
+      "domain": "e-commerce collection",
+      "theme": "light",
+      "density": "balanced",
+      "required_families": ["cards", "checkboxes", "sliders-steppers", "selects-comboboxes", "dialogs-drawers", "badges-chips", "buttons", "toasts-alerts"],
+      "brief": "Create an e-commerce coffee hardware & single-origin collection page for Kanso Roasters. Include origin/roast filter chips or checkboxes, sort select, max-price range slider, product cards with quick-add quantity steppers, and a slide-over cart drawer updating subtotal & item count live (including empty cart state and removal).",
+      "assertions": [
+        { "type": "click_first", "selector": "[data-add-cart]", "expect_text_in": { "selector": "#cart-count", "text": "1" } },
+        { "type": "click_selector", "selector": "#open-cart-btn", "expect_visible": "#cart-drawer" },
+        { "type": "click_first", "selector": "[data-qty-plus]", "expect_text_in": { "selector": "#cart-count", "text": "2" } },
+        { "type": "press_escape", "expect_hidden": "#cart-drawer" }
+      ]
+    },
+    {
+      "id": "T4-editorial-portfolio",
+      "title": "Nora Lindholm — Editorial Architectural Portfolio",
+      "domain": "editorial portfolio",
+      "theme": "light",
+      "density": "spacious",
+      "required_families": ["navigation-primitives", "tabs-segments", "cards", "dialogs-drawers", "tooltips", "forms", "buttons", "feedback-identity"],
+      "brief": "Design an architectural photography & spatial monograph portfolio for Nora Lindholm Studio. Include category discipline filter tabs (All / Civic / Timber / Adaptive), case study cards opening a detailed monograph modal with keyboard focus management, a studio commission inquiry form with inline validation, and colophon tooltips.",
+      "assertions": [
+        { "type": "click_text", "text": "Timber", "expect_count_selector": ".project-card", "expect_count": 2 },
+        { "type": "click_text", "text": "All", "expect_count_selector": ".project-card", "expect_count": 4 },
+        { "type": "click_first", "selector": "[data-open-case]", "expect_visible": "#case-modal", "press_escape_closes": true },
+        { "type": "fill_submit", "form": "#commission-form", "fields": { "#comm-name": "Henrik Sato", "#comm-email": "henrik@nordic.org" }, "expect_text": "Inquiry recorded" }
+      ]
+    },
+    {
+      "id": "T5-dev-docs",
+      "title": "VortexKV — Developer Documentation Portal",
+      "domain": "developer documentation",
+      "theme": "light",
+      "density": "compact",
+      "required_families": ["navigation-primitives", "inputs", "tabs-segments", "accordions", "feedback-identity", "tooltips", "menus-popovers", "badges-chips"],
+      "brief": "Build a developer documentation portal for VortexKV, an embedded snapshot key-value engine. Include a sticky/collapsible sidebar nav, skip link clear of the header, SDK language switcher tabs (TypeScript / Rust / Python), one-click copy-code button with copied feedback, API flag disclosures, and a version/command filter menu.",
+      "assertions": [
+        { "type": "click_text", "text": "Rust", "expect_text": "Engine::open" },
+        { "type": "click_first", "selector": "[data-copy-code]", "expect_text_in": { "selector": "[data-copy-code]", "text": "Copied" } },
+        { "type": "type", "selector": "#docs-filter", "value": "snapshot", "expect_count_selector": ".doc-nav-link:not([hidden])", "expect_count": 1 }
+      ]
+    },
+    {
+      "id": "T6-mobile-onboarding",
+      "title": "Fieldnote — Mobile Onboarding & Workspace Settings",
+      "domain": "mobile onboarding/settings",
+      "theme": "light",
+      "density": "balanced",
+      "required_families": ["sliders-steppers", "radio-buttons", "switches", "checkboxes", "file-date-controls", "inputs", "buttons", "toasts-alerts"],
+      "brief": "Build a mobile-first onboarding & workspace preferences flow for Fieldnote (offline research notebook). Include a 3-step onboarding stepper (Workspace role radio cards -> Sync & notification switches + offline retention -> Profile avatar file picker & timezone date setting), Back/Next navigation without losing edits, validation, and settings save toast.",
+      "assertions": [
+        { "type": "click_first", "selector": "[data-role-radio]", "expect_checked": true },
+        { "type": "click_selector", "selector": "#next-step-btn", "expect_text": "Sync & Alerts" },
+        { "type": "click_first", "selector": "[data-toggle-switch]", "expect_aria_checked": "true" },
+        { "type": "click_selector", "selector": "#next-step-btn", "expect_text": "Workspace Identity" },
+        { "type": "fill_submit", "form": "#onboarding-form", "fields": { "#workspace-name": "Arctic Field Lab" }, "expect_text": "Workspace configured" }
+      ]
+    }
+  ]
+}

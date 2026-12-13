@@ -1,0 +1,124 @@
+{
+  "siteDir": "benchmarks/baseline/T4-editorial-portfolio",
+  "verifiedAt": "2026-12-13T17:06:51.407Z",
+  "viewports": {
+    "360": {
+      "overflow": 0,
+      "findings": [
+        {
+          "element": "#proj-grid > article:nth-child(1) > h3:nth-child(1)",
+          "issue": "heading level skipped"
+        }
+      ],
+      "runningAnimations": 0,
+      "domNodes": 47
+    },
+    "768": {
+      "overflow": 0,
+      "findings": [
+        {
+          "element": "#proj-grid > article:nth-child(1) > h3:nth-child(1)",
+          "issue": "heading level skipped"
+        }
+      ],
+      "runningAnimations": 0,
+      "domNodes": 47
+    },
+    "1280": {
+      "overflow": 0,
+      "findings": [
+        {
+          "element": "#proj-grid > article:nth-child(1) > h3:nth-child(1)",
+          "issue": "heading level skipped"
+        }
+      ],
+      "runningAnimations": 0,
+      "domNodes": 47
+    },
+    "1440": {
+      "overflow": 0,
+      "findings": [
+        {
+          "element": "#proj-grid > article:nth-child(1) > h3:nth-child(1)",
+          "issue": "heading level skipped"
+        }
+      ],
+      "runningAnimations": 0,
+      "domNodes": 47
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "keyboard": {
+    "tabStopsTested": 10,
+    "focusVisibleFound": true,
+    "trapDetected": false
+  },
+  "reducedMotion": {
+    "pass": true,
+    "runningAnimations": 0
+  },
+  "interactions": [
+    {
+      "step": {
+        "type": "click_text",
+        "text": "Timber",
+        "expect_count_selector": ".project-card",
+        "expect_count": 2
+      },
+      "pass": true,
+      "detail": "Count=2 (expected 2)"
+    },
+    {
+      "step": {
+        "type": "click_text",
+        "text": "All",
+        "expect_count_selector": ".project-card",
+        "expect_count": 4
+      },
+      "pass": true,
+      "detail": "Count=4 (expected 4)"
+    },
+    {
+      "step": {
+        "type": "click_first",
+        "selector": "[data-open-case]",
+        "expect_visible": "#case-modal",
+        "press_escape_closes": true
+      },
+      "pass": true,
+      "detail": "visible=true, escClosed=true"
+    },
+    {
+      "step": {
+        "type": "fill_submit",
+        "form": "#commission-form",
+        "fields": {
+          "#comm-name": "Henrik Sato",
+          "#comm-email": "henrik@nordic.org"
+        },
+        "expect_text": "Inquiry recorded"
+      },
+      "pass": true,
+      "detail": "Found \"Inquiry recorded\""
+    }
+  ],
+  "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 1,
+    "minor": 0,
+    "violations": [
+      {
+        "id": "heading-order",
+        "impact": "moderate",
+        "description": "Heading levels should only increase by one",
+        "nodes": 1,
+        "targets": [
+          "article:nth-child(1) > h3"
+        ]
+      }
+    ]
+  },
+  "pass": false
+}

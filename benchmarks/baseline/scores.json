@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "rubric": {
+    "usability_functionality": 25,
+    "visual_coherence": 20,
+    "accessibility": 20,
+    "responsive": 10,
+    "maintainability": 10,
+    "performance": 10,
+    "provenance_license": 5
+  },
+  "baseline_version": "1.1.0-rc.1 (25521af)",
+  "tasks": {
+    "T1-saas-landing": {
+      "pass": true,
+      "scores": { "usability_functionality": 19, "visual_coherence": 10, "accessibility": 16, "responsive": 10, "maintainability": 6, "performance": 9, "provenance_license": 0 },
+      "total": 70,
+      "defects": ["Inter default sans without display/mono hierarchy", "Flat #fff surface with zero background/motion craft", "Tabs lack aria-selected JS sync and arrow-key roving focus", "No reference retrieval or design-use-manifest traceability"]
+    },
+    "T2-ops-dashboard": {
+      "pass": true,
+      "scores": { "usability_functionality": 20, "visual_coherence": 10, "accessibility": 16, "responsive": 10, "maintainability": 6, "performance": 9, "provenance_license": 0 },
+      "total": 71,
+      "defects": ["Not dark-mode ops dashboard as requested; plain light box cards", "Batch row checkboxes lack batch action bar", "No severity badge semantic styling", "No reference retrieval or provenance"]
+    },
+    "T3-commerce-catalog": {
+      "pass": true,
+      "scores": { "usability_functionality": 18, "visual_coherence": 10, "accessibility": 16, "responsive": 10, "maintainability": 6, "performance": 9, "provenance_license": 0 },
+      "total": 69,
+      "defects": ["Missing origin checkboxes, sort select, max-price slider, and remove/empty cart recovery", "Flat visual styling without editorial/commerce palette", "No reference retrieval or provenance"]
+    },
+    "T4-editorial-portfolio": {
+      "pass": false,
+      "scores": { "usability_functionality": 18, "visual_coherence": 9, "accessibility": 13, "responsive": 10, "maintainability": 6, "performance": 9, "provenance_license": 0 },
+      "total": 65,
+      "defects": ["HARD GATE FAIL: h1 -> h3 heading skip (axe heading-order + inspect.js)", "Generic centered boxes lack editorial serif typography and spatial hierarchy", "Missing commission form invalid email inline error recovery", "No reference retrieval or provenance"]
+    },
+    "T5-dev-docs": {
+      "pass": false,
+      "scores": { "usability_functionality": 19, "visual_coherence": 10, "accessibility": 15, "responsive": 2, "maintainability": 6, "performance": 9, "provenance_license": 0 },
+      "total": 61,
+      "defects": ["HARD GATE FAIL: 242px horizontal overflow at 360px from uncollapsed 220px sidebar grid", "Missing Python SDK tab, API disclosure accordions, and popover command menu", "No reference retrieval or provenance"]
+    },
+    "T6-mobile-onboarding": {
+      "pass": true,
+      "scores": { "usability_functionality": 19, "visual_coherence": 10, "accessibility": 16, "responsive": 9, "maintainability": 6, "performance": 9, "provenance_license": 0 },
+      "total": 69,
+      "defects": ["Missing Back button state retention, file picker, timezone select, and inline validation errors", "Under-sized 44px touch targets on default inputs/buttons", "No reference retrieval or provenance"]
+    }
+  },
+  "average_total": 67.5,
+  "hard_gate_pass_count": 4,
+  "hard_gate_total": 6
+}

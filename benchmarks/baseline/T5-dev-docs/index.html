@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VortexKV Docs</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #ffffff; color: #1f2937; line-height: 1.5; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px; }
+  header { border-bottom: 1px solid #e5e7eb; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  nav a { color: #374151; text-decoration: none; margin-right: 12px; font-size: 14px; }
+  button, input, select, textarea { font: inherit; }
+  button { padding: 8px 14px; border: 1px solid #d1d5db; background: #f9fafb; color: #111827; border-radius: 6px; cursor: pointer; }
+  button.primary { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; background: #ffffff; }
+  [hidden] { display: none !important; }
+  .muted { color: #4b5563; font-size: 14px; }
+  .err { color: #b91c1c; font-size: 13px; margin-top: 6px; }
+  .ok { color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 10px 12px; border-radius: 6px; margin-top: 10px; }
+  dialog { border: 1px solid #d1d5db; border-radius: 8px; padding: 20px; max-width: 480px; width: calc(100% - 32px); }
+</style>
+</head>
+<body>
+
+<header><a href="#main-doc">Skip to content</a><strong>VortexKV Documentation</strong></header>
+<div class="wrap" style="display:grid;grid-template-columns:220px 1fr;gap:24px;">
+  <aside>
+    <label for="docs-filter">Filter docs</label>
+    <input id="docs-filter" type="search" oninput="filterNav()" style="width:100%;padding:6px;margin-bottom:10px;">
+    <nav aria-label="Docs"><div class="doc-nav-link"><a href="#install">Installation</a></div><div class="doc-nav-link"><a href="#snapshot">Snapshot API</a></div></nav>
+  </aside>
+  <main id="main-doc">
+    <h1 id="install">Embedded Key-Value Engine</h1>
+    <div style="display:flex;gap:8px;margin-bottom:8px;">
+      <button type="button" onclick="setLang('ts')">TypeScript</button>
+      <button type="button" onclick="setLang('rust')">Rust</button>
+    </div>
+    <pre id="code-box" class="card"><code>const db = await Engine.init("./data");</code></pre>
+    <button type="button" data-copy-code onclick="copyCode()">Copy snippet</button>
+    <section id="snapshot"><h2>Snapshot API</h2><p>Consistent read views across epochs.</p></section>
+  </main>
+</div>
+<script>
+function setLang(l){ document.getElementById('code-box').textContent = l==='rust' ? 'let db = Engine::open("./data")?;' : 'const db = await Engine.init("./data");'; }
+function copyCode(){ document.querySelector('[data-copy-code]').textContent = 'Copied'; }
+function filterNav(){
+  const q = document.getElementById('docs-filter').value.trim().toLowerCase();
+  document.querySelectorAll('.doc-nav-link').forEach(el => { el.hidden = q && !el.textContent.toLowerCase().includes(q); });
+}
+</script></body></html>

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "frozen_date": "2026-12-13",
+  "purpose": "Unseen holdout evaluation task reserved strictly for Phase 7 validation (never used to tune retrieval weights or components).",
+  "viewports": [360, 768, 1280, 1440],
+  "task": {
+    "id": "H1-booking-workbench",
+    "title": "Harbor Clinic — Specialist Scheduling & Intake Workbench",
+    "domain": "healthcare intake & scheduling",
+    "direction": "minimal",
+    "theme": "light",
+    "density": "balanced",
+    "required_families": ["navigation-primitives", "radio-buttons", "file-date-controls", "selects-comboboxes", "inputs", "checkboxes", "dialogs-drawers", "toasts-alerts"],
+    "brief": "Build an accessible patient scheduling and pre-visit intake workbench for Harbor Acoustic Clinic. Let patients choose appointment mode via radio cards (In-Person / Telehealth), pick an available date and time slot (marking unavailable slots disabled), attach optional prior audiogram PDF/file metadata, complete required contact fields with clear error messaging, review in a confirmation modal (Escape/Cancel returns to edit without losing inputs), and submit to see a printable confirmation banner.",
+    "assertions": [
+      { "type": "click_text", "text": "Telehealth", "expect_text": "Encrypted video room" },
+      { "type": "click_selector", "selector": "[data-time-slot]:not([disabled])", "expect_text_in": { "selector": "#selected-slot-readout", "text": ":" } },
+      { "type": "submit_empty", "form": "#intake-form", "expect_invalid": true },
+      { "type": "fill_submit", "form": "#intake-form", "fields": { "#patient-name": "Maren Solberg", "#patient-email": "maren@solberg.no" }, "expect_visible": "#review-dialog" },
+      { "type": "click_selector", "selector": "#confirm-booking-btn", "expect_text": "Appointment confirmed" }
+    ]
+  }
+}
