@@ -1,16 +1,23 @@
 {
-  "iteration": 1,
+  "iteration": 2,
   "activePromptVersion": "v001",
   "championsByDomain": {
-    "automotive-track-coupe": "iter-001"
+    "automotive-track-coupe": "iter-001",
+    "acoustic-architecture": "iter-002"
   },
-  "lastArchetypes": ["A"],
+  "lastArchetypes": ["A", "B"],
   "recentVectors": [
     [
       "A-full-bleed-poster",
       "wind-tunnel-concrete-grain",
       "din-condensed-bracket-hud",
       "crosshair-detent-clip-wipe"
+    ],
+    [
+      "B-architectural-serif-overlay",
+      "kyoto-mist-stone-grid",
+      "thin-editorial-serif-si-mono",
+      "slash-index-sky-safe-lens-pan"
     ]
   ],
   "outerLoopTriggerInterval": 3,

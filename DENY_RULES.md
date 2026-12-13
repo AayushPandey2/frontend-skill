@@ -11,7 +11,8 @@ Every build must pass all rules below before visual scoring.
 ## Typography & Surface Clichés
 - **NO unstyled lazy fonts or AI glow:** Ban `Inter`, `Roboto`, `Arial`, or `Space Grotesk` defaults and `#09090b`/`#0f172a` neon purple/indigo/cyan radial blobs.
 - **NO pure extreme backgrounds:** Replace `#000000` and `#FFFFFF` canvas surfaces with tinted paper, stone, concrete, or obsidian neutrals.
-- **NO weak poster scale:** Desktop poster `<h1>` headlines must maintain strong contrast (`h1 / body >= 2.5` at `1440px`) with tight negative display tracking (`-0.03em` to `-0.05em`).
+- **NO weak poster scale:** Desktop poster `<h1>` headlines must maintain strong contrast (`h1 / body >= 2.5` at `1440px`) with tight negative display tracking (`-0.03em` to `-0.05em`), and optical zoom states must keep `transform-origin` anchored low enough that dark rooflines never rise behind sky headlines.
+- **NO broken SVG filter IDs or uppercase SI units:** Verify SVG `<filter id="...">` matches `filter="url(#...)"` and never apply blanket CSS `text-transform: uppercase` to readouts carrying lowercase SI units (`m`, `s`, `kPa`, `ms`).
 
 ## Motion, Accessibility & Hygiene Clichés
 - **NO uniform fade-up slop or layout-thrashing animations:** Ban identical `opacity: 0, y: 20` reveals across sections and animations on `width`, `height`, `top`, `left`, or `letter-spacing`.

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en" data-archetype="B">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaze Studio — Kyoto Acoustic Timber Architecture</title>
+<style>
+:root {
+  --canvas: #F2F1EC;
+  --mist-sky: #E3E7E9;
+  --ink: #151615;
+  --ink-muted: #4B4D49;
+  --ink-pale: #F2F1EC;
+  --ink-pale-muted: #D5D7D4;
+  --cedar: #9C4A2D;
+  --hairline-dark: rgba(21, 22, 21, 0.18);
+  --hairline-light: rgba(242, 241, 236, 0.28);
+  --serif: 'Iowan Old Style', 'Palatino Linotype', 'DejaVu Serif', Georgia, serif;
+  --mono: 'JetBrainsMono NF', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--canvas); color: var(--ink); scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 400 16px/1.58 var(--mono);
+  background-color: var(--canvas);
+  color: var(--ink);
+  position: relative;
+  overflow-x: hidden;
+}
+
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--cedar); outline-offset: 3px; }
+.pavilion-bottom :focus-visible { outline-color: #F2B59B; }
+
+[data-frame] { border-radius: 0; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--canvas);
+  padding: .65rem 1rem;
+  font: 700 12px/1 var(--mono);
+  z-index: 95;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+/* Architectural Paper Grain + Scroll Progress Rail */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.032;
+}
+.scroll-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--cedar);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 80;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes scroll-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .scroll-rail { animation: scroll-grow auto linear; animation-timeline: scroll(); }
+  }
+}
+
+/* Archetype B: Full-Bleed Architectural Serif Overlay */
+.pavilion-hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  background: var(--mist-sky);
+  border-bottom: 1px solid var(--hairline-dark);
+}
+.photo-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+}
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 58%;
+  display: block;
+  transform-origin: 50% 72%;
+  transform: scale(var(--lens-scale, 1)) translate(var(--lens-x, 0%), var(--lens-y, 0%));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo { transition: transform 620ms cubic-bezier(.22, 1, .36, 1); }
+}
+.mist-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(232, 236, 238, 0.84) 0%, rgba(232, 236, 238, 0.54) 24%, transparent 44%),
+    linear-gradient(180deg, transparent 58%, rgba(15, 17, 19, 0.88) 100%);
+}
+
+/* Top Transparent Hairline Bar */
+.top-hairline {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .85rem clamp(1rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--hairline-dark);
+  font: 600 12px/1 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.studio-name {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+.top-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.top-nav a:hover { color: var(--cedar); }
+.top-loc { white-space: nowrap; color: var(--ink); }
+
+/* Monumental Thin Editorial Serif Spanning Full Mist Sky */
+.serif-canvas {
+  position: relative;
+  z-index: 3;
+  padding: clamp(1rem, 2.2vw, 1.75rem) clamp(1rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+}
+.sky-kicker {
+  margin: 0 0 .45rem;
+  font: 600 11px/1.2 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+h1 {
+  margin: 0;
+  font: 400 clamp(2.15rem, 6.2vw, 5.75rem)/0.98 var(--serif);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  width: 100%;
+}
+.reveal-wrap { display: block; overflow: hidden; }
+.reveal-inner { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes line-settle {
+    from { transform: translateY(104%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .reveal-inner { animation: line-settle 600ms cubic-bezier(.22, 1, .36, 1) both; }
+}
+
+/* Bottom Viewport Rail Over Water Reflection */
+.pavilion-bottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.15rem 2rem;
+  padding: 1.15rem clamp(1rem, 3vw, 2.5rem) 1.35rem;
+  color: var(--ink-pale);
+}
+.mission-block {
+  max-width: 52ch;
+}
+.mission-copy {
+  margin: 0 0 .85rem;
+  font: 400 13px/1.55 var(--mono);
+  color: var(--ink-pale-muted);
+}
+.crosshair-wrap {
+  position: relative;
+  display: inline-block;
+  padding: 5px;
+}
+.tick {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border-color: var(--ink-pale);
+  border-style: solid;
+  border-width: 0;
+}
+.tick-tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.tick-tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.tick-bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.tick-br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+.crosshair-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .65rem 1.25rem;
+  border: 1px solid var(--hairline-light);
+  background: rgba(21, 22, 21, 0.84);
+  color: var(--ink-pale);
+  font: 600 11px/1 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.crosshair-link:hover { background: var(--cedar); border-color: var(--cedar); color: #F5F2EA; }
+
+/* Bottom-Right Minimal Numbered Index Rail (01 / 02 / 03) */
+.project-index {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .45rem;
+}
+.index-label {
+  font: 600 11px/1.2 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-pale-muted);
+}
+.index-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+.index-sep {
+  color: var(--hairline-light);
+  font: 400 12px/1 var(--mono);
+  user-select: none;
+}
+.index-btn {
+  min-height: 40px;
+  padding: .35rem .15rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-pale-muted);
+  font: 600 12px/1 var(--mono);
+  letter-spacing: .08em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.index-btn:hover { color: var(--ink-pale); }
+.index-btn[aria-pressed="true"] {
+  color: var(--ink-pale);
+  border-bottom-color: #E87D55;
+}
+
+/* Below Fold: Architectural Drafting Section + Fine Acoustic Blueprint */
+.wrap { width: min(1300px, calc(100% - clamp(2rem, 6vw, 5rem))); margin-inline: auto; }
+.study-section {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(2.5rem, 5vw, 4.2rem);
+  border-bottom: 1px solid var(--hairline-dark);
+  background:
+    linear-gradient(to right, rgba(21, 22, 21, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 22, 21, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.study-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.08fr);
+  gap: 1.75rem 2.5rem;
+  align-items: start;
+}
+.study-grid > * { min-width: 0; }
+.mono-eyebrow {
+  margin: 0 0 .45rem;
+  font: 700 11px/1.2 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cedar);
+}
+h2 {
+  margin: 0 0 .65rem;
+  font: 400 clamp(1.9rem, 3.2vw, 2.75rem)/1.03 var(--serif);
+  letter-spacing: -0.025em;
+}
+.study-note {
+  margin: 0 0 1.25rem;
+  max-width: 48ch;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.blueprint-frame {
+  border: 1px solid var(--hairline-dark);
+  background: #ECEAE2;
+  padding: 1rem;
+}
+.blueprint-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--hairline-dark);
+  font: 600 11px/1.2 var(--mono);
+  letter-spacing: .08em;
+  color: var(--ink-muted);
+}
+.row-trigger {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: .2rem 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.row-trigger:hover { color: var(--cedar); text-decoration: underline; }
+.blueprint-svg { display: block; width: 100%; height: auto; margin-top: .75rem; }
+.blueprint-legend {
+  margin-top: .5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+  font: 600 11px/1.2 var(--mono);
+  color: var(--ink-muted);
+}
+.bp-key { display: inline-flex; align-items: center; gap: .4rem; }
+.bp-swatch { width: 14px; height: 2px; display: inline-block; background: var(--ink); }
+.bp-cedar { background: var(--cedar); }
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--hairline-dark);
+  background: var(--canvas);
+}
+.acoustic-table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  font: 500 12px/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.acoustic-table caption {
+  text-align: left;
+  padding: .62rem .8rem;
+  border-bottom: 1px solid var(--hairline-dark);
+  background: #E8E5DC;
+  font: 700 11px/1.2 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.acoustic-table th, .acoustic-table td {
+  padding: .58rem .75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline-dark);
+}
+.acoustic-table th[scope="col"] { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; }
+.acoustic-table tr.is-active { background: rgba(156, 74, 45, 0.11); font-weight: 700; }
+.acoustic-table tbody tr:last-child th,
+.acoustic-table tbody tr:last-child td { border-bottom: 0; }
+.num { text-align: right; white-space: nowrap; }
+
+.footer {
+  position: relative;
+  z-index: 2;
+  padding-block: 1.5rem 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem;
+  font: 600 12px/1.4 var(--mono);
+  color: var(--ink-muted);
+}
+
+@media (max-width: 960px) {
+  .study-grid { grid-template-columns: 1fr; }
+  .project-index { align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .pavilion-hero {
+    min-height: 92svh;
+    grid-template-rows: auto 1fr auto;
+  }
+  .top-loc { display: none; }
+  .top-nav { gap: .85rem; }
+  .top-hairline { padding: .72rem 1rem; font-size: 11px; gap: .5rem; }
+  .hero-photo { object-position: 54% 56%; }
+  .serif-canvas { padding: 1.05rem 1rem .6rem; align-items: flex-start; text-align: left; }
+  h1 { font-size: 2.2rem; max-width: 14ch; }
+  .pavilion-bottom {
+    padding: .9rem 1rem 1.05rem;
+    gap: .85rem;
+  }
+  .mission-block { width: 100%; }
+  .crosshair-wrap, .crosshair-link { width: 100%; }
+  .project-index { width: 100%; align-items: flex-start; }
+  .index-tabs { flex-wrap: wrap; gap: .35rem .5rem; }
+  .index-btn { min-height: 38px; font-size: 11px; }
+  .acoustic-table th, .acoustic-table td { padding: .46rem .38rem; font-size: 11px; }
+}
+</style>
+</head>
+<body id="top">
+<div class="scroll-rail" aria-hidden="true"></div>
+<svg class="grain-overlay" aria-hidden="true">
+  <filter id="paperGrain"><feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#paperGrain)"/>
+</svg>
+
+<a class="skip-link" href="#main">Skip to Kaze Studio architecture archive</a>
+
+<main id="main">
+  <section class="pavilion-hero" aria-labelledby="hero-title">
+    <div class="photo-backdrop" id="photo-backdrop">
+      <img class="hero-photo" src="assets/hero.jpg" alt="Kaze Studio cantilevered charred-cedar and raw concrete acoustic pavilion reflected in a dark water basin">
+    </div>
+    <div class="mist-scrim" aria-hidden="true"></div>
+
+    <header class="top-hairline">
+      <a class="studio-name" href="#top">KAZE STUDIO</a>
+      <nav class="top-nav" aria-label="Architecture sections">
+        <a href="#section-study">SECTION STUDY</a>
+        <a href="#timber-ledger">TIMBER SPEC</a>
+        <span class="top-loc">[ KYOTO // OSLO ]</span>
+      </nav>
+    </header>
+
+    <div class="serif-canvas">
+      <p class="sky-kicker" id="study-kicker">[ 01 / 03 · CANOPY REFLECTION BASIN ]</p>
+      <h1 id="hero-title">
+        <span class="reveal-wrap"><span class="reveal-inner">Silence shaped in timber</span></span>
+      </h1>
+    </div>
+
+    <div class="pavilion-bottom">
+      <div class="mission-block">
+        <p class="mission-copy" id="study-summary">Cantilevered yakisugi cedar eaves hover above an obsidian slate basin, isolating chamber strings from street vibration.</p>
+        <span class="crosshair-wrap" data-frame>
+          <span class="tick tick-tl" aria-hidden="true"></span>
+          <span class="tick tick-tr" aria-hidden="true"></span>
+          <span class="tick tick-bl" aria-hidden="true"></span>
+          <span class="tick tick-br" aria-hidden="true"></span>
+          <a class="crosshair-link" href="#section-study">EXPLORE SECTION STUDY →</a>
+        </span>
+      </div>
+
+      <div class="project-index">
+        <span class="index-label">[ PROJECT INDEX // SELECT ELEVATION ]</span>
+        <div class="index-tabs" role="group" aria-label="Architectural elevation studies">
+          <button type="button" class="index-btn" data-study="0" aria-pressed="true">01 BASIN</button>
+          <span class="index-sep" aria-hidden="true">/</span>
+          <button type="button" class="index-btn" id="study-btn-2" data-study="1" aria-pressed="false" data-primary-control>02 CANTILEVER</button>
+          <span class="index-sep" aria-hidden="true">/</span>
+          <button type="button" class="index-btn" data-study="2" aria-pressed="false">03 LANTERN</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="study-section" id="section-study" aria-labelledby="study-heading">
+    <div class="wrap study-grid">
+      <div>
+        <p class="mono-eyebrow">[ ARCHITECTURAL SECTION // ACOUSTIC RAY BLUEPRINT ]</p>
+        <h2 id="study-heading">Slotted cedar baffles tuned to warm decay</h2>
+        <p class="study-note">Structural timber ribs and a sunken slate reflection pool eliminate standing waves between stage and back balcony across three pavilion configurations.</p>
+
+        <div class="table-scroll" id="timber-ledger" tabindex="0" role="region" aria-label="Kaze pavilion acoustic calibration ledger" data-frame>
+          <table class="acoustic-table">
+            <caption>[ MATERIAL &amp; REVERBERATION SCHEDULE ]</caption>
+            <thead>
+              <tr>
+                <th scope="col">PAVILION STUDY</th>
+                <th scope="col" class="num">SPAN</th>
+                <th scope="col" class="num">TARGET RT60</th>
+                <th scope="col" class="num">KERF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-row="0" class="is-active">
+                <th scope="row"><button type="button" class="row-trigger" data-study="0">01 / CANOPY BASIN</button></th>
+                <td class="num">28.4&nbsp;m</td>
+                <td class="num">1.42&nbsp;s</td>
+                <td class="num">14&nbsp;mm</td>
+              </tr>
+              <tr data-row="1">
+                <th scope="row"><button type="button" class="row-trigger" data-study="1">02 / CANTILEVER SHELL</button></th>
+                <td class="num">34.0&nbsp;m</td>
+                <td class="num">1.76&nbsp;s</td>
+                <td class="num">18&nbsp;mm</td>
+              </tr>
+              <tr data-row="2">
+                <th scope="row"><button type="button" class="row-trigger" data-study="2">03 / LANTERN CHAMBER</button></th>
+                <td class="num">19.6&nbsp;m</td>
+                <td class="num">1.14&nbsp;s</td>
+                <td class="num">9&nbsp;mm</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="blueprint-frame" data-frame>
+        <div class="blueprint-head">
+          <span id="bp-code">[ SECTION AA // 01 CANOPY BASIN ]</span>
+          <span id="bp-metric">SPAN 28.4&nbsp;m · RT60 1.42&nbsp;s</span>
+        </div>
+        <svg class="blueprint-svg" id="bp-svg" data-schematic viewBox="0 0 540 235" role="img" aria-label="Fine technical line blueprint of architectural pavilion section and sound reflection rays"></svg>
+        <div class="blueprint-legend">
+          <span class="bp-key"><span class="bp-swatch"></span>TIMBER &amp; CONCRETE SECTION</span>
+          <span class="bp-key"><span class="bp-swatch bp-cedar"></span>EARLY STRING REFLECTION RAY</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span>[ KAZE STUDIO // KYOTO · OSLO ]</span>
+  <span>MONOGRAPH ARCHIVE // 2026</span>
+</footer>
+
+<script>
+(() => {
+  const studies = [
+    {
+      kicker: '[ 01 / 03 · CANOPY REFLECTION BASIN ]',
+      summary: 'Cantilevered yakisugi cedar eaves hover above an obsidian slate basin, isolating chamber strings from street vibration.',
+      code: '[ SECTION AA // 01 CANOPY BASIN ]',
+      metric: 'SPAN 28.4\u00A0m · RT60 1.42\u00A0s',
+      spanLabel: '28.4\u00A0m',
+      scale: '1',
+      x: '0%',
+      y: '0%',
+      roofOuter: 'M52 106 L52 70 L468 70 L468 106 Z',
+      pier: 'M116 106 L136 106 L136 176 L116 176 Z M346 106 L366 106 L366 176 L346 176 Z',
+      mullions: [204, 274],
+      dimL: 52,
+      dimR: 468,
+      rays: ['M156 164 L236 106 L336 176', 'M156 164 L296 106 L440 176', 'M156 164 L198 106 L278 176']
+    },
+    {
+      kicker: '[ 02 / 03 · 11.4 m CANTILEVER SHELL ]',
+      summary: 'Post-tensioned hinoki soffits extend 11.4 m past the concrete pier, shielding warm glazing from noon summer glare.',
+      code: '[ SECTION BB // 02 CANTILEVER SHELL ]',
+      metric: 'SPAN 34.0\u00A0m · RT60 1.76\u00A0s',
+      spanLabel: '34.0\u00A0m',
+      scale: '1.16',
+      x: '5%',
+      y: '3%',
+      roofOuter: 'M36 96 L36 62 L504 62 L504 96 Z',
+      pier: 'M158 96 L180 96 L180 176 L158 176 Z M362 96 L384 96 L384 176 L362 176 Z',
+      mullions: [242, 304],
+      dimL: 36,
+      dimR: 504,
+      rays: ['M198 164 L268 96 L354 176', 'M198 164 L334 96 L480 176', 'M198 164 L228 96 L296 176']
+    },
+    {
+      kicker: '[ 03 / 03 · LANTERN TIMBER SANCTUM ]',
+      summary: 'Dual-pane acoustic glazing frames oiled shoji baffles and low rice-paper lanterns inside an intimate recital room.',
+      code: '[ SECTION CC // 03 LANTERN CHAMBER ]',
+      metric: 'SPAN 19.6\u00A0m · RT60 1.14\u00A0s',
+      spanLabel: '19.6\u00A0m',
+      scale: '1.26',
+      x: '-4%',
+      y: '4%',
+      roofOuter: 'M98 112 L98 80 L442 80 L442 112 Z',
+      pier: 'M108 112 L128 112 L128 176 L108 176 Z M412 112 L432 112 L432 176 L412 176 Z',
+      mullions: [216, 324],
+      dimL: 98,
+      dimR: 442,
+      rays: ['M152 164 L228 112 L336 176', 'M152 164 L288 112 L404 176', 'M152 164 L188 112 L252 176']
+    }
+  ];
+
+  let curStudy = 0;
+  const backdrop = document.getElementById('photo-backdrop');
+  const svg = document.getElementById('bp-svg');
+
+  function render() {
+    const s = studies[curStudy];
+    backdrop.style.setProperty('--lens-scale', s.scale);
+    backdrop.style.setProperty('--lens-x', s.x);
+    backdrop.style.setProperty('--lens-y', s.y);
+
+    document.getElementById('study-kicker').textContent = s.kicker;
+    document.getElementById('study-summary').textContent = s.summary;
+    document.getElementById('bp-code').textContent = s.code;
+    document.getElementById('bp-metric').textContent = s.metric;
+
+    document.querySelectorAll('.index-btn').forEach((b) => {
+      b.setAttribute('aria-pressed', String(Number(b.dataset.study) === curStudy));
+    });
+    document.querySelectorAll('tr[data-row]').forEach((row) => {
+      row.classList.toggle('is-active', Number(row.dataset.row) === curStudy);
+    });
+
+    let grid = '';
+    for (let x = 40; x <= 500; x += 46) {
+      grid += `<line x1="${x}" y1="18" x2="${x}" y2="210" stroke="rgba(21,22,21,0.12)" stroke-width="0.7"/>`;
+    }
+    for (let y = 36; y <= 198; y += 38) {
+      grid += `<line x1="24" y1="${y}" x2="516" y2="${y}" stroke="rgba(21,22,21,0.12)" stroke-width="0.7"/>`;
+    }
+    const mullionLines = s.mullions.map((mx) => `<line x1="${mx}" y1="${curStudy === 1 ? 96 : curStudy === 2 ? 112 : 106}" x2="${mx}" y2="176" stroke="#151615" stroke-opacity="0.35" stroke-width="0.8"/>`).join('');
+    svg.innerHTML = `
+      ${grid}
+      <!-- Span extension dimension line -->
+      <line x1="${s.dimL}" y1="42" x2="${s.dimR}" y2="42" stroke="#151615" stroke-opacity="0.65" stroke-width="0.8"/>
+      <line x1="${s.dimL}" y1="36" x2="${s.dimL}" y2="62" stroke="#151615" stroke-opacity="0.45" stroke-width="0.7"/>
+      <line x1="${s.dimR}" y1="36" x2="${s.dimR}" y2="62" stroke="#151615" stroke-opacity="0.45" stroke-width="0.7"/>
+      <text x="270" y="36" text-anchor="middle" fill="#151615" font-family="monospace" font-size="10">${s.spanLabel}</text>
+      <!-- Floor datum & reflection basin -->
+      <line x1="20" y1="176" x2="520" y2="176" stroke="#151615" stroke-width="1.3"/>
+      <line x1="20" y1="194" x2="520" y2="194" stroke="#151615" stroke-opacity="0.35" stroke-dasharray="6 4" stroke-width="0.8"/>
+      <!-- Structural roof fascia + concrete piers -->
+      <path d="${s.roofOuter}" fill="rgba(21,22,21,0.08)" stroke="#151615" stroke-width="1.15"/>
+      <path d="${s.pier}" fill="rgba(21,22,21,0.14)" stroke="#151615" stroke-width="1.05"/>
+      ${mullionLines}
+      <!-- Acoustic rays reaching floor datum y=176 -->
+      ${s.rays.map((r) => `<path d="${r}" fill="none" stroke="#9C4A2D" stroke-width="1.25" stroke-dasharray="4 3"/>`).join('')}
+      <circle cx="${curStudy === 1 ? 198 : curStudy === 2 ? 152 : 156}" cy="164" r="3.5" fill="#9C4A2D"/>
+      <text x="34" y="218" fill="#4B4D49" font-family="monospace" font-size="10">DATUM 0.0\u00A0m // WATER BASIN</text>
+      <text x="506" y="218" text-anchor="end" fill="#4B4D49" font-family="monospace" font-size="10">ACOUSTIC STAGE SECTION</text>
+    `;
+  }
+
+  document.querySelectorAll('.index-btn, .row-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      curStudy = Number(btn.dataset.study);
+      render();
+    });
+  });
+
+  if (!CSS.supports('animation-timeline', 'scroll()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const rail = document.querySelector('.scroll-rail');
+    window.addEventListener('scroll', () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      rail.style.transform = `scaleX(${Math.min(1, window.scrollY / max).toFixed(3)})`;
+    }, { passive: true });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

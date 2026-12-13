@@ -1,0 +1,91 @@
+{
+  "buildDir": "builds/iter-002",
+  "shotDir": "evolution/screenshots/iter-002",
+  "bytes": 23121,
+  "staticViolations": [],
+  "widths": {
+    "390": {
+      "archetype": "B",
+      "overflowPx": 0,
+      "scrollHeight": 1651,
+      "bodyFontPx": 16,
+      "h1FontPx": 35.2,
+      "h1Ratio": 2.2,
+      "bodyBg": "rgb(242, 241, 236)",
+      "bgNotPure": true,
+      "frameCount": 3,
+      "badFrameRadii": [],
+      "imgCount": 1,
+      "brokenImages": 0,
+      "maxImgWidth": 1344,
+      "schematicElements": 29,
+      "consoleErrors": [],
+      "blockedRequests": [],
+      "axeInitial": [],
+      "axeState": [],
+      "midscrollCaptured": false,
+      "focusOk": null,
+      "stateResult": {
+        "exercised": true,
+        "tag": "button[button]",
+        "changed": true
+      }
+    },
+    "768": {
+      "archetype": "B",
+      "overflowPx": 0,
+      "scrollHeight": 1838,
+      "bodyFontPx": 16,
+      "h1FontPx": 47.616,
+      "h1Ratio": 2.98,
+      "bodyBg": "rgb(242, 241, 236)",
+      "bgNotPure": true,
+      "frameCount": 3,
+      "badFrameRadii": [],
+      "imgCount": 1,
+      "brokenImages": 0,
+      "maxImgWidth": 1344,
+      "schematicElements": 29,
+      "consoleErrors": [],
+      "blockedRequests": [],
+      "axeInitial": [],
+      "axeState": [],
+      "midscrollCaptured": false,
+      "focusOk": null,
+      "stateResult": null
+    },
+    "1440": {
+      "archetype": "B",
+      "overflowPx": 0,
+      "scrollHeight": 1534,
+      "bodyFontPx": 16,
+      "h1FontPx": 89.28,
+      "h1Ratio": 5.58,
+      "bodyBg": "rgb(242, 241, 236)",
+      "bgNotPure": true,
+      "frameCount": 3,
+      "badFrameRadii": [],
+      "imgCount": 1,
+      "brokenImages": 0,
+      "maxImgWidth": 1344,
+      "schematicElements": 29,
+      "consoleErrors": [],
+      "blockedRequests": [],
+      "axeInitial": [],
+      "axeState": [],
+      "midscrollCaptured": true,
+      "focusOk": true,
+      "stateResult": {
+        "exercised": true,
+        "tag": "button[button]",
+        "changed": true
+      }
+    }
+  },
+  "reducedMotion": {
+    "runningAnimations": 0,
+    "overflowPx": 0
+  },
+  "passed": true,
+  "failures": []
+}
