@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sound Harbor Ferry &amp; Tide Advisory Board</title>
+  <style>
+    :root {
+      --bg-canvas: #f3f1ea;
+      --bg-surface: #fcfbf7;
+      --bg-subtle: #e9e5d8;
+      --bg-navy: #0f2738;
+      --bg-navy-deep: #091a27;
+      --ink-primary: #102230;
+      --ink-secondary: #435666;
+      --ink-inverse: #f7f5ef;
+      --ink-inverse-muted: #c2d0db;
+      --border-hairline: #d4cfc0;
+      --border-strong: #9aa6b0;
+
+      --accent-cobalt: #0e5a74;
+      --accent-cobalt-soft: #e0f0f5;
+      --accent-brass: #b45309;
+      --accent-brass-bright: #f59e0b;
+
+      --ok-ink: #0c5c47;
+      --ok-bg: #e3f3ed;
+      --ok-border: #86cbb5;
+
+      --warn-ink: #8a3d04;
+      --warn-bg: #fef0d6;
+      --warn-border: #e5b567;
+
+      --hold-ink: #991b1b;
+      --hold-bg: #fee4e2;
+      --hold-border: #eba39e;
+
+      --font-sans: "Avenir Next", "Helvetica Neue", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-display: "Franklin Gothic Medium", "Avenir Next Condensed", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "SFMono-Regular", "Cascadia Mono", "Consolas", "Liberation Mono", ui-monospace, monospace;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-card: 0 1px 2px rgba(15, 39, 56, 0.06), 0 6px 18px rgba(15, 39, 56, 0.05);
+      --shadow-tactile: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 1px 2px rgba(15, 39, 56, 0.14);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink-primary);
+      background-color: var(--bg-canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Accessible skip link */
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -64px;
+      z-index: 100;
+      padding: 10px 14px;
+      background: var(--bg-navy);
+      color: var(--ink-inverse);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      border: 2px solid var(--accent-brass-bright);
+    }
+
+    .skip-link:focus-visible {
+      top: 12px;
+      outline: none;
+    }
+
+    /* Focus rings calibrated for light and dark surfaces */
+    :where(a, button, [tabindex]):focus-visible {
+      outline: 3px solid var(--accent-brass);
+      outline-offset: 2px;
+    }
+
+    .masthead :where(a, button):focus-visible,
+    .board-footer :where(a, button):focus-visible {
+      outline: 3px solid var(--accent-brass-bright);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    /* Compact single-bar civic masthead (<= 56px on 390px) */
+    .masthead {
+      background-color: var(--bg-navy);
+      color: var(--ink-inverse);
+      border-bottom: 3px solid var(--accent-brass-bright);
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 54px;
+      padding-block: 8px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-inverse);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-brass-bright);
+      color: var(--bg-navy-deep);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .masthead-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .masthead-nav a {
+      color: var(--ink-inverse-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 6px 4px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .masthead-nav a:hover {
+      color: var(--ink-inverse);
+      border-bottom-color: var(--accent-brass-bright);
+    }
+
+    .station-stamp {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-inverse-muted);
+      padding: 4px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    /* Main workspace */
+    main {
+      padding-block: 20px 44px;
+    }
+
+    /* Asymmetric Harbor Dispatch Hero + Tide Curve Panel */
+    .dispatch-hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+
+    .hero-command {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .datum-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hairline);
+      white-space: nowrap;
+    }
+
+    .datum-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--ok-ink);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.125rem, 4.2vw, 3.375rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      max-width: 15ch;
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--ink-secondary);
+      max-width: 54ch;
+    }
+
+    /* Collapsible Service Alert Disclosure */
+    .alert-disclosure {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid var(--accent-brass);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .alert-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      background-color: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 0;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color 0.16s ease;
+    }
+
+    .alert-toggle:hover {
+      background-color: #fde4b4;
+    }
+
+    .alert-toggle-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .alert-count {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      background-color: var(--warn-ink);
+      color: var(--bg-surface);
+      white-space: nowrap;
+    }
+
+    .alert-chevron {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      transition: transform 0.22s var(--ease-spring);
+    }
+
+    .alert-toggle[aria-expanded="true"] .alert-chevron {
+      transform: rotate(180deg);
+    }
+
+    .alert-panel {
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--warn-border);
+      background-color: var(--bg-surface);
+    }
+
+    .alert-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .alert-list li {
+      font-size: 0.875rem;
+      color: var(--ink-primary);
+      padding-left: 12px;
+      border-left: 2px solid var(--border-strong);
+    }
+
+    .alert-list strong {
+      display: block;
+      font-size: 0.8125rem;
+      font-family: var(--font-mono);
+      color: var(--warn-ink);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+    }
+
+    /* Primary Interactive Control: Tactile Spring-Segmented Tide-Window Filter */
+    .filter-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+    }
+
+    .filter-hint {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+    }
+
+    .tide-segmented {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 4px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: inset 0 2px 4px rgba(15, 39, 56, 0.08);
+    }
+
+    .tide-glider {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      bottom: 4px;
+      width: calc((100% - 8px) / 3);
+      border-radius: 6px;
+      background-color: var(--bg-navy);
+      box-shadow: 0 2px 6px rgba(15, 39, 56, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transform: translateX(calc(var(--active-idx, 0) * 100%));
+      transition: transform 0.28s var(--ease-spring);
+      pointer-events: none;
+    }
+
+    .tide-tab {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 52px;
+      padding: 8px 6px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-primary);
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      transition: color 0.18s ease, transform 0.12s ease;
+    }
+
+    .tide-tab:hover:not([aria-pressed="true"]) {
+      color: var(--accent-cobalt);
+    }
+
+    .tide-tab:active {
+      transform: translateY(1px);
+    }
+
+    .tide-tab[aria-pressed="true"] {
+      color: var(--ink-inverse);
+    }
+
+    .tide-tab-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .tide-tab-time {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+
+    /* Hydrographic Tide-Curve Widget Card */
+    .tide-chart-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .chart-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .chart-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .chart-telemetry {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .telemetry-chip {
+      display: inline-flex;
+      flex-direction: column;
+      padding: 5px 10px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    .telemetry-chip span:first-child {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+      font-weight: 700;
+    }
+
+    .telemetry-chip strong {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .tide-figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chart-stage {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .y-axis-labels {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-block: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+      text-align: right;
+    }
+
+    .y-axis-labels span {
+      white-space: nowrap;
+    }
+
+    .svg-frame {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background-color: #f8f6f0;
+      overflow: hidden;
+    }
+
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .x-axis-labels {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      margin-left: 52px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+    }
+
+    .x-axis-labels span:nth-child(2),
+    .x-axis-labels span:nth-child(3),
+    .x-axis-labels span:nth-child(4) {
+      text-align: center;
+    }
+
+    .x-axis-labels span:last-child {
+      text-align: right;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .swatch-curve {
+      width: 16px;
+      height: 3px;
+      background-color: var(--accent-cobalt);
+      border-radius: 2px;
+    }
+
+    .swatch-window {
+      width: 14px;
+      height: 12px;
+      background-color: rgba(14, 90, 116, 0.22);
+      border: 1px solid var(--accent-cobalt);
+      border-radius: 2px;
+    }
+
+    .swatch-datum {
+      width: 16px;
+      height: 0;
+      border-top: 2px dashed var(--accent-brass);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .section-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    /* 3 Ferry Route Crossing Status Cards */
+    .routes-section {
+      margin-bottom: 32px;
+    }
+
+    .routes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .route-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      transition: border-color 0.2s ease, transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
+    }
+
+    .route-card.is-selected {
+      border-color: var(--bg-navy);
+      box-shadow: 0 0 0 1px var(--bg-navy), var(--shadow-card);
+    }
+
+    .route-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .route-code {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 3px;
+    }
+
+    .route-title {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink-primary);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      flex-shrink: 0;
+    }
+
+    .status-badge[data-tone="ok"] {
+      color: var(--ok-ink);
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .status-badge[data-tone="warn"] {
+      color: var(--warn-ink);
+      background-color: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    .status-badge[data-tone="hold"] {
+      color: var(--hold-ink);
+      background-color: var(--hold-bg);
+      border-color: var(--hold-border);
+    }
+
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+    }
+
+    .metric-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .clearance-meter {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .clearance-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+    }
+
+    .clearance-row strong {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+      text-align: right;
+    }
+
+    .meter-track {
+      height: 8px;
+      background-color: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(var(--fill, 0.5));
+      background-color: var(--ok-ink);
+      transition: transform 0.32s var(--ease-spring), background-color 0.2s ease;
+    }
+
+    .meter-fill[data-tone="warn"] {
+      background-color: var(--accent-brass);
+    }
+
+    .meter-fill[data-tone="hold"] {
+      background-color: var(--hold-ink);
+    }
+
+    .route-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .route-filter-btn {
+      padding: 6px 10px;
+      min-height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-tactile);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .route-filter-btn:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .route-filter-btn:active {
+      transform: translateY(1px);
+    }
+
+    .route-filter-btn[aria-pressed="true"] {
+      background-color: var(--bg-navy);
+      color: var(--ink-inverse);
+      border-color: var(--bg-navy);
+      box-shadow: none;
+    }
+
+    /* Departure Schedule Table Section */
+    .schedule-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .route-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-tactile);
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .pill-btn:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .pill-btn:active {
+      transform: translateY(1px);
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background-color: var(--bg-navy);
+      color: var(--ink-inverse);
+      border-color: var(--bg-navy);
+      box-shadow: none;
+    }
+
+    .table-wrap {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+
+    caption {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+    }
+
+    thead th {
+      padding: 10px 14px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      background-color: var(--bg-surface);
+      border-bottom: 2px solid var(--border-hairline);
+      white-space: nowrap;
+    }
+
+    tbody th,
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background-color: #f6f4ec;
+    }
+
+    tbody th {
+      position: sticky;
+      left: 0;
+      background-color: var(--bg-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      z-index: 1;
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    tbody tr:hover th {
+      background-color: #f6f4ec;
+    }
+
+    .num-cell {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .vessel-cell {
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    .board-footer {
+      background-color: var(--bg-navy);
+      color: var(--ink-inverse-muted);
+      border-top: 3px solid var(--accent-brass-bright);
+      padding-block: 24px;
+      font-size: 0.8125rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-inner strong {
+      color: var(--ink-inverse);
+    }
+
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--ink-inverse);
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .back-top:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Tablet & Desktop breakpoints */
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 24px;
+      }
+
+      .brand-mark {
+        font-size: 0.9375rem;
+      }
+
+      .masthead-nav {
+        gap: 16px;
+      }
+
+      .station-stamp {
+        display: inline-block;
+      }
+
+      .dispatch-hero {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 24px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .routes-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .dispatch-hero {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+        gap: 32px;
+      }
+    }
+
+    /* Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to advisory board</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-badge" aria-hidden="true">SH</span>
+        <span>Sound Harbor Authority</span>
+      </a>
+      <nav class="masthead-nav" aria-label="Board sections">
+        <a href="#routes-heading">Routes</a>
+        <a href="#schedule-heading">Schedule</a>
+        <span class="station-stamp">Gauge #04 · MLLW</span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="dispatch-hero" aria-labelledby="board-title">
+      <div class="hero-command">
+        <div class="eyebrow-row">
+          <span class="datum-pill">
+            <span class="datum-dot" aria-hidden="true"></span>
+            <span>Live Telemetry · Chart Datum MLLW</span>
+          </span>
+          <span>Harbor Sector 04</span>
+        </div>
+
+        <h1 id="board-title">Coastal Ferry &amp; Tide Advisory</h1>
+
+        <p class="hero-lead">
+          Real-time channel clearance, wind gusts, and crossing departures across all three Sound Harbor municipal ferry corridors.
+        </p>
+
+        <div class="alert-disclosure">
+          <button
+            type="button"
+            class="alert-toggle"
+            id="alert-toggle-btn"
+            aria-expanded="false"
+            aria-controls="service-alert-panel"
+          >
+            <span class="alert-toggle-title">
+              <span>Service Alert: Marine Weather &amp; Shoaling Notice</span>
+              <span class="alert-count">2 Notices</span>
+            </span>
+            <svg class="alert-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div id="service-alert-panel" class="alert-panel" hidden>
+            <ul class="alert-list">
+              <li>
+                <strong>Shoaling Advisory · Cove Landing Approach</strong>
+                Dredge survey 12-09 reports +0.3&nbsp;m sandbar migration along Buoy&nbsp;7. Vessels above 1.6&nbsp;m draft maintain idle speed during ebb windows below +1.8&nbsp;m tide.
+              </li>
+              <li>
+                <strong>Marine Weather · Outer Reef Bar</strong>
+                NW swell building to 1.8–2.1&nbsp;m on ebb and dusk transitions. Outer Reef departures require minimum +2.2&nbsp;m bar clearance before berth release.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-label-row">
+            <span class="filter-label" id="tide-filter-label">Active Tide Window</span>
+            <span class="filter-hint" id="window-summary-hint">Ebb · Mean +1.7&nbsp;m</span>
+          </div>
+          <div class="tide-segmented" role="group" aria-labelledby="tide-filter-label" style="--active-idx: 0;">
+            <div class="tide-glider" aria-hidden="true"></div>
+            <button type="button" class="tide-tab" data-window="ebb" aria-pressed="true">
+              <span class="tide-tab-title">Morning Ebb</span>
+              <span class="tide-tab-time">05:30–10:30</span>
+            </button>
+            <button type="button" class="tide-tab" data-window="flood" aria-pressed="false" data-primary-control>
+              <span class="tide-tab-title">Mid-Flood</span>
+              <span class="tide-tab-time">11:00–16:00</span>
+            </button>
+            <button type="button" class="tide-tab" data-window="slack" aria-pressed="false">
+              <span class="tide-tab-title">Evening Slack</span>
+              <span class="tide-tab-time">16:30–21:30</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <section class="tide-chart-card" aria-labelledby="tide-chart-heading">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title" id="tide-chart-heading">24-Hour Hydrographic Tide Curve</h2>
+            <p class="chart-subtitle" id="chart-window-desc">Morning Ebb window active (falling +2.9&nbsp;m to +0.6&nbsp;m)</p>
+          </div>
+          <div class="chart-telemetry">
+            <div class="telemetry-chip">
+              <span>Window Mean</span>
+              <strong id="chip-mean">+1.7&nbsp;m</strong>
+            </div>
+            <div class="telemetry-chip">
+              <span>Wind / Swell</span>
+              <strong id="chip-weather">16&nbsp;kt · 1.1&nbsp;m</strong>
+            </div>
+          </div>
+        </div>
+
+        <figure class="tide-figure">
+          <div class="chart-stage">
+            <div class="y-axis-labels" aria-hidden="true">
+              <span>+4.0&nbsp;m</span>
+              <span>+2.0&nbsp;m</span>
+              <span>0.0&nbsp;m</span>
+            </div>
+            <div class="svg-frame">
+              <svg id="tide-svg" viewBox="0 0 600 180" role="img" aria-labelledby="tide-svg-title">
+                <title id="tide-svg-title">24-hour harbor tide curve showing Morning Ebb active window from 05:30 to 10:30</title>
+                <defs>
+                  <clipPath id="plot-clip">
+                    <rect x="0" y="0" width="600" height="180" rx="6" />
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#plot-clip)">
+                  <!-- Horizontal datum grid lines -->
+                  <line x1="0" y1="45" x2="600" y2="45" stroke="#ded9c9" stroke-width="1" />
+                  <line x1="0" y1="90" x2="600" y2="90" stroke="#ded9c9" stroke-width="1" />
+                  <line x1="0" y1="135" x2="600" y2="135" stroke="#ded9c9" stroke-width="1" />
+
+                  <!-- Active Tide Window Band (clipped to plot) -->
+                  <rect id="window-band" x="137.5" y="0" width="125" height="180" fill="rgba(14, 90, 116, 0.14)" />
+                  <line id="window-edge-start" x1="137.5" y1="0" x2="137.5" y2="180" stroke="#0e5a74" stroke-width="1.5" />
+                  <line id="window-edge-end" x1="262.5" y1="0" x2="262.5" y2="180" stroke="#0e5a74" stroke-width="1.5" />
+
+                  <!-- Min Outer Bar Datum Threshold (+2.2 m => y = 180 - (2.2/4.0)*180 = 81) -->
+                  <line x1="0" y1="81" x2="600" y2="81" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4" />
+
+                  <!-- Backed badge for datum line so text never sits bare over dashed stroke -->
+                  <g transform="translate(10, 68)">
+                    <rect x="0" y="0" width="114" height="22" rx="4" fill="#fcfbf7" stroke="#b45309" stroke-width="1" />
+                    <text x="8" y="15" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#8a3d04">MIN BAR +2.2 m</text>
+                  </g>
+
+                  <!-- Full 24h Tide Curve Area & Stroke -->
+                  <path
+                    d="M 0 108 C 45 72, 90 42, 125 46 C 170 50, 215 142, 265 153 C 315 162, 365 56, 425 26 C 475 18, 530 48, 600 92 L 600 180 L 0 180 Z"
+                    fill="rgba(14, 90, 116, 0.09)"
+                  />
+                  <path
+                    id="tide-path"
+                    d="M 0 108 C 45 72, 90 42, 125 46 C 170 50, 215 142, 265 153 C 315 162, 365 56, 425 26 C 475 18, 530 48, 600 92"
+                    fill="none"
+                    stroke="#0e5a74"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+
+                  <!-- Active Window Marker Dot + Backed Pill -->
+                  <g id="active-marker" transform="translate(200, 102)">
+                    <circle cx="0" cy="0" r="6" fill="#0f2738" stroke="#fcfbf7" stroke-width="2.5" />
+                    <g id="marker-pill" transform="translate(-44, -34)">
+                      <rect x="0" y="0" width="88" height="24" rx="4" fill="#0f2738" stroke="#fcfbf7" stroke-width="1.5" />
+                      <text id="marker-pill-text" x="44" y="16" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#f7f5ef">+1.7 m EBB</text>
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="x-axis-labels" aria-hidden="true">
+            <span>00:00</span>
+            <span>06:00</span>
+            <span>12:00</span>
+            <span>18:00</span>
+            <span>24:00</span>
+          </div>
+
+          <figcaption class="chart-legend">
+            <div class="legend-items">
+              <span class="legend-item"><span class="swatch-curve" aria-hidden="true"></span>Predicted Tide</span>
+              <span class="legend-item"><span class="swatch-window" aria-hidden="true"></span>Selected Window</span>
+              <span class="legend-item"><span class="swatch-datum" aria-hidden="true"></span>Outer Bar Min (+2.2&nbsp;m)</span>
+            </div>
+            <span id="chart-live-status" aria-live="polite">1 route held below bar minimum</span>
+          </figcaption>
+        </figure>
+      </section>
+    </section>
+
+    <section class="routes-section" aria-labelledby="routes-heading">
+      <div class="section-head">
+        <h2 id="routes-heading">Live Crossing Status by Corridor</h2>
+        <span class="section-meta" id="routes-window-tag">Window: Morning Ebb (05:30–10:30&nbsp;LT)</span>
+      </div>
+      <div class="routes-grid" id="routes-grid"></div>
+    </section>
+
+    <section class="schedule-section" aria-labelledby="schedule-heading">
+      <div class="section-head">
+        <h2 id="schedule-heading">Active Crossing Schedule</h2>
+        <span class="section-meta" id="schedule-count-meta">6 scheduled sailings · tabular telemetry</span>
+      </div>
+
+      <div class="schedule-toolbar">
+        <div class="route-pills" role="group" aria-label="Filter schedule by route">
+          <button type="button" class="pill-btn" data-route-filter="all" aria-pressed="true">All Corridors</button>
+          <button type="button" class="pill-btn" data-route-filter="RTE-01" aria-pressed="false">Harbor Point → Gull Island</button>
+          <button type="button" class="pill-btn" data-route-filter="RTE-02" aria-pressed="false">Cove Landing → Breakwater</button>
+          <button type="button" class="pill-btn" data-route-filter="RTE-03" aria-pressed="false">Sound Ferry → Outer Reef</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Ferry departure schedule">
+        <table>
+          <caption id="table-caption">Departures for Morning Ebb (05:30–10:30 LT) — all times local harbor time.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Departure</th>
+              <th scope="col">Corridor</th>
+              <th scope="col">Vessel</th>
+              <th scope="col">Est. Tide</th>
+              <th scope="col">Wind / Swell</th>
+              <th scope="col">Clearance</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="board-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Sound Harbor Municipal Ferry &amp; Hydrographic Office</strong> · Gauge Station #04 (Chart Datum MLLW) · VHF Ch. 14 Harbor Control
+      </div>
+      <a href="#top" class="back-top">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const TIDE_WINDOWS = {
+        ebb: {
+          idx: 0,
+          label: 'Morning Ebb',
+          hours: '05:30–10:30\u00A0LT',
+          shortHint: 'Ebb · Mean +1.7\u00A0m',
+          desc: 'Morning Ebb window active (falling +2.9\u00A0m to +0.6\u00A0m)',
+          mean: '+1.7\u00A0m',
+          weather: '16\u00A0kt · 1.1\u00A0m',
+          bandX: 137.5,
+          bandW: 125,
+          markerX: 200,
+          markerY: 102,
+          pillX: -44,
+          pillY: -34,
+          pillText: '+1.7 m EBB',
+          liveSummary: '1 route held below bar minimum',
+          routes: [
+            {
+              id: 'RTE-01',
+              name: 'Harbor Point \u2192 Gull Island',
+              vessel: 'M/V Kestrel',
+              reqDraft: 1.4,
+              wind: '14\u00A0kt',
+              swell: '0.9\u00A0m',
+              clearance: 2.1,
+              clearanceText: '+2.1\u00A0m',
+              tone: 'ok',
+              status: 'Normal Service',
+              note: 'Clear channel (+0.7\u00A0m margin)'
+            },
+            {
+              id: 'RTE-02',
+              name: 'Cove Landing \u2192 Breakwater',
+              vessel: 'M/V Cormorant',
+              reqDraft: 1.6,
+              wind: '16\u00A0kt',
+              swell: '1.1\u00A0m',
+              clearance: 1.7,
+              clearanceText: '+1.7\u00A0m',
+              tone: 'warn',
+              status: 'Slow Wake',
+              note: 'Shoaling Buoy 7 (+0.1\u00A0m margin)'
+            },
+            {
+              id: 'RTE-03',
+              name: 'Sound Ferry \u2192 Outer Reef',
+              vessel: 'M/V Tidewater',
+              reqDraft: 2.2,
+              wind: '22\u00A0kt',
+              swell: '1.8\u00A0m',
+              clearance: 1.8,
+              clearanceText: '+1.8\u00A0m',
+              tone: 'hold',
+              status: 'Hold · Low Bar',
+              note: 'Bar depth -0.4\u00A0m below min'
+            }
+          ],
+          departures: [
+            { time: '06:00\u00A0LT', routeId: 'RTE-01', route: 'Harbor Point \u2192 Gull Island', vessel: 'M/V Kestrel', tide: '+2.8\u00A0m', weather: '13\u00A0kt · 0.8\u00A0m', clearance: '+2.6\u00A0m', tone: 'ok', status: 'On Time' },
+            { time: '06:30\u00A0LT', routeId: 'RTE-02', route: 'Cove Landing \u2192 Breakwater', vessel: 'M/V Cormorant', tide: '+2.4\u00A0m', weather: '15\u00A0kt · 1.0\u00A0m', clearance: '+2.1\u00A0m', tone: 'ok', status: 'On Time' },
+            { time: '07:15\u00A0LT', routeId: 'RTE-03', route: 'Sound Ferry \u2192 Outer Reef', vessel: 'M/V Tidewater', tide: '+1.9\u00A0m', weather: '21\u00A0kt · 1.7\u00A0m', clearance: '+1.8\u00A0m', tone: 'hold', status: 'Held at Berth' },
+            { time: '08:00\u00A0LT', routeId: 'RTE-01', route: 'Harbor Point \u2192 Gull Island', vessel: 'M/V Kestrel', tide: '+1.4\u00A0m', weather: '14\u00A0kt · 0.9\u00A0m', clearance: '+2.0\u00A0m', tone: 'ok', status: 'On Time' },
+            { time: '08:45\u00A0LT', routeId: 'RTE-02', route: 'Cove Landing \u2192 Breakwater', vessel: 'M/V Cormorant', tide: '+1.1\u00A0m', weather: '16\u00A0kt · 1.1\u00A0m', clearance: '+1.7\u00A0m', tone: 'warn', status: 'Slow Wake' },
+            { time: '09:30\u00A0LT', routeId: 'RTE-03', route: 'Sound Ferry \u2192 Outer Reef', vessel: 'M/V Tidewater', tide: '+0.8\u00A0m', weather: '22\u00A0kt · 1.8\u00A0m', clearance: '+1.6\u00A0m', tone: 'hold', status: 'Held at Berth' }
+          ]
+        },
+        flood: {
+          idx: 1,
+          label: 'Mid-Flood',
+          hours: '11:00–16:00\u00A0LT',
+          shortHint: 'Flood · Mean +2.4\u00A0m',
+          desc: 'Mid-Flood window active (rising +0.8\u00A0m to +3.4\u00A0m)',
+          mean: '+2.4\u00A0m',
+          weather: '11\u00A0kt · 0.7\u00A0m',
+          bandX: 275,
+          bandW: 125,
+          markerX: 350,
+          markerY: 78,
+          pillX: -44,
+          pillY: -34,
+          pillText: '+2.4 m FLD',
+          liveSummary: 'All 3 corridors cleared for normal service',
+          routes: [
+            {
+              id: 'RTE-01',
+              name: 'Harbor Point \u2192 Gull Island',
+              vessel: 'M/V Kestrel',
+              reqDraft: 1.4,
+              wind: '10\u00A0kt',
+              swell: '0.6\u00A0m',
+              clearance: 3.1,
+              clearanceText: '+3.1\u00A0m',
+              tone: 'ok',
+              status: 'Normal Service',
+              note: 'Full depth (+1.7\u00A0m margin)'
+            },
+            {
+              id: 'RTE-02',
+              name: 'Cove Landing \u2192 Breakwater',
+              vessel: 'M/V Cormorant',
+              reqDraft: 1.6,
+              wind: '11\u00A0kt',
+              swell: '0.7\u00A0m',
+              clearance: 2.8,
+              clearanceText: '+2.8\u00A0m',
+              tone: 'ok',
+              status: 'Normal Service',
+              note: 'Bar cleared (+1.2\u00A0m margin)'
+            },
+            {
+              id: 'RTE-03',
+              name: 'Sound Ferry \u2192 Outer Reef',
+              vessel: 'M/V Tidewater',
+              reqDraft: 2.2,
+              wind: '14\u00A0kt',
+              swell: '1.0\u00A0m',
+              clearance: 2.9,
+              clearanceText: '+2.9\u00A0m',
+              tone: 'ok',
+              status: 'Normal Service',
+              note: 'Outer bar open (+0.7\u00A0m margin)'
+            }
+          ],
+          departures: [
+            { time: '11:30\u00A0LT', routeId: 'RTE-01', route: 'Harbor Point \u2192 Gull Island', vessel: 'M/V Kestrel', tide: '+1.3\u00A0m', weather: '10\u00A0kt · 0.6\u00A0m', clearance: '+2.4\u00A0m', tone: 'ok', status: 'On Time' },
+            { time: '12:15\u00A0LT', routeId: 'RTE-02', route: 'Cove Landing \u2192 Breakwater', vessel: 'M/V Cormorant', tide: '+1.9\u00A0m', weather: '11\u00A0kt · 0.7\u00A0m', clearance: '+2.5\u00A0m', tone: 'ok', status: 'On Time' },
+            { time: '13:00\u00A0LT', routeId: 'RTE-03', route: 'Sound Ferry \u2192 Outer Reef', vessel: 'M/V Tidewater', tide: '+2.4\u00A0m', weather: '13\u00A0kt · 0.9\u00A0m', clearance: '+2.7\u00A0m', tone: 'ok', status: 'Boarding' },
+            { time: '13:45\u00A0LT', routeId: 'RTE-01', route: 'Harbor Point \u2192 Gull Island', vessel: 'M/V Kestrel', tide: '+2.8\u00A0m', weather: '10\u00A0kt · 0.6\u00A0m', clearance: '+3.1\u00A0m', tone: 'ok', status: 'On Time' },
+            { time: '14:30\u00A0LT', routeId: 'RTE-02', route: 'Cove Landing \u2192 Breakwater', vessel: 'M/V Cormorant', tide: '+3.1\u00A0m', weather: '11\u00A0kt · 0.7\u00A0m', clearance: '+2.9\u00A0m', tone: 'ok', status: 'On Time' },
+            { time: '15:15\u00A0LT', routeId: 'RTE-03', route: 'Sound Ferry \u2192 Outer Reef', vessel: 'M/V Tidewater', tide: '+3.4\u00A0m', weather: '14\u00A0kt · 1.0\u00A0m', clearance: '+3.1\u00A0m', tone: 'ok', status: 'On Time' }
+          ]
+        },
+        slack: {
+          idx: 2,
+          label: 'Evening Slack',
+          hours: '16:30–21:30\u00A0LT',
+          shortHint: 'Slack · Mean +3.1\u00A0m',
+          desc: 'Evening Slack window active (cresting +3.5\u00A0m, easing to +2.6\u00A0m)',
+          mean: '+3.1\u00A0m',
+          weather: '19\u00A0kt · 1.5\u00A0m',
+          bandX: 412.5,
+          bandW: 125,
+          markerX: 458,
+          markerY: 25,
+          pillX: -44,
+          pillY: 14,
+          pillText: '+3.1 m SLK',
+          liveSummary: '2 corridors under evening crosswind caution',
+          routes: [
+            {
+              id: 'RTE-01',
+              name: 'Harbor Point \u2192 Gull Island',
+              vessel: 'M/V Kestrel',
+              reqDraft: 1.4,
+              wind: '17\u00A0kt',
+              swell: '1.2\u00A0m',
+              clearance: 3.4,
+              clearanceText: '+3.4\u00A0m',
+              tone: 'ok',
+              status: 'Normal Service',
+              note: 'Leeward slip (+2.0\u00A0m margin)'
+            },
+            {
+              id: 'RTE-02',
+              name: 'Cove Landing \u2192 Breakwater',
+              vessel: 'M/V Cormorant',
+              reqDraft: 1.6,
+              wind: '19\u00A0kt',
+              swell: '1.4\u00A0m',
+              clearance: 3.0,
+              clearanceText: '+3.0\u00A0m',
+              tone: 'warn',
+              status: 'Crosswind Dock',
+              note: 'Tug assist on Breakwater slip'
+            },
+            {
+              id: 'RTE-03',
+              name: 'Sound Ferry \u2192 Outer Reef',
+              vessel: 'M/V Tidewater',
+              reqDraft: 2.2,
+              wind: '24\u00A0kt',
+              swell: '2.1\u00A0m',
+              clearance: 2.9,
+              clearanceText: '+2.9\u00A0m',
+              tone: 'warn',
+              status: 'Heavy Swell',
+              note: '+10\u00A0min crossing buffer'
+            }
+          ],
+          departures: [
+            { time: '16:45\u00A0LT', routeId: 'RTE-01', route: 'Harbor Point \u2192 Gull Island', vessel: 'M/V Kestrel', tide: '+3.5\u00A0m', weather: '17\u00A0kt · 1.2\u00A0m', clearance: '+3.5\u00A0m', tone: 'ok', status: 'On Time' },
+            { time: '17:30\u00A0LT', routeId: 'RTE-02', route: 'Cove Landing \u2192 Breakwater', vessel: 'M/V Cormorant', tide: '+3.4\u00A0m', weather: '19\u00A0kt · 1.4\u00A0m', clearance: '+3.1\u00A0m', tone: 'warn', status: 'Slip Assist' },
+            { time: '18:15\u00A0LT', routeId: 'RTE-03', route: 'Sound Ferry \u2192 Outer Reef', vessel: 'M/V Tidewater', tide: '+3.2\u00A0m', weather: '23\u00A0kt · 2.0\u00A0m', clearance: '+3.0\u00A0m', tone: 'warn', status: '+10\u00A0min Swell' },
+            { time: '19:15\u00A0LT', routeId: 'RTE-01', route: 'Harbor Point \u2192 Gull Island', vessel: 'M/V Kestrel', tide: '+3.0\u00A0m', weather: '16\u00A0kt · 1.1\u00A0m', clearance: '+3.3\u00A0m', tone: 'ok', status: 'On Time' },
+            { time: '20:00\u00A0LT', routeId: 'RTE-02', route: 'Cove Landing \u2192 Breakwater', vessel: 'M/V Cormorant', tide: '+2.8\u00A0m', weather: '19\u00A0kt · 1.4\u00A0m', clearance: '+2.9\u00A0m', tone: 'warn', status: 'Slip Assist' },
+            { time: '20:45\u00A0LT', routeId: 'RTE-03', route: 'Sound Ferry \u2192 Outer Reef', vessel: 'M/V Tidewater', tide: '+2.6\u00A0m', weather: '24\u00A0kt · 2.1\u00A0m', clearance: '+2.8\u00A0m', tone: 'warn', status: '+10\u00A0min Swell' }
+          ]
+        }
+      };
+
+      const state = {
+        windowKey: 'ebb',
+        routeFilter: 'all'
+      };
+
+      const segGroup = document.querySelector('.tide-segmented');
+      const tideTabs = Array.from(document.querySelectorAll('.tide-tab'));
+      const alertBtn = document.getElementById('alert-toggle-btn');
+      const alertPanel = document.getElementById('service-alert-panel');
+
+      const windowHint = document.getElementById('window-summary-hint');
+      const chartDesc = document.getElementById('chart-window-desc');
+      const chipMean = document.getElementById('chip-mean');
+      const chipWeather = document.getElementById('chip-weather');
+      const chartLiveStatus = document.getElementById('chart-live-status');
+      const svgTitle = document.getElementById('tide-svg-title');
+
+      const windowBand = document.getElementById('window-band');
+      const edgeStart = document.getElementById('window-edge-start');
+      const edgeEnd = document.getElementById('window-edge-end');
+      const activeMarker = document.getElementById('active-marker');
+      const markerPill = document.getElementById('marker-pill');
+      const markerPillText = document.getElementById('marker-pill-text');
+
+      const routesGrid = document.getElementById('routes-grid');
+      const routesWindowTag = document.getElementById('routes-window-tag');
+      const scheduleTbody = document.getElementById('schedule-tbody');
+      const tableCaption = document.getElementById('table-caption');
+      const scheduleCountMeta = document.getElementById('schedule-count-meta');
+      const routePills = Array.from(document.querySelectorAll('.pill-btn'));
+
+      function renderBoard() {
+        const w = TIDE_WINDOWS[state.windowKey];
+
+        // Update segmented indicator & button states
+        segGroup.style.setProperty('--active-idx', String(w.idx));
+        for (const tab of tideTabs) {
+          tab.setAttribute('aria-pressed', String(tab.dataset.window === state.windowKey));
+        }
+
+        // Update chart & telemetry readouts
+        windowHint.textContent = w.shortHint;
+        chartDesc.textContent = w.desc;
+        chipMean.textContent = w.mean;
+        chipWeather.textContent = w.weather;
+        chartLiveStatus.textContent = w.liveSummary;
+        svgTitle.textContent = `24-hour harbor tide curve showing ${w.label} active window (${w.hours})`;
+
+        windowBand.setAttribute('x', String(w.bandX));
+        windowBand.setAttribute('width', String(w.bandW));
+        edgeStart.setAttribute('x1', String(w.bandX));
+        edgeStart.setAttribute('x2', String(w.bandX));
+        edgeEnd.setAttribute('x1', String(w.bandX + w.bandW));
+        edgeEnd.setAttribute('x2', String(w.bandX + w.bandW));
+
+        activeMarker.setAttribute('transform', `translate(${w.markerX}, ${w.markerY})`);
+        markerPill.setAttribute('transform', `translate(${w.pillX}, ${w.pillY})`);
+        markerPillText.textContent = w.pillText;
+
+        // Render 3 route cards
+        routesWindowTag.textContent = `Window: ${w.label} (${w.hours})`;
+        routesGrid.innerHTML = w.routes.map(r => {
+          const fillRatio = Math.min(1, Math.max(0.18, r.clearance / 3.8)).toFixed(2);
+          const isSelected = state.routeFilter === r.id;
+          return `
+            <article class="route-card${isSelected ? ' is-selected' : ''}">
+              <div class="route-top">
+                <div>
+                  <span class="route-code">${r.id} · ${r.vessel}</span>
+                  <h3 class="route-title">${r.name}</h3>
+                </div>
+                <span class="status-badge" data-tone="${r.tone}">${r.status}</span>
+              </div>
+
+              <div class="telemetry-strip">
+                <div class="metric-cell">
+                  <span class="metric-label">Wind</span>
+                  <span class="metric-val">${r.wind}</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">Swell</span>
+                  <span class="metric-val">${r.swell}</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">Clearance</span>
+                  <span class="metric-val">${r.clearanceText}</span>
+                </div>
+              </div>
+
+              <div class="clearance-meter">
+                <div class="clearance-row">
+                  <span>Min draft ${r.reqDraft.toFixed(1)}\u00A0m</span>
+                  <strong>${r.note}</strong>
+                </div>
+                <div class="meter-track" aria-hidden="true">
+                  <div class="meter-fill" data-tone="${r.tone}" style="--fill: ${fillRatio};"></div>
+                </div>
+              </div>
+
+              <div class="route-foot">
+                <span>Schedule filter</span>
+                <button
+                  type="button"
+                  class="route-filter-btn"
+                  data-card-route="${r.id}"
+                  aria-pressed="${isSelected ? 'true' : 'false'}"
+                >
+                  ${isSelected ? 'Showing Corridor' : 'Filter Sailings'}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Bind card filter buttons
+        for (const btn of routesGrid.querySelectorAll('.route-filter-btn')) {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.cardRoute;
+            state.routeFilter = state.routeFilter === id ? 'all' : id;
+            syncRoutePills();
+            renderBoard();
+          });
+        }
+
+        // Render departure table
+        const rows = state.routeFilter === 'all'
+          ? w.departures
+          : w.departures.filter(d => d.routeId === state.routeFilter);
+
+        scheduleCountMeta.textContent = `${rows.length} scheduled sailing${rows.length === 1 ? '' : 's'} · tabular telemetry`;
+        tableCaption.textContent = `Departures for ${w.label} (${w.hours}) — ${state.routeFilter === 'all' ? 'all three corridors' : state.routeFilter}.`;
+
+        scheduleTbody.innerHTML = rows.map(row => `
+          <tr>
+            <th scope="row">${row.time}</th>
+            <td>${row.route}</td>
+            <td class="vessel-cell">${row.vessel}</td>
+            <td class="num-cell">${row.tide}</td>
+            <td class="num-cell">${row.weather}</td>
+            <td class="num-cell">${row.clearance}</td>
+            <td><span class="status-badge" data-tone="${row.tone}">${row.status}</span></td>
+          </tr>
+        `).join('');
+      }
+
+      function syncRoutePills() {
+        for (const pill of routePills) {
+          pill.setAttribute('aria-pressed', String(pill.dataset.routeFilter === state.routeFilter));
+        }
+      }
+
+      // Tide-window click & arrow-key support
+      tideTabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => {
+          state.windowKey = tab.dataset.window;
+          renderBoard();
+        });
+
+        tab.addEventListener('keydown', (e) => {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          e.preventDefault();
+          const nextIdx = e.key === 'ArrowRight'
+            ? (index + 1) % tideTabs.length
+            : (index - 1 + tideTabs.length) % tideTabs.length;
+          const nextTab = tideTabs[nextIdx];
+          state.windowKey = nextTab.dataset.window;
+          renderBoard();
+          nextTab.focus();
+        });
+      });
+
+      // Route toolbar pills
+      for (const pill of routePills) {
+        pill.addEventListener('click', () => {
+          state.routeFilter = pill.dataset.routeFilter;
+          syncRoutePills();
+          renderBoard();
+        });
+      }
+
+      // Collapsible Service Alert disclosure
+      alertBtn.addEventListener('click', () => {
+        const isExpanded = alertBtn.getAttribute('aria-expanded') === 'true';
+        alertBtn.setAttribute('aria-expanded', String(!isExpanded));
+        alertPanel.hidden = isExpanded;
+      });
+
+      renderBoard();
+    })();
+  </script>
+</body>
+</html>

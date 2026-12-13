@@ -1,0 +1,13 @@
+{
+  "judge": "judge2",
+  "winner": "option-X",
+  "optionXScores": [4, 4, 4, 4, 4],
+  "optionYScores": [4, 3, 3, 4, 3],
+  "denyRuleViolations": {
+    "option-X": [],
+    "option-Y": [
+      "NO tiny scaled SVG axis captions or unfocusable overflow tables: Y/X axis captions (+8 ft to -1 ft, 00:00-24:00) are rendered inside the scaled SVG and shrink below legible size at 390px (390-full.jpg), with +2 ft colliding directly into the MIN BAR +2.4 ft badge."
+    ]
+  },
+  "rationale": "Option-X wins on chart legibility, typographic/unit integrity, narrow-width fold efficiency, and interactive control depth. In Option-X, chart Y/X axis labels (+4.0 m, +2.0 m, 0.0 m, 00:00-24:00) are rendered in HTML outside the SVG, remaining >=11px and crisp at 1440, 768, and 390px, whereas Option-Y embeds axis labels inside the scaled SVG so they shrink to tiny text at 390-full.jpg and '+2 ft' collides with 'MIN BAR +2.4 ft' across 1440-above, 768-above, and 390-full. Option-X keeps all units intact and uses proper arrows (→), while Option-Y wraps '-0.6 / ft' and splits '->' across lines ('Cove Landing - / > Breakwater') in 390-full.jpg, and its 2-line RTE-02 title misaligns the inner telemetry panel at 1440-above/midscroll. At 390-above.jpg, Option-X keeps the tide-window controls and the 24-hour curve visible above the fold, whereas Option-Y pushes the chart below the 844px fold (though Option-Y stacks better at 768-above.jpg, where Option-X's 2-column hero squeezes the chart). Both preserve [hidden] state integrity on collapsed service alerts, show crisp amber :focus-visible rings (1440-focus.jpg), and sync state on Mid-Flood (1440-state/390-state), but Option-X adds card-level 'Filter Sailings' and schedule corridor tabs for deeper utility. Option-X's minor flaws are its MIN BAR +2.2 m badge overlapping the ascending curve line and narrow 768px chart container."
+}

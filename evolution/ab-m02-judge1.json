@@ -1,0 +1,11 @@
+{
+  "judge": "judge1",
+  "winner": "option-Y",
+  "optionXScores": [4, 4, 4, 3, 4],
+  "optionYScores": [5, 4, 4, 4, 5],
+  "denyRuleViolations": {
+    "option-X": [],
+    "option-Y": []
+  },
+  "rationale": "Both builds pass DENY_RULES.md, exhibit strong civic coastal palettes, and show crisp :focus-visible outlines (1440-focus) plus synchronized tide-window state transitions (1440-state, 390-state). option-X has stronger card-to-table interactivity via 'Filter Sailings' buttons and corridor filter pills (1440-midscroll), draft clearance bars, proper typographic '→' arrows, and uniform card inner-box alignment. However, option-Y wins decisively on Domain Fit, Responsive Hygiene, and Restraint: (1) its editorial serif h1 paired with monospace telemetry, NOAA Station 8447930 reference, channel current readout, berth/crossing columns, and live header buoy sync (+1.8 ft to +6.4 ft in 1440-state/390-state) feels far more authentic to a municipal port authority board; (2) option-Y's '24-Hour Harmonic Tide Curve' avoids label-line collisions ('MIN BAR +2.4 ft' sits cleanly in open space below the curve across 1440/768/390), whereas option-X's 'MIN BAR +2.2 m' pill overlaps the rising tide curve in every viewport; (3) option-Y demonstrates superior 768/390 responsive craft—stacking the tide-window controls vertically and reflowing telemetry into a 2+1 grid at 390-above, giving the chart full width at 768-above, and keeping the schedule caption unclipped at 390-full (whereas option-X squeezes 3-col tide tabs at 390-above, narrows the chart at 768-above, and clips '— all th...' inside the scrollable table banner at 390-full). option-Y's only notable flaws are ASCII '->' arrows and a 2-line wrap on RTE-02 ('Cove Landing -> Breakwater') that offsets its inner box in 1440-midscroll."
+}
