@@ -1,9 +1,10 @@
 {
-  "iteration": 2,
+  "iteration": 3,
   "activePromptVersion": "v001",
   "championsByDomain": {
     "hardware-launch": "iter-001",
-    "editorial-monograph": "iter-002"
+    "editorial-monograph": "iter-002",
+    "developer-tool": "iter-003"
   },
   "recentVectors": [
     [
@@ -17,6 +18,12 @@
       "kinetic-vertical-text-roll",
       "fog-comparison-slider-pinned-rail",
       "decorative-curtain-rule-wipe"
+    ],
+    [
+      "system-ui-sans-tabular-dev-mono",
+      "pointer-spotlight-border-beam",
+      "cmdk-palette-syscall-diff-inspector",
+      "micro-spring-segmented-indicator"
     ]
   ],
   "outerLoopTriggerInterval": 3,
