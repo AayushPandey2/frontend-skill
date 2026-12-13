@@ -25,6 +25,7 @@
   "holdoutPolicy": "Independent custodian only. Do not access private cases.",
   "paused": "Frozen pilot and repeats finished after interrupted batches and five quota failures. Broader closed-loop comparison needs a separately reviewed epoch. Human calibration and additional hosts unavailable. No unattended job.",
   "next": [
+    "New agent: follow AGENT-HANDOFF.md, review the browser-enabled epoch design and freeze controls before editing the runtime.",
     "Carry the enlarged-text finding into independent methods review. Preserve the original results.",
     "Review end-to-end protocol independently",
     "Freeze new browser-enabled epoch and rebaseline",
@@ -33,5 +34,6 @@
   ],
   "gate": "UNVERIFIED",
   "plateau": 0,
-  "integratedTestCommit": "b6d320c2de605762b17fa2f13669f99b3a4e857a"
+  "integratedTestCommit": "b6d320c2de605762b17fa2f13669f99b3a4e857a",
+  "handoff": "evolution/AGENT-HANDOFF.md"
 }
