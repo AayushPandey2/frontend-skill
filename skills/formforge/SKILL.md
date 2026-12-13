@@ -16,6 +16,15 @@ Design around the most important artifact or decision. Set reading order, type r
 
 Verify the outcome by pointer and keyboard. Inspect narrow and wide renders, text zoom, contrast, reduced motion, console and project tests. Fix in-scope defects and repeat affected checks. Report what changed and cite observed evidence. Mark missing checks UNVERIFIED. Never infer a working feature from source alone.
 
+## Give the surface a visual logic
+
+For a new identity, start with the material people came for. Decide what the eye meets first, what rewards closer inspection and where action belongs. Make the distinctive detail carry information. Rehearse with the longest real label and the least interesting data. Try the following contrasts only when they fit.
+
+- **A story or an offer.** Compare an immersive, tightly cropped image with small, precise type against a type-led page where the artwork breaks the grid. Choose a type voice, a recurring alignment and an ink or light treatment native to the subject. Draw or source the focal object with enough detail to withstand a close look. Keep the complete offer, supporting facts and decision connected on mobile.
+- **An instrument or workspace.** Compare the working view to a well-set ledger or a familiar instrument panel. Give the operator’s comparison field real emphasis. Align headers to the values below, group related actions and give state a stable text cue. Carry these relationships into detail views. Check the reading path after sorting or filtering. Avoid styling every cell as a separate component.
+
+For a repair or an established product, follow its vocabulary. Avoid repeated brand marks, redundant section names, ornamental numbering and empty framing. At actual size, squint to test the first read, then inspect optical centering, edge alignment, label spacing, widows and focus clearance. Fix the biggest obstruction and inspect again.
+
 ## Route by the unresolved decision
 
 Avoid listing the entire skill. Use one relevant path at a time and stop when the decision is settled. A small repair needs its reproducer and a regression test, no new aesthetic.
