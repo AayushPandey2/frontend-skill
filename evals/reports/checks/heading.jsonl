@@ -1,0 +1,59 @@
+{"run":"D01-anth","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":394,"clipped":[],"probe":[]}}
+{"run":"D01-impeccable","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":376,"clipped":[],"probe":[]}}
+{"run":"D01-none","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D01-old","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":422,"clipped":[],"probe":[]}}
+{"run":"D01-taste","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":382,"clipped":[],"probe":[]}}
+{"run":"D02-anth","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":549,"clipped":[],"probe":[]}}
+{"run":"D02-impeccable","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":579,"clipped":[],"probe":[]}}
+{"run":"D02-none","initial":{"rootSize":"16px","width":321,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":606,"clipped":[],"probe":[]}}
+{"run":"D02-old","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":588,"clipped":[],"probe":[]}}
+{"run":"D02-taste","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":390,"clipped":[],"probe":[]}}
+{"run":"V01-anth","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[{"text":"Community Film Night","ancestor":"header","fragment":[83.1875,511.578125],"bounds":[32,288]}],"probe":[{"element":"body:nth-child(2) > main:nth-child(1) > header:nth-child(1) > h1:nth-child(1)","issue":"check clipped heading"}]}}
+{"run":"V01-none","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[{"text":"Community Film Night","ancestor":"section","fragment":[73,457.3125],"bounds":[32,288]}],"probe":[{"element":"#event-title","issue":"check clipped heading"}]}}
+{"run":"V01-old","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":527,"clipped":[],"probe":[]}}
+{"run":"V02-anth","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":403,"clipped":[],"probe":[]}}
+{"run":"V02-none","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"V02-old","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":352,"clipped":[],"probe":[]}}
+{"run":"D01-A","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":387,"clipped":[],"probe":[]}}
+{"run":"D01-B","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":456,"clipped":[],"probe":[]}}
+{"run":"D01-B2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":406,"clipped":[],"probe":[]}}
+{"run":"D01-C","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":363,"clipped":[],"probe":[]}}
+{"run":"D01-D","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D01-D2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D01-E","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":334,"clipped":[],"probe":[]}}
+{"run":"D01-E2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":410,"clipped":[],"probe":[]}}
+{"run":"D01-F","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":380,"clipped":[],"probe":[]}}
+{"run":"D01-F2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":361,"clipped":[],"probe":[]}}
+{"run":"D02-A","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":412,"clipped":[{"text":"Shipment desk","ancestor":"section","fragment":[57,304.96875],"bounds":[24,296]}],"probe":[{"element":"#desk-title","issue":"check clipped heading"}]}}
+{"run":"D02-B","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":544,"clipped":[],"probe":[]}}
+{"run":"D02-B2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D02-D","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D02-D2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":538,"clipped":[],"probe":[]}}
+{"run":"D02-E","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":530,"clipped":[],"probe":[]}}
+{"run":"D02-E2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D02-F","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":528,"clipped":[],"probe":[]}}
+{"run":"D02-F2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"V01-B","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[{"text":"Film Night","ancestor":"main","fragment":[80,290.25],"bounds":[32,288]}],"probe":[{"element":"body:nth-child(2) > main:nth-child(1) > header:nth-child(1) > div:nth-child(1) > h1:nth-child(2)","issue":"check clipped heading"}]}}
+{"run":"V01-D","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[{"text":"Community","ancestor":"header","fragment":[81,444.21875],"bounds":[33,287]},{"text":"Film Night","ancestor":"header","fragment":[81,404.1875],"bounds":[33,287]}],"probe":[{"element":"body:nth-child(2) > main:nth-child(1) > header:nth-child(1) > div:nth-child(1) > h1:nth-child(2)","issue":"check clipped heading"}]}}
+{"run":"V01-E","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[{"text":"Community","ancestor":"main","fragment":[73,436.8125],"bounds":[32,288]},{"text":"Film Night","ancestor":"main","fragment":[89.875,419.921875],"bounds":[32,288]}],"probe":[{"element":"body:nth-child(2) > main:nth-child(1) > header:nth-child(1) > h1:nth-child(2)","issue":"check clipped heading"}]}}
+{"run":"V01-F","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"V02-B","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":356,"clipped":[],"probe":[]}}
+{"run":"V02-D","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":400,"clipped":[],"probe":[]}}
+{"run":"V02-E","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"V02-F","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":351,"clipped":[],"probe":[]}}
+{"run":"D01-anth2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":389,"clipped":[],"probe":[]}}
+{"run":"D01-impeccable2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":389,"clipped":[],"probe":[]}}
+{"run":"D01-none2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D01-old2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D01-taste2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D02-anth2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":580,"clipped":[],"probe":[]}}
+{"run":"D02-impeccable2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":569,"clipped":[],"probe":[]}}
+{"run":"D02-none2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":603,"clipped":[],"probe":[]}}
+{"run":"D02-old2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D02-taste2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":540,"clipped":[],"probe":[]}}
+{"run":"D01-J","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D01-J2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":431,"clipped":[],"probe":[]}}
+{"run":"D02-J","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}
+{"run":"D02-J2","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":530,"clipped":[],"probe":[]}}
+{"run":"V01-J","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[{"text":"Community","ancestor":"main","fragment":[80,488.90625],"bounds":[32,288]},{"text":"Film Night","ancestor":"main","fragment":[80,451.09375],"bounds":[32,288]}],"probe":[{"element":"body:nth-child(2) > main:nth-child(1) > header:nth-child(1) > h1:nth-child(1)","issue":"check clipped heading"}]}}
+{"run":"V02-J","initial":{"rootSize":"16px","width":320,"clipped":[],"probe":[]},"enlarged":{"rootSize":"32px","width":320,"clipped":[],"probe":[]}}

@@ -131,3 +131,20 @@ class Evidence(unittest.TestCase):
                     self.assertEqual(record['initial']['overflow'], 0)
                     self.assertEqual(record['axe'], [])
                     self.assertEqual(record['stateAxe'], [])
+
+    def test_heading_replay(self):
+        folder = v.ROOT/'evals/reports/checks'
+        def records(stem):
+            rows = (folder/(stem+'.jsonl')).read_text().splitlines()
+            return {row['run']:row for row in map(json.loads,rows)}
+        control, replay = records('resize'), records('heading')
+        expected = {row['run'] for suite in ['baselines','reports','integrated']
+                    for row in json.loads((v.ROOT/'evals'/suite/'sites/manifest.json').read_text())}
+        self.assertEqual(set(control), expected)
+        self.assertEqual(set(replay), expected)
+        for run in expected:
+            for state in ('initial','enlarged'):
+                with self.subTest(run=run, state=state):
+                    before, after = control[run][state], replay[run][state]
+                    self.assertEqual(before['width'], after['width'])
+                    self.assertEqual(bool(before['clipped']), bool(after['probe']))

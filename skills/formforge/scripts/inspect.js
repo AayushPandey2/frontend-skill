@@ -21,6 +21,27 @@
   const normalize = value => value.toLowerCase().replace(/\s+/g, ' ').trim()
   const overflow = Math.max(0, root.scrollWidth - width)
   const elements = [...document.body.querySelectorAll('*')].filter(shown)
+  // A headline may disappear locally without increasing page width.
+  const clippedHeading = heading => {
+    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
+    const range = document.createRange()
+    while (walker.nextNode()) {
+      const text = walker.currentNode
+      const parent = text.parentElement
+      if (!text.data.trim() || !shown(parent) || parent.closest('[aria-hidden=true],svg')) continue
+      range.selectNodeContents(text)
+      const fragments = [...range.getClientRects()]
+      for (let box = parent; box && box !== root; box = box.parentElement) {
+        const mode = getComputedStyle(box).overflowX
+        if (mode === 'auto' || mode === 'scroll') break
+        if (mode !== 'hidden' && mode !== 'clip') continue
+        const bounds = box.getBoundingClientRect()
+        if (bounds.width > 1 && fragments.some(r => r.width > 0 &&
+            (r.left < bounds.left - 1 || r.right > bounds.right + 1))) return true
+      }
+    }
+    return false
+  }
   let level = 0
   for (const el of elements) {
     if (overflow) {
@@ -36,6 +57,7 @@
     if (el.matches('h1,h2,h3,h4,h5,h6') && !el.closest('[aria-hidden=true]')) {
       const next = Number(el.localName[1])
       if (level && next > level + 1) add(el, 'heading level skipped')
+      if (clippedHeading(el)) add(el, 'check clipped heading')
       level = next
     }
     if (el.matches('img') && el.complete && !el.naturalWidth) add(el, 'image unavailable')

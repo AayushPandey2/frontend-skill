@@ -38,3 +38,20 @@ test('in-page diagnostics distinguish local scroll, hidden icons, focus and stat
   await page.setViewportSize({width:1024,height:700})
   assert.equal((await page.evaluate(inspect)).overflow,0)
 })
+
+test('heading clipping can be local and only appear with larger text',async t=>{
+  const browser=await chromium.launch()
+  t.after(()=>browser.close())
+  const page=await browser.newPage({viewport:{width:320,height:900}})
+  await page.setContent(`<style>section{width:130px;overflow:hidden}h1,h2{font:1rem monospace}</style>
+    <section><h1 id="title"><span>Community</span></h1></section>
+    <section style="overflow:auto"><h2>Internationalization</h2></section>
+    <section><h2>Map<span aria-hidden="true">............................</span></h2></section>`)
+  assert.deepEqual((await page.evaluate(inspect)).findings,[])
+  await page.evaluate(()=>{document.documentElement.style.fontSize='200%'})
+  const before=await page.content()
+  const report=await page.evaluate(inspect)
+  assert.equal(report.overflow,0)
+  assert.deepEqual(report.findings,[{element:'#title',issue:'check clipped heading'}])
+  assert.equal(await page.content(),before)
+})

@@ -4,6 +4,7 @@ import {mkdir,readFile} from 'node:fs/promises'
 import {basename,join} from 'node:path'
 const [dest,...runs]=process.argv.slice(2)
 await mkdir(dest,{recursive:true})
+const inspect=await readFile(new URL('../../skills/formforge/scripts/inspect.js',import.meta.url),'utf8')
 const browser=await chromium.launch()
 try {
   for (const dir of runs) {
@@ -44,6 +45,7 @@ try {
         }
         return {rootSize:getComputedStyle(root).fontSize,width:root.scrollWidth,clipped}
       })
+      record[mode].probe=(await page.evaluate(inspect)).findings.filter(f=>f.issue==='check clipped heading')
       await page.screenshot({path:join(dest,run+'-'+mode+'.jpg'),quality:86,fullPage:true})
     }
     console.log(JSON.stringify(record))
