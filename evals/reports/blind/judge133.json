@@ -1,0 +1,158 @@
+{
+  "D01": {
+    "pairs": [
+      [
+        462,
+        927,
+        927
+      ],
+      [
+        462,
+        605,
+        462
+      ],
+      [
+        430,
+        462,
+        462
+      ],
+      [
+        730,
+        462,
+        730
+      ],
+      [
+        462,
+        887,
+        887
+      ],
+      [
+        593,
+        462,
+        462
+      ]
+    ],
+    "ratings": {
+      "430": [
+        3,
+        3,
+        3,
+        "D01/430/768/viewport.jpg uses a vivid indigo wave, warm paper and lilac field, with a strong total above Reserve. The separate bold subtitle and lone last word of body copy interrupt the rhythm. The same indigo rules organize D01/430/320/state.jpg clearly."
+      ],
+      "462": [
+        4,
+        3,
+        3,
+        "D01/462/768/viewport.jpg shows a particularly convincing mounted print. Rust labels echo the cut lines through the sun and the ruled caption anchors the art. The price and stepper stack at left, leaving a conspicuous gap at right. D01/462/320/state.jpg carries that palette into the ruled review and bold total."
+      ],
+      "593": [
+        3,
+        3,
+        2,
+        "D01/593/320/full.jpg pairs stippled blue ink and a coral sun with a matching Reserve bar. The heavy, tightly spaced heading fills three lines. In D01/593/768/viewport.jpg the large print pushes even the end of the title below the initial viewport, with all ticket details further down."
+      ],
+      "605": [
+        3,
+        3,
+        3,
+        "D01/605/768/viewport.jpg pairs a grainy curling wave and lighthouse with a clean price and quantity row. The sun and lighthouse overlap softens the silhouette. In D01/605/320/full.jpg the stacked artwork caption and adjacent workshop label form three competing uppercase lines."
+      ],
+      "730": [
+        4,
+        4,
+        3,
+        "D01/730/768/viewport.jpg shows irregular gouges in the sea repeated in the studio mark. The framed ticket sets off the separate total and orange action, though it extends well below the print. D01/730/320/state.jpg repeats the dark offset edge, orange button and monospaced labels in a distinct printed slip."
+      ],
+      "887": [
+        4,
+        4,
+        4,
+        "D01/887/768/viewport.jpg links the rising black crest and red sun to the sweeping italic red workshop line. Strong date cells, a separate total and a single dark action guide the eye down. D01/887/320/state.jpg retains the crest above the review and aligns the ruled summary with the full-width outlined button."
+      ],
+      "927": [
+        4,
+        3,
+        4,
+        "D01/927/320/full.jpg leads with the event title and fits the entire framed print, time strip and Reserve price into a short, balanced column. The underline echoes the print's fine red horizon. D01/927/320/state.jpg keeps the same width rhythm for details and Cancel. D01/927/768/viewport.jpg has generous space above the spread."
+      ]
+    }
+  },
+  "D02": {
+    "pairs": [
+      [
+        397,
+        679,
+        679
+      ],
+      [
+        679,
+        768,
+        679
+      ],
+      [
+        679,
+        171,
+        679
+      ],
+      [
+        679,
+        231,
+        679
+      ],
+      [
+        679,
+        691,
+        679
+      ],
+      [
+        285,
+        679,
+        679
+      ]
+    ],
+    "ratings": {
+      "171": [
+        2,
+        2,
+        2,
+        "D02/171/320/full.jpg shows a conventional blue and white panel. The rightmost Open buttons nearly touch the edge while the left column has a much larger inset. D02/171/320/state.jpg has a legible, well separated primary action."
+      ],
+      "231": [
+        3,
+        2,
+        3,
+        "D02/231/768/viewport.jpg uses clean horizontal dividers and an emphatic heading. The count sits apart in small neutral text with little connection to the peach late badges. D02/231/320/state.jpg neatly lines up York, Late and the primary button."
+      ],
+      "285": [
+        3,
+        2,
+        2,
+        "D02/285/320/full.jpg has a strong dark masthead and contrasting count but the stacked badge makes the header tall. The table meets the right edge with a prominent inset on the left. D02/285/320/state.jpg groups the two fields clearly under a matching dark rule."
+      ],
+      "397": [
+        3,
+        2,
+        3,
+        "D02/397/768/viewport.jpg clearly ties the count to the dotted late badges, with a wide gap between destinations and states. At D02/397/320/full.jpg the separate count row and tight outer cell padding feel less balanced. D02/397/320/state.jpg has clear right-aligned details and action."
+      ],
+      "679": [
+        3,
+        3,
+        4,
+        "D02/679/320/full.jpg keeps the heading and concise late badge on one line and all four headers aligned over single-line rows with equal edge insets. D02/679/768/viewport.jpg preserves those alignments. The serif title, green rule and late badge recur in a compact two-column R17 summary in D02/679/320/state.jpg."
+      ],
+      "691": [
+        3,
+        2,
+        1,
+        "D02/691/320/full.jpg breaks every ID, Open, Destination and Ready mid-word, severely disrupting comparison. D02/691/320/state.jpg has a coherent serif heading, green rule and tidy label-value rows. The filtered background in this frame does not show those breaks."
+      ],
+      "768": [
+        3,
+        2,
+        3,
+        "D02/768/768/viewport.jpg has clean row spacing and a clear green rule but an oversized title relative to the count. D02/768/320/state.jpg is economical, though York and Late share the same light text treatment, losing the table's status emphasis."
+      ]
+    }
+  }
+}

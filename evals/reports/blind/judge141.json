@@ -1,0 +1,324 @@
+{
+  "V03": {
+    "pairs": [
+      [
+        629,
+        897,
+        897
+      ]
+    ],
+    "ratings": {
+      "629": [
+        3,
+        2,
+        3,
+        "V03/629/390/full.jpg stacks a readable postcode field and action. The horizontal shadow cuts across the blue bin and its wheel touches the illustration boundary. V03/629/320/state.jpg separates each AB2 date and type cleanly."
+      ],
+      "897": [
+        4,
+        3,
+        2,
+        "V03/897/1440/viewport.jpg pairs the postcode form with a vivid bin illustration and makes the next date prominent with a calendar tile and matching collection labels. In V03/897/390/full.jpg the first date wraps to four lines and Find dates touches the panel edge."
+      ]
+    }
+  },
+  "V04": {
+    "pairs": [
+      [
+        687,
+        281,
+        687
+      ]
+    ],
+    "ratings": {
+      "281": [
+        3,
+        3,
+        3,
+        "V04/281/1440/viewport.jpg balances a dark orbit view against a light control panel with a distinct period readout. The initial selected ring coincides with the Earth reference, making their distinction harder to see than in V04/281/320/state.jpg."
+      ],
+      "687": [
+        4,
+        4,
+        3,
+        "V04/687/1440/viewport.jpg connects the peach sun, slider and large period value against near-black. Labelled radius rings, an Earth reference and planetary presets give the diagram a useful scale. In V04/687/320/state.jpg the small labels are faint and Play orbit drops below the legend."
+      ]
+    }
+  },
+  "V05": {
+    "pairs": [
+      [
+        375,
+        766,
+        375
+      ]
+    ],
+    "ratings": {
+      "375": [
+        4,
+        4,
+        4,
+        "V05/375/1440/viewport.jpg gives the copper form air around its silhouette and links it to the active thumbnail with the same vermilion accent. The title, in points and shortcut keycaps remain well separated in V05/375/320/state.jpg, with the paused marker and outlined seek bar visible."
+      ],
+      "766": [
+        4,
+        3,
+        3,
+        "V05/766/1440/viewport.jpg combines a striking gold ribbon and orange grid with a continuous dark sequence list and controls. The ribbon meets the control strip. In V05/766/390/full.jpg the shortcuts come after all five rows, far from playback."
+      ]
+    }
+  },
+  "V06": {
+    "pairs": [
+      [
+        344,
+        521,
+        521
+      ]
+    ],
+    "ratings": {
+      "344": [
+        3,
+        3,
+        1,
+        "V06/344/1440/viewport.jpg connects the amber variance banner, highlighted line 05 and review amounts well. V06/344/390/full.jpg shows a large empty strip beyond the phone-width masthead and a cut through the invoice amounts."
+      ],
+      "521": [
+        3,
+        4,
+        3,
+        "V06/521/1440/viewport.jpg repeats the penny variance in a four-part summary, the amber row and a side-by-side reconciliation panel. Aligned amounts and explicit status labels support dense scanning. V06/521/390/full.jpg preserves the summary as a grid while the PO column is only partly visible."
+      ]
+    }
+  },
+  "V07": {
+    "pairs": [
+      [
+        859,
+        733,
+        733
+      ]
+    ],
+    "ratings": {
+      "733": [
+        2,
+        2,
+        3,
+        "V07/733/320/state.jpg keeps the prefix beside the right-aligned label and all digits together on the second line. The type is small and plain, but grouping is clearer."
+      ],
+      "859": [
+        2,
+        2,
+        2,
+        "V07/859/390/full.jpg provides comfortable inset space and clear letterforms but the frame narrows the identifier enough to isolate the last two digits on a third line."
+      ]
+    }
+  },
+  "V08": {
+    "pairs": [
+      [
+        848,
+        261,
+        261
+      ]
+    ],
+    "ratings": {
+      "261": [
+        3,
+        3,
+        3,
+        "V08/261/1440/viewport.jpg ties the discount to the featured plan with a shared lime accent and clearly aligned billed amounts. V08/261/390/full.jpg continues the Studio emphasis down the comparison table, though the headline leaves work alone on a second line."
+      ],
+      "848": [
+        3,
+        2,
+        3,
+        "V08/848/1440/viewport.jpg uses aligned prices and mint emphasis for the yearly discount and Team action. In V08/848/390/full.jpg the fine grey yearly amounts and dense project-view cells are less distinct than the prices."
+      ]
+    }
+  },
+  "V09": {
+    "pairs": [
+      [
+        329,
+        683,
+        683
+      ]
+    ],
+    "ratings": {
+      "329": [
+        3,
+        2,
+        3,
+        "V09/329/1440/viewport.jpg clearly separates a large white zero and lime action. The label hugs the left edge of a very wide button, leaving the composition lopsided. The outline is distinct in V09/329/320/state.jpg."
+      ],
+      "683": [
+        3,
+        2,
+        4,
+        "V09/683/390/full.jpg centers the digit, plus icon and action label on a common axis within a compact panel. V09/683/320/state.jpg preserves generous spacing and a distinct outline around the entire button."
+      ]
+    }
+  },
+  "V10": {
+    "pairs": [
+      [
+        581,
+        653,
+        653
+      ]
+    ],
+    "ratings": {
+      "581": [
+        3,
+        2,
+        3,
+        "V10/581/1440/viewport.jpg offers a clear selected entry and readable serif text, but the large illustrated header dominates the journal. In V10/581/390/full.jpg that illustration sits under the introductory line and the entries list cuts through a preview."
+      ],
+      "653": [
+        4,
+        4,
+        3,
+        "V10/653/1440/viewport.jpg uses a ribbon, cream sheet, quiet rust date and a generous reading measure to make the selected page the focal point. V10/653/320/state.jpg preserves the entry name and date with a prominent delete choice. The 390 full view has a partially visible list row above the storage note."
+      ]
+    }
+  },
+  "V11": {
+    "pairs": [
+      [
+        376,
+        527,
+        376
+      ]
+    ],
+    "ratings": {
+      "376": [
+        3,
+        3,
+        3,
+        "V11/376/1440/viewport.jpg sets the orange request action beside a contrasting response panel with matching top edges. V11/376/320/state.jpg fits all three endpoint labels in one row and shows the timeout and partial JSON, though the long message runs beyond the visible code area."
+      ],
+      "527": [
+        3,
+        2,
+        2,
+        "V11/527/1440/viewport.jpg has well-grouped green controls and legible line numbers, but the large decorative banner and blank area under Send dilute the hierarchy. In V11/527/320/state.jpg the illustration crowds the intro and only the top of the timeout panel is visible."
+      ]
+    }
+  },
+  "V12": {
+    "pairs": [
+      [
+        917,
+        475,
+        475
+      ]
+    ],
+    "ratings": {
+      "475": [
+        4,
+        4,
+        4,
+        "V12/475/1440/viewport.jpg combines a labelled night-shift cassette, violet display type and numbered index with a lime transcript link. V12/475/320/state.jpg gives speakers a dedicated gutter and separates questions in italics, with comfortable line spacing through the last section."
+      ],
+      "917": [
+        4,
+        3,
+        3,
+        "V12/917/1440/viewport.jpg echoes the illustrated ferry's sunset in muted rust section cues and a gently sloped italic title. V12/917/390/full.jpg keeps the transcript compact, though the small inline speaker names are hard to distinguish within the text."
+      ]
+    }
+  },
+  "V13": {
+    "pairs": [
+      [
+        751,
+        648,
+        751
+      ]
+    ],
+    "ratings": {
+      "648": [
+        3,
+        3,
+        3,
+        "V13/648/390/full.jpg repeats source pictograms in the mixer, shows useful distances and highlights Creek on a lilac contour map. The single hue makes the other channels harder to distinguish at a glance. Missing state frames, so only initial views were assessed."
+      ],
+      "751": [
+        4,
+        4,
+        3,
+        "V13/751/390/full.jpg maps the blue river, green ridge and orange campfire directly to their mixer strips. Concentric range markings and a separate listener make the spatial relationships legible. The tiny map captions and muted channel descriptions are less clear."
+      ]
+    }
+  },
+  "V14": {
+    "pairs": [
+      [
+        127,
+        202,
+        127
+      ]
+    ],
+    "ratings": {
+      "127": [
+        4,
+        3,
+        4,
+        "V14/127/1440/viewport.jpg uses a large clay canvas jacket with visible stitching and distinct front, rear and pocket studies. The green selected size and explicit sold-out label read clearly. V14/127/320/state.jpg keeps price and subtotal aligned with Remove one on one line."
+      ],
+      "202": [
+        3,
+        3,
+        3,
+        "V14/202/390/full.jpg ties ink-blue controls and a small garment label to the brand mark. The sold-out size is indicated by a faint slash. V14/202/320/state.jpg breaks Remove one over two lines and puts the item price on a separate line."
+      ]
+    }
+  },
+  "V15": {
+    "pairs": [
+      [
+        679,
+        432,
+        432
+      ]
+    ],
+    "ratings": {
+      "432": [
+        3,
+        2,
+        4,
+        "V15/432/390/full.jpg extends the yellow poster into a thin matching rule and aligns the three time rows beneath a restrained serif heading. In V15/432/320/state.jpg a close-fitting outline distinguishes the heading while leaving the schedule rows clear."
+      ],
+      "679": [
+        3,
+        2,
+        3,
+        "V15/679/390/full.jpg adds an explicit underlined schedule cue below the poster, followed by a second large heading and a sample program line. V15/679/320/state.jpg outlines the whole schedule clearly but the extra labels interrupt the compact rhythm."
+      ]
+    }
+  },
+  "V16": {
+    "pairs": [
+      [
+        513,
+        468,
+        468
+      ]
+    ],
+    "ratings": {
+      "468": [
+        3,
+        3,
+        3,
+        "V16/468/1440/viewport.jpg connects a lime oldest-age summary to aligned age cells and separates unknowns in grey. V16/468/390/full.jpg folds ID, status and time under each title, leaving severity and age scannable. In V16/468/320/state.jpg the search hint is truncated and longer ages touch the right edge."
+      ],
+      "513": [
+        2,
+        3,
+        0,
+        "V16/513/1440/viewport.jpg explicitly labels the tied ages and shades the unknown row. V16/513/320/state.jpg superimposes the column headings and wraps incident titles one letter at a time beneath severity badges. The same collapse affects the full 390 list."
+      ]
+    }
+  }
+}

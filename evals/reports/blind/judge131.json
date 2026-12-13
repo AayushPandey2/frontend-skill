@@ -1,0 +1,270 @@
+{
+  "D01": {
+    "pairs": [
+      [
+        620,
+        481,
+        620
+      ],
+      [
+        481,
+        502,
+        502
+      ],
+      [
+        481,
+        888,
+        481
+      ],
+      [
+        481,
+        393,
+        "tie"
+      ],
+      [
+        481,
+        189,
+        481
+      ],
+      [
+        481,
+        423,
+        423
+      ]
+    ],
+    "ratings": {
+      "189": [
+        3,
+        3,
+        3,
+        "320/full.jpg initial. The wave cuts boldly across the sun, but the two-line caption and unsupported claims about materials and beginners lengthen the page."
+      ],
+      "393": [
+        3,
+        3,
+        3,
+        "320/full.jpg initial. Lighthouse ink swatches match the masthead and the labeled ticket fits in one view. The 320/state.jpg review drops event details."
+      ],
+      "423": [
+        4,
+        4,
+        3,
+        "320/full.jpg initial. A paper mat, notched ticket and two named inks tie the sale directly to printmaking. The masthead and footer both wrap."
+      ],
+      "481": [
+        4,
+        3,
+        3,
+        "320/full.jpg initial. Rust lines in the textured sea carry into Reserve. The title is tightly spaced and the stepper lacks a visible Seats label. The 320/state.jpg review clearly repeats the date, time and venue."
+      ],
+      "502": [
+        4,
+        3,
+        4,
+        "320/full.jpg initial. The crop marks and rough wave edges frame a convincing print. Italic linocut, evenly ruled details and a shadowed ticket separate title, time and price with precision."
+      ],
+      "620": [
+        4,
+        3,
+        3,
+        "390/full.jpg initial. The orange italic line echoes the sun, though the description strands a final word. 320/state.jpg review pairs the seat rate with the count and sets the total apart."
+      ],
+      "888": [
+        3,
+        3,
+        2,
+        "320/full.jpg initial. The ink dots and red lighthouse harmonize. The compressed headline nearly joins several letters and the price crowds the unit."
+      ]
+    }
+  },
+  "D02": {
+    "pairs": [
+      [
+        544,
+        935,
+        935
+      ],
+      [
+        167,
+        544,
+        "tie"
+      ],
+      [
+        758,
+        544,
+        544
+      ],
+      [
+        544,
+        108,
+        108
+      ],
+      [
+        858,
+        544,
+        544
+      ],
+      [
+        854,
+        544,
+        544
+      ]
+    ],
+    "ratings": {
+      "108": [
+        3,
+        3,
+        3,
+        "320/viewport.jpg All. Amber tally and status chips are easy to associate, and 320/state.jpg R17 retains that chip. Nearly every table entry has the same bold weight."
+      ],
+      "167": [
+        3,
+        2,
+        3,
+        "320/viewport.jpg All. The restrained count and shaded status blocks scan cleanly, though the Open column has no visible heading and 320/state.jpg R17 drops the status color."
+      ],
+      "544": [
+        3,
+        2,
+        3,
+        "320/viewport.jpg All. Brown count and plain brown Late text agree across the rows and 320/state.jpg R17. The four column headings align cleanly but the panel has narrow side margins."
+      ],
+      "758": [
+        2,
+        2,
+        2,
+        "1440/viewport.jpg All. The peach tally matches the Late badges, but excess space follows the Open buttons. 320/state.jpg R17 merges the destination and state into a plain line."
+      ],
+      "854": [
+        2,
+        2,
+        1,
+        "320/viewport.jpg All. The Open buttons and Details column extend outside the rounded right edge of the table panel."
+      ],
+      "858": [
+        2,
+        2,
+        3,
+        "320/viewport.jpg All. The second Shipments heading and white count pill compete with the filters. 320/state.jpg R17 has distinct, aligned summary rows."
+      ],
+      "935": [
+        4,
+        3,
+        4,
+        "320/viewport.jpg All. The amber counter fits the navy heading in one line and matches the late states in both table and 320/state.jpg R17. IDs and destinations have a clear weight hierarchy."
+      ]
+    }
+  },
+  "V01": {
+    "pairs": [
+      [
+        998,
+        273,
+        273
+      ],
+      [
+        273,
+        388,
+        "tie"
+      ],
+      [
+        565,
+        273,
+        273
+      ],
+      [
+        844,
+        273,
+        "tie"
+      ]
+    ],
+    "ratings": {
+      "273": [
+        3,
+        4,
+        4,
+        "1440/state.jpg and 320/state.jpg review. The summary occupies the sunset artwork area beside or above the form. Both entered values stay visible in full. The two-line outlined heading is heavy."
+      ],
+      "388": [
+        4,
+        4,
+        3,
+        "390/full.jpg initial. A projector casts the same lime color as the Review button, giving the bold poster real character. 320/state.jpg review obscures the name field."
+      ],
+      "565": [
+        2,
+        3,
+        1,
+        "320/viewport.jpg initial. The five party sizes remain visible, but the white end of Community blends into the light disc, harming legibility."
+      ],
+      "844": [
+        4,
+        3,
+        4,
+        "390/full.jpg initial. The three sunset frames echo the orange italic title and action. Type and form spacing are exceptionally consistent, though the 320/state.jpg review covers part of the form."
+      ],
+      "998": [
+        3,
+        2,
+        3,
+        "390/full.jpg initial. The sprocket strip evokes a cinema ticket without extra illustration. Night sits alone in the title and the 320/state.jpg summary covers the name field."
+      ]
+    }
+  },
+  "V02": {
+    "pairs": [
+      [
+        936,
+        624,
+        936
+      ],
+      [
+        624,
+        168,
+        168
+      ],
+      [
+        951,
+        624,
+        951
+      ],
+      [
+        606,
+        624,
+        "tie"
+      ]
+    ],
+    "ratings": {
+      "168": [
+        4,
+        3,
+        4,
+        "1440/viewport.jpg Sand. Cream type and the dark textured panel frame carefully shaded links. The 320/state.jpg Ink watch keeps clear of the captions and the selected finish has a distinct double outline."
+      ],
+      "606": [
+        3,
+        3,
+        2,
+        "320/state.jpg Ink. Crisp minute markers and raised hands make the large illustration inviting, but the band touches the dial label and the footer strands Silver."
+      ],
+      "624": [
+        3,
+        3,
+        2,
+        "320/state.jpg Ink. The rich brown graphic makes the silver watch stand out. The white Ink Dial caption crosses the bright bracelet and loses contrast. The selected text above remains clear."
+      ],
+      "936": [
+        3,
+        2,
+        3,
+        "320/state.jpg Ink. The polished band is fully visible against the blue rings and clears the label. The finish selectors sit a little far from the illustration."
+      ],
+      "951": [
+        3,
+        3,
+        3,
+        "320/state.jpg Ink. The full watch has a smaller dial but a clear silhouette on the green plate, with a strong check on the active finish."
+      ]
+    }
+  }
+}

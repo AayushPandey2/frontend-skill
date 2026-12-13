@@ -1,0 +1,158 @@
+{
+  "D01": {
+    "pairs": [
+      [
+        864,
+        635,
+        864
+      ],
+      [
+        635,
+        838,
+        838
+      ],
+      [
+        670,
+        635,
+        670
+      ],
+      [
+        303,
+        635,
+        635
+      ],
+      [
+        843,
+        635,
+        635
+      ],
+      [
+        635,
+        595,
+        635
+      ]
+    ],
+    "ratings": {
+      "303": [
+        3,
+        3,
+        2,
+        "1440/viewport.jpg, initial. Coral Reserve echoes the grainy red sun. The caption is at the bottom edge of the frame and the tightly set title joins letters at the hyphen."
+      ],
+      "595": [
+        4,
+        3,
+        3,
+        "1440/viewport.jpg, initial. Speckled wave, striped lighthouse and the wave stamp share a blue ink. The schedule is crowded into the left half of the information column."
+      ],
+      "635": [
+        4,
+        4,
+        3,
+        "320/full.jpg, initial. Twin curls and fine red cuts extend across the print. The red labels and boxed ticket repeat its palette. The logo wraps and the seat stepper moves below the price, adding height."
+      ],
+      "670": [
+        4,
+        3,
+        4,
+        "390/full.jpg, initial. The italic red workshop line echoes the sun and the spray from the wave. Even dividers anchor the details and preserve a separate total above Reserve."
+      ],
+      "838": [
+        4,
+        4,
+        4,
+        "390/full.jpg, initial. Small slashes in the logo echo the finely cut sea and rust reflections. Clear serif and monospaced labels lead to a ruled ticket with distinct unit and total prices and a vivid orange Reserve."
+      ],
+      "843": [
+        3,
+        3,
+        3,
+        "390/full.jpg, initial. The indigo crest and fine sun cuts form a clear focal point and the total stands out. The tiny unit price and footer read weakly against lilac."
+      ],
+      "864": [
+        4,
+        3,
+        4,
+        "390/full.jpg, initial. The underlined italic title precedes a low, wide print. Balanced spacing leaves the entire schedule, stepper and priced Reserve within the first mobile frame."
+      ]
+    }
+  },
+  "D02": {
+    "pairs": [
+      [
+        993,
+        695,
+        695
+      ],
+      [
+        755,
+        695,
+        695
+      ],
+      [
+        695,
+        806,
+        695
+      ],
+      [
+        752,
+        695,
+        695
+      ],
+      [
+        695,
+        864,
+        695
+      ],
+      [
+        368,
+        695,
+        695
+      ]
+    ],
+    "ratings": {
+      "368": [
+        2,
+        2,
+        2,
+        "1440/viewport.jpg, All. The light late count sits alone and the Actions heading is far left of the actual buttons. The 320 R17 dialog gives the two actions distinct emphasis."
+      ],
+      "695": [
+        3,
+        3,
+        4,
+        "320/state.jpg, Late and R17 dialog. The short badge stays beside the serif heading. Four labeled columns and both filtered rows remain visible above the matching green-edged dialog, with the same Late chip repeated."
+      ],
+      "752": [
+        3,
+        2,
+        3,
+        "390/full.jpg, All. Tight rows and a clear right edge on the Open buttons keep the table short. The count drops below the heading at 320 and the dotted late marker loses its dot in the dialog."
+      ],
+      "755": [
+        3,
+        3,
+        3,
+        "320/state.jpg, Late and R17 dialog. Thin rules and right-aligned values make the dialog easy to scan. The count occupies a separate line, leaving only one filtered row visible above the dialog."
+      ],
+      "806": [
+        3,
+        3,
+        3,
+        "320/state.jpg, Late and R17 dialog. The two-column summary uses space well and carries the peach Late badge across. The count wraps below the title in the deep navy header, partly pushing R19 beneath the dialog."
+      ],
+      "864": [
+        3,
+        2,
+        3,
+        "320/state.jpg, Late and R17 dialog. The thin green top rules link dialog and table. York and Late are compressed into one line, dropping the color marker used in the table."
+      ],
+      "993": [
+        3,
+        2,
+        3,
+        "390/full.jpg, All. Prominent count numeral and pale table heading distinguish totals from rows. The Open outlines are faint, and at 320 the count falls onto a second line."
+      ]
+    }
+  }
+}

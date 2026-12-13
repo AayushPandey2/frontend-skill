@@ -1,0 +1,6 @@
+Agent Skills validator at 83021e2be457a9b6679148719c1f6074f0ad975e
+[]
+  formforge - Design, build, repair and evaluate frontend interfaces, responsive layouts, accessible components and motion. Use for /formforge commands, UI critique and frontend implementation. Skip unrelated work.
+v26.13.1
+12.2.3
+Python 3.14.10

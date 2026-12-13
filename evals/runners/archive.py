@@ -6,10 +6,12 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-source, dest = map(Path,sys.argv[1:3])
+source, dest, *extra = map(Path,sys.argv[1:])
 dest.mkdir(exist_ok=True,parents=True)
 rows=[]
-for run in sorted(source.glob('*-*')):
+for run in sorted((run for directory in [source,*extra] for run in directory.glob('*-*')),key=lambda r:r.name):
+    if rows and rows[-1]['run']==run.name:
+        raise ValueError(f'duplicate run: {run.name}')
     meta=json.loads((run/'run.json').read_text())
     events=[json.loads(s) for s in (run/'events.jsonl').read_text().splitlines()]
     commands=[]
@@ -34,7 +36,7 @@ for run in sorted(source.glob('*-*')):
                     console=data['console'],blocked=data['blocked'],
                     axe=[v['id'] for v in data['axe']] if 'axe' in data else None,
                     stateAxe=[v['id'] for v in data['stateAxe']] if 'stateAxe' in data else None)
-            tar.add(p,arcname=str(p.relative_to(source)))
+            tar.add(p,arcname=str(p.relative_to(run.parent)))
     summary['sha256']=hashlib.sha256((dest/(run.name+'.tar.gz')).read_bytes()).hexdigest()
     rows.append(summary)
     print(run.name,meta['status'],len(summary['observations']),meta['usage']['input_tokens'] if meta['usage'] else '-',set(x['journey'] for x in summary['observations'].values()))

@@ -1,0 +1,270 @@
+{
+  "D01": {
+    "pairs": [
+      [
+        917,
+        500,
+        500
+      ],
+      [
+        500,
+        491,
+        491
+      ],
+      [
+        500,
+        874,
+        874
+      ],
+      [
+        500,
+        304,
+        304
+      ],
+      [
+        249,
+        500,
+        249
+      ],
+      [
+        500,
+        742,
+        500
+      ]
+    ],
+    "ratings": {
+      "249": [
+        4,
+        4,
+        4,
+        "249 at 1440 initial gives the scratched sun, breaking horizon and curling bands of sea equal billing with the three-line title. The italic red linocut ties them together. At 390 initial the price, quantity and total form clean opposing columns."
+      ],
+      "304": [
+        4,
+        4,
+        4,
+        "304 at 1440 initial makes the rough edge of the wave and negative space inside its curl immediately visible. The strong weight change in the heading and the separate price block survive at 390 initial, with the total aligned directly under the stepper."
+      ],
+      "491": [
+        4,
+        4,
+        3,
+        "491 at 1440 initial gives the rising green crest a distinctive silhouette against the red disk. The two-line title and price balance the large margins inside the print. At 390 initial the faint stepper outline is harder to pick out than the Reserve bar."
+      ],
+      "500": [
+        4,
+        4,
+        3,
+        "500 at 1440 initial uses a striking reverse sun and flecked red sky, with the same red running through the sea. The booking column ends well above the print's base. At 768 initial the seat control drops below the price. The 320 review clearly groups two seats and £70."
+      ],
+      "742": [
+        4,
+        3,
+        3,
+        "742 at 1440 initial frames a striped tower and deep curling wave against cool blue paper. The date line is unusually compact and the heavy letters in Two-colour nearly touch. At 390 initial the two ink dots beside the print help explain the medium."
+      ],
+      "874": [
+        4,
+        3,
+        4,
+        "874 at 1440 initial aligns the bottom of the framed print with the ticket block. Its undulating bands reach the edge like a relief print. At 390 initial the perforation separates editable seats from the total, and the amount stays visible in the 320 review."
+      ],
+      "917": [
+        3,
+        3,
+        3,
+        "917 at 390 initial leads with a clearly legible title before the striped tower and repeated wave bands, then groups the logistics under the image. The 320 review leaves the workshop and date out of the summary, so the numbers have less context."
+      ]
+    }
+  },
+  "D02": {
+    "pairs": [
+      [
+        870,
+        431,
+        870
+      ],
+      [
+        870,
+        433,
+        870
+      ],
+      [
+        711,
+        870,
+        870
+      ],
+      [
+        870,
+        570,
+        870
+      ],
+      [
+        870,
+        371,
+        "tie"
+      ],
+      [
+        870,
+        883,
+        883
+      ]
+    ],
+    "ratings": {
+      "371": [
+        3,
+        3,
+        4,
+        "371 at 1440 initial emphasizes the count within a dark heading and gives destinations enough weight to scan along with IDs. At 390 initial stacking the count costs some height but preserves all four column labels. The 320 dialog repeats the Late badge."
+      ],
+      "431": [
+        3,
+        2,
+        3,
+        "431 at 390 initial fits the count beside the heading and lines up all three actions neatly. The small white count badge has little relation to the colored Late markers. At 320 the dialog leaves a clear view of the selected filter."
+      ],
+      "433": [
+        3,
+        3,
+        3,
+        "433 at 390 initial sets the count in rust directly above the filters, with compact aligned IDs. At 1440 initial the count is quite small across from the bold title. The 320 dialog drops the status color that helps locate Late in the table."
+      ],
+      "570": [
+        2,
+        2,
+        2,
+        "570 at 1440 initial packs rows tightly, but Details sits noticeably left of the Open buttons beneath it. The 320 dialog compresses York and Late into a single line without the visual state cue from the table."
+      ],
+      "711": [
+        3,
+        2,
+        3,
+        "711 at 390 initial keeps the highlighted count and title on one line, with Details aligned over the buttons. At 1440 initial a broad gap remains after the action column. At 320 the dialog gives York and Late equal weight on the same line."
+      ],
+      "870": [
+        3,
+        3,
+        4,
+        "870 at 390 initial keeps a contrasting count beside the title and aligns the row buttons beneath Action. The filter and table share an inset. At 320 the dialog repeats the status color and gives Mark ready a distinct weight alongside Close."
+      ],
+      "883": [
+        4,
+        4,
+        4,
+        "883 at 1440 and 390 initial uses the right end of the header for a large, instantly findable count in the same amber as late rows. The column baselines stay consistent. The 320 dialog repeats that amber status beside York's column and separates the two actions clearly."
+      ]
+    }
+  },
+  "V01": {
+    "pairs": [
+      [
+        905,
+        326,
+        326
+      ],
+      [
+        292,
+        905,
+        905
+      ],
+      [
+        905,
+        440,
+        440
+      ],
+      [
+        865,
+        905,
+        865
+      ]
+    ],
+    "ratings": {
+      "292": [
+        2,
+        3,
+        2,
+        "292 at 390 initial displays all five sizes clearly, but the pale projector disk passes behind the last letters of Community, obscuring the white text. This persists behind the 320 review, where the Edit focus ring is clear."
+      ],
+      "326": [
+        4,
+        4,
+        4,
+        "326 at 1440 initial pairs a three-frame landscape strip with a warm italic Film Night. At 390 initial the strip sits below the title without crowding it, and at 320 review the bold responses align beside unbroken labels with a clear focus ring on Edit."
+      ],
+      "440": [
+        3,
+        3,
+        3,
+        "440 at 1440 initial makes a compact ticket out of the form with the sprocket edge and tear line. The heading leaves Night alone at 390 initial, but at 320 review both summary rows fit on one line each and Edit stands out."
+      ],
+      "865": [
+        4,
+        4,
+        3,
+        "865 at 1440 initial matches the pale projector beam to the Review action and keeps the heavy two-line title balanced above the illustration. At 390 initial the label hierarchy holds. The tight outline around the 320 review heading rivals Edit for attention."
+      ],
+      "905": [
+        3,
+        2,
+        2,
+        "905 at 390 initial keeps the burgundy header compact and the form easy to scan. At 1440 initial the last letter of Community nearly touches the split between panels. At 320 review Party size wraps despite ample unused width beyond its value."
+      ]
+    }
+  },
+  "V02": {
+    "pairs": [
+      [
+        575,
+        815,
+        815
+      ],
+      [
+        681,
+        815,
+        681
+      ],
+      [
+        815,
+        933,
+        815
+      ],
+      [
+        815,
+        332,
+        815
+      ]
+    ],
+    "ratings": {
+      "332": [
+        3,
+        3,
+        3,
+        "332 at 1440 initial places the complete bracelet on a dark field with fine reference marks, though the dial occupies relatively little of that space. At 320 changed the Ink label, check and dark face agree, while the dial numerals are hard to resolve."
+      ],
+      "575": [
+        4,
+        3,
+        3,
+        "575 at 1440 initial crops the bracelet to give the metallic indices and softly shaded Sand face exceptional scale. The finish buttons occupy a small part of the copy column. At 320 changed the Ink dial caption runs up against the lower bracelet."
+      ],
+      "681": [
+        4,
+        4,
+        4,
+        "681 at 1440 initial shows distinct diagonal grain on each bracelet link, beveled lugs and light across the dial against a charcoal ground. At 320 changed the blue Ink face remains easy to separate from the case, with the selected finish directly above the illustration."
+      ],
+      "815": [
+        4,
+        4,
+        3,
+        "815 at 1440 initial uses a large dial with clearly radiating texture, dimensional links and crisp hands. At 320 changed the rays remain visible on Ink, but the paired captions and three narrow columns below the drawing repeat information and wrap into many small lines."
+      ],
+      "933": [
+        3,
+        3,
+        3,
+        "933 at 1440 initial gives the watch a strong silhouette against blue, though the center links read as a continuous bright stripe. A wide gap separates the copy from the small finish controls. At 320 changed the dark dial and highlighted Ink button remain clear."
+      ]
+    }
+  }
+}

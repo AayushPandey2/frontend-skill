@@ -4,6 +4,7 @@ import axe from 'axe-core'
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises'
 import { join, basename } from 'node:path'
 import assert from 'node:assert/strict'
+import { observe } from './validation.mjs'
 
 const widths = [320, 390, 768, 1024, 1440]
 async function journey(page, id, dir, log) {
@@ -102,7 +103,7 @@ async function journey(page, id, dir, log) {
     await page.waitForTimeout(450)
     await page.screenshot({path:join(dir,'restored.jpg')})
     log.manual='Inspect dial and finish text'
-  } else return 'UNVERIFIED'
+  } else return observe(page,id,log,state)
   return 'completed probes'
 }
 

@@ -1,0 +1,208 @@
+{
+  "D01": {
+    "pairs": [
+      [
+        386,
+        661,
+        "tie"
+      ],
+      [
+        386,
+        384,
+        386
+      ],
+      [
+        384,
+        105,
+        384
+      ],
+      [
+        526,
+        661,
+        526
+      ],
+      [
+        281,
+        384,
+        384
+      ],
+      [
+        281,
+        661,
+        661
+      ],
+      [
+        661,
+        384,
+        661
+      ],
+      [
+        160,
+        384,
+        160
+      ],
+      [
+        160,
+        661,
+        "tie"
+      ],
+      [
+        105,
+        661,
+        661
+      ],
+      [
+        384,
+        526,
+        526
+      ]
+    ],
+    "ratings": {
+      "105": [
+        3,
+        3,
+        2,
+        "320/full.jpg, initial. The grainy lighthouse print and coral Reserve make a clear pair, but the heavy three-line title runs the hyphen into the adjacent letters. The caption grazes the bottom edge at 1440."
+      ],
+      "160": [
+        4,
+        3,
+        4,
+        "390/full.jpg, initial. The curling wave throws drops across the red disc. The red italic workshop line echoes it, and the ruled schedule feeds into clearly separated per-seat and total amounts."
+      ],
+      "281": [
+        3,
+        3,
+        3,
+        "320/full.jpg, initial. Crop marks, thin cuts through the sun and the indigo wave give the print character. The wordmark wraps and the description strands own on a line, though the ticket amounts are clear."
+      ],
+      "384": [
+        4,
+        3,
+        3,
+        "390/full.jpg, initial. Speckled blue and coral inks, the tiny wave stamp and a matching caption tie the lighthouse to the studio. The three schedule entries bunch left at 1440, leaving a large gap over the stepper."
+      ],
+      "386": [
+        4,
+        3,
+        4,
+        "390/full.jpg, initial. The underlined italic title, framed print and evenly spread schedule fit above the complete Reserve bar. The slanted sun cuts lead into the asymmetric crest. No extra caption pushes the price down."
+      ],
+      "526": [
+        4,
+        4,
+        4,
+        "390/full.jpg, initial. Fine irregular cuts and flashes of rust in the sea repeat the gouge strokes in the logo. The italic headline, ruled price ticket and orange Reserve frame a distinct print identity carried into the 320 review."
+      ],
+      "661": [
+        4,
+        4,
+        3,
+        "390/full.jpg, initial. The large cut-paper gull intersects the sun, and the named vermilion and deep blue inks recur in the waves, price and Reserve. At 320 the location drops onto a second row, extending the ticket."
+      ]
+    }
+  },
+  "D02": {
+    "pairs": [
+      [
+        212,
+        887,
+        212
+      ],
+      [
+        867,
+        887,
+        "tie"
+      ],
+      [
+        721,
+        887,
+        721
+      ],
+      [
+        555,
+        212,
+        212
+      ],
+      [
+        555,
+        887,
+        "tie"
+      ],
+      [
+        235,
+        212,
+        212
+      ],
+      [
+        212,
+        192,
+        212
+      ],
+      [
+        212,
+        721,
+        212
+      ],
+      [
+        887,
+        235,
+        235
+      ],
+      [
+        867,
+        212,
+        212
+      ],
+      [
+        887,
+        192,
+        887
+      ]
+    ],
+    "ratings": {
+      "192": [
+        2,
+        2,
+        2,
+        "1440/viewport.jpg, All. The faint late count takes its own line over the filters and the Actions heading sits well left of Open. The 320 R17 dialog has a clear primary button and labeled fields."
+      ],
+      "212": [
+        3,
+        3,
+        4,
+        "320/state.jpg, Late and R17 dialog. The underlined dark Late filter and count share one line. The serif dialog title and green rule mirror the page, with York and the Late badge aligned above Mark ready."
+      ],
+      "235": [
+        3,
+        3,
+        3,
+        "390/full.jpg, All. The soft orange count badge and dot match both late rows. The compact serif heading is balanced against the stronger IDs, and the status badge appears again in the 320 R17 dialog."
+      ],
+      "555": [
+        3,
+        2,
+        3,
+        "390/full.jpg, All. Tight spacing keeps all three rows high on the page. The salmon count, dotted state badges and consistent Open column scan clearly, though the 320 R17 dialog loses the status dot."
+      ],
+      "721": [
+        3,
+        3,
+        3,
+        "320/state.jpg, Late and R17 dialog. The navy bar highlights the count but needs two lines. A compact two-column destination and state summary preserves the peach badge directly above the actions."
+      ],
+      "867": [
+        3,
+        2,
+        3,
+        "390/full.jpg, All. The large numeral catches the eye beside the heading and the pale green header separates filters and rows. The thin button edges recede, particularly on the light Open controls."
+      ],
+      "887": [
+        3,
+        2,
+        3,
+        "320/state.jpg, Late and R17 dialog. A green top rule ties the dialog to the table. The compact York and Late line leaves both filtered rows visible, though it drops the colored status emphasis."
+      ]
+    }
+  }
+}
