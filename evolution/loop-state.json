@@ -1,8 +1,17 @@
 {
-  "iteration": 0,
+  "iteration": 1,
   "activePromptVersion": "v001",
-  "championsByDomain": {},
-  "recentVectors": [],
+  "championsByDomain": {
+    "hardware-launch": "iter-001"
+  },
+  "recentVectors": [
+    [
+      "condensed-industrial-grotesk-tabular-mono",
+      "tactile-keycaps",
+      "rotary-gain-dial-canvas-oscilloscope",
+      "snappy-detent-spring"
+    ]
+  ],
   "outerLoopTriggerInterval": 3,
   "lastOuterLoopIteration": 0
 }
