@@ -71,7 +71,7 @@ class Evidence(unittest.TestCase):
         self.assertTrue(all(all(r.values()) for r in rows))
 
     def test_archives(self):
-        for suite in ('baselines', 'reports'):
+        for suite in ('baselines', 'reports', 'validation', 'integrated'):
             directory = v.ROOT/'evals'/suite/'sites'
             records = json.loads((directory/'manifest.json').read_text())
             self.assertTrue(records)
@@ -102,3 +102,32 @@ class Evidence(unittest.TestCase):
                         self.assertEqual(log.get('journey','UNVERIFIED'), observation['journey'])
                         if log.get('journey')=='completed probes':
                             self.assertIn(f'{run}/{width}/state.jpg', names)
+
+    def test_freeze_receipt(self):
+        for line in (v.ROOT/'evals/rubrics/epoch1.sha256').read_text().splitlines():
+            digest, path = line.split()
+            self.assertEqual(hashlib.sha256((v.ROOT/path).read_bytes()).hexdigest(), digest, path)
+
+    def test_reports_match_evidence(self):
+        from subprocess import check_output
+        import sys
+        root = v.ROOT/'evals'
+        for script, report in [('summary.py','results.md'),('results.py','ballots.md')]:
+            output = check_output([sys.executable, root/'runners'/script], text=True)
+            self.assertEqual(output, (root/'reports'/report).read_text())
+        runs = {r['run'] for path in root.glob('*/sites/manifest.json')
+                for r in json.loads(path.read_text())}
+        data = (root/'reports/lighthouse.jsonl').read_text().splitlines()
+        self.assertEqual({json.loads(line)['run'] for line in data}, runs)
+        self.assertEqual(len(data), len(runs))
+
+    def test_repair_evidence(self):
+        for case in ('D01', 'D02', 'V02'):
+            name = case+'-repair'
+            with tarfile.open(v.ROOT/'evals/repairs'/(name+'.tar.gz')) as archive:
+                for width in [320, 390, 768, 1024, 1440]:
+                    record = json.load(archive.extractfile(f'{name}/{width}/log.json'))
+                    self.assertEqual(record['journey'], 'completed probes')
+                    self.assertEqual(record['initial']['overflow'], 0)
+                    self.assertEqual(record['axe'], [])
+                    self.assertEqual(record['stateAxe'], [])

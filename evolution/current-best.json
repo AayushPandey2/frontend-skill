@@ -1,0 +1,29 @@
+{
+  "epoch": 1,
+  "releaseReady": false,
+  "converged": false,
+  "visualReference": "f4021c4908d01ea28b1e0172868a4d57c12a57bb",
+  "visualWinner": null,
+  "experimentalPackage": "b6d320c2de605762b17fa2f13669f99b3a4e857a",
+  "runtimeTree": "1473a26d865801566a093b8cd61f48ccd421ab5f",
+  "integratedArm": "J",
+  "engineeringBase": "D",
+  "acceptedTooling": [
+    "CI",
+    "Integrity",
+    "G",
+    "H",
+    "I"
+  ],
+  "rejectedAsReplacements": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "J"
+  ],
+  "comparison": "evals/reports/ballots.md",
+  "reason": "No replicated visual superiority with complete gates. Retain original as control."
+}

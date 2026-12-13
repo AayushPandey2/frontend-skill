@@ -1,0 +1,26 @@
+{
+  "D01": {
+    "pairs": [[308,942,942],[909,942,942],[598,942,"tie"],[950,942,950],[942,484,942],[942,312,942]],
+    "ratings": {
+      "308": [4,3,3,"308 at 1440 initial pairs a grainy blue wave and coral sky with a light serif headline. At 390 initial the three event facts crowd the left side of the rule, and the total sits inside Reserve without a label."],
+      "312": [3,3,3,"312 at 390 initial leads with the workshop title, then sets the loose sweeping print between the introduction and an evenly spaced date strip. At 320 review the solid Cancel button carries unusually high emphasis beside the small total."],
+      "484": [3,3,3,"484 at 1440 initial uses a vivid curling wave to frame the red sun and carries the indigo into Reserve. At 390 initial the total is easy to spot, though the per-seat price below Seats is exceptionally small."],
+      "598": [4,4,3,"598 at 1440 initial links the rust italic workshop line to the two red bands crossing the print. The ruled date cells and divided seat selector give the details a consistent rhythm. At 390 initial the repeated workshop label adds a line to an already tall title block."],
+      "909": [3,3,2,"909 at 1440 initial has an appealing rough ink texture and a clear coral action, but the dense second headline line nearly fills the column and the print caption hits the viewport edge. At 768 initial the tall image leaves only part of the heading in view."],
+      "942": [4,3,4,"942 at 1440 initial balances the ragged white cuts in the navy crest with a weighty two-line title. At 390 initial the full-width worded seat control, separate total and brick Reserve button form a clear sequence. At 320 review both values align along the same edge."],
+      "950": [4,4,4,"950 at 1440 initial makes the densely cut water and scattered orange reflections the centerpiece. The italic title and outlined ticket panel keep the workshop and purchase details distinct. At 390 initial the price, seat selector and total remain grouped above the orange action."]
+    }
+  },
+  "D02": {
+    "pairs": [[269,875,875],[133,875,"tie"],[875,408,875],[875,789,875],[461,875,461],[875,860,860]],
+    "ratings": {
+      "133": [3,2,3,"133 at 390 initial fits the heading and count on one dark line, leaving clear space for three compact rows. At 320 changed the dialog puts York and Late side by side above a distinct Mark ready button. The Open column lacks a heading."],
+      "269": [2,2,3,"269 at 1440 initial has a clear filter strip but a very small late count beside the large title, with a long gap between state and Open. At 320 changed the York and Late summary loses the state badge used in the table."],
+      "408": [3,2,3,"408 at 390 initial emphasizes the numeral in the late count and aligns the filters and IDs well. A generous strip above the top rule consumes space on the small screen. At 320 changed the separated detail rows make York and Late easy to scan."],
+      "461": [3,3,4,"461 at 390 initial keeps the title and outlined count on one line. IDs, dotted states and Open controls align tightly in three readable rows. At 320 changed the right-aligned York and Late values and strong Mark ready button keep the dialog easy to scan."],
+      "789": [2,2,2,"789 at 1440 initial leaves the Actions label well left of the Open controls and the low-emphasis count on a separate line. At 320 changed the dialog still clearly pairs the destination and state with their labels."],
+      "860": [3,3,4,"860 at 390 initial uses a compact single-line title and count, an explicit Show label and consistent dot markers for the count and states. At 320 changed the dialog repeats the badge, with values and Mark ready sharing a clear right edge."],
+      "875": [3,2,3,"875 at 1440 initial makes the count easy to locate in the dark header and aligns Action with Open. At 390 initial the count occupies a second header line, increasing height. At 320 changed the compact label and value columns leave the primary action easy to identify."]
+    }
+  }
+}
