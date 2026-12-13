@@ -1,9 +1,18 @@
 {
-  "iteration": 0,
+  "iteration": 1,
   "activePromptVersion": "v001",
-  "championsByDomain": {},
-  "lastArchetypes": [],
-  "recentVectors": [],
+  "championsByDomain": {
+    "automotive-track-coupe": "iter-001"
+  },
+  "lastArchetypes": ["A"],
+  "recentVectors": [
+    [
+      "A-full-bleed-poster",
+      "wind-tunnel-concrete-grain",
+      "din-condensed-bracket-hud",
+      "crosshair-detent-clip-wipe"
+    ]
+  ],
   "outerLoopTriggerInterval": 3,
   "lastOuterLoopIteration": 0
 }

@@ -15,5 +15,5 @@ Every build must pass all rules below before visual scoring.
 
 ## Motion, Accessibility & Hygiene Clichés
 - **NO uniform fade-up slop or layout-thrashing animations:** Ban identical `opacity: 0, y: 20` reveals across sections and animations on `width`, `height`, `top`, `left`, or `letter-spacing`.
-- **NO broken UI hygiene:** Always include `[hidden] { display: none !important; }`, bind paired numeric units with `\u00A0` / `white-space: nowrap`, guard transforms cleanly inside `@media (prefers-reduced-motion: no-preference)`, and wrap `overflow-x: auto` tables with `tabindex="0" role="region" aria-label="..."`.
+- **NO broken UI hygiene:** Always include `[hidden] { display: none !important; }`, bind paired numeric units with `\u00A0` / `white-space: nowrap`, guard transforms cleanly inside `@media (prefers-reduced-motion: no-preference)`, wrap `overflow-x: auto` tables with `tabindex="0" role="region" aria-label="..."`, set `grid-template-columns: minmax(0, 1fr)` on single-column grids so `overflow: hidden` never masks `390px` right-edge clipping, and zero default `<dd>` margins on hairline rails.
 - **NO AI buzzword copy:** Ban `"Unleash"`, `"Elevate"`, `"Supercharge"`, `"Next-Gen"`, `"Revolutionize"`, `"Seamless"`, `"Cutting-edge"`, `"Built for the future"`, and fake personas like `"Sarah Jenkins"` or `"TechCorp"`.

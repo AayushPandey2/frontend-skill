@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en" data-archetype="A">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vektor RS-9 — Carbon Electric Track Coupe</title>
+<style>
+:root {
+  --canvas: #0E1114;
+  --surface: #14181D;
+  --hairline: rgba(241, 239, 233, 0.18);
+  --hairline-strong: rgba(241, 239, 233, 0.34);
+  --ink: #F1EFE9;
+  --ink-muted: #B6B4AD;
+  --signal: #E8542A;
+  --display: 'DIN Alternate', 'Bahnschrift', 'Google Sans Flex', 'DejaVu Sans Condensed', sans-serif;
+  --mono: 'JetBrainsMono NF', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--canvas); color: var(--ink); scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 400 16px/1.55 var(--mono);
+  background-color: var(--canvas);
+  color: var(--ink);
+  position: relative;
+  overflow-x: hidden;
+}
+
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--signal);
+  color: #111316;
+  padding: .65rem 1rem;
+  font: 700 12px/1 var(--mono);
+  z-index: 95;
+  border-radius: 0;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+/* Architectural Hairline Geometry: 0px-2px sharp frames */
+[data-frame] { border-radius: 0; }
+
+/* Surface Texture & Scroll Progress Hairline */
+.grain-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.032;
+}
+.scroll-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--signal);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 80;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-rail {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .scroll-rail {
+      animation: grow-rail auto linear;
+      animation-timeline: scroll();
+    }
+  }
+}
+
+/* Full-Bleed Photographic Poster Stage */
+.poster-hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto;
+  border-bottom: 1px solid var(--hairline);
+  background: #0B0D10;
+}
+.photo-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+}
+.photo-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 58%;
+  display: block;
+}
+.photo-detail {
+  clip-path: inset(0 0 0 100%);
+}
+.photo-stack[data-view="detail"] .photo-detail {
+  clip-path: inset(0 0 0 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .photo-detail {
+    transition: clip-path 560ms cubic-bezier(.22, 1, .36, 1);
+  }
+}
+.poster-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(11, 13, 16, 0.84) 0%, rgba(11, 13, 16, 0.34) 44%, rgba(11, 13, 16, 0.72) 100%),
+    linear-gradient(90deg, rgba(11, 13, 16, 0.68) 0%, rgba(11, 13, 16, 0.14) 62%, transparent 100%);
+}
+
+/* Top Viewport Hairline Bar */
+.hud-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .85rem clamp(1rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--hairline);
+  font: 600 12px/1 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.hud-brand {
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  white-space: nowrap;
+}
+.hud-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--signal);
+  display: inline-block;
+}
+.hud-links {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+.hud-links a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.hud-links a:hover { color: var(--ink); }
+.hud-bracket {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Poster Display Canvas (Open center over photography) */
+.poster-stage {
+  position: relative;
+  z-index: 3;
+  padding: clamp(1.2rem, 3vw, 2.4rem) clamp(1rem, 3vw, 2.5rem) 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.poster-kicker {
+  margin: 0 0 .55rem;
+  font: 600 12px/1.2 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+h1 {
+  margin: 0;
+  font: 700 clamp(2.85rem, 7.6vw, 7.2rem)/0.92 var(--display);
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  max-width: 92%;
+  color: var(--ink);
+}
+.mask-row { display: block; overflow: hidden; }
+.mask-text { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mask-up {
+    from { transform: translateY(105%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .mask-text { animation: mask-up 540ms cubic-bezier(.22, 1, .36, 1) both; }
+  .mask-row:nth-child(2) .mask-text { animation-delay: 85ms; }
+}
+.poster-sub {
+  margin: .85rem 0 0;
+  max-width: 44ch;
+  font: 400 13px/1.55 var(--mono);
+  color: var(--ink-muted);
+}
+
+/* Bottom Hero Controls Bar */
+.poster-controls {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 0 clamp(1rem, 3vw, 2.5rem) 1.35rem;
+}
+.left-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .85rem 1.25rem;
+}
+
+/* Corner-Tick Crosshair CTA Button */
+.crosshair-wrap {
+  position: relative;
+  display: inline-block;
+  padding: 5px;
+}
+.tick {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border-color: var(--ink);
+  border-style: solid;
+  border-width: 0;
+}
+.tick-tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.tick-tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.tick-bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.tick-br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+.crosshair-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 44px;
+  padding: .65rem 1.25rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 0;
+  background: rgba(14, 17, 20, 0.88);
+  color: var(--ink);
+  font: 700 12px/1 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.crosshair-btn:hover { background: var(--signal); border-color: var(--signal); color: #111316; }
+@media (prefers-reduced-motion: no-preference) {
+  .crosshair-btn { transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 140ms ease; }
+  .crosshair-btn:active { transform: translateY(1px); }
+}
+
+/* Spring Detent Aero Switch */
+.aero-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 44px;
+  padding: .4rem .75rem;
+  border: 1px solid var(--hairline);
+  background: rgba(14, 17, 20, 0.84);
+  color: var(--ink);
+  font: 600 11px/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.aero-track {
+  position: relative;
+  width: 34px;
+  height: 16px;
+  border: 1px solid var(--hairline-strong);
+  background: #0B0D10;
+}
+.aero-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  background: var(--ink);
+}
+.aero-toggle[aria-checked="true"] { border-color: var(--signal); }
+.aero-toggle[aria-checked="true"] .aero-thumb {
+  background: var(--signal);
+  transform: translateX(18px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aero-thumb { transition: transform 200ms cubic-bezier(.22, 1.3, .36, 1), background-color 180ms ease; }
+}
+
+/* Bottom-Right Livery Spec Bars */
+.variant-bars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.variant-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 40px;
+  padding: .4rem .7rem;
+  border: 1px solid var(--hairline);
+  border-radius: 0;
+  background: rgba(14, 17, 20, 0.82);
+  color: var(--ink-muted);
+  font: 600 11px/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.variant-btn[aria-pressed="true"] {
+  border-color: var(--signal);
+  color: var(--ink);
+}
+.variant-bar { width: 12px; height: 3px; display: inline-block; }
+
+/* Bottom Viewport Hairline Telemetry Rail */
+.bottom-rail {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline);
+  background: rgba(14, 17, 20, 0.92);
+}
+.rail-cell {
+  padding: .7rem clamp(1rem, 2.2vw, 1.5rem);
+  border-right: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+  font: 600 12px/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.rail-cell:last-child { border-right: 0; }
+.rail-key { color: var(--ink-muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.rail-val { margin: 0; color: var(--ink); font-weight: 700; white-space: nowrap; }
+
+/* Below Fold: Industrial Drafting Section + Fine Schematic */
+.wrap { width: min(1320px, calc(100% - clamp(2rem, 6vw, 5rem))); margin-inline: auto; }
+.drafting-section {
+  padding-block: clamp(2.5rem, 5vw, 4.25rem);
+  border-bottom: 1px solid var(--hairline);
+  position: relative;
+  z-index: 2;
+  background:
+    linear-gradient(to right, rgba(241, 239, 233, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 239, 233, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.draft-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 1.75rem 2.5rem;
+  align-items: start;
+}
+.draft-grid > * { min-width: 0; }
+h2 {
+  margin: .35rem 0 .7rem;
+  font: 700 clamp(1.85rem, 3.2vw, 2.75rem)/1.02 var(--display);
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.draft-copy p {
+  margin: 0 0 1.15rem;
+  max-width: 48ch;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.speed-filter {
+  display: inline-flex;
+  border: 1px solid var(--hairline);
+  margin-bottom: 1.15rem;
+}
+.speed-btn {
+  min-height: 40px;
+  padding: .45rem .85rem;
+  border: 0;
+  border-right: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font: 600 11px/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.speed-btn:last-child { border-right: 0; }
+.speed-btn[aria-pressed="true"] { background: var(--ink); color: var(--canvas); }
+
+.schematic-box {
+  border: 1px solid var(--hairline);
+  background: #101317;
+  padding: 1rem;
+}
+.schematic-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid var(--hairline);
+  font: 600 11px/1.2 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.schematic-svg { display: block; width: 100%; height: auto; margin-top: .75rem; }
+.schematic-axis {
+  margin-top: .55rem;
+  display: flex;
+  justify-content: space-between;
+  font: 600 11px/1.2 var(--mono);
+  color: var(--ink-muted);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+}
+.ledger-table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  font: 500 13px/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.ledger-table caption {
+  text-align: left;
+  padding: .65rem .85rem;
+  border-bottom: 1px solid var(--hairline);
+  font: 700 11px/1.2 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+.ledger-table th, .ledger-table td {
+  padding: .62rem .85rem;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+}
+.ledger-table th[scope="col"] { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; }
+.ledger-table th.is-active,
+.ledger-table td.is-active {
+  background: rgba(232, 84, 42, 0.14);
+  color: var(--ink);
+  font-weight: 700;
+}
+.ledger-table th[scope="col"].is-active {
+  color: var(--ink);
+  border-bottom: 2px solid var(--signal);
+}
+.schematic-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+  margin-top: .5rem;
+  font: 600 11px/1.2 var(--mono);
+  color: var(--ink-muted);
+}
+.leg-item { display: inline-flex; align-items: center; gap: .4rem; }
+.leg-line { width: 14px; height: 2px; display: inline-block; background: var(--ink); }
+.leg-signal { background: var(--signal); }
+.schematic-axis {
+  margin-top: .45rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .35rem .75rem;
+  font: 600 11px/1.2 var(--mono);
+  color: var(--ink-muted);
+}
+.ledger-table tbody tr:last-child th,
+.ledger-table tbody tr:last-child td { border-bottom: 0; }
+.num { text-align: right; white-space: nowrap; }
+
+.footer {
+  padding-block: 1.5rem 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem;
+  font: 600 12px/1.4 var(--mono);
+  color: var(--ink-muted);
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 960px) {
+  .bottom-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rail-cell:nth-child(2) { border-right: 0; }
+  .rail-cell:nth-child(1), .rail-cell:nth-child(2) { border-bottom: 1px solid var(--hairline); }
+  .draft-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .poster-hero {
+    min-height: 0;
+    grid-template-rows: auto auto auto auto auto;
+    background: var(--canvas);
+  }
+  .poster-scrim { display: none; }
+  .hud-links a { display: none; }
+  .hud-bar { padding: .7rem 1rem; font-size: 11px; gap: .5rem; }
+  .photo-stack {
+    position: relative;
+    height: 215px;
+    border-bottom: 1px solid var(--hairline);
+    order: 3;
+  }
+  .photo-layer { object-position: 54% 55%; }
+  .poster-stage { padding: .95rem 1rem .85rem; order: 2; }
+  h1 { font-size: 2.35rem; max-width: 100%; }
+  .poster-controls { padding: .85rem 1rem; gap: .65rem; order: 4; }
+  .left-controls { width: 100%; display: grid; grid-template-columns: 1fr; gap: .5rem; }
+  .crosshair-wrap { width: 100%; }
+  .crosshair-btn { width: 100%; justify-content: center; }
+  .aero-toggle { width: 100%; justify-content: space-between; }
+  .variant-bars { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+  .variant-btn { width: 100%; justify-content: center; font-size: 10px; padding: .4rem .25rem; }
+  .bottom-rail { order: 5; }
+  .rail-cell { flex-direction: column; align-items: flex-start; gap: .18rem; padding: .52rem .75rem; font-size: 11px; }
+  .ledger-table th, .ledger-table td { padding: .5rem .42rem; font-size: 11px; }
+}
+</style>
+</head>
+<body id="top">
+<div class="scroll-rail" aria-hidden="true"></div>
+<svg class="grain-layer" aria-hidden="true">
+  <filter id="posterGrain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#posterGrain)"/>
+</svg>
+
+<a class="skip-link" href="#main">Skip to RS-9 specifications</a>
+
+<main id="main">
+  <section class="poster-hero" aria-labelledby="hero-title">
+    <div class="photo-stack" id="photo-stack" data-view="front">
+      <img class="photo-layer" src="assets/hero.jpg" alt="Vektor RS-9 matte-carbon electric track coupe in poured concrete wind-tunnel bay">
+      <img class="photo-layer photo-detail" src="assets/detail.jpg" alt="Vektor RS-9 rear active carbon wing, Venturi diffuser, and LED blade">
+    </div>
+    <div class="poster-scrim" aria-hidden="true"></div>
+
+    <header class="hud-bar">
+      <a class="hud-brand" href="#top"><span class="hud-dot" aria-hidden="true"></span>[ VEKTOR // RS-9 ]</a>
+      <nav class="hud-links" aria-label="Primary">
+        <a href="#telemetry">SPECIFICATIONS</a>
+        <a href="#aero-schematic">AERO MAP</a>
+        <span class="hud-bracket">[ CHASSIS NO. 014 ]</span>
+      </nav>
+    </header>
+
+    <div class="poster-stage">
+      <p class="poster-kicker" id="view-kicker">[ VIEW 01 // WIND-TUNNEL CHASSIS BAY ]</p>
+      <h1 id="hero-title">
+        <span class="mask-row"><span class="mask-text">CARBON</span></span>
+        <span class="mask-row"><span class="mask-text">DOWNFORCE</span></span>
+      </h1>
+      <p class="poster-sub">800-volt tri-motor monocoque engineered for sustained twenty-four-minute endurance stints without thermal derating.</p>
+    </div>
+
+    <div class="poster-controls">
+      <div class="left-controls">
+        <span class="crosshair-wrap" data-frame>
+          <span class="tick tick-tl" aria-hidden="true"></span>
+          <span class="tick tick-tr" aria-hidden="true"></span>
+          <span class="tick tick-bl" aria-hidden="true"></span>
+          <span class="tick tick-br" aria-hidden="true"></span>
+          <button type="button" class="crosshair-btn" id="view-switch-btn" data-primary-control>VIEW TRACK-PACK REAR →</button>
+        </span>
+
+        <button type="button" class="aero-toggle" id="aero-switch" role="switch" aria-checked="false" data-frame>
+          <span class="aero-track"><span class="aero-thumb"></span></span>
+          <span id="aero-mode-label">TRACK WING // +12°</span>
+        </button>
+      </div>
+
+      <div class="variant-bars" role="group" aria-label="Chassis carbon specification">
+        <button type="button" class="variant-btn" data-accent="#E8542A" data-spec="OXIDE VERMILION" aria-pressed="true" data-frame>
+          <span class="variant-bar" style="background:#E8542A"></span>01 OXIDE
+        </button>
+        <button type="button" class="variant-btn" data-accent="#D4A84F" data-spec="ANODISED BRASS" aria-pressed="false" data-frame>
+          <span class="variant-bar" style="background:#D4A84F"></span>02 BRASS
+        </button>
+        <button type="button" class="variant-btn" data-accent="#5A9F85" data-spec="TITANIUM SAGE" aria-pressed="false" data-frame>
+          <span class="variant-bar" style="background:#5A9F85"></span>03 SAGE
+        </button>
+      </div>
+    </div>
+
+    <dl class="bottom-rail">
+      <div class="rail-cell"><dt class="rail-key">PEAK OUTPUT //</dt><dd class="rail-val" id="rail-power">720&nbsp;kW</dd></div>
+      <div class="rail-cell"><dt class="rail-key">DOWNFORCE //</dt><dd class="rail-val" id="rail-down">485&nbsp;kg</dd></div>
+      <div class="rail-cell"><dt class="rail-key">DRAG COEFF //</dt><dd class="rail-val" id="rail-drag">CD&nbsp;0.29</dd></div>
+      <div class="rail-cell"><dt class="rail-key">TRIM //</dt><dd class="rail-val" id="rail-trim">OXIDE VERMILION</dd></div>
+    </dl>
+  </section>
+
+  <section class="drafting-section" id="telemetry" aria-labelledby="spec-heading">
+    <div class="wrap draft-grid">
+      <div class="draft-copy">
+        <p class="poster-kicker">[ TELEMETRY // WIND-TUNNEL LOAD ]</p>
+        <h2 id="spec-heading">UNDERBODY VENTURI CHANNELS</h2>
+        <p>Inspect longitudinal pressure distribution and front-to-rear aero balance across three circuit velocity regimes.</p>
+
+        <div class="speed-filter" role="group" aria-label="Velocity load regime">
+          <button type="button" class="speed-btn" data-speed="200" aria-pressed="false" data-frame>200 KM/H</button>
+          <button type="button" class="speed-btn" data-speed="240" aria-pressed="true" data-frame>240 KM/H</button>
+          <button type="button" class="speed-btn" data-speed="280" aria-pressed="false" data-frame>280 KM/H</button>
+        </div>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-label="RS-9 circuit aerodynamic load ledger" data-frame>
+          <table class="ledger-table" id="ledger-table">
+            <caption id="ledger-caption">[ CIRCUIT HOMOLOGATION // +12° WING LOAD ]</caption>
+            <thead>
+              <tr>
+                <th scope="col">AXIS ZONE</th>
+                <th scope="col" class="num" data-col="200">200&nbsp;KM/H</th>
+                <th scope="col" class="num is-active" data-col="240">240&nbsp;KM/H</th>
+                <th scope="col" class="num" data-col="280">280&nbsp;KM/H</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">01 / FRONT SPLITTER</th>
+                <td class="num" data-zone="front" data-col="200">148&nbsp;kg</td>
+                <td class="num is-active" data-zone="front" data-col="240">214&nbsp;kg</td>
+                <td class="num" data-zone="front" data-col="280">292&nbsp;kg</td>
+              </tr>
+              <tr>
+                <th scope="row">02 / REAR DIFFUSER</th>
+                <td class="num" data-zone="rear" data-col="200">188&nbsp;kg</td>
+                <td class="num is-active" data-zone="rear" data-col="240">271&nbsp;kg</td>
+                <td class="num" data-zone="rear" data-col="280">368&nbsp;kg</td>
+              </tr>
+              <tr>
+                <th scope="row">03 / COMBINED LOAD</th>
+                <td class="num" data-zone="total" data-col="200">336&nbsp;kg</td>
+                <td class="num is-active" data-zone="total" data-col="240">485&nbsp;kg</td>
+                <td class="num" data-zone="total" data-col="280">660&nbsp;kg</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="schematic-box" id="aero-schematic" data-frame>
+        <div class="schematic-head">
+          <span>[ UNDERBODY SUCTION // ΔP SECTION ]</span>
+          <span id="schematic-bal">BAL 44/56 · 240&nbsp;KM/H</span>
+        </div>
+        <svg class="schematic-svg" id="schematic-svg" data-schematic viewBox="0 0 540 230" role="img" aria-label="Fine technical line schematic of RS-9 underbody suction curve"></svg>
+        <div class="schematic-legend">
+          <span class="leg-item"><span class="leg-line"></span>CHASSIS &amp; VENTURI FLOOR</span>
+          <span class="leg-item"><span class="leg-line leg-signal"></span>SUCTION ΔP (0 TO -5.2&nbsp;kPa)</span>
+        </div>
+        <div class="schematic-axis">
+          <span>SPLITTER (0.0&nbsp;M)</span>
+          <span>WHEELBASE 2.74&nbsp;M</span>
+          <span>DIFFUSER (4.62&nbsp;M)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span>[ VEKTOR MOTORSPORT // STUTTGART ]</span>
+  <span>HOMOLOGATION ARCHIVE // RS-9</span>
+</footer>
+
+<script>
+(() => {
+  const baseLoads = {
+    '200': { front: 148, rear: 188, depth: 24 },
+    '240': { front: 214, rear: 271, depth: 42 },
+    '280': { front: 292, rear: 368, depth: 62 }
+  };
+  let curView = 'front';
+  let trackActive = false;
+  let curSpeed = '240';
+  let curSignal = '#E8542A';
+
+  const stack = document.getElementById('photo-stack');
+  const viewBtn = document.getElementById('view-switch-btn');
+  const viewKicker = document.getElementById('view-kicker');
+  const aeroBtn = document.getElementById('aero-switch');
+  const aeroLabel = document.getElementById('aero-mode-label');
+  const schematicSvg = document.getElementById('schematic-svg');
+
+  function calcLoads(spKey, wingOn) {
+    const base = baseLoads[spKey];
+    const scale = Number(spKey) / 240;
+    const fAdd = wingOn ? Math.round(35 * scale * scale) : 0;
+    const rAdd = wingOn ? Math.round(110 * scale * scale) : 0;
+    const front = base.front + fAdd;
+    const rear = base.rear + rAdd;
+    const total = front + rear;
+    const frontPct = Math.round((front / total) * 100);
+    return { front, rear, total, bal: `${frontPct}/${100 - frontPct}`, depth: base.depth + (wingOn ? 20 : 0) };
+  }
+
+  function render() {
+    const active = calcLoads(curSpeed, trackActive);
+    const cd = trackActive ? '0.34' : '0.29';
+
+    document.documentElement.style.setProperty('--signal', curSignal);
+    stack.dataset.view = curView;
+    viewBtn.textContent = curView === 'front' ? 'VIEW TRACK-PACK REAR →' : 'RETURN TO FRONT BAY →';
+    viewKicker.textContent = curView === 'front'
+      ? '[ VIEW 01 // WIND-TUNNEL CHASSIS BAY ]'
+      : '[ STUDY 02 // TRACK-PACK REAR WING ]';
+
+    aeroBtn.setAttribute('aria-checked', String(trackActive));
+    aeroLabel.textContent = trackActive ? 'TRACK WING // +22°' : 'TRACK WING // +12°';
+
+    document.getElementById('rail-power').textContent = '720\u00A0kW';
+    document.getElementById('rail-down').textContent = `${active.total}\u00A0kg`;
+    document.getElementById('rail-drag').textContent = `CD\u00A0${cd}`;
+    document.getElementById('schematic-bal').textContent = `BAL ${active.bal} · ${curSpeed}\u00A0KM/H`;
+    document.getElementById('ledger-caption').textContent = `[ CIRCUIT HOMOLOGATION // ${trackActive ? '+22° TRACK WING' : '+12° WING'} LOAD ]`;
+
+    // Sync table cells & active speed column highlight
+    for (const sp of ['200', '240', '280']) {
+      const row = calcLoads(sp, trackActive);
+      const isCol = sp === curSpeed;
+      document.querySelectorAll(`[data-col="${sp}"]`).forEach((cell) => {
+        cell.classList.toggle('is-active', isCol);
+        if (cell.dataset.zone === 'front') cell.textContent = `${row.front}\u00A0kg`;
+        if (cell.dataset.zone === 'rear') cell.textContent = `${row.rear}\u00A0kg`;
+        if (cell.dataset.zone === 'total') cell.textContent = `${row.total}\u00A0kg`;
+      });
+    }
+
+    document.querySelectorAll('.speed-btn').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.speed === curSpeed));
+    });
+
+    // Precision 1px monochrome technical schematic + downward suction curve Δp
+    let grid = '';
+    for (let x = 56; x <= 500; x += 48) {
+      grid += `<line x1="${x}" y1="18" x2="${x}" y2="206" stroke="rgba(241,239,233,0.1)" stroke-width="0.8"/>`;
+    }
+    for (let y = 36; y <= 196; y += 40) {
+      grid += `<line x1="48" y1="${y}" x2="520" y2="${y}" stroke="rgba(241,239,233,0.1)" stroke-width="0.8"/>`;
+    }
+    const peakDrop = Math.min(82, active.depth);
+    const frontSuction = Math.round(peakDrop * 0.58);
+    schematicSvg.innerHTML = `
+      ${grid}
+      <line x1="48" y1="196" x2="520" y2="196" stroke="#F1EFE9" stroke-opacity="0.48" stroke-width="1"/>
+      <!-- Y-axis pressure baseline labels (0 to -5.2 kPa) -->
+      <text x="42" y="102" text-anchor="end" fill="#B6B4AD" font-family="monospace" font-size="10">0</text>
+      <text x="42" y="148" text-anchor="end" fill="#B6B4AD" font-family="monospace" font-size="10">-2.6</text>
+      <text x="42" y="196" text-anchor="end" fill="#B6B4AD" font-family="monospace" font-size="10">-5.2</text>
+      <!-- Zero-suction reference datum -->
+      <line x1="48" y1="98" x2="520" y2="98" stroke="#F1EFE9" stroke-opacity="0.25" stroke-dasharray="2 3" stroke-width="0.8"/>
+      <!-- Chassis profile + Venturi underbody floor strakes -->
+      <path d="M62 162 L106 130 C156 108 232 92 296 92 L442 120 L488 102" fill="none" stroke="#F1EFE9" stroke-width="1.1"/>
+      <path d="M96 176 L360 176 L478 158 M454 163 L454 174 M468 160 L468 174" fill="none" stroke="#F1EFE9" stroke-opacity="0.65" stroke-width="0.9"/>
+      <circle cx="150" cy="172" r="22" fill="none" stroke="#F1EFE9" stroke-opacity="0.55" stroke-width="0.9"/>
+      <circle cx="404" cy="172" r="22" fill="none" stroke="#F1EFE9" stroke-opacity="0.55" stroke-width="0.9"/>
+      <!-- Signed downward Venturi suction curve (pulls lower toward ground as speed/wing increases) -->
+      <path d="M64 100 Q150 ${106 + frontSuction} 276 ${108 + Math.round(peakDrop * 0.48)} T478 ${108 + peakDrop}" fill="none" stroke="${curSignal}" stroke-width="1.5"/>
+      <line x1="150" y1="24" x2="150" y2="196" stroke="${curSignal}" stroke-opacity="0.42" stroke-dasharray="3 3" stroke-width="0.9"/>
+      <line x1="404" y1="24" x2="404" y2="196" stroke="${curSignal}" stroke-opacity="0.42" stroke-dasharray="3 3" stroke-width="0.9"/>
+    `;
+  }
+
+  viewBtn.addEventListener('click', () => {
+    curView = curView === 'front' ? 'detail' : 'front';
+    render();
+  });
+
+  aeroBtn.addEventListener('click', () => {
+    trackActive = !trackActive;
+    render();
+  });
+
+  document.querySelectorAll('.variant-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      curSignal = btn.dataset.accent;
+      document.getElementById('rail-trim').textContent = btn.dataset.spec;
+      document.querySelectorAll('.variant-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      render();
+    });
+  });
+
+  document.querySelectorAll('.speed-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      curSpeed = btn.dataset.speed;
+      render();
+    });
+  });
+
+  if (!CSS.supports('animation-timeline', 'scroll()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const rail = document.querySelector('.scroll-rail');
+    window.addEventListener('scroll', () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      rail.style.transform = `scaleX(${Math.min(1, window.scrollY / max).toFixed(3)})`;
+    }, { passive: true });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
