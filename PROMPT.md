@@ -43,7 +43,10 @@ On every iteration, select a **fresh combination** across all four pillars that 
 1. **Load State:** Read `PROMPT.md`, `DENY_RULES.md`, `evolution/loop-state.json`, and the last 5 entries of `evolution/craft-log.jsonl`.
 2. **Select Brief & Novelty Vector:** Rotate across domains and lock in a fresh `[Typography, Button, Signature Component, Motion]` vector.
 3. **Research & Extract:** Study real CSS/SVG/JS mechanics and write original, dependency-light code.
-4. **Build Candidate:** Implement the full responsive site (`390px`, `768px`, `1440px`) in `builds/iter-NNN/`.
+4. **Build Candidate:** Implement the full responsive site (`390px`, `768px`, `1440px`) in `builds/iter-NNN/`, enforcing a **First-Pass Fold & Control-Geometry Budget**:
+   * Keep the `390px` header to a single compact bar (`<= 64px`) and cap display `<h1>` to `<= 3` lines across widths so the signature interactive control sits above the fold at `768×900` and begins inside `390×844`.
+   * Scope narrow-screen full-width button stacking strictly to hero action rows (never global `button`/utility selectors that crush modal or toolbar inputs).
+   * Enforce single-source-of-truth polarity and exact numeric parity between sliders/controls, presets, and live readouts, and style palette-coordinated `:focus-visible` outlines on both light and dark surfaces.
 5. **Automated Slop & Engineering Gate:** Run build/gate checks, scan code and copy against `DENY_RULES.md`, and verify contrast, overflow, and interactive states.
 6. **Real Browser Visual Inspection:** Render via Playwright, capturing `1440px`, `768px`, and `390px` above-the-fold, full-page, mid-scroll, focus, and changed states into `evolution/screenshots/iter-NNN/`.
 7. **Adversarial Art-Director Critique:** Use an independent critic subagent to compare against `DENY_RULES.md` and `EVAL_RUBRIC.md` and name the **3 weakest visual or interaction flaws** with concrete screenshot evidence.

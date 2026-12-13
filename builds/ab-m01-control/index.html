@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="en" id="top" data-finish="brass">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vespera No. 7 — Bespoke Mechanical Desk Clock</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --bg-elevated: #fbf9f4;
+      --bg-recessed: #ebe4d6;
+      --ink: #171512;
+      --ink-muted: #544d43;
+      --ink-subtle: #6b6357;
+      --border: rgba(23, 21, 18, 0.14);
+      --border-strong: rgba(23, 21, 18, 0.28);
+      --accent: #8c6628;
+      --accent-strong: #6d4d1b;
+      --accent-soft: rgba(140, 102, 40, 0.12);
+      --ruby: #9e2230;
+      --plate-bg: #1c1916;
+      --plate-surface: #26221d;
+      --plate-ink: #f4efe6;
+      --plate-muted: #bfb6a7;
+      --plate-line: rgba(244, 239, 230, 0.15);
+
+      --metal-light: #e7cfa0;
+      --metal-mid: #b88c46;
+      --metal-dark: #684b1c;
+      --metal-edge: #493310;
+      --dial-face: #f8f4eb;
+      --dial-ring: #ede5d4;
+      --dial-ink: #1b1814;
+      --hand-primary: #1a2c42;
+      --hand-accent: #8c6628;
+
+      --font-display: "Baskerville", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --font-sans: "Avenir Next", "Helvetica Neue", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --shadow-vitrine: 0 24px 48px -20px rgba(23, 21, 18, 0.22), 0 2px 6px rgba(23, 21, 18, 0.08);
+      --shadow-tactile: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 2px rgba(23, 21, 18, 0.12);
+      --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-finish="steel"] {
+      --accent: #22446a;
+      --accent-strong: #17304d;
+      --accent-soft: rgba(34, 68, 106, 0.11);
+      --metal-light: #89a9cb;
+      --metal-mid: #325982;
+      --metal-dark: #172c44;
+      --metal-edge: #0d1a29;
+      --dial-face: #1d2631;
+      --dial-ring: #25313f;
+      --dial-ink: #f1ece2;
+      --hand-primary: #e5c98f;
+      --hand-accent: #c59b52;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-strong);
+      outline-offset: 3px;
+    }
+
+    .plate :focus-visible {
+      outline-color: #e7cfa0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -120px;
+      z-index: 200;
+      padding: 0.65rem 1rem;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .container {
+      width: min(1240px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 241, 232, 0.94);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-link {
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      padding: 0.35rem 0;
+      border-bottom: 1px solid transparent;
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .edition-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Tactile Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 44px;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: var(--shadow-tactile);
+      transition: transform 160ms var(--ease-mech), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .btn:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+      box-shadow: inset 0 2px 4px rgba(23, 21, 18, 0.16);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg-elevated);
+      border-color: var(--ink);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 12px rgba(23, 21, 18, 0.16);
+    }
+
+    .btn-primary:hover {
+      background: #2b2620;
+      border-color: #2b2620;
+    }
+
+    .btn-primary .btn-arrow {
+      display: inline-block;
+      transition: transform 200ms var(--ease-mech);
+    }
+
+    .btn-primary:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
+    /* Hero / Monograph */
+    .hero {
+      padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(3rem, 6vw, 5.5rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.65rem, 5.2vw, 4.75rem);
+      line-height: 1.01;
+      letter-spacing: -0.028em;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent-strong);
+      transition: color 240ms ease;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      line-height: 1.65;
+      color: var(--ink-muted);
+      max-width: 52ch;
+      margin: 0 0 2rem;
+    }
+
+    /* Finish Selector Panel */
+    .finish-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 10px 26px -18px rgba(23, 21, 18, 0.25);
+    }
+
+    .finish-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .finish-panel-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .finish-ref {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-strong);
+      font-weight: 600;
+    }
+
+    .finish-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      padding: 0.35rem;
+      background: var(--bg-recessed);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .finish-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      min-height: 46px;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .finish-option:hover {
+      color: var(--ink);
+    }
+
+    .finish-option[aria-checked="true"] {
+      background: var(--bg-elevated);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-tactile);
+    }
+
+    .finish-option-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(23, 21, 18, 0.3);
+    }
+
+    .swatch-brass {
+      background: linear-gradient(135deg, #ebd3a1, #9a7335 60%, #5b4016);
+    }
+
+    .swatch-steel {
+      background: linear-gradient(135deg, #8aa9ca, #284b70 60%, #112236);
+    }
+
+    .finish-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .finish-sub {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .finish-summary {
+      margin: 0.95rem 0 0;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 1.25rem;
+    }
+
+    .finish-kv-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin-bottom: 0.15rem;
+    }
+
+    .finish-kv-val {
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.88rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    /* Clock Vitrine */
+    .vitrine {
+      position: relative;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: clamp(1.25rem, 3vw, 2rem);
+      box-shadow: var(--shadow-vitrine);
+    }
+
+    .vitrine-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .vitrine-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .clock-stage {
+      display: flex;
+      justify-content: center;
+      padding: 0.5rem 0;
+    }
+
+    .clock-svg {
+      width: 100%;
+      max-width: 410px;
+      height: auto;
+    }
+
+    .vitrine-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 0.9rem;
+      margin-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+    }
+
+    /* Section Layout */
+    .section {
+      padding: clamp(3.5rem, 6.5vw, 5.75rem) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+      gap: 1.5rem 3rem;
+      align-items: end;
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0.65rem 0 0;
+    }
+
+    .section-copy {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+      max-width: 50ch;
+    }
+
+    /* Escapement Plate (Dark Horological Blueprint Plate) */
+    .plate {
+      background: var(--plate-bg);
+      color: var(--plate-ink);
+      border-bottom: 1px solid rgba(23, 21, 18, 0.35);
+    }
+
+    .plate .eyebrow {
+      color: var(--plate-muted);
+    }
+
+    .plate .section-copy {
+      color: var(--plate-muted);
+    }
+
+    .escapement-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .diagram-frame {
+      background: var(--plate-surface);
+      border: 1px solid var(--plate-line);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--plate-line);
+    }
+
+    .layer-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .layer-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--plate-line);
+      background: transparent;
+      color: var(--plate-muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .layer-btn:hover {
+      color: var(--plate-ink);
+      border-color: rgba(244, 239, 230, 0.38);
+    }
+
+    .layer-btn[aria-pressed="true"] {
+      background: rgba(231, 207, 160, 0.16);
+      border-color: #e7cfa0;
+      color: #f9f3e8;
+    }
+
+    .beat-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--plate-line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--plate-ink);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .beat-btn:hover {
+      border-color: #e7cfa0;
+      background: rgba(231, 207, 160, 0.1);
+    }
+
+    .escapement-svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .esc-part {
+      transition: opacity 220ms ease;
+      cursor: pointer;
+    }
+
+    .diagram-frame[data-focus="escape"] .esc-part:not([data-part="escape"]),
+    .diagram-frame[data-focus="pallet"] .esc-part:not([data-part="pallet"]),
+    .diagram-frame[data-focus="balance"] .esc-part:not([data-part="balance"]),
+    .diagram-frame[data-focus="jewel"] .esc-part:not([data-part="jewel"]) {
+      opacity: 0.25;
+    }
+
+    .escapement-dossier {
+      background: var(--plate-surface);
+      border: 1px solid var(--plate-line);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .dossier-code {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e7cfa0;
+    }
+
+    .dossier-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 400;
+      margin: 0.35rem 0 0.65rem;
+      line-height: 1.15;
+    }
+
+    .dossier-desc {
+      margin: 0;
+      color: var(--plate-muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .metric-list {
+      margin: 0;
+      padding: 1rem 0 0;
+      border-top: 1px solid var(--plate-line);
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(244, 239, 230, 0.08);
+    }
+
+    .metric-row dt {
+      font-size: 0.84rem;
+      color: var(--plate-muted);
+    }
+
+    .metric-row dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--plate-ink);
+      text-align: right;
+    }
+
+    /* Chime Silence Schedule Section */
+    .chime-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .chime-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: 0 12px 28px -20px rgba(23, 21, 18, 0.25);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toggle-heading {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 400;
+      margin: 0 0 0.25rem;
+    }
+
+    .toggle-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .switch-btn {
+      position: relative;
+      flex-shrink: 0;
+      width: 64px;
+      height: 36px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-recessed);
+      cursor: pointer;
+      transition: background-color 220ms var(--ease-mech), border-color 220ms ease;
+    }
+
+    .switch-btn[aria-checked="true"] {
+      background: var(--accent);
+      border-color: var(--accent-strong);
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      box-shadow: 0 2px 5px rgba(23, 21, 18, 0.25);
+      transition: transform 220ms var(--ease-mech);
+    }
+
+    .switch-btn[aria-checked="true"] .switch-thumb {
+      transform: translateX(28px);
+    }
+
+    .schedule-controls {
+      margin-top: 1.25rem;
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .preset-btn {
+      min-height: 38px;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .preset-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .preset-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg-elevated);
+      border-color: var(--ink);
+    }
+
+    .preset-btn:disabled,
+    .stepper-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .window-steppers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .stepper-box {
+      padding: 0.85rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .stepper-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .stepper-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .stepper-val {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .stepper-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stepper-btn:hover:not(:disabled) {
+      border-color: var(--ink);
+    }
+
+    .hammer-panel {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 1rem;
+      align-items: center;
+      padding: 0.95rem;
+      background: var(--bg-recessed);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .hammer-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0 0 0.25rem;
+    }
+
+    .hammer-text {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    /* 24-Hour Grid Ring & Timeline */
+    .dial24-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+
+    .dial24-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .dial24-legend {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+    }
+
+    .legend-strike {
+      background: var(--accent);
+    }
+
+    .legend-silent {
+      background: var(--bg-recessed);
+      border: 1px solid var(--border-strong);
+    }
+
+    .hour-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hour-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0.35rem 0.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 120ms ease, border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+    }
+
+    .hour-cell:hover {
+      transform: translateY(-1px);
+      border-color: var(--ink);
+    }
+
+    .hour-cell[data-mode="strike"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .hour-cell[data-mode="silent"] {
+      background: var(--bg-recessed);
+      color: var(--ink-muted);
+    }
+
+    .hour-cell[aria-pressed="true"] {
+      outline: 2px solid var(--ink);
+      outline-offset: 1px;
+      font-weight: 700;
+    }
+
+    .hour-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.2;
+    }
+
+    .hour-state {
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .hour-inspector {
+      padding: 1rem 1.1rem;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .inspector-hour {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .inspector-detail {
+      margin: 0.2rem 0 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .inspector-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    /* Specifications & Commission */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .spec-table th,
+    .spec-table td {
+      padding: 0.9rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.92rem;
+    }
+
+    .spec-table th {
+      width: 38%;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .spec-table td {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .commission-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.6rem;
+    }
+
+    .commission-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin: 0 0 0.45rem;
+    }
+
+    .commission-copy {
+      margin: 0 0 1.25rem;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 0.95rem;
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6rem 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--ink);
+    }
+
+    .field-input:focus {
+      border-color: var(--accent-strong);
+    }
+
+    .form-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 0.25rem 0 0;
+    }
+
+    .form-status {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .form-status[hidden] {
+      display: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 2.25rem 0 3rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    /* Responsive Breakpoints: 768px & 390px */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .section-head,
+      .escapement-grid,
+      .chime-layout,
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .vitrine {
+        max-width: 540px;
+        width: 100%;
+        margin-inline: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        width: calc(100% - 2rem);
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .nav-list {
+        gap: 1rem;
+      }
+
+      .hour-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .header-inner {
+        flex-wrap: wrap;
+        padding: 0.65rem 0;
+        gap: 0.55rem 1rem;
+      }
+
+      .nav-list {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 0.4rem;
+        border-top: 1px solid var(--border);
+        gap: 0.5rem;
+      }
+
+      .nav-link {
+        font-size: 0.8rem;
+      }
+
+      .finish-switch,
+      .finish-summary,
+      .window-steppers {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .hammer-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#monograph">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">Vespera</span>
+        <span class="brand-sub">Atelier Horloger · Genève</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#monograph">Monograph</a></li>
+          <li><a class="nav-link" href="#escapement">Escapement</a></li>
+          <li><a class="nav-link" href="#chime">Chime Schedule</a></li>
+          <li><a class="nav-link" href="#commission">Specifications</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-meta">
+        <span class="edition-tag">NO. 07 / 24</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- MONOGRAPH & FINISH VITRINE -->
+    <section class="hero" id="monograph" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Bespoke Mechanical Desk Clock</span>
+          <h1 class="hero-title" id="hero-heading">
+            Vespera No. 7,<br />
+            in <em id="hero-finish-word">Brushed Brass</em>
+          </h1>
+          <p class="hero-lead">
+            Machined from solid billet and crowned with a domed box-sapphire vitrine,
+            Vespera No. 7 pairs an eight-day constant-force movement with an open-heart
+            lever escapement and a programmable 24-hour mechanical chime silence cam.
+          </p>
+
+          <div class="finish-panel" aria-labelledby="finish-panel-title">
+            <div class="finish-panel-head">
+              <span class="finish-panel-label" id="finish-panel-title">Atelier Case &amp; Dial Finish</span>
+              <span class="finish-ref" id="finish-ref-code">REF. V7-B / C36000</span>
+            </div>
+
+            <div class="finish-switch" role="radiogroup" aria-label="Select clock finish">
+              <button
+                type="button"
+                class="finish-option"
+                id="btn-finish-brass"
+                role="radio"
+                aria-checked="true"
+                data-select-finish="brass"
+              >
+                <span class="finish-option-left">
+                  <span class="swatch swatch-brass" aria-hidden="true"></span>
+                  <span>
+                    <span class="finish-name">Brushed Brass</span>
+                    <span class="finish-sub">Satin C36000 · Opaline Dial</span>
+                  </span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="finish-option"
+                id="btn-finish-steel"
+                role="radio"
+                aria-checked="false"
+                data-select-finish="steel"
+              >
+                <span class="finish-option-left">
+                  <span class="swatch swatch-steel" aria-hidden="true"></span>
+                  <span>
+                    <span class="finish-name">Blued Steel</span>
+                    <span class="finish-sub">Flame 295°C · Slate Dial</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            <div class="finish-summary" aria-live="polite">
+              <div>
+                <span class="finish-kv-label">Case Metallurgy</span>
+                <span class="finish-kv-val" id="finish-metallurgy">Hand-grained solid C36000 naval brass, micro-wax sealed</span>
+              </div>
+              <div>
+                <span class="finish-kv-label">Hands &amp; Bridge</span>
+                <span class="finish-kv-val" id="finish-hands">Flame-blued lancet hands over rhodium-plated mainplate</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#commission">
+              <span>Request Allocation Dossier</span>
+              <span class="btn-arrow" aria-hidden="true">-&gt;</span>
+            </a>
+            <a class="btn" href="#escapement">Inspect Escapement Plate</a>
+          </div>
+        </div>
+
+        <!-- Clock Artwork Vitrine -->
+        <aside class="vitrine" aria-label="Interactive Vespera No. 7 clock elevation">
+          <div class="vitrine-bar">
+            <span class="vitrine-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="vitrine-finish-label">Edition: Brushed Brass</span>
+            </span>
+            <span class="mono" id="vitrine-chime-label">Chime: Quiet 22:00–07:00</span>
+          </div>
+
+          <div class="clock-stage">
+            <svg
+              class="clock-svg"
+              viewBox="0 0 460 520"
+              role="img"
+              aria-labelledby="clock-svg-title clock-svg-desc"
+            >
+              <title id="clock-svg-title">Vespera No. 7 Mechanical Desk Clock Illustration</title>
+              <desc id="clock-svg-desc">
+                Front architectural elevation of the Vespera No. 7 mechanical desk clock with stepped plinth, sapphire crystal, minute track, open-heart escapement aperture, and side chime silence slide.
+              </desc>
+              <defs>
+                <linearGradient id="caseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color: var(--metal-light)" />
+                  <stop offset="52%" style="stop-color: var(--metal-mid)" />
+                  <stop offset="100%" style="stop-color: var(--metal-dark)" />
+                </linearGradient>
+                <linearGradient id="bezelGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+                  <stop offset="0%" style="stop-color: var(--metal-light)" />
+                  <stop offset="45%" style="stop-color: var(--metal-mid)" />
+                  <stop offset="100%" style="stop-color: var(--metal-edge)" />
+                </linearGradient>
+                <linearGradient id="plinthGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color: var(--metal-edge)" />
+                  <stop offset="22%" style="stop-color: var(--metal-mid)" />
+                  <stop offset="50%" style="stop-color: var(--metal-light)" />
+                  <stop offset="78%" style="stop-color: var(--metal-mid)" />
+                  <stop offset="100%" style="stop-color: var(--metal-edge)" />
+                </linearGradient>
+                <radialGradient id="dialGrad" cx="42%" cy="35%" r="65%">
+                  <stop offset="0%" style="stop-color: var(--dial-face)" />
+                  <stop offset="100%" style="stop-color: var(--dial-ring)" />
+                </radialGradient>
+                <linearGradient id="sapphireGlint" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
+                  <stop offset="45%" stop-color="#ffffff" stop-opacity="0.04" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+                <clipPath id="apertureClip">
+                  <circle cx="230" cy="300" r="42" />
+                </clipPath>
+              </defs>
+
+              <!-- Ambient Plinth Shadow -->
+              <ellipse cx="230" cy="484" rx="154" ry="12" fill="rgba(23,21,18,0.16)" />
+
+              <!-- Stepped Architectural Plinth -->
+              <path d="M98 446 H362 L374 470 H86 Z" fill="url(#plinthGrad)" stroke="#171512" stroke-opacity="0.35" stroke-width="1.2" />
+              <rect x="74" y="470" width="312" height="14" rx="2" fill="url(#plinthGrad)" stroke="#171512" stroke-opacity="0.4" stroke-width="1.2" />
+              <!-- Serial Plaque -->
+              <rect x="184" y="451" width="92" height="15" rx="1.5" fill="#171512" />
+              <text x="230" y="461.5" text-anchor="middle" fill="#e7cfa0" font-family="monospace" font-size="8.5" letter-spacing="1.4">NO. 07 / 24</text>
+
+              <!-- Case Struts -->
+              <path d="M124 388 L112 446 H148 L156 402 Z" fill="url(#caseGrad)" stroke="#171512" stroke-opacity="0.35" stroke-width="1.2" />
+              <path d="M336 388 L348 446 H312 L304 402 Z" fill="url(#caseGrad)" stroke="#171512" stroke-opacity="0.35" stroke-width="1.2" />
+
+              <!-- Left Flank: Chime Silence Slide Lever (9 o'clock) -->
+              <g id="clock-silence-lever">
+                <rect x="53" y="218" width="18" height="44" rx="3" fill="url(#caseGrad)" stroke="#171512" stroke-opacity="0.45" stroke-width="1.2" />
+                <rect id="clock-lever-knob" x="48" y="222" width="10" height="16" rx="2" fill="#9e2230" stroke="#171512" stroke-width="1" />
+              </g>
+
+              <!-- Right Flank: Knurled Winding Crown (3 o'clock) -->
+              <g>
+                <rect x="389" y="226" width="10" height="28" fill="url(#caseGrad)" stroke="#171512" stroke-opacity="0.4" />
+                <rect x="398" y="216" width="16" height="48" rx="4" fill="url(#plinthGrad)" stroke="#171512" stroke-opacity="0.45" stroke-width="1.2" />
+                <line x1="400" y1="224" x2="412" y2="224" stroke="#171512" stroke-opacity="0.38" stroke-width="1.1" />
+                <line x1="400" y1="232" x2="412" y2="232" stroke="#171512" stroke-opacity="0.38" stroke-width="1.1" />
+                <line x1="400" y1="240" x2="412" y2="240" stroke="#171512" stroke-opacity="0.38" stroke-width="1.1" />
+                <line x1="400" y1="248" x2="412" y2="248" stroke="#171512" stroke-opacity="0.38" stroke-width="1.1" />
+                <line x1="400" y1="256" x2="412" y2="256" stroke="#171512" stroke-opacity="0.38" stroke-width="1.1" />
+              </g>
+
+              <!-- Outer Case Cylinder -->
+              <circle cx="230" cy="240" r="168" fill="url(#bezelGrad)" stroke="#171512" stroke-opacity="0.45" stroke-width="1.5" />
+              <circle cx="230" cy="240" r="153" fill="url(#caseGrad)" stroke="#171512" stroke-opacity="0.25" stroke-width="1" />
+              <circle cx="230" cy="240" r="142" fill="url(#dialGrad)" stroke="#171512" stroke-opacity="0.4" stroke-width="1.4" />
+
+              <!-- Engraved Chapter Rings -->
+              <circle cx="230" cy="240" r="133" fill="none" stroke="currentColor" style="color: var(--dial-ink)" stroke-opacity="0.18" stroke-width="0.9" />
+              <circle cx="230" cy="240" r="106" fill="none" stroke="currentColor" style="color: var(--dial-ink)" stroke-opacity="0.18" stroke-width="0.9" />
+
+              <!-- Dynamic Tick Marks Container -->
+              <g id="clock-ticks"></g>
+
+              <!-- Cardinal Roman Markers -->
+              <g style="fill: var(--dial-ink)" font-family="Georgia, serif" font-size="16" font-weight="400" text-anchor="middle">
+                <text x="230" y="129">XII</text>
+                <text x="344" y="245">III</text>
+                <text x="116" y="245">IX</text>
+              </g>
+
+              <!-- Chime Status Aperture at 12:00 -->
+              <g>
+                <rect x="193" y="152" width="74" height="20" rx="2" fill="#171512" stroke="url(#caseGrad)" stroke-width="1.4" />
+                <text id="clock-aperture-text" x="230" y="165" text-anchor="middle" fill="#e7cfa0" font-family="monospace" font-size="8.5" letter-spacing="1.2">SILENT CAM</text>
+              </g>
+
+              <!-- Brand Signature -->
+              <text x="230" y="191" text-anchor="middle" style="fill: var(--dial-ink)" font-family="Georgia, serif" font-size="11.5" letter-spacing="3.2">VESPERA</text>
+              <text x="230" y="203" text-anchor="middle" style="fill: var(--dial-ink); opacity: 0.65" font-family="monospace" font-size="7" letter-spacing="1.5">CAL. V-07 · GENÈVE</text>
+
+              <!-- Open-Heart Escapement Aperture (6 o'clock) -->
+              <g>
+                <circle cx="230" cy="300" r="45" fill="url(#bezelGrad)" stroke="#171512" stroke-opacity="0.35" stroke-width="1" />
+                <circle cx="230" cy="300" r="42" fill="#1a1714" />
+                <g clip-path="url(#apertureClip)">
+                  <!-- Movement Perlage Plates -->
+                  <circle cx="204" cy="285" r="24" fill="#2b2620" opacity="0.65" />
+                  <circle cx="256" cy="316" r="24" fill="#2b2620" opacity="0.65" />
+                  <!-- Miniature Balance Wheel -->
+                  <g id="clock-mini-balance" transform="translate(230 300)">
+                    <circle cx="0" cy="0" r="25" fill="none" stroke="url(#caseGrad)" stroke-width="4" />
+                    <line x1="-25" y1="0" x2="25" y2="0" stroke="url(#caseGrad)" stroke-width="2" />
+                    <line x1="0" y1="-25" x2="0" y2="25" stroke="url(#caseGrad)" stroke-width="2" />
+                    <circle cx="0" cy="0" r="4.5" fill="#9e2230" stroke="#e7cfa0" stroke-width="1" />
+                  </g>
+                  <!-- Balance Cock Bridge -->
+                  <path d="M188 300 H226 L234 294 L238 300 H272" fill="none" stroke="url(#caseGrad)" stroke-width="3.2" stroke-linecap="round" />
+                  <circle cx="230" cy="300" r="3" fill="#9e2230" />
+                </g>
+              </g>
+
+              <!-- Clock Hands -->
+              <g id="clock-hand-hour" transform="translate(230 240) rotate(304)">
+                <path d="M-4 14 L-3 -64 L0 -76 L3 -64 L4 14 Z" style="fill: var(--hand-primary)" />
+                <circle cx="0" cy="0" r="6" style="fill: var(--hand-primary)" />
+              </g>
+
+              <g id="clock-hand-minute" transform="translate(230 240) rotate(56)">
+                <path d="M-2.8 18 L-2.1 -102 L0 -116 L2.1 -102 L2.8 18 Z" style="fill: var(--hand-primary)" />
+              </g>
+
+              <g id="clock-hand-second" transform="translate(230 240) rotate(180)">
+                <line x1="0" y1="24" x2="0" y2="-122" style="stroke: var(--hand-accent)" stroke-width="1.5" />
+                <circle cx="0" cy="0" r="3.4" style="fill: var(--hand-accent)" />
+              </g>
+
+              <!-- Central Pinion Cap -->
+              <circle cx="230" cy="240" r="2.2" fill="#f8f4eb" />
+
+              <!-- Box-Sapphire Specular Reflection -->
+              <path d="M134 134 A142 142 0 0 1 326 134 L170 344 A142 142 0 0 1 134 134 Z" fill="url(#sapphireGlint)" pointer-events="none" />
+            </svg>
+          </div>
+
+          <div class="vitrine-caption">
+            <span id="vitrine-caption-text">Hand-brushed C36000 brass bezel with silvered opaline chapter ring</span>
+            <span class="mono" id="live-atelier-clock">10:09:30</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ORIGINAL SVG MECHANICAL ESCAPEMENT DIAGRAM -->
+    <section class="section plate" id="escapement" aria-labelledby="escapement-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Caliber V-07 · Technical Plate II</span>
+            <h2 class="section-title" id="escapement-heading">Constant-Force Lever Escapement</h2>
+          </div>
+          <p class="section-copy">
+            Drawn to atelier tolerances, the V-07 escapement isolates the 192-hour twin-barrel
+            torque train from the free-sprung balance wheel via synthetic ruby pallets and a
+            15-tooth club-tooth escape wheel beating at 21,600 vibrations per hour.
+          </p>
+        </div>
+
+        <div class="escapement-grid">
+          <div class="diagram-frame" id="diagram-frame" data-focus="all">
+            <div class="diagram-toolbar">
+              <div class="layer-pills" role="group" aria-label="Escapement assembly inspector">
+                <button type="button" class="layer-btn" data-esc-focus="all" aria-pressed="true">All Assemblies</button>
+                <button type="button" class="layer-btn" data-esc-focus="escape" aria-pressed="false">01 Escape Wheel</button>
+                <button type="button" class="layer-btn" data-esc-focus="pallet" aria-pressed="false">02 Ruby Pallets</button>
+                <button type="button" class="layer-btn" data-esc-focus="balance" aria-pressed="false">03 Balance Wheel</button>
+                <button type="button" class="layer-btn" data-esc-focus="jewel" aria-pressed="false">04 Jewel Chaton</button>
+              </div>
+
+              <button type="button" class="beat-btn" id="toggle-escapement-beat" aria-pressed="true">
+                3 Hz Beat: Live
+              </button>
+            </div>
+
+            <svg
+              class="escapement-svg"
+              viewBox="0 0 680 420"
+              role="img"
+              aria-labelledby="esc-svg-title esc-svg-desc"
+            >
+              <title id="esc-svg-title">Vespera Caliber V-07 Mechanical Escapement Diagram</title>
+              <desc id="esc-svg-desc">
+                Labeled horological vector diagram showing the 15-tooth escape wheel, ruby pallet lever fork, free-sprung balance wheel with hairspring, and shock-protected ruby jewel bearing.
+              </desc>
+              <defs>
+                <pattern id="blueprintGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M24 0 L0 0 0 24" fill="none" stroke="rgba(244,239,230,0.06)" stroke-width="0.8" />
+                </pattern>
+                <linearGradient id="escMetalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color: var(--metal-light)" />
+                  <stop offset="55%" style="stop-color: var(--metal-mid)" />
+                  <stop offset="100%" style="stop-color: var(--metal-dark)" />
+                </linearGradient>
+              </defs>
+
+              <!-- Coordinate Backdrop -->
+              <rect width="680" height="420" fill="url(#blueprintGrid)" rx="4" />
+              <line x1="175" y1="24" x2="175" y2="396" stroke="rgba(244,239,230,0.1)" stroke-dasharray="4 5" />
+              <line x1="355" y1="24" x2="355" y2="396" stroke="rgba(244,239,230,0.1)" stroke-dasharray="4 5" />
+              <line x1="510" y1="24" x2="510" y2="396" stroke="rgba(244,239,230,0.1)" stroke-dasharray="4 5" />
+              <line x1="24" y1="210" x2="656" y2="210" stroke="rgba(244,239,230,0.1)" stroke-dasharray="4 5" />
+
+              <!-- 01: 15-Tooth Escape Wheel (Left) -->
+              <g class="esc-part" data-part="escape">
+                <g id="esc-wheel-rotor" transform="translate(175 210)">
+                  <g id="esc-wheel-teeth"></g>
+                  <circle cx="0" cy="0" r="82" fill="none" stroke="url(#escMetalGrad)" stroke-width="8" />
+                  <circle cx="0" cy="0" r="56" fill="none" stroke="url(#escMetalGrad)" stroke-width="2" opacity="0.65" />
+                  <!-- 5 Spokes -->
+                  <line x1="0" y1="-78" x2="0" y2="78" stroke="url(#escMetalGrad)" stroke-width="5" />
+                  <line x1="-74" y1="-24" x2="74" y2="24" stroke="url(#escMetalGrad)" stroke-width="5" />
+                  <line x1="-46" y1="63" x2="46" y2="-63" stroke="url(#escMetalGrad)" stroke-width="5" />
+                  <circle cx="0" cy="0" r="16" fill="#26221d" stroke="url(#escMetalGrad)" stroke-width="3.5" />
+                  <circle cx="0" cy="0" r="5" fill="#9e2230" />
+                </g>
+                <!-- Callout 01 -->
+                <line x1="115" y1="126" x2="76" y2="82" stroke="#e7cfa0" stroke-width="1" />
+                <circle cx="115" cy="126" r="3" fill="#e7cfa0" />
+                <text x="28" y="66" fill="#e7cfa0" font-family="monospace" font-size="11">01</text>
+                <text x="28" y="81" fill="#f4efe6" font-family="sans-serif" font-size="11.5">15-Tooth Escape Wheel</text>
+              </g>
+
+              <!-- 02: Lever Fork & Ruby Pallets (Center) -->
+              <g class="esc-part" data-part="pallet">
+                <!-- Banking Pins -->
+                <circle cx="386" cy="176" r="4" fill="#bfb6a7" />
+                <circle cx="386" cy="244" r="4" fill="#bfb6a7" />
+
+                <g id="esc-pallet-fork" transform="translate(335 210) rotate(-6)">
+                  <!-- Pallet Anchor Arms -->
+                  <path d="M-84 -48 L-58 -52 L0 -7 L86 -6 L98 -16 L104 -12 L94 0 L104 12 L98 16 L86 6 L0 7 L-58 52 L-84 48 L-74 36 L-26 0 L-74 -36 Z"
+                        fill="url(#escMetalGrad)" stroke="#171512" stroke-width="1.2" />
+                  <!-- Entry & Exit Ruby Pallets -->
+                  <polygon points="-88,-52 -66,-56 -63,-41 -85,-37" fill="#b92739" stroke="#f4efe6" stroke-width="0.8" />
+                  <polygon points="-88,52 -66,56 -63,41 -85,37" fill="#b92739" stroke="#f4efe6" stroke-width="0.8" />
+                  <!-- Pivot Arbor -->
+                  <circle cx="0" cy="0" r="7" fill="#1c1916" stroke="#e7cfa0" stroke-width="1.5" />
+                  <circle cx="0" cy="0" r="2.8" fill="#b92739" />
+                </g>
+
+                <!-- Callout 02 -->
+                <line x1="335" y1="186" x2="335" y2="86" stroke="#e7cfa0" stroke-width="1" />
+                <circle cx="335" cy="186" r="3" fill="#e7cfa0" />
+                <text x="275" y="64" fill="#e7cfa0" font-family="monospace" font-size="11">02</text>
+                <text x="275" y="79" fill="#f4efe6" font-family="sans-serif" font-size="11.5">Ruby Pallets &amp; Fork</text>
+              </g>
+
+              <!-- 03: Free-Sprung Balance Wheel & Hairspring (Right) -->
+              <g class="esc-part" data-part="balance">
+                <g id="esc-balance-rotor" transform="translate(510 210)">
+                  <!-- Balance Rim -->
+                  <circle cx="0" cy="0" r="118" fill="none" stroke="url(#escMetalGrad)" stroke-width="11" />
+                  <circle cx="0" cy="0" r="106" fill="none" stroke="rgba(244,239,230,0.22)" stroke-width="1" />
+                  <!-- Three Spokes -->
+                  <line x1="0" y1="-112" x2="0" y2="112" stroke="url(#escMetalGrad)" stroke-width="5.5" />
+                  <line x1="-97" y1="-56" x2="97" y2="56" stroke="url(#escMetalGrad)" stroke-width="5.5" />
+                  <line x1="-97" y1="56" x2="97" y2="-56" stroke="url(#escMetalGrad)" stroke-width="5.5" />
+                  <!-- Inertia Timing Weights -->
+                  <circle cx="0" cy="-118" r="7" fill="#e7cfa0" stroke="#171512" stroke-width="1.2" />
+                  <circle cx="0" cy="118" r="7" fill="#e7cfa0" stroke="#171512" stroke-width="1.2" />
+                  <circle cx="-118" cy="0" r="7" fill="#e7cfa0" stroke="#171512" stroke-width="1.2" />
+                  <circle cx="118" cy="0" r="7" fill="#e7cfa0" stroke="#171512" stroke-width="1.2" />
+                  <!-- Breguet Overcoil Hairspring Spiral -->
+                  <path d="M0,0 C10,0 10,14 0,14 C-16,14 -16,-16 0,-16 C22,-16 22,24 0,24 C-30,24 -30,-30 0,-30 C38,-30 38,38 0,38 C-46,38 -46,-46 0,-46 C54,-46 54,54 0,54"
+                        fill="none" stroke="#8fb4dc" stroke-width="1.7" />
+                  <!-- Roller & Ruby Impulse Pin -->
+                  <circle cx="0" cy="0" r="18" fill="#1c1916" stroke="url(#escMetalGrad)" stroke-width="2" />
+                  <circle cx="-13" cy="0" r="3.4" fill="#b92739" />
+                </g>
+
+                <!-- Callout 03 -->
+                <line x1="590" y1="116" x2="622" y2="74" stroke="#e7cfa0" stroke-width="1" />
+                <circle cx="590" cy="116" r="3" fill="#e7cfa0" />
+                <text x="515" y="54" fill="#e7cfa0" font-family="monospace" font-size="11">03</text>
+                <text x="515" y="69" fill="#f4efe6" font-family="sans-serif" font-size="11.5">Free-Sprung Balance</text>
+              </g>
+
+              <!-- 04: Shock-Protected Ruby Jewel Chaton -->
+              <g class="esc-part" data-part="jewel">
+                <g transform="translate(510 210)">
+                  <circle cx="0" cy="0" r="11" fill="#e7cfa0" stroke="#171512" stroke-width="1.4" />
+                  <circle cx="0" cy="0" r="6.5" fill="#b92739" />
+                  <circle cx="-2" cy="-2" r="2" fill="#f8a4ae" opacity="0.7" />
+                </g>
+                <line x1="517" y1="217" x2="578" y2="356" stroke="#e7cfa0" stroke-width="1" />
+                <circle cx="517" cy="217" r="3" fill="#e7cfa0" />
+                <text x="524" y="375" fill="#e7cfa0" font-family="monospace" font-size="11">04</text>
+                <text x="524" y="390" fill="#f4efe6" font-family="sans-serif" font-size="11.5">Ruby Jewel Chaton</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="escapement-dossier" aria-live="polite">
+            <div>
+              <span class="dossier-code" id="esc-dossier-code">ASSEMBLY 00 · FULL KINEMATIC CHAIN</span>
+              <h3 class="dossier-title" id="esc-dossier-title">Caliber V-07 Lever Escapement</h3>
+              <p class="dossier-desc" id="esc-dossier-desc">
+                Power travels from the twin mainspring barrels into the 15-tooth club-tooth
+                escape wheel, locking alternately against the entry and exit synthetic ruby
+                pallets while delivering a calibrated impulse to the free-sprung balance wheel
+                six times per second.
+              </p>
+            </div>
+
+            <dl class="metric-list">
+              <div class="metric-row">
+                <dt>Oscillation Frequency</dt>
+                <dd id="esc-metric-freq">21,600 vph (3.0 Hz)</dd>
+              </div>
+              <div class="metric-row">
+                <dt>Power Reserve</dt>
+                <dd id="esc-metric-reserve">192 Hours (8 Days)</dd>
+              </div>
+              <div class="metric-row">
+                <dt>Pallet Lift Angle</dt>
+                <dd id="esc-metric-lift">52° · Synthetic Corundum</dd>
+              </div>
+              <div class="metric-row">
+                <dt>Bridge Decoration</dt>
+                <dd id="esc-metric-finish">Côtes de Genève · Anglage</dd>
+              </div>
+              <div class="metric-row">
+                <dt>Daily Rate Tolerance</dt>
+                <dd id="esc-metric-rate">−1 / +2 Seconds / Day</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 24-HOUR CHIME SILENCE SCHEDULE TOGGLE -->
+    <section class="section" id="chime" aria-labelledby="chime-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Acoustic Cam Detent · 24-Hour Program</span>
+            <h2 class="section-title" id="chime-heading">24-Hour Chime Silence Schedule</h2>
+          </div>
+          <p class="section-copy">
+            A dedicated 24-hour cam wheel coupled to the flank slide lever lifts the strike
+            hammer 1.8 mm clear of the cathedral gong during your chosen quiet hours—preserving
+            continuous timekeeping without nocturnal acoustic intrusion.
+          </p>
+        </div>
+
+        <div class="chime-layout">
+          <div class="chime-card">
+            <div class="toggle-row">
+              <div>
+                <h3 class="toggle-heading">Chime Silence Schedule</h3>
+                <p class="toggle-sub" id="chime-toggle-desc">
+                  Active · Mechanical hammer disengaged from 22:00 to 07:00
+                </p>
+              </div>
+
+              <button
+                type="button"
+                class="switch-btn"
+                id="chime-silence-toggle"
+                role="switch"
+                aria-checked="true"
+                aria-label="Toggle 24-hour chime silence schedule"
+              >
+                <span class="switch-thumb" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="schedule-controls">
+              <div>
+                <span class="stepper-label">Quiet Window Presets</span>
+                <div class="preset-row" role="group" aria-label="Silence window presets">
+                  <button type="button" class="preset-btn" data-preset="22-7" aria-pressed="true">22:00 – 07:00 Nocturne</button>
+                  <button type="button" class="preset-btn" data-preset="21-8" aria-pressed="false">21:00 – 08:00 Study</button>
+                  <button type="button" class="preset-btn" data-preset="23-6" aria-pressed="false">23:00 – 06:00 Late</button>
+                </div>
+              </div>
+
+              <div class="window-steppers">
+                <div class="stepper-box">
+                  <span class="stepper-label">Silence Begins</span>
+                  <div class="stepper-ctrl">
+                    <button type="button" class="stepper-btn" id="start-dec" aria-label="Decrease silence start hour">−</button>
+                    <span class="stepper-val" id="start-hour-val">22:00</span>
+                    <button type="button" class="stepper-btn" id="start-inc" aria-label="Increase silence start hour">+</button>
+                  </div>
+                </div>
+
+                <div class="stepper-box">
+                  <span class="stepper-label">Strike Resumes</span>
+                  <div class="stepper-ctrl">
+                    <button type="button" class="stepper-btn" id="end-dec" aria-label="Decrease strike resume hour">−</button>
+                    <span class="stepper-val" id="end-hour-val">07:00</span>
+                    <button type="button" class="stepper-btn" id="end-inc" aria-label="Increase strike resume hour">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mechanical Hammer & Gong SVG -->
+              <div class="hammer-panel">
+                <svg viewBox="0 0 112 72" width="112" height="72" role="img" aria-label="Cathedral gong and hammer engagement schematic">
+                  <rect width="112" height="72" rx="4" fill="#171512" />
+                  <!-- Cathedral Gong Coil -->
+                  <circle cx="34" cy="36" r="21" fill="none" stroke="#b88c46" stroke-width="2.5" />
+                  <circle cx="34" cy="36" r="14" fill="none" stroke="#e7cfa0" stroke-width="1.6" />
+                  <circle cx="34" cy="36" r="4" fill="#9e2230" />
+                  <!-- Hammer Arm -->
+                  <g id="gong-hammer-arm" transform="translate(86 48) rotate(18)">
+                    <line x1="0" y1="0" x2="-32" y2="-22" stroke="#f4efe6" stroke-width="2.6" stroke-linecap="round" />
+                    <rect x="-38" y="-28" width="11" height="8" rx="1.5" fill="#e7cfa0" />
+                  </g>
+                  <circle cx="86" cy="48" r="4" fill="#b88c46" />
+                </svg>
+
+                <div>
+                  <h4 class="hammer-title" id="hammer-state-title">Cam Detent: Lifted (Silent)</h4>
+                  <p class="hammer-text" id="hammer-state-copy">
+                    During 22:00–07:00, the 24-hour snail cam holds the hammer 1.8 mm clear of the hardened steel gong.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dial24-card">
+            <div class="dial24-head">
+              <span class="finish-panel-label">24-Hour Strike Map (Click Any Hour to Inspect)</span>
+              <div class="dial24-legend">
+                <span class="legend-item"><span class="legend-swatch legend-strike" aria-hidden="true"></span>Strike Active</span>
+                <span class="legend-item"><span class="legend-swatch legend-silent" aria-hidden="true"></span>Silenced</span>
+              </div>
+            </div>
+
+            <div class="hour-grid" id="hour-grid" role="group" aria-label="24-hour chime schedule inspector"></div>
+
+            <div class="hour-inspector" aria-live="polite">
+              <div>
+                <div class="inspector-hour" id="inspector-hour">22:00 — Nocturnal Silence</div>
+                <p class="inspector-detail" id="inspector-detail">
+                  Silence cam engaged. Hourly and quarter chimes are mechanically bypassed; movement rate remains unaffected.
+                </p>
+              </div>
+              <span class="inspector-badge" id="inspector-badge">SILENT · 0 dB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIFICATIONS & COMMISSION -->
+    <section class="section" id="commission" aria-labelledby="commission-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Atelier Dossier · Limited Allocation</span>
+            <h2 class="section-title" id="commission-heading">Specifications &amp; Commission</h2>
+          </div>
+          <p class="section-copy">
+            Each Vespera No. 7 is assembled, timed across six temperatures, and signed by a single
+            watchmaker in Geneva. Twelve pieces are built annually in each case finish.
+          </p>
+        </div>
+
+        <div class="spec-grid">
+          <table class="spec-table" aria-label="Vespera No. 7 Technical Specifications">
+            <tbody>
+              <tr>
+                <th scope="row">Reference</th>
+                <td id="spec-ref" class="mono">V7-B · Brushed Brass Edition</td>
+              </tr>
+              <tr>
+                <th scope="row">Case &amp; Plinth</th>
+                <td id="spec-case">Hand-brushed C36000 naval brass, microcrystalline wax coat</td>
+              </tr>
+              <tr>
+                <th scope="row">Dial Architecture</th>
+                <td id="spec-dial">Silvered opaline chapter ring, engraved Roman numerals</td>
+              </tr>
+              <tr>
+                <th scope="row">Hands &amp; Screws</th>
+                <td id="spec-hands">Flame-blued carbon steel lancet hands, chamfered jewel sinks</td>
+              </tr>
+              <tr>
+                <th scope="row">Crystal</th>
+                <td>Domed 4.2 mm box-sapphire, dual-side anti-reflective interior</td>
+              </tr>
+              <tr>
+                <th scope="row">Caliber</th>
+                <td>Vespera Manufacture V-07 manual wind, 31 jewels, twin barrels</td>
+              </tr>
+              <tr>
+                <th scope="row">Chime Mechanism</th>
+                <td>Single cathedral steel gong with 24-hour programmable silence cam</td>
+              </tr>
+              <tr>
+                <th scope="row">Dimensions &amp; Mass</th>
+                <td id="spec-mass" class="mono">164 × 118 × 212 mm · 3.84 kg</td>
+              </tr>
+              <tr>
+                <th scope="row">Delivery Cadence</th>
+                <td id="spec-lead">14 weeks from allocation confirmation</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="commission-box">
+            <h3 class="commission-title">Reserve Private Viewing</h3>
+            <p class="commission-copy">
+              Request the movement dossier, acoustic recording, and current Geneva build slot
+              for your preferred finish.
+            </p>
+
+            <form class="form-grid" id="commission-form" novalidate>
+              <div>
+                <label class="field-label" for="collector-name">Collector Name</label>
+                <input class="field-input" id="collector-name" name="name" type="text" autocomplete="name" placeholder="Henri Delacroix" required />
+              </div>
+
+              <div>
+                <label class="field-label" for="collector-email">Private Correspondence Email</label>
+                <input class="field-input" id="collector-email" name="email" type="email" autocomplete="email" placeholder="collector@atelier.ch" required />
+              </div>
+
+              <div>
+                <label class="field-label" for="collector-finish">Requested Finish</label>
+                <select class="field-input" id="collector-finish" name="finish">
+                  <option value="brass">Brushed Brass (Ref. V7-B)</option>
+                  <option value="steel">Blued Steel (Ref. V7-S)</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Request Atelier Dossier</button>
+              <p class="form-note">Direct atelier response within two business days. Zero third-party distribution.</p>
+              <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Vespera Horlogerie · Rue des Bains 42, Genève · Edition No. 07 / 24</span>
+      <div class="footer-links">
+        <a href="#monograph">Monograph</a>
+        <a href="#escapement">Escapement</a>
+        <a href="#chime">Chime Schedule</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // 1. Finish State Data
+      const FINISHES = {
+        brass: {
+          word: "Brushed Brass",
+          ref: "REF. V7-B / C36000",
+          vitrineLabel: "Edition: Brushed Brass",
+          caption: "Hand-brushed C36000 brass bezel with silvered opaline chapter ring",
+          metallurgy: "Hand-grained solid C36000 naval brass, micro-wax sealed",
+          hands: "Flame-blued lancet hands over rhodium-plated mainplate",
+          specRef: "V7-B · Brushed Brass Edition",
+          specCase: "Hand-brushed C36000 naval brass, microcrystalline wax coat",
+          specDial: "Silvered opaline chapter ring, engraved Roman numerals",
+          specHands: "Flame-blued carbon steel lancet hands, chamfered jewel sinks",
+          specMass: "164 × 118 × 212 mm · 3.84 kg",
+          specLead: "14 weeks from allocation confirmation"
+        },
+        steel: {
+          word: "Blued Steel",
+          ref: "REF. V7-S / 295°C",
+          vitrineLabel: "Edition: Blued Steel",
+          caption: "Flame-blued steel bezel at 295°C with anthracite slate dial",
+          metallurgy: "Machined carbon-grade steel, hand-blued over brass shavings at 295°C",
+          hands: "18k gilt-finished lancet hands over blackened German silver plate",
+          specRef: "V7-S · Blued Steel Edition",
+          specCase: "Oil-quenched steel bezel, thermal cornflower-blue oxide finish",
+          specDial: "Anthracite galvanic slate chapter ring, silver-filled numerals",
+          specHands: "Hand-chamfered 18k yellow-gilt lancet hands, blued screws",
+          specMass: "164 × 118 × 212 mm · 4.02 kg",
+          specLead: "18 weeks from allocation confirmation"
+        }
+      };
+
+      const finishButtons = document.querySelectorAll("[data-select-finish]");
+      const collectorFinishSelect = document.getElementById("collector-finish");
+
+      function applyFinish(finishKey) {
+        const data = FINISHES[finishKey] || FINISHES.brass;
+        root.setAttribute("data-finish", finishKey);
+
+        finishButtons.forEach((btn) => {
+          const active = btn.getAttribute("data-select-finish") === finishKey;
+          btn.setAttribute("aria-checked", active ? "true" : "false");
+        });
+
+        document.getElementById("hero-finish-word").textContent = data.word;
+        document.getElementById("finish-ref-code").textContent = data.ref;
+        document.getElementById("vitrine-finish-label").textContent = data.vitrineLabel;
+        document.getElementById("vitrine-caption-text").textContent = data.caption;
+        document.getElementById("finish-metallurgy").textContent = data.metallurgy;
+        document.getElementById("finish-hands").textContent = data.hands;
+
+        document.getElementById("spec-ref").textContent = data.specRef;
+        document.getElementById("spec-case").textContent = data.specCase;
+        document.getElementById("spec-dial").textContent = data.specDial;
+        document.getElementById("spec-hands").textContent = data.specHands;
+        document.getElementById("spec-mass").textContent = data.specMass;
+        document.getElementById("spec-lead").textContent = data.specLead;
+
+        if (collectorFinishSelect) {
+          collectorFinishSelect.value = finishKey;
+        }
+      }
+
+      finishButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyFinish(btn.getAttribute("data-select-finish"));
+        });
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+            e.preventDefault();
+            const next = btn.getAttribute("data-select-finish") === "brass" ? "steel" : "brass";
+            applyFinish(next);
+            document.querySelector(`[data-select-finish="${next}"]`).focus();
+          }
+        });
+      });
+
+      // 2. Clock Dial Ticks & Escape Wheel Teeth Generation
+      const ticksGroup = document.getElementById("clock-ticks");
+      for (let i = 0; i < 60; i++) {
+        const angle = (i * 6 * Math.PI) / 180;
+        const isHour = i % 5 === 0;
+        const r1 = isHour ? 119 : 125;
+        const r2 = 133;
+        const x1 = 230 + Math.sin(angle) * r1;
+        const y1 = 240 - Math.cos(angle) * r1;
+        const x2 = 230 + Math.sin(angle) * r2;
+        const y2 = 240 - Math.cos(angle) * r2;
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", x1.toFixed(1));
+        line.setAttribute("y1", y1.toFixed(1));
+        line.setAttribute("x2", x2.toFixed(1));
+        line.setAttribute("y2", y2.toFixed(1));
+        line.setAttribute("stroke", "currentColor");
+        line.setAttribute("style", "color: var(--dial-ink)");
+        line.setAttribute("stroke-width", isHour ? "1.8" : "0.9");
+        line.setAttribute("stroke-opacity", isHour ? "0.85" : "0.45");
+        ticksGroup.appendChild(line);
+      }
+
+      const teethGroup = document.getElementById("esc-wheel-teeth");
+      for (let t = 0; t < 15; t++) {
+        const deg = t * 24;
+        const tooth = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        tooth.setAttribute("d", "M-4,-82 L4,-82 L13,-102 L22,-98 L7,-80 Z");
+        tooth.setAttribute("fill", "url(#escMetalGrad)");
+        tooth.setAttribute("transform", `rotate(${deg})`);
+        teethGroup.appendChild(tooth);
+      }
+
+      // 3. Escapement Interactive Inspector
+      const ESC_INFO = {
+        all: {
+          code: "ASSEMBLY 00 · FULL KINEMATIC CHAIN",
+          title: "Caliber V-07 Lever Escapement",
+          desc: "Power travels from the twin mainspring barrels into the 15-tooth club-tooth escape wheel, locking alternately against the entry and exit synthetic ruby pallets while delivering a calibrated impulse to the free-sprung balance wheel six times per second.",
+          freq: "21,600 vph (3.0 Hz)",
+          reserve: "192 Hours (8 Days)",
+          lift: "52° · Synthetic Corundum",
+          finish: "Côtes de Genève · Anglage",
+          rate: "−1 / +2 Seconds / Day"
+        },
+        escape: {
+          code: "ASSEMBLY 01 · CLUB-TOOTH GEAR",
+          title: "15-Tooth Escape Wheel",
+          desc: "CNC-milled and diamond-burnished with 15 asymmetrical club teeth. Each impulse plane reduces sliding friction across the ruby pallet faces and retains epilame micro-lubrication.",
+          freq: "1 Revolution / 5 Seconds",
+          reserve: "Twin-Barrel Constant Torque",
+          lift: "0.003 mm Tooth Profile",
+          finish: "Skeletonized 5-Spoke Wheel",
+          rate: "Zero Backlash Locking"
+        },
+        pallet: {
+          code: "ASSEMBLY 02 · SWISS LEVER FORK",
+          title: "Ruby Pallets & Lever Fork",
+          desc: "Poised lever fork fitted with beveled synthetic corundum entry and exit stones. Banking pins constrain fork travel to 11.5° while the guard pin protects against external desk vibration.",
+          freq: "6 Beats / Second",
+          reserve: "Draw Angle 12°",
+          lift: "52° · Flame-Polished Ruby",
+          finish: "Black-Polished Steel Horn",
+          rate: "Self-Locking Safety Action"
+        },
+        balance: {
+          code: "ASSEMBLY 03 · REGULATING ORGAN",
+          title: "Free-Sprung Balance & Hairspring",
+          desc: "Four recessed inertia weights allow regulation without touching the active length of the terminal Breguet overcoil hairspring, keeping concentric breathing across full and depleted barrel states.",
+          freq: "21,600 vph · ±280° Amplitude",
+          reserve: "Isochronous 8-Day Curve",
+          lift: "4 Inertia Timing Screws",
+          finish: "Thermally Blued Overcoil",
+          rate: "±0.5 s Positional Delta"
+        },
+        jewel: {
+          code: "ASSEMBLY 04 · ENDSTONE BEARING",
+          title: "Shock-Protected Ruby Chaton",
+          desc: "Spring-mounted ruby cap jewel and pierced hole jewel housed in a chamfered gold chaton, isolating the delicate 0.09 mm balance staff pivots from accidental desk impact.",
+          freq: "0.09 mm Pivot Diameter",
+          reserve: "31 Jewels Total in Caliber",
+          lift: "Moebius 9010 Micro-Drop",
+          finish: "Diamond-Turned Gold Chaton",
+          rate: "Axial & Radial Shock Guard"
+        }
+      };
+
+      const diagramFrame = document.getElementById("diagram-frame");
+      const escButtons = document.querySelectorAll("[data-esc-focus]");
+      const escParts = document.querySelectorAll(".esc-part");
+
+      function setEscFocus(partKey) {
+        const info = ESC_INFO[partKey] || ESC_INFO.all;
+        diagramFrame.setAttribute("data-focus", partKey);
+        escButtons.forEach((b) => {
+          b.setAttribute("aria-pressed", b.getAttribute("data-esc-focus") === partKey ? "true" : "false");
+        });
+        document.getElementById("esc-dossier-code").textContent = info.code;
+        document.getElementById("esc-dossier-title").textContent = info.title;
+        document.getElementById("esc-dossier-desc").textContent = info.desc;
+        document.getElementById("esc-metric-freq").textContent = info.freq;
+        document.getElementById("esc-metric-reserve").textContent = info.reserve;
+        document.getElementById("esc-metric-lift").textContent = info.lift;
+        document.getElementById("esc-metric-finish").textContent = info.finish;
+        document.getElementById("esc-metric-rate").textContent = info.rate;
+      }
+
+      escButtons.forEach((btn) => {
+        btn.addEventListener("click", () => setEscFocus(btn.getAttribute("data-esc-focus")));
+      });
+
+      escParts.forEach((part) => {
+        part.addEventListener("click", () => setEscFocus(part.getAttribute("data-part")));
+        part.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setEscFocus(part.getAttribute("data-part"));
+          }
+        });
+      });
+
+      let beatRunning = !reducedMotion;
+      const beatBtn = document.getElementById("toggle-escapement-beat");
+      function syncBeatButton() {
+        beatBtn.setAttribute("aria-pressed", beatRunning ? "true" : "false");
+        beatBtn.textContent = beatRunning ? "3 Hz Beat: Live" : "3 Hz Beat: Frozen";
+      }
+      syncBeatButton();
+      beatBtn.addEventListener("click", () => {
+        beatRunning = !beatRunning;
+        syncBeatButton();
+      });
+
+      // 4. 24-Hour Chime Silence Schedule
+      const state = {
+        silenceEnabled: true,
+        startHour: 22,
+        endHour: 7,
+        selectedHour: 22
+      };
+
+      const hourGrid = document.getElementById("hour-grid");
+      const silenceToggle = document.getElementById("chime-silence-toggle");
+      const presetBtns = document.querySelectorAll("[data-preset]");
+      const startDec = document.getElementById("start-dec");
+      const startInc = document.getElementById("start-inc");
+      const endDec = document.getElementById("end-dec");
+      const endInc = document.getElementById("end-inc");
+
+      function padHour(h) {
+        return String(((h % 24) + 24) % 24).padStart(2, "0") + ":00";
+      }
+
+      function isHourSilent(hour) {
+        if (!state.silenceEnabled) return false;
+        const s = state.startHour;
+        const e = state.endHour;
+        if (s === e) return false;
+        if (s < e) {
+          return hour >= s && hour < e;
+        }
+        return hour >= s || hour < e;
+      }
+
+      function renderSchedule() {
+        const windowStr = `${padHour(state.startHour)} to ${padHour(state.endHour)}`;
+        silenceToggle.setAttribute("aria-checked", state.silenceEnabled ? "true" : "false");
+
+        document.getElementById("start-hour-val").textContent = padHour(state.startHour);
+        document.getElementById("end-hour-val").textContent = padHour(state.endHour);
+
+        document.getElementById("chime-toggle-desc").textContent = state.silenceEnabled
+          ? `Active · Mechanical hammer disengaged from ${windowStr}`
+          : "Disabled · Continuous 24-hour cathedral gong strike active";
+
+        document.getElementById("vitrine-chime-label").textContent = state.silenceEnabled
+          ? `Chime: Quiet ${padHour(state.startHour)}–${padHour(state.endHour)}`
+          : "Chime: 24h Continuous";
+
+        document.getElementById("clock-aperture-text").textContent = state.silenceEnabled ? "SILENT CAM" : "24H STRIKE";
+
+        const leverKnob = document.getElementById("clock-lever-knob");
+        if (leverKnob) {
+          leverKnob.setAttribute("y", state.silenceEnabled ? "222" : "242");
+          leverKnob.setAttribute("fill", state.silenceEnabled ? "#9e2230" : "#b88c46");
+        }
+
+        const disabled = !state.silenceEnabled;
+        [startDec, startInc, endDec, endInc].forEach((b) => (b.disabled = disabled));
+        presetBtns.forEach((btn) => {
+          btn.disabled = disabled;
+          const [ps, pe] = btn.getAttribute("data-preset").split("-").map(Number);
+          btn.setAttribute("aria-pressed", !disabled && ps === state.startHour && pe === state.endHour ? "true" : "false");
+        });
+
+        // Build 24 Hour Cells
+        hourGrid.innerHTML = "";
+        for (let h = 0; h < 24; h++) {
+          const silent = isHourSilent(h);
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = "hour-cell";
+          cell.setAttribute("data-mode", silent ? "silent" : "strike");
+          cell.setAttribute("aria-pressed", h === state.selectedHour ? "true" : "false");
+          cell.innerHTML = `<span class="hour-num">${String(h).padStart(2, "0")}:00</span><span class="hour-state">${silent ? "Silent" : "Chime"}</span>`;
+          cell.addEventListener("click", () => {
+            state.selectedHour = h;
+            renderSchedule();
+          });
+          hourGrid.appendChild(cell);
+        }
+
+        // Update Inspector & Hammer SVG
+        const selSilent = isHourSilent(state.selectedHour);
+        const hStr = padHour(state.selectedHour);
+        const strikeCount = state.selectedHour % 12 === 0 ? 12 : state.selectedHour % 12;
+
+        document.getElementById("inspector-hour").textContent = selSilent
+          ? `${hStr} — Nocturnal Silence`
+          : `${hStr} — Cathedral Strike (${strikeCount} ${strikeCount === 1 ? "chime" : "chimes"})`;
+
+        document.getElementById("inspector-detail").textContent = selSilent
+          ? "Silence cam engaged. The strike hammer is lifted 1.8 mm clear of the gong; timekeeping amplitude remains constant."
+          : `Cam follower dropped into notch. At ${hStr}, the strike barrel releases ${strikeCount} measured blow${strikeCount === 1 ? "" : "s"} onto the steel gong.`;
+
+        document.getElementById("inspector-badge").textContent = selSilent ? "SILENT · 0 dB" : "STRIKE · 54 dB";
+
+        const hammerArm = document.getElementById("gong-hammer-arm");
+        if (hammerArm) {
+          hammerArm.setAttribute("transform", selSilent ? "translate(86 48) rotate(24)" : "translate(86 48) rotate(2)");
+        }
+        document.getElementById("hammer-state-title").textContent = selSilent
+          ? "Cam Detent: Lifted (Silent)"
+          : "Cam Detent: Engaged (Strike)";
+        document.getElementById("hammer-state-copy").textContent = selSilent
+          ? `During ${padHour(state.startHour)}–${padHour(state.endHour)}, the 24-hour snail cam holds the hammer 1.8 mm clear of the hardened steel gong.`
+          : "Hammer rests at full strike readiness; every passing hour releases the cathedral gong train.";
+      }
+
+      silenceToggle.addEventListener("click", () => {
+        state.silenceEnabled = !state.silenceEnabled;
+        renderSchedule();
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [ps, pe] = btn.getAttribute("data-preset").split("-").map(Number);
+          state.startHour = ps;
+          state.endHour = pe;
+          state.selectedHour = ps;
+          renderSchedule();
+        });
+      });
+
+      startDec.addEventListener("click", () => {
+        state.startHour = (state.startHour + 23) % 24;
+        state.selectedHour = state.startHour;
+        renderSchedule();
+      });
+
+      startInc.addEventListener("click", () => {
+        state.startHour = (state.startHour + 1) % 24;
+        state.selectedHour = state.startHour;
+        renderSchedule();
+      });
+
+      endDec.addEventListener("click", () => {
+        state.endHour = (state.endHour + 23) % 24;
+        renderSchedule();
+      });
+
+      endInc.addEventListener("click", () => {
+        state.endHour = (state.endHour + 1) % 24;
+        renderSchedule();
+      });
+
+      renderSchedule();
+
+      // 5. Commission Form Handling
+      const form = document.getElementById("commission-form");
+      const formStatus = document.getElementById("form-status");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById("collector-name");
+        const emailInput = document.getElementById("collector-email");
+        const finishVal = collectorFinishSelect.value;
+
+        if (!nameInput.value.trim() || !emailInput.validity.valid || !emailInput.value.trim()) {
+          formStatus.hidden = false;
+          formStatus.textContent = "Please enter your name and a valid correspondence email address.";
+          return;
+        }
+
+        const editionLabel = finishVal === "steel" ? "Blued Steel (Ref. V7-S)" : "Brushed Brass (Ref. V7-B)";
+        formStatus.hidden = false;
+        formStatus.textContent = `Dossier queued for ${nameInput.value.trim()} — ${editionLabel}. Geneva atelier correspondence will arrive at ${emailInput.value.trim()}.`;
+        form.reset();
+        collectorFinishSelect.value = root.getAttribute("data-finish") || "brass";
+      });
+
+      // 6. Live Mechanical Hands & 3 Hz Escapement Loop
+      const hourHand = document.getElementById("clock-hand-hour");
+      const minuteHand = document.getElementById("clock-hand-minute");
+      const secondHand = document.getElementById("clock-hand-second");
+      const miniBalance = document.getElementById("clock-mini-balance");
+      const liveTimeText = document.getElementById("live-atelier-clock");
+
+      const escRotor = document.getElementById("esc-wheel-rotor");
+      const escFork = document.getElementById("esc-pallet-fork");
+      const escBalance = document.getElementById("esc-balance-rotor");
+
+      let stepAngle = 0;
+      let lastBeatBucket = -1;
+
+      function updateMechanism(nowMs) {
+        const d = new Date();
+        const ms = d.getMilliseconds();
+        const s = d.getSeconds() + ms / 1000;
+        const m = d.getMinutes() + s / 60;
+        const h = (d.getHours() % 12) + m / 60;
+
+        if (liveTimeText) {
+          liveTimeText.textContent = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}`;
+        }
+
+        if (!reducedMotion) {
+          const hDeg = h * 30;
+          const mDeg = m * 6;
+          const sDeg = s * 6;
+          hourHand.setAttribute("transform", `translate(230 240) rotate(${hDeg.toFixed(2)})`);
+          minuteHand.setAttribute("transform", `translate(230 240) rotate(${mDeg.toFixed(2)})`);
+          secondHand.setAttribute("transform", `translate(230 240) rotate(${sDeg.toFixed(2)})`);
+
+          const phase = (nowMs / 1000) * Math.PI * 6; // 3 Hz oscillation
+          const miniRot = Math.sin(phase) * 75;
+          miniBalance.setAttribute("transform", `translate(230 300) rotate(${miniRot.toFixed(1)})`);
+        }
+
+        if (beatRunning && !reducedMotion) {
+          const phase = (nowMs / 1000) * Math.PI * 6;
+          const balDeg = Math.sin(phase) * 58;
+          const bucket = Math.floor((nowMs / 1000) * 6);
+          if (bucket !== lastBeatBucket) {
+            lastBeatBucket = bucket;
+            stepAngle = (stepAngle + 12) % 360;
+          }
+          const forkDeg = Math.sin(phase) >= 0 ? 5.5 : -5.5;
+          escBalance.setAttribute("transform", `translate(510 210) rotate(${balDeg.toFixed(1)})`);
+          escFork.setAttribute("transform", `translate(335 210) rotate(${forkDeg.toFixed(1)})`);
+          escRotor.setAttribute("transform", `translate(175 210) rotate(${stepAngle})`);
+        }
+
+        if (!reducedMotion) {
+          requestAnimationFrame(updateMechanism);
+        }
+      }
+
+      if (!reducedMotion) {
+        requestAnimationFrame(updateMechanism);
+      } else {
+        updateMechanism(0);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
   "iteration": 3,
-  "activePromptVersion": "v001",
+  "activePromptVersion": "v002",
   "championsByDomain": {
     "hardware-launch": "iter-001",
     "editorial-monograph": "iter-002",
@@ -27,5 +27,5 @@
     ]
   ],
   "outerLoopTriggerInterval": 3,
-  "lastOuterLoopIteration": 0
+  "lastOuterLoopIteration": 3
 }
