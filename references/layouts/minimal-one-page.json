@@ -1,0 +1,12 @@
+{
+  "schema_version": "2.0.0",
+  "id": "lay-minimal-one-page",
+  "title": "Centered Single-Column Essay Flow",
+  "slug": "minimal-one-page",
+  "max_width": "1000px",
+  "gutter": "20px",
+  "desktop_config": "single flow rhythm 72-110px sections",
+  "mobile_transform": "40-64px compact vertical rhythm",
+  "provenance_type": "ORIGINAL_ADAPTATION",
+  "status": "accepted"
+}

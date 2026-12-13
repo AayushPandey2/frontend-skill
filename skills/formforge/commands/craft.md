@@ -7,18 +7,19 @@
 ## Required Context Read
 
 Read the brief, shared components, data contract and project test scripts.
-[fonts-and-type-systems](../references/fonts-and-type-systems.md) · [verification-and-critique](../references/verification-and-critique.md)
+[reference-pipeline](../references/reference-pipeline.md) · [catalog-index](../references/catalog-index.md) · [fonts-and-type-systems](../references/fonts-and-type-systems.md) · [verification-and-critique](../references/verification-and-critique.md)
 
 ## Execution Steps
 
-1. Preserve existing tokens. For open design work, compare distinct arrangements using the same content.
-2. Implement semantic content, the primary action and recovery. Reflow from narrow to wide.
-3. Run G01–G08, batch P0/P1 repairs and repeat affected checks at affected widths.
+1. Parse the brief, determine required UI primitive families, and run `scripts/retrieve-references.py` (or inspect [catalog-index](../references/catalog-index.md) offline) to select coherent visual tokens and top-3 component candidates.
+2. Open the selected local `adapted/` component files and `README.md` BEFORE writing code; adapt into one cohesive token system without global CSS leaks, and emit `design-use-manifest.json` with preserved license notices.
+3. Implement semantic HTML, working interactive states, empty/error recovery, keyboard contracts, and `prefers-reduced-motion` fallbacks across `360`, `768`, `1280`, and `1440` CSS px.
+4. Run `scripts/check-reference-usage.py`, `scripts/verify-site.mjs`, and G01–G08; fix all P0/P1 defects and re-verify.
 
 ## Hard Guardrails
 
-Respect existing APIs and identity. Keep the journey usable without optional motion.
+Respect existing APIs, user style pins, and licenses. Never claim reference usage from comments alone. Keep every flow usable without optional motion.
 
 ## Output Format
 
-Report the working route, design decision, changed files, gate evidence and gaps.
+Report the working route, selected reference IDs, `design-use-manifest.json` verification, changed files, G01–G08 evidence (`0–100` score), and remaining gaps.

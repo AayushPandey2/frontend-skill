@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "id": "cmp-accordions-mobile",
+  "title": "Mobile (accordions)",
+  "family": "accordions",
+  "role": "mobile",
+  "semantic_role": "accordions",
+  "tags": {
+    "purpose": [
+      "accordions",
+      "mobile"
+    ],
+    "hierarchy": "primary",
+    "style": "variant-mobile",
+    "density": "balanced",
+    "layout_role": "ui-primitive",
+    "theme": [
+      "light",
+      "dark"
+    ],
+    "stack": [
+      "html",
+      "css",
+      "vanilla-js"
+    ],
+    "dependencies": [],
+    "accessibility": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "animation_budget": "low",
+    "source": "formforge-original-adaptation",
+    "quality": "accepted"
+  },
+  "provenance": {
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "source_url": "https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element",
+    "source_author": "Formforge",
+    "acquisition_method": "original_engineering_from_visual_and_apg_references",
+    "date": "2026-12-13",
+    "license": "MIT",
+    "license_url": "https://opensource.org/license/MIT",
+    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "github_commit": null,
+    "github_path": null,
+    "raw_source_sha256": "e4b39903916d876d81a7e2e90a3f0af3b86b1cfcbc609364fc4e9f23633a6599",
+    "adapted_sha256": "223845275384401455b996ca3ae8d8b7a9af638e358e21220a0a603a70a8aedf"
+  },
+  "tokens": [
+    "--ff-bg",
+    "--ff-surface",
+    "--ff-raised",
+    "--ff-text",
+    "--ff-muted",
+    "--ff-accent",
+    "--ff-accent-on",
+    "--ff-border",
+    "--ff-focus"
+  ],
+  "api": "accordions",
+  "states": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "keyboard_contract": "Keyboard operable via Tab/Enter/Space/Arrows/Escape as applicable.",
+  "responsive_rules": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable.",
+  "reduced_motion": "Disables animations and transitions under prefers-reduced-motion: reduce.",
+  "usage": "Use for mobile workflows.",
+  "anti_usage": "Avoid mismatched dense/prominent styling.",
+  "known_limitations": [
+    "Uses semantic custom properties declared by consuming page stylesheet."
+  ],
+  "signature_selectors": [
+    ".ff-acc-mobile"
+  ],
+  "status": "accepted",
+  "score": 97,
+  "verification": {
+    "status": "PASS",
+    "viewports": [
+      360,
+      1280
+    ],
+    "overflow": {
+      "360": 0,
+      "1280": 0
+    },
+    "axe_critical_serious": 0,
+    "axe_violations": [],
+    "interaction": "PASS",
+    "keyboard": "PASS",
+    "reduced_motion_css": "PASS",
+    "screenshot": "references/components/accordions/cmp-accordions-mobile/preview/preview.png",
+    "verified_at": "2026-12-13"
+  },
+  "applied_in": []
+}

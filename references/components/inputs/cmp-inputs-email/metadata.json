@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "id": "cmp-inputs-email",
+  "title": "Validated Email Input",
+  "family": "inputs",
+  "role": "email",
+  "semantic_role": "inputs",
+  "tags": {
+    "purpose": [
+      "inputs",
+      "email"
+    ],
+    "hierarchy": "primary",
+    "style": "variant-email",
+    "density": "balanced",
+    "layout_role": "ui-primitive",
+    "theme": [
+      "light",
+      "dark"
+    ],
+    "stack": [
+      "html",
+      "css",
+      "vanilla-js"
+    ],
+    "dependencies": [],
+    "accessibility": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "animation_budget": "low",
+    "source": "uiverse-galaxy",
+    "quality": "accepted"
+  },
+  "provenance": {
+    "provenance_type": "UPSTREAM_MIT_ADAPTED",
+    "source_url": "https://uiverse.io/Allyhere/slippery-fly-8",
+    "source_author": "Allyhere",
+    "acquisition_method": "git_clone_depth1_pinned",
+    "date": "2026-12-13",
+    "license": "MIT",
+    "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "github_path": "Inputs/Allyhere_slippery-fly-8.html",
+    "raw_source_sha256": "623950d87f3c578c78bc0233b7aac173250cc58316192fc34f9b626b9c6c84f7",
+    "adapted_sha256": "21301206a8400d107597f97c27b864e5f565e2a4833268154f62ef30bf52ced6"
+  },
+  "tokens": [
+    "--ff-bg",
+    "--ff-surface",
+    "--ff-raised",
+    "--ff-text",
+    "--ff-muted",
+    "--ff-accent",
+    "--ff-accent-on",
+    "--ff-border",
+    "--ff-focus"
+  ],
+  "api": "inputs",
+  "states": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "keyboard_contract": "Keyboard operable via Tab/Enter/Space/Arrows/Escape as applicable.",
+  "responsive_rules": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable.",
+  "reduced_motion": "Disables animations and transitions under prefers-reduced-motion: reduce.",
+  "usage": "Use for email workflows.",
+  "anti_usage": "Avoid mismatched dense/prominent styling.",
+  "known_limitations": [
+    "Uses semantic custom properties declared by consuming page stylesheet."
+  ],
+  "signature_selectors": [
+    ".ff-inp-email"
+  ],
+  "status": "accepted",
+  "score": 97,
+  "verification": {
+    "status": "PASS",
+    "viewports": [
+      360,
+      1280
+    ],
+    "overflow": {
+      "360": 0,
+      "1280": 0
+    },
+    "axe_critical_serious": 0,
+    "axe_violations": [],
+    "interaction": "PASS",
+    "keyboard": "PASS",
+    "reduced_motion_css": "PASS",
+    "screenshot": "references/components/inputs/cmp-inputs-email/preview/preview.png",
+    "verified_at": "2026-12-13"
+  },
+  "applied_in": []
+}

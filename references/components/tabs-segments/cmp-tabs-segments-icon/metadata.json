@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "id": "cmp-tabs-segments-icon",
+  "title": "Icon (tabs-segments)",
+  "family": "tabs-segments",
+  "role": "icon",
+  "semantic_role": "tabs-segments",
+  "tags": {
+    "purpose": [
+      "tabs-segments",
+      "icon"
+    ],
+    "hierarchy": "primary",
+    "style": "variant-icon",
+    "density": "balanced",
+    "layout_role": "ui-primitive",
+    "theme": [
+      "light",
+      "dark"
+    ],
+    "stack": [
+      "html",
+      "css",
+      "vanilla-js"
+    ],
+    "dependencies": [],
+    "accessibility": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "animation_budget": "low",
+    "source": "formforge-original-adaptation",
+    "quality": "accepted"
+  },
+  "provenance": {
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+    "source_author": "Formforge",
+    "acquisition_method": "original_engineering_from_visual_and_apg_references",
+    "date": "2026-12-13",
+    "license": "MIT",
+    "license_url": "https://opensource.org/license/MIT",
+    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "github_commit": null,
+    "github_path": null,
+    "raw_source_sha256": "2b3955e08631cf71593b26727a70c7b5fb7c70547bd398cda926fcd04f03eccc",
+    "adapted_sha256": "321cf841cc7d28496768b0cbf703efd5509d4de555463712590d95c426734f87"
+  },
+  "tokens": [
+    "--ff-bg",
+    "--ff-surface",
+    "--ff-raised",
+    "--ff-text",
+    "--ff-muted",
+    "--ff-accent",
+    "--ff-accent-on",
+    "--ff-border",
+    "--ff-focus"
+  ],
+  "api": "tabs-segments",
+  "states": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "keyboard_contract": "Keyboard operable via Tab/Enter/Space/Arrows/Escape as applicable.",
+  "responsive_rules": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable.",
+  "reduced_motion": "Disables animations and transitions under prefers-reduced-motion: reduce.",
+  "usage": "Use for icon workflows.",
+  "anti_usage": "Avoid mismatched dense/prominent styling.",
+  "known_limitations": [
+    "Uses semantic custom properties declared by consuming page stylesheet."
+  ],
+  "signature_selectors": [
+    ".ff-tab-icon"
+  ],
+  "status": "accepted",
+  "score": 97,
+  "verification": {
+    "status": "PASS",
+    "viewports": [
+      360,
+      1280
+    ],
+    "overflow": {
+      "360": 0,
+      "1280": 0
+    },
+    "axe_critical_serious": 0,
+    "axe_violations": [],
+    "interaction": "PASS",
+    "keyboard": "PASS",
+    "reduced_motion_css": "PASS",
+    "screenshot": "references/components/tabs-segments/cmp-tabs-segments-icon/preview/preview.png",
+    "verified_at": "2026-12-13"
+  },
+  "applied_in": []
+}

@@ -1,0 +1,22 @@
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-too-icon-help{position:relative;display:inline-flex}.ff-too-icon-help__b{min-height:44px;padding:8px 14px;border:1px solid var(--ff-border);background:var(--ff-surface);color:var(--ff-text);border-radius:6px;font:inherit;font-weight:600;cursor:pointer}.ff-too-icon-help__t{position:absolute;z-index:20;min-width:170px;padding:8px 10px;border-radius:6px;background:var(--ff-text);color:var(--ff-surface);font-size:.82rem}
+.ff-too-icon-help--icon-help{border-style:dashed}
+.ff-too-icon-help__b{border-radius:999px;min-width:44px}
+.ff-too-icon-help { color: var(--ff-text); max-width: 100%; min-width: 0; }
+.ff-too-icon-help :focus-visible, .ff-too-icon-help:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-too-icon-help, .ff-too-icon-help * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-too-icon-help, .ff-too-icon-help * { forced-color-adjust: auto; } }

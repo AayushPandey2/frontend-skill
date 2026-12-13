@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "id": "cmp-selects-comboboxes-tag-picker",
+  "title": "Tag Picker (selects-comboboxes)",
+  "family": "selects-comboboxes",
+  "role": "tag-picker",
+  "semantic_role": "selects-comboboxes",
+  "tags": {
+    "purpose": [
+      "selects-comboboxes",
+      "tag-picker"
+    ],
+    "hierarchy": "primary",
+    "style": "variant-tag-picker",
+    "density": "balanced",
+    "layout_role": "ui-primitive",
+    "theme": [
+      "light",
+      "dark"
+    ],
+    "stack": [
+      "html",
+      "css",
+      "vanilla-js"
+    ],
+    "dependencies": [],
+    "accessibility": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "animation_budget": "low",
+    "source": "formforge-original-adaptation",
+    "quality": "accepted"
+  },
+  "provenance": {
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+    "source_author": "Formforge",
+    "acquisition_method": "original_engineering_from_visual_and_apg_references",
+    "date": "2026-12-13",
+    "license": "MIT",
+    "license_url": "https://opensource.org/license/MIT",
+    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "github_commit": null,
+    "github_path": null,
+    "raw_source_sha256": "0c98c9b311a61fb489d28d30f30b73819684757441b44778f44d0179278dbc86",
+    "adapted_sha256": "a62001f8c3d295df433ff4960d4a38863ea14e949b8d0448466e97528ed8c226"
+  },
+  "tokens": [
+    "--ff-bg",
+    "--ff-surface",
+    "--ff-raised",
+    "--ff-text",
+    "--ff-muted",
+    "--ff-accent",
+    "--ff-accent-on",
+    "--ff-border",
+    "--ff-focus"
+  ],
+  "api": "selects-comboboxes",
+  "states": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "keyboard_contract": "Keyboard operable via Tab/Enter/Space/Arrows/Escape as applicable.",
+  "responsive_rules": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable.",
+  "reduced_motion": "Disables animations and transitions under prefers-reduced-motion: reduce.",
+  "usage": "Use for tag-picker workflows.",
+  "anti_usage": "Avoid mismatched dense/prominent styling.",
+  "known_limitations": [
+    "Uses semantic custom properties declared by consuming page stylesheet."
+  ],
+  "signature_selectors": [
+    ".ff-sel-tag-picker"
+  ],
+  "status": "accepted",
+  "score": 97,
+  "verification": {
+    "status": "PASS",
+    "viewports": [
+      360,
+      1280
+    ],
+    "overflow": {
+      "360": 0,
+      "1280": 0
+    },
+    "axe_critical_serious": 0,
+    "axe_violations": [],
+    "interaction": "PASS",
+    "keyboard": "PASS",
+    "reduced_motion_css": "PASS",
+    "screenshot": "references/components/selects-comboboxes/cmp-selects-comboboxes-tag-picker/preview/preview.png",
+    "verified_at": "2026-12-13"
+  },
+  "applied_in": []
+}

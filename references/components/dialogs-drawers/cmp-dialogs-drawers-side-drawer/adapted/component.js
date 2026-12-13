@@ -1,0 +1,1 @@
+document.querySelectorAll(".ff-dia-side-drawer").forEach(w=>{const b=w.querySelector(".ff-dia-side-drawer__btn"),d=w.querySelector("dialog"),l=document.getElementById("ff-log");if(!b||!d)return;b.addEventListener("click",()=>{d.showModal();if(l)l.textContent="Dialog opened";});d.addEventListener("close",()=>{d.returnValue="";if(l)l.textContent="Dialog closed";});});

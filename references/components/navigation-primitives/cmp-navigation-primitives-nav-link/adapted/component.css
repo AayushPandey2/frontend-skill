@@ -1,0 +1,21 @@
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-nav-nav-link{display:flex;flex-wrap:wrap;gap:8px}.ff-nav-nav-link a,.ff-nav-nav-link button{min-height:44px;padding:6px 12px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);text-decoration:none;font:600 .9rem/1.2 inherit;display:inline-flex;align-items:center;cursor:pointer}.ff-nav-nav-link [aria-current=page]{background:var(--ff-accent);color:var(--ff-accent-on);border-color:var(--ff-accent)}
+.ff-nav-nav-link--nav-link{border-left-width:3px}
+.ff-nav-nav-link { color: var(--ff-text); max-width: 100%; min-width: 0; }
+.ff-nav-nav-link :focus-visible, .ff-nav-nav-link:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-nav-nav-link, .ff-nav-nav-link * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-nav-nav-link, .ff-nav-nav-link * { forced-color-adjust: auto; } }

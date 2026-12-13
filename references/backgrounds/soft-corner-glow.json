@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.0.0",
+  "id": "bg-soft-corner-glow",
+  "title": "Focused Ambient Corner Highlight",
+  "slug": "soft-corner-glow",
+  "css": ".ff-bg-soft-corner-glow { background-color: var(--ff-bg, #f6f5f0); background-image: radial-gradient(circle at 100% 0%, var(--ff-raised), transparent 55%); background-size: auto; }\n@media (prefers-reduced-motion: reduce) { .ff-bg-soft-corner-glow { background-attachment: scroll; } }",
+  "fallback": "var(--ff-bg)",
+  "mobile_safe": true,
+  "reduced_motion": "static",
+  "provenance": {
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "upstream_galaxy_sample": null,
+    "github_commit": null,
+    "license": "MIT",
+    "sha256": "15110b3870c987021e4966505a1acb29baa15205c5493b5c5869a46d48113f32"
+  },
+  "status": "accepted",
+  "verification": {
+    "status": "PASS",
+    "overflow_1280": 0,
+    "overflow_360": 0,
+    "axe_critical_serious": 0
+  }
+}

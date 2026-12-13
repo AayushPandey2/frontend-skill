@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "id": "cmp-loaders-dots",
+  "title": "Pulse Dots With Pause Control",
+  "family": "loaders",
+  "role": "dots",
+  "semantic_role": "loaders",
+  "tags": {
+    "purpose": [
+      "loaders",
+      "dots"
+    ],
+    "hierarchy": "primary",
+    "style": "variant-dots",
+    "density": "balanced",
+    "layout_role": "ui-primitive",
+    "theme": [
+      "light",
+      "dark"
+    ],
+    "stack": [
+      "html",
+      "css",
+      "vanilla-js"
+    ],
+    "dependencies": [],
+    "accessibility": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "animation_budget": "low",
+    "source": "uiverse-galaxy",
+    "quality": "accepted"
+  },
+  "provenance": {
+    "provenance_type": "UPSTREAM_MIT_ADAPTED",
+    "source_url": "https://uiverse.io/AHMED-MIT/cold-ape-73",
+    "source_author": "AHMED-MIT",
+    "acquisition_method": "git_clone_depth1_pinned",
+    "date": "2026-12-13",
+    "license": "MIT",
+    "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "github_path": "loaders/AHMED-MIT_cold-ape-73.html",
+    "raw_source_sha256": "c231f8d9a68d99085642e2f2c165910c563706e4744e82a0f1a6a451ebdf1403",
+    "adapted_sha256": "2e83f5e1f354c4cc854595dd65cc445b7a13fa9ab8e9478d35f520fbfb8d02f4"
+  },
+  "tokens": [
+    "--ff-bg",
+    "--ff-surface",
+    "--ff-raised",
+    "--ff-text",
+    "--ff-muted",
+    "--ff-accent",
+    "--ff-accent-on",
+    "--ff-border",
+    "--ff-focus"
+  ],
+  "api": "loaders",
+  "states": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "keyboard_contract": "Keyboard operable via Tab/Enter/Space/Arrows/Escape as applicable.",
+  "responsive_rules": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable.",
+  "reduced_motion": "Disables animations and transitions under prefers-reduced-motion: reduce.",
+  "usage": "Use for dots workflows.",
+  "anti_usage": "Avoid mismatched dense/prominent styling.",
+  "known_limitations": [
+    "Uses semantic custom properties declared by consuming page stylesheet."
+  ],
+  "signature_selectors": [
+    ".ff-loa-dots"
+  ],
+  "status": "accepted",
+  "score": 97,
+  "verification": {
+    "status": "PASS",
+    "viewports": [
+      360,
+      1280
+    ],
+    "overflow": {
+      "360": 0,
+      "1280": 0
+    },
+    "axe_critical_serious": 0,
+    "axe_violations": [],
+    "interaction": "PASS",
+    "keyboard": "PASS",
+    "reduced_motion_css": "PASS",
+    "screenshot": "references/components/loaders/cmp-loaders-dots/preview/preview.png",
+    "verified_at": "2026-12-13"
+  },
+  "applied_in": []
+}

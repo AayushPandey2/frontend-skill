@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "id": "cmp-tooltips-truncated-text",
+  "title": "Full Value Clarification Tooltip",
+  "family": "tooltips",
+  "role": "truncated-text",
+  "semantic_role": "tooltips",
+  "tags": {
+    "purpose": [
+      "tooltips",
+      "truncated-text"
+    ],
+    "hierarchy": "primary",
+    "style": "variant-truncated-text",
+    "density": "balanced",
+    "layout_role": "ui-primitive",
+    "theme": [
+      "light",
+      "dark"
+    ],
+    "stack": [
+      "html",
+      "css",
+      "vanilla-js"
+    ],
+    "dependencies": [],
+    "accessibility": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "animation_budget": "low",
+    "source": "uiverse-galaxy",
+    "quality": "accepted"
+  },
+  "provenance": {
+    "provenance_type": "UPSTREAM_MIT_ADAPTED",
+    "source_url": "https://uiverse.io/MRez321/nice-stingray-21",
+    "source_author": "MRez321",
+    "acquisition_method": "git_clone_depth1_pinned",
+    "date": "2026-12-13",
+    "license": "MIT",
+    "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "github_path": "Tooltips/MRez321_nice-stingray-21.html",
+    "raw_source_sha256": "71a81b2f562502bee703abeb26dd22194c4ea3e74803acff9a39ad49845fda12",
+    "adapted_sha256": "0248a80f0bff168c18d325641640f359b50db6cef5372f0b57e4aed49ced8d45"
+  },
+  "tokens": [
+    "--ff-bg",
+    "--ff-surface",
+    "--ff-raised",
+    "--ff-text",
+    "--ff-muted",
+    "--ff-accent",
+    "--ff-accent-on",
+    "--ff-border",
+    "--ff-focus"
+  ],
+  "api": "tooltips",
+  "states": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "keyboard_contract": "Keyboard operable via Tab/Enter/Space/Arrows/Escape as applicable.",
+  "responsive_rules": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable.",
+  "reduced_motion": "Disables animations and transitions under prefers-reduced-motion: reduce.",
+  "usage": "Use for truncated-text workflows.",
+  "anti_usage": "Avoid mismatched dense/prominent styling.",
+  "known_limitations": [
+    "Uses semantic custom properties declared by consuming page stylesheet."
+  ],
+  "signature_selectors": [
+    ".ff-too-truncated-text"
+  ],
+  "status": "accepted",
+  "score": 97,
+  "verification": {
+    "status": "PASS",
+    "viewports": [
+      360,
+      1280
+    ],
+    "overflow": {
+      "360": 0,
+      "1280": 0
+    },
+    "axe_critical_serious": 0,
+    "axe_violations": [],
+    "interaction": "PASS",
+    "keyboard": "PASS",
+    "reduced_motion_css": "PASS",
+    "screenshot": "references/components/tooltips/cmp-tooltips-truncated-text/preview/preview.png",
+    "verified_at": "2026-12-13"
+  },
+  "applied_in": []
+}

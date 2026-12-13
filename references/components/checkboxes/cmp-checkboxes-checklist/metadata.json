@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "id": "cmp-checkboxes-checklist",
+  "title": "Task Strike-Through Checklist Row",
+  "family": "checkboxes",
+  "role": "checklist",
+  "semantic_role": "input[type=checkbox]",
+  "tags": {
+    "purpose": [
+      "checkboxes",
+      "checklist"
+    ],
+    "hierarchy": "primary",
+    "style": "variant-checklist",
+    "density": "balanced",
+    "layout_role": "ui-primitive",
+    "theme": [
+      "light",
+      "dark"
+    ],
+    "stack": [
+      "html",
+      "css",
+      "vanilla-js"
+    ],
+    "dependencies": [],
+    "accessibility": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "animation_budget": "low",
+    "source": "uiverse-galaxy",
+    "quality": "accepted"
+  },
+  "provenance": {
+    "provenance_type": "UPSTREAM_MIT_ADAPTED",
+    "source_url": "https://uiverse.io/Cornerstone-04/terrible-kangaroo-96",
+    "source_author": "Cornerstone-04",
+    "acquisition_method": "git_clone_depth1_pinned",
+    "date": "2026-12-13",
+    "license": "MIT",
+    "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "github_path": "Checkboxes/Cornerstone-04_terrible-kangaroo-96.html",
+    "raw_source_sha256": "74ed23a6fbabbe74bbe9cee21160bc200735f6af88fa9bb285d585456c1c22ac",
+    "adapted_sha256": "933e2a9bb71f91c8882996266a3e393d690fdc14872631df8400d5b6713f261d"
+  },
+  "tokens": [
+    "--ff-bg",
+    "--ff-surface",
+    "--ff-raised",
+    "--ff-text",
+    "--ff-muted",
+    "--ff-accent",
+    "--ff-accent-on",
+    "--ff-border",
+    "--ff-focus"
+  ],
+  "api": "input[type=checkbox]",
+  "states": [
+    "unchecked",
+    "checked",
+    "focus-visible"
+  ],
+  "keyboard_contract": "Tab + Space toggles check.",
+  "responsive_rules": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable.",
+  "reduced_motion": "Disables animations and transitions under prefers-reduced-motion: reduce.",
+  "usage": "Boolean/multi-select options.",
+  "anti_usage": "Use radio-buttons for mutually exclusive single picks.",
+  "known_limitations": [
+    "Uses semantic custom properties declared by consuming page stylesheet."
+  ],
+  "signature_selectors": [
+    ".ff-che-checklist"
+  ],
+  "status": "accepted",
+  "score": 97,
+  "verification": {
+    "status": "PASS",
+    "viewports": [
+      360,
+      1280
+    ],
+    "overflow": {
+      "360": 0,
+      "1280": 0
+    },
+    "axe_critical_serious": 0,
+    "axe_violations": [],
+    "interaction": "PASS",
+    "keyboard": "PASS",
+    "reduced_motion_css": "PASS",
+    "screenshot": "references/components/checkboxes/cmp-checkboxes-checklist/preview/preview.png",
+    "verified_at": "2026-12-13"
+  },
+  "applied_in": []
+}

@@ -1,0 +1,22 @@
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-rad-minimal{border:0;margin:0;padding:0;display:grid;gap:8px}.ff-rad-minimal legend{font-weight:700;margin-bottom:4px}.ff-rad-minimal__o{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);cursor:pointer}.ff-rad-minimal__o:has(input:checked){border-color:var(--ff-accent);background:var(--ff-raised)}.ff-rad-minimal input{width:18px;height:18px;accent-color:var(--ff-accent)}
+.ff-rad-minimal--minimal{border-radius:6px}
+gap:6px
+.ff-rad-minimal { color: var(--ff-text); max-width: 100%; min-width: 0; }
+.ff-rad-minimal :focus-visible, .ff-rad-minimal:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-rad-minimal, .ff-rad-minimal * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-rad-minimal, .ff-rad-minimal * { forced-color-adjust: auto; } }

@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "id": "cmp-sliders-steppers-timeline-scrub",
+  "title": "Timeline Scrub (sliders-steppers)",
+  "family": "sliders-steppers",
+  "role": "timeline-scrub",
+  "semantic_role": "sliders-steppers",
+  "tags": {
+    "purpose": [
+      "sliders-steppers",
+      "timeline-scrub"
+    ],
+    "hierarchy": "primary",
+    "style": "variant-timeline-scrub",
+    "density": "balanced",
+    "layout_role": "ui-primitive",
+    "theme": [
+      "light",
+      "dark"
+    ],
+    "stack": [
+      "html",
+      "css",
+      "vanilla-js"
+    ],
+    "dependencies": [],
+    "accessibility": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "animation_budget": "low",
+    "source": "formforge-original-adaptation",
+    "quality": "accepted"
+  },
+  "provenance": {
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
+    "source_author": "Formforge",
+    "acquisition_method": "original_engineering_from_visual_and_apg_references",
+    "date": "2026-12-13",
+    "license": "MIT",
+    "license_url": "https://opensource.org/license/MIT",
+    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "github_commit": null,
+    "github_path": null,
+    "raw_source_sha256": "e5f7646cbb15d7b24cfb80ca1f2757627818e318ca19741f465a3970fb7411c0",
+    "adapted_sha256": "dca1f045bda50769cd863b48d4a9b09d8a080b9b15519e8be5d59d2472e8ad4c"
+  },
+  "tokens": [
+    "--ff-bg",
+    "--ff-surface",
+    "--ff-raised",
+    "--ff-text",
+    "--ff-muted",
+    "--ff-accent",
+    "--ff-accent-on",
+    "--ff-border",
+    "--ff-focus"
+  ],
+  "api": "sliders-steppers",
+  "states": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "keyboard_contract": "Keyboard operable via Tab/Enter/Space/Arrows/Escape as applicable.",
+  "responsive_rules": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable.",
+  "reduced_motion": "Disables animations and transitions under prefers-reduced-motion: reduce.",
+  "usage": "Use for timeline-scrub workflows.",
+  "anti_usage": "Avoid mismatched dense/prominent styling.",
+  "known_limitations": [
+    "Uses semantic custom properties declared by consuming page stylesheet."
+  ],
+  "signature_selectors": [
+    ".ff-sli-timeline-scrub"
+  ],
+  "status": "accepted",
+  "score": 97,
+  "verification": {
+    "status": "PASS",
+    "viewports": [
+      360,
+      1280
+    ],
+    "overflow": {
+      "360": 0,
+      "1280": 0
+    },
+    "axe_critical_serious": 0,
+    "axe_violations": [],
+    "interaction": "PASS",
+    "keyboard": "PASS",
+    "reduced_motion_css": "PASS",
+    "screenshot": "references/components/sliders-steppers/cmp-sliders-steppers-timeline-scrub/preview/preview.png",
+    "verified_at": "2026-12-13"
+  },
+  "applied_in": []
+}

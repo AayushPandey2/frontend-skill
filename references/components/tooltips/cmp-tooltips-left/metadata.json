@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "id": "cmp-tooltips-left",
+  "title": "Inline-Start Tooltip",
+  "family": "tooltips",
+  "role": "left",
+  "semantic_role": "tooltips",
+  "tags": {
+    "purpose": [
+      "tooltips",
+      "left"
+    ],
+    "hierarchy": "primary",
+    "style": "variant-left",
+    "density": "balanced",
+    "layout_role": "ui-primitive",
+    "theme": [
+      "light",
+      "dark"
+    ],
+    "stack": [
+      "html",
+      "css",
+      "vanilla-js"
+    ],
+    "dependencies": [],
+    "accessibility": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "animation_budget": "low",
+    "source": "uiverse-galaxy",
+    "quality": "accepted"
+  },
+  "provenance": {
+    "provenance_type": "UPSTREAM_MIT_ADAPTED",
+    "source_url": "https://uiverse.io/G4b413l/dry-turtle-84",
+    "source_author": "G4b413l",
+    "acquisition_method": "git_clone_depth1_pinned",
+    "date": "2026-12-13",
+    "license": "MIT",
+    "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "github_path": "Tooltips/G4b413l_dry-turtle-84.html",
+    "raw_source_sha256": "00209774ef2fb1566c2b32269b7efc65d1ccfcb54c97929265a2cea3fd8c107d",
+    "adapted_sha256": "81d6baf55b2eb3529674bd152da612abb2113e3c32c9c7afbe19850d2770cb5b"
+  },
+  "tokens": [
+    "--ff-bg",
+    "--ff-surface",
+    "--ff-raised",
+    "--ff-text",
+    "--ff-muted",
+    "--ff-accent",
+    "--ff-accent-on",
+    "--ff-border",
+    "--ff-focus"
+  ],
+  "api": "tooltips",
+  "states": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "keyboard_contract": "Keyboard operable via Tab/Enter/Space/Arrows/Escape as applicable.",
+  "responsive_rules": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable.",
+  "reduced_motion": "Disables animations and transitions under prefers-reduced-motion: reduce.",
+  "usage": "Use for left workflows.",
+  "anti_usage": "Avoid mismatched dense/prominent styling.",
+  "known_limitations": [
+    "Uses semantic custom properties declared by consuming page stylesheet."
+  ],
+  "signature_selectors": [
+    ".ff-too-left"
+  ],
+  "status": "accepted",
+  "score": 97,
+  "verification": {
+    "status": "PASS",
+    "viewports": [
+      360,
+      1280
+    ],
+    "overflow": {
+      "360": 0,
+      "1280": 0
+    },
+    "axe_critical_serious": 0,
+    "axe_violations": [],
+    "interaction": "PASS",
+    "keyboard": "PASS",
+    "reduced_motion_css": "PASS",
+    "screenshot": "references/components/tooltips/cmp-tooltips-left/preview/preview.png",
+    "verified_at": "2026-12-13"
+  },
+  "applied_in": []
+}

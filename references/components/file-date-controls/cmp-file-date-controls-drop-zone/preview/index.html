@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop Zone (file-date-controls) — cmp-file-date-controls-drop-zone</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+  .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+  .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+  .preview-stage[data-theme="dark"] {
+    --stage-bg: #111317; --stage-fg: #f3f4f6;
+    --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+    --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+    --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+    --ff-danger: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
+  }
+  .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+  .ff-status-log { font-size: 13px; padding: 10px 12px; background: #e5e2d9; color: #16181a; border-radius: 6px; font-family: ui-monospace, monospace; }
+  [hidden] { display: none !important; }
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-fil-drop-zone{display:grid;gap:6px;max-width:100%;min-width:0}.ff-fil-drop-zone label{font-size:.9rem;font-weight:600}.ff-fil-drop-zone input{width:100%;max-width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1.5px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:inherit;overflow:hidden}.ff-fil-drop-zone__btn{min-height:44px;padding:8px 14px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:inherit;cursor:pointer;text-align:left}
+.ff-fil-drop-zone--drop-zone{border-radius:10px}
+.ff-fil-drop-zone { color: var(--ff-text); max-width: 100%; min-width: 0; }
+.ff-fil-drop-zone :focus-visible, .ff-fil-drop-zone:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-fil-drop-zone, .ff-fil-drop-zone * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-fil-drop-zone, .ff-fil-drop-zone * { forced-color-adjust: auto; } }
+
+</style>
+</head>
+<body>
+  <main class="preview-shell" data-ff-component="cmp-file-date-controls-drop-zone">
+    <div class="preview-stage" data-theme="light">
+      <p class="stage-label">cmp-file-date-controls-drop-zone — Light Stage</p>
+      <div id="mount-primary"><div class="ff-fil-drop-zone ff-fil-drop-zone--drop-zone"><label for="fd-drop-zone">Drop Zone (file-date-controls)</label><input id="fd-drop-zone" type="file" data-ff-trigger></div></div>
+    </div>
+    <div class="preview-stage" data-theme="dark">
+      <p class="stage-label">cmp-file-date-controls-drop-zone — Dark Stage</p>
+      <div id="mount-dark"><div class="ff-fil-drop-zone ff-fil-drop-zone--drop-zone"><label for="dk-fd-drop-zone">Drop Zone (file-date-controls)</label><input id="dk-fd-drop-zone" type="file" data-ff-trigger></div></div>
+    </div>
+    <div class="ff-status-log" id="ff-log" aria-live="polite">State: ready</div>
+  </main>
+  <script>
+document.querySelectorAll(".ff-fil-drop-zone").forEach(w=>{const l=document.getElementById("ff-log");w.querySelectorAll("input").forEach(i=>i.addEventListener("change",()=>{if(l)l.textContent="Changed="+i.value;}));w.querySelectorAll(".ff-fil-drop-zone__btn").forEach(b=>b.addEventListener("click",()=>{b.setAttribute("aria-pressed","true");if(l)l.textContent="Slot="+b.textContent;}));});
+  </script>
+</body>
+</html>

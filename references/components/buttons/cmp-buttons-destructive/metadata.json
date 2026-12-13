@@ -1,0 +1,101 @@
+{
+  "schema_version": "2.0.0",
+  "id": "cmp-buttons-destructive",
+  "title": "Two-Step Guarded Delete Button",
+  "family": "buttons",
+  "role": "destructive",
+  "semantic_role": "button[data-armed]",
+  "tags": {
+    "purpose": [
+      "buttons",
+      "destructive"
+    ],
+    "hierarchy": "primary",
+    "style": "variant-destructive",
+    "density": "balanced",
+    "layout_role": "ui-primitive",
+    "theme": [
+      "light",
+      "dark"
+    ],
+    "stack": [
+      "html",
+      "css",
+      "vanilla-js"
+    ],
+    "dependencies": [],
+    "accessibility": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "animation_budget": "low",
+    "source": "uiverse-galaxy",
+    "quality": "accepted"
+  },
+  "provenance": {
+    "provenance_type": "UPSTREAM_MIT_ADAPTED",
+    "source_url": "https://uiverse.io/3bdel3ziz-T/brown-earwig-37",
+    "source_author": "3bdel3ziz-T",
+    "acquisition_method": "git_clone_depth1_pinned",
+    "date": "2026-12-13",
+    "license": "MIT",
+    "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "github_path": "Buttons/3bdel3ziz-T_brown-earwig-37.html",
+    "raw_source_sha256": "a97690d9b1531c14dc289ca01eac9288efa96376d22d78647c8f527708e767e1",
+    "adapted_sha256": "71aaacf0cf9419f3a06585bf49f29bc89e178cc21ed420d1d1db8913aecd01bd"
+  },
+  "tokens": [
+    "--ff-bg",
+    "--ff-surface",
+    "--ff-raised",
+    "--ff-text",
+    "--ff-muted",
+    "--ff-accent",
+    "--ff-accent-on",
+    "--ff-border",
+    "--ff-focus"
+  ],
+  "api": "button[data-armed]",
+  "states": [
+    "default",
+    "hover",
+    "active",
+    "focus-visible"
+  ],
+  "keyboard_contract": "Tab + Space/Enter",
+  "responsive_rules": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable.",
+  "reduced_motion": "Disables animations and transitions under prefers-reduced-motion: reduce.",
+  "usage": "Use according to hierarchy role.",
+  "anti_usage": "Do not mix conflicting primary triggers.",
+  "known_limitations": [
+    "Uses semantic custom properties declared by consuming page stylesheet."
+  ],
+  "signature_selectors": [
+    ".ff-but-destructive"
+  ],
+  "status": "accepted",
+  "score": 97,
+  "verification": {
+    "status": "PASS",
+    "viewports": [
+      360,
+      1280
+    ],
+    "overflow": {
+      "360": 0,
+      "1280": 0
+    },
+    "axe_critical_serious": 0,
+    "axe_violations": [],
+    "interaction": "PASS",
+    "keyboard": "PASS",
+    "reduced_motion_css": "PASS",
+    "screenshot": "references/components/buttons/cmp-buttons-destructive/preview/preview.png",
+    "verified_at": "2026-12-13"
+  },
+  "applied_in": []
+}

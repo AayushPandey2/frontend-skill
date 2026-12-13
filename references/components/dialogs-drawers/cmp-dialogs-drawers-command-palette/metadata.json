@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "id": "cmp-dialogs-drawers-command-palette",
+  "title": "Command Palette (dialogs-drawers)",
+  "family": "dialogs-drawers",
+  "role": "command-palette",
+  "semantic_role": "dialogs-drawers",
+  "tags": {
+    "purpose": [
+      "dialogs-drawers",
+      "command-palette"
+    ],
+    "hierarchy": "primary",
+    "style": "variant-command-palette",
+    "density": "balanced",
+    "layout_role": "ui-primitive",
+    "theme": [
+      "light",
+      "dark"
+    ],
+    "stack": [
+      "html",
+      "css",
+      "vanilla-js"
+    ],
+    "dependencies": [],
+    "accessibility": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "animation_budget": "low",
+    "source": "formforge-original-adaptation",
+    "quality": "accepted"
+  },
+  "provenance": {
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+    "source_author": "Formforge",
+    "acquisition_method": "original_engineering_from_visual_and_apg_references",
+    "date": "2026-12-13",
+    "license": "MIT",
+    "license_url": "https://opensource.org/license/MIT",
+    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "github_commit": null,
+    "github_path": null,
+    "raw_source_sha256": "aa3200d3ef7ccf09e4d5ccaf42fa8471b8945599123cb9ac5928ce244d04b189",
+    "adapted_sha256": "d3993984a0faa4dca13a1061a182a363b52ae7db80e581d882a0796ea0a16b18"
+  },
+  "tokens": [
+    "--ff-bg",
+    "--ff-surface",
+    "--ff-raised",
+    "--ff-text",
+    "--ff-muted",
+    "--ff-accent",
+    "--ff-accent-on",
+    "--ff-border",
+    "--ff-focus"
+  ],
+  "api": "dialogs-drawers",
+  "states": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "keyboard_contract": "Keyboard operable via Tab/Enter/Space/Arrows/Escape as applicable.",
+  "responsive_rules": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable.",
+  "reduced_motion": "Disables animations and transitions under prefers-reduced-motion: reduce.",
+  "usage": "Use for command-palette workflows.",
+  "anti_usage": "Avoid mismatched dense/prominent styling.",
+  "known_limitations": [
+    "Uses semantic custom properties declared by consuming page stylesheet."
+  ],
+  "signature_selectors": [
+    ".ff-dia-command-palette"
+  ],
+  "status": "accepted",
+  "score": 97,
+  "verification": {
+    "status": "PASS",
+    "viewports": [
+      360,
+      1280
+    ],
+    "overflow": {
+      "360": 0,
+      "1280": 0
+    },
+    "axe_critical_serious": 0,
+    "axe_violations": [],
+    "interaction": "PASS",
+    "keyboard": "PASS",
+    "reduced_motion_css": "PASS",
+    "screenshot": "references/components/dialogs-drawers/cmp-dialogs-drawers-command-palette/preview/preview.png",
+    "verified_at": "2026-12-13"
+  },
+  "applied_in": []
+}

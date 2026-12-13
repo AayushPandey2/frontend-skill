@@ -1,0 +1,1 @@
+document.querySelectorAll(".ff-loa-inline .ff-loa-inline__p").forEach(b=>b.addEventListener("click",()=>{const w=b.closest(".ff-loa-inline"),p=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(p));if(w)w.dataset.paused=String(p);const l=document.getElementById("ff-log");if(l)l.textContent="Loader control paused="+p;}));

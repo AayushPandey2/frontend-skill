@@ -1,0 +1,20 @@
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-but-split{position:relative;display:inline-flex}.ff-but-split__m,.ff-but-split__c{min-height:44px;padding:.6rem 1rem;background:var(--ff-accent);color:var(--ff-accent-on);border:1px solid var(--ff-accent);font:600 .92rem/1.2 inherit;cursor:pointer}.ff-but-split__m{border-radius:8px 0 0 8px}.ff-but-split__c{min-width:44px;border-left:1px solid var(--ff-accent-on);border-radius:0 8px 8px 0}.ff-but-split__menu{position:absolute;top:calc(100% + 4px);left:0;background:var(--ff-surface);border:1px solid var(--ff-border);border-radius:6px;padding:4px}.ff-but-split__opt{min-height:40px;padding:6px 12px;border:0;background:transparent;color:var(--ff-text);cursor:pointer;font:inherit}
+.ff-but-split { color: var(--ff-text); max-width: 100%; min-width: 0; }
+.ff-but-split :focus-visible, .ff-but-split:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-but-split, .ff-but-split * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-but-split, .ff-but-split * { forced-color-adjust: auto; } }

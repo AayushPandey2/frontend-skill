@@ -1,0 +1,21 @@
+{
+  "schema_version": "2.0.0",
+  "id": "dir-dashboard",
+  "title": "Dark-Surface Operational Console",
+  "slug": "dashboard",
+  "density": "compact",
+  "recommended_palette": "pal-dark-graphite",
+  "recommended_typography": "type-neo-grotesk",
+  "recommended_background": "bg-dot-matrix",
+  "recommended_layout": "lay-modular-dashboard",
+  "contrast_policy": "WCAG AA >= 4.5:1 normal text, >= 3:1 large text and focus outlines",
+  "anti_patterns": [
+    "Hidden hover-only status values or shifting numbers"
+  ],
+  "reference_evidence": [
+    "SaaSFrame Ops Patterns",
+    "Saaspo Dark Mode"
+  ],
+  "provenance_type": "ORIGINAL_ADAPTATION",
+  "status": "accepted"
+}

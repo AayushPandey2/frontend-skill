@@ -1,0 +1,101 @@
+{
+  "schema_version": "2.0.0",
+  "id": "cmp-buttons-primary",
+  "title": "Primary Elevated CTA",
+  "family": "buttons",
+  "role": "primary",
+  "semantic_role": "button",
+  "tags": {
+    "purpose": [
+      "buttons",
+      "primary"
+    ],
+    "hierarchy": "primary",
+    "style": "variant-primary",
+    "density": "balanced",
+    "layout_role": "ui-primitive",
+    "theme": [
+      "light",
+      "dark"
+    ],
+    "stack": [
+      "html",
+      "css",
+      "vanilla-js"
+    ],
+    "dependencies": [],
+    "accessibility": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "animation_budget": "low",
+    "source": "uiverse-galaxy",
+    "quality": "accepted"
+  },
+  "provenance": {
+    "provenance_type": "UPSTREAM_MIT_ADAPTED",
+    "source_url": "https://uiverse.io/0x-Sarthak/hungry-penguin-30",
+    "source_author": "0x-Sarthak",
+    "acquisition_method": "git_clone_depth1_pinned",
+    "date": "2026-12-13",
+    "license": "MIT",
+    "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "github_path": "Buttons/0x-Sarthak_hungry-penguin-30.html",
+    "raw_source_sha256": "9701ef0e2c77ec4e6053e5be27f2906d27a2ac1a4444fa3478369c56d01385e7",
+    "adapted_sha256": "b9d399b5e8bf9a52e8a4609a0acf75b6711cbefd64eda8213eca0a6eb215f4b7"
+  },
+  "tokens": [
+    "--ff-bg",
+    "--ff-surface",
+    "--ff-raised",
+    "--ff-text",
+    "--ff-muted",
+    "--ff-accent",
+    "--ff-accent-on",
+    "--ff-border",
+    "--ff-focus"
+  ],
+  "api": "button",
+  "states": [
+    "default",
+    "hover",
+    "active",
+    "focus-visible"
+  ],
+  "keyboard_contract": "Tab + Space/Enter",
+  "responsive_rules": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable.",
+  "reduced_motion": "Disables animations and transitions under prefers-reduced-motion: reduce.",
+  "usage": "Use according to hierarchy role.",
+  "anti_usage": "Do not mix conflicting primary triggers.",
+  "known_limitations": [
+    "Uses semantic custom properties declared by consuming page stylesheet."
+  ],
+  "signature_selectors": [
+    ".ff-but-primary"
+  ],
+  "status": "accepted",
+  "score": 97,
+  "verification": {
+    "status": "PASS",
+    "viewports": [
+      360,
+      1280
+    ],
+    "overflow": {
+      "360": 0,
+      "1280": 0
+    },
+    "axe_critical_serious": 0,
+    "axe_violations": [],
+    "interaction": "PASS",
+    "keyboard": "PASS",
+    "reduced_motion_css": "PASS",
+    "screenshot": "references/components/buttons/cmp-buttons-primary/preview/preview.png",
+    "verified_at": "2026-12-13"
+  },
+  "applied_in": []
+}

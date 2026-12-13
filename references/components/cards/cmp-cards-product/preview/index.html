@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commerce Product Card — cmp-cards-product</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+  .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+  .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+  .preview-stage[data-theme="dark"] {
+    --stage-bg: #111317; --stage-fg: #f3f4f6;
+    --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+    --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+    --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+    --ff-danger: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
+  }
+  .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+  .ff-status-log { font-size: 13px; padding: 10px 12px; background: #e5e2d9; color: #16181a; border-radius: 6px; font-family: ui-monospace, monospace; }
+  [hidden] { display: none !important; }
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-car-product{background:var(--ff-surface);border:1px solid var(--ff-border);border-radius:8px;padding:16px;display:grid;gap:10px}.ff-car-product h3,.ff-car-product p{margin:0}.ff-car-product p,.ff-car-product time,.ff-car-product span{color:var(--ff-muted);font-size:.9rem}.ff-car-product__n{font-size:1.5rem;font-variant-numeric:tabular-nums}.ff-car-product__av{width:40px;height:40px;border-radius:50%;background:var(--ff-accent);color:var(--ff-accent-on) !important;display:grid;place-items:center;font-weight:700}.ff-car-product__ph{aspect-ratio:16/9;background:var(--ff-raised);display:grid;place-items:center;font-family:ui-monospace,monospace}.ff-car-product__b{min-height:44px;padding:6px 14px;border:1px solid var(--ff-border);background:var(--ff-raised);color:var(--ff-text);border-radius:6px;font:600 .9rem/1.2 inherit;cursor:pointer}.ff-car-product__b[aria-pressed='true']{background:var(--ff-accent);color:var(--ff-accent-on)}
+.ff-car-product--product{border-top:3px solid var(--ff-accent);;border-radius:6px}
+.ff-car-product { color: var(--ff-text); max-width: 100%; min-width: 0; }
+.ff-car-product :focus-visible, .ff-car-product:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-car-product, .ff-car-product * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-car-product, .ff-car-product * { forced-color-adjust: auto; } }
+
+</style>
+</head>
+<body>
+  <main class="preview-shell" data-ff-component="cmp-cards-product">
+    <div class="preview-stage" data-theme="light">
+      <p class="stage-label">cmp-cards-product — Light Stage</p>
+      <div id="mount-primary"><article class="ff-car-product ff-car-product--prod"><span class="ff-car-product__k">Origin</span><h3>Sidama 250g</h3><div class="ff-car-product__f"><strong>$18</strong><button type="button" class="ff-car-product__b" data-ff-trigger>Add</button></div></article></div>
+    </div>
+    <div class="preview-stage" data-theme="dark">
+      <p class="stage-label">cmp-cards-product — Dark Stage</p>
+      <div id="mount-dark"><article class="ff-car-product ff-car-product--prod"><span class="ff-car-product__k">Origin</span><h3>Sidama 250g</h3><div class="ff-car-product__f"><strong>$18</strong><button type="button" class="ff-car-product__b" data-ff-trigger>Add</button></div></article></div>
+    </div>
+    <div class="ff-status-log" id="ff-log" aria-live="polite">State: ready</div>
+  </main>
+  <script>
+document.querySelectorAll(".ff-car-product [data-ff-trigger]").forEach(b=>b.addEventListener("click",()=>{if(b.hasAttribute("aria-pressed"))b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));if(b.hasAttribute("aria-expanded")){const n=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(n));const x=b.parentElement.querySelector(".ff-car-product__x");if(x)x.hidden=!n;}const l=document.getElementById("ff-log");if(l)l.textContent="Card triggered: "+b.textContent.trim();}));
+  </script>
+</body>
+</html>

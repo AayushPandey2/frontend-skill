@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.0.0",
+  "id": "type-rounded-sans",
+  "title": "Friendly Mobile UI Rounded Stack",
+  "slug": "rounded-sans",
+  "heading_family": "ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif",
+  "body_family": "system-ui, sans-serif",
+  "mono_family": "ui-monospace, monospace",
+  "scale": {
+    "h1": "clamp(1.8rem, 3.8vw, 2.8rem)",
+    "h2": "clamp(1.35rem, 2.5vw, 1.95rem)",
+    "body": "1rem"
+  },
+  "h1_line_height": "1.08",
+  "h1_tracking": "-0.015em",
+  "body_line_height": "1.6",
+  "max_measure": "60ch",
+  "numeric_variant": "tabular-nums",
+  "font_license": "System-installed / OS fallback fonts only (zero unlicensed font bundling)",
+  "provenance_type": "ORIGINAL_ADAPTATION",
+  "status": "accepted"
+}

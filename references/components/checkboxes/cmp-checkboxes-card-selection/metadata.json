@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "id": "cmp-checkboxes-card-selection",
+  "title": "Add-On Feature Card Checkbox",
+  "family": "checkboxes",
+  "role": "card-selection",
+  "semantic_role": "input[type=checkbox]",
+  "tags": {
+    "purpose": [
+      "checkboxes",
+      "card-selection"
+    ],
+    "hierarchy": "primary",
+    "style": "variant-card-selection",
+    "density": "balanced",
+    "layout_role": "ui-primitive",
+    "theme": [
+      "light",
+      "dark"
+    ],
+    "stack": [
+      "html",
+      "css",
+      "vanilla-js"
+    ],
+    "dependencies": [],
+    "accessibility": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "animation_budget": "low",
+    "source": "uiverse-galaxy",
+    "quality": "accepted"
+  },
+  "provenance": {
+    "provenance_type": "UPSTREAM_MIT_ADAPTED",
+    "source_url": "https://uiverse.io/AyuuLima/helpless-vampirebat-96",
+    "source_author": "AyuuLima",
+    "acquisition_method": "git_clone_depth1_pinned",
+    "date": "2026-12-13",
+    "license": "MIT",
+    "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "github_path": "Checkboxes/AyuuLima_helpless-vampirebat-96.html",
+    "raw_source_sha256": "97bedcc781385afe2dbc0d74da9b663b1a997fefb0b132ca115534922761840e",
+    "adapted_sha256": "8fdd6d4ea95b0f9370161876eb1cc33aa975095b5f06988bfd5cb1424cb17e8b"
+  },
+  "tokens": [
+    "--ff-bg",
+    "--ff-surface",
+    "--ff-raised",
+    "--ff-text",
+    "--ff-muted",
+    "--ff-accent",
+    "--ff-accent-on",
+    "--ff-border",
+    "--ff-focus"
+  ],
+  "api": "input[type=checkbox]",
+  "states": [
+    "unchecked",
+    "checked",
+    "focus-visible"
+  ],
+  "keyboard_contract": "Tab + Space toggles check.",
+  "responsive_rules": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable.",
+  "reduced_motion": "Disables animations and transitions under prefers-reduced-motion: reduce.",
+  "usage": "Boolean/multi-select options.",
+  "anti_usage": "Use radio-buttons for mutually exclusive single picks.",
+  "known_limitations": [
+    "Uses semantic custom properties declared by consuming page stylesheet."
+  ],
+  "signature_selectors": [
+    ".ff-che-card-selection"
+  ],
+  "status": "accepted",
+  "score": 97,
+  "verification": {
+    "status": "PASS",
+    "viewports": [
+      360,
+      1280
+    ],
+    "overflow": {
+      "360": 0,
+      "1280": 0
+    },
+    "axe_critical_serious": 0,
+    "axe_violations": [],
+    "interaction": "PASS",
+    "keyboard": "PASS",
+    "reduced_motion_css": "PASS",
+    "screenshot": "references/components/checkboxes/cmp-checkboxes-card-selection/preview/preview.png",
+    "verified_at": "2026-12-13"
+  },
+  "applied_in": []
+}

@@ -1,0 +1,1 @@
+document.querySelectorAll(".ff-toa-stacked .ff-toa-stacked__act").forEach(b=>b.addEventListener("click",()=>{const a=b.closest(".ff-toa-stacked");if(a)a.dataset.ack="true";const l=document.getElementById("ff-log");if(l)l.textContent="Alert action: "+b.textContent;}));

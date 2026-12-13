@@ -1,0 +1,20 @@
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-but-primary__b{min-height:44px;padding:.65rem 1.35rem;font:600 .95rem/1.2 inherit;background:var(--ff-accent);color:var(--ff-accent-on);border:1px solid var(--ff-accent);border-radius:var(--ff-radius);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 6px rgba(0,0,0,.14);cursor:pointer;transition:transform 120ms ease}.ff-but-primary__b:hover{transform:translateY(-1px)}
+.ff-but-primary { color: var(--ff-text); max-width: 100%; min-width: 0; }
+.ff-but-primary :focus-visible, .ff-but-primary:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-but-primary, .ff-but-primary * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-but-primary, .ff-but-primary * { forced-color-adjust: auto; } }

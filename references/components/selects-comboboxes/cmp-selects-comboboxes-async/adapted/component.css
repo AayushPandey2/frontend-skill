@@ -1,0 +1,21 @@
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-sel-async{display:grid;gap:6px;max-width:320px}.ff-sel-async label{font-size:.9rem;font-weight:600}.ff-sel-async select,.ff-sel-async input{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:inherit}.ff-sel-async__opt{min-height:40px;text-align:left;padding:6px 10px;border:1px solid var(--ff-border);background:var(--ff-surface);color:var(--ff-text);border-radius:4px;cursor:pointer;font:inherit}
+.ff-sel-async--async{padding:14px}
+.ff-sel-async { color: var(--ff-text); max-width: 100%; min-width: 0; }
+.ff-sel-async :focus-visible, .ff-sel-async:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-sel-async, .ff-sel-async * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-sel-async, .ff-sel-async * { forced-color-adjust: auto; } }

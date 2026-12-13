@@ -1,0 +1,20 @@
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-swi-minimal__s{min-height:44px;display:inline-flex;align-items:center;gap:10px;background:transparent;border:0;color:var(--ff-text);font:inherit;cursor:pointer}.ff-swi-minimal__tr{width:44px;height:24px;border-radius:999px;background:var(--ff-border);padding:3px;display:flex}.ff-swi-minimal__th{width:18px;height:18px;border-radius:50%;background:var(--ff-surface);transition:transform 160ms ease}.ff-swi-minimal__s[aria-checked="true"] .ff-swi-minimal__tr{background:var(--ff-accent)}.ff-swi-minimal__s[aria-checked="true"] .ff-swi-minimal__th{transform:translateX(20px)}
+.ff-swi-minimal { color: var(--ff-text); max-width: 100%; min-width: 0; }
+.ff-swi-minimal :focus-visible, .ff-swi-minimal:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-swi-minimal, .ff-swi-minimal * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-swi-minimal, .ff-swi-minimal * { forced-color-adjust: auto; } }

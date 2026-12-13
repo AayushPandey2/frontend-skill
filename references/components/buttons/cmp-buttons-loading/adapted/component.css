@@ -1,0 +1,20 @@
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-but-loading__b{min-height:44px;padding:.65rem 1.25rem;display:inline-flex;align-items:center;gap:8px;background:var(--ff-accent);color:var(--ff-accent-on);border:0;border-radius:8px;font:600 .92rem/1.2 inherit;cursor:pointer}.ff-but-loading__dot{width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:none;animation:ff-but-loading-spin 650ms linear infinite}.ff-but-loading__b[aria-busy="true"] .ff-but-loading__dot{display:inline-block}@keyframes ff-but-loading-spin{to{transform:rotate(360deg)}}
+.ff-but-loading { color: var(--ff-text); max-width: 100%; min-width: 0; }
+.ff-but-loading :focus-visible, .ff-but-loading:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-but-loading, .ff-but-loading * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-but-loading, .ff-but-loading * { forced-color-adjust: auto; } }

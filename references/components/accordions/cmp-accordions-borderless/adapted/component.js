@@ -1,0 +1,1 @@
+document.querySelectorAll(".ff-acc-borderless details").forEach(d=>{d.addEventListener("toggle",()=>{const l=document.getElementById("ff-log");if(l)l.textContent="Accordion open="+d.open;});d.querySelector("summary")?.addEventListener("click",()=>{const l=document.getElementById("ff-log");if(l)l.textContent="Accordion toggled";});});

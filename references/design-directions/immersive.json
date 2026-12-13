@@ -1,0 +1,21 @@
+{
+  "schema_version": "2.0.0",
+  "id": "dir-immersive",
+  "title": "Atmospheric Image-First Showcase",
+  "slug": "immersive",
+  "density": "spacious",
+  "recommended_palette": "pal-dark-graphite",
+  "recommended_typography": "type-display-serif-text-serif",
+  "recommended_background": "bg-layered-mesh",
+  "recommended_layout": "lay-image-first-immersive",
+  "contrast_policy": "WCAG AA >= 4.5:1 normal text, >= 3:1 large text and focus outlines",
+  "anti_patterns": [
+    "Text placed directly over unmasked noisy imagery"
+  ],
+  "reference_evidence": [
+    "Awwwards Immersive",
+    "Behance Spatial"
+  ],
+  "provenance_type": "ORIGINAL_ADAPTATION",
+  "status": "accepted"
+}

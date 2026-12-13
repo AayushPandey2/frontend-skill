@@ -1,0 +1,21 @@
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-inp-plain{display:grid;gap:6px;max-width:100%}.ff-inp-plain label{font-size:.9rem;font-weight:600}.ff-inp-plain input,.ff-inp-plain textarea{width:100%;max-width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:inherit}
+.ff-inp-plain--plain{input{border-radius:6px};border-radius:6px}
+.ff-inp-plain { color: var(--ff-text); max-width: 100%; min-width: 0; }
+.ff-inp-plain :focus-visible, .ff-inp-plain:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-inp-plain, .ff-inp-plain * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-inp-plain, .ff-inp-plain * { forced-color-adjust: auto; } }

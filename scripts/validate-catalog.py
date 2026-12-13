@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Validate integrity, non-duplication, licenses, contrast, and verification state of references/manifest.json."""
+import json, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REF = ROOT / "references"
+
+def validate():
+    errors = []
+    mpath = REF / "manifest.json"
+    if not mpath.is_file():
+        return ["missing references/manifest.json — run scripts/build-index.py"]
+    m = json.loads(mpath.read_text(encoding="utf-8"))
+    if m.get("schema_version") != "2.0.0":
+        errors.append("manifest schema_version != 2.0.0")
+
+    seen_ids = set()
+    by_fam_css = {}
+    by_fam_html = {}
+    for bucket in ("accepted", "candidate", "rejected"):
+        for item in m.get("components", {}).get(bucket, []):
+            cid = item["id"]
+            if cid in seen_ids:
+                errors.append(f"duplicate id: {cid}")
+            seen_ids.add(cid)
+            cdir = ROOT / item["path"]
+            meta_p = cdir / "metadata.json"
+            if not meta_p.is_file():
+                errors.append(f"{cid}: missing metadata.json")
+                continue
+            meta = json.loads(meta_p.read_text(encoding="utf-8"))
+            for frel in item["adapted_files"] + [item["preview_path"], item["readme_path"]]:
+                if not (ROOT / frel).is_file():
+                    errors.append(f"{cid}: missing file {frel}")
+            prov = meta.get("provenance", {})
+            if not prov.get("license") or not prov.get("license_notice") or not prov.get("raw_source_sha256"):
+                errors.append(f"{cid}: incomplete provenance/license")
+            if prov.get("provenance_type") == "UPSTREAM_MIT_ADAPTED":
+                if not (cdir / "source/upstream.source.txt").is_file() or not (cdir / "source/LICENSE.txt").is_file():
+                    errors.append(f"{cid}: missing verbatim upstream MIT archive files (upstream.source.txt + LICENSE.txt)")
+            elif prov.get("provenance_type") == "ORIGINAL_ADAPTATION":
+                if not (cdir / "source/ORIGIN.md").is_file():
+                    errors.append(f"{cid}: missing ORIGIN.md for ORIGINAL_ADAPTATION")
+            else:
+                errors.append(f"{cid}: invalid provenance_type {prov.get('provenance_type')}")
+
+            # Detect normalized CSS or HTML duplicates within same family
+            sc = f"ff-{item['family'][:3]}-{item['role']}"
+            css_norm = (cdir / "adapted/component.css").read_text(encoding="utf-8").replace(sc, "CLS").strip()
+            html_norm = (cdir / "adapted/component.html").read_text(encoding="utf-8").replace(sc, "CLS").strip()
+            fam_css = by_fam_css.setdefault(item["family"], set())
+            fam_html = by_fam_html.setdefault(item["family"], set())
+            if css_norm in fam_css:
+                errors.append(f"{cid}: duplicate normalized CSS within family {item['family']}")
+            if html_norm in fam_html:
+                errors.append(f"{cid}: duplicate normalized HTML within family {item['family']}")
+            fam_css.add(css_norm)
+            fam_html.add(html_norm)
+
+            if bucket == "accepted":
+                ver = meta.get("verification", {})
+                if ver.get("status") != "PASS" or (meta.get("score") or 0) < 85:
+                    errors.append(f"{cid}: accepted entry lacks PASS >=85 verification")
+
+    # Check palette contrast ratios
+    for p_entry in m.get("visual", {}).get("palettes", []):
+        p = json.loads((ROOT / p_entry["path"]).read_text(encoding="utf-8"))
+        for pair, val in p.get("wcag_contrast_ratios", {}).items():
+            if val < 4.5:
+                errors.append(f"palette {p['id']} contrast {pair}={val} < 4.5")
+
+    return errors
+
+if __name__ == "__main__":
+    errs = validate()
+    if errs:
+        print("\n".join(errs), file=sys.stderr)
+        sys.exit(1)
+    m = json.loads((REF / "manifest.json").read_text(encoding="utf-8"))
+    print("Catalog validation passed:", json.dumps(m["counts"]))

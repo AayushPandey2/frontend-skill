@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.0.0",
+  "id": "bg-radial-halo",
+  "title": "Subtle Top-Edge Lighting Halo",
+  "slug": "radial-halo",
+  "css": ".ff-bg-radial-halo { background-color: var(--ff-bg, #f6f5f0); background-image: radial-gradient(ellipse 70% 45% at 50% 0%, var(--ff-raised), transparent 75%); background-size: auto; }\n@media (prefers-reduced-motion: reduce) { .ff-bg-radial-halo { background-attachment: scroll; } }",
+  "fallback": "var(--ff-bg)",
+  "mobile_safe": true,
+  "reduced_motion": "static",
+  "provenance": {
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "upstream_galaxy_sample": null,
+    "github_commit": null,
+    "license": "MIT",
+    "sha256": "958c593cace730bed1f9ca4e537982cb9076650656aa21adbfbcbbbfdebe1a11"
+  },
+  "status": "accepted",
+  "verification": {
+    "status": "PASS",
+    "overflow_1280": 0,
+    "overflow_360": 0,
+    "axe_critical_serious": 0
+  }
+}
