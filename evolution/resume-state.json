@@ -4,11 +4,11 @@
   "baseline": "f4021c4908d01ea28b1e0172868a4d57c12a57bb",
   "freeze": "33d8f39dee2ed8ca5418de19040c37f6f58aaf58",
   "pilotArchive": "9ff014930663caf953e551dc30eca1aa096d8d19",
-  "package": "b6d320c2de605762b17fa2f13669f99b3a4e857a",
+  "package": "2a1b87aa73e982bcb890945c2fc6072f816461ab",
   "evidence": "evals/README.md",
   "ledger": "evolution/experiments.jsonl",
   "summary": "evolution/README.md",
-  "records": 12,
+  "records": 14,
   "developmentSample": [
     "D01",
     "D02"
@@ -25,11 +25,13 @@
   "holdoutPolicy": "Independent custodian only. Do not access private cases.",
   "paused": "Frozen pilot and repeats finished after interrupted batches and five quota failures. Broader closed-loop comparison needs a separately reviewed epoch. Human calibration and additional hosts unavailable. No unattended job.",
   "next": [
+    "Carry the enlarged-text finding into independent methods review. Preserve the original results.",
     "Review end-to-end protocol independently",
     "Freeze new browser-enabled epoch and rebaseline",
     "Test whether diagnostic-guided repairs improve blind outcomes on unused domains",
     "Compare alternate hosts and a no-probe ablation"
   ],
   "gate": "UNVERIFIED",
-  "plateau": 0
+  "plateau": 0,
+  "integratedTestCommit": "b6d320c2de605762b17fa2f13669f99b3a4e857a"
 }
