@@ -1,0 +1,100 @@
+{
+  "buildDir": "builds/iter-001",
+  "shotDir": "evolution/screenshots/iter-001",
+  "bytes": 32120,
+  "staticViolations": [],
+  "surfaceSignals": {
+    "grain": true,
+    "maskedGridOrDots": true,
+    "canvasBackdrop": true,
+    "directionalLightWash": true
+  },
+  "widths": {
+    "390": {
+      "overflowPx": 0,
+      "scrollHeight": 1733,
+      "bodyFontPx": 16,
+      "h1FontPx": 32.32,
+      "h1Ratio": 2.02,
+      "bodyBg": "rgb(14, 17, 22)",
+      "bgNotPure": true,
+      "cardCount": 2,
+      "cardRadii": [
+        14,
+        12
+      ],
+      "badCardRadii": [],
+      "kineticCount": 2,
+      "brokenImages": 0,
+      "consoleErrors": [],
+      "blockedRequests": [],
+      "axeInitial": [],
+      "axeState": [],
+      "midscrollCaptured": false,
+      "focusOk": null,
+      "stateResult": {
+        "exercised": true,
+        "tag": "button[button]",
+        "changed": true
+      }
+    },
+    "768": {
+      "overflowPx": 0,
+      "scrollHeight": 1693,
+      "bodyFontPx": 16,
+      "h1FontPx": 32.8,
+      "h1Ratio": 2.05,
+      "bodyBg": "rgb(14, 17, 22)",
+      "bgNotPure": true,
+      "cardCount": 2,
+      "cardRadii": [
+        14,
+        12
+      ],
+      "badCardRadii": [],
+      "kineticCount": 2,
+      "brokenImages": 0,
+      "consoleErrors": [],
+      "blockedRequests": [],
+      "axeInitial": [],
+      "axeState": [],
+      "midscrollCaptured": false,
+      "focusOk": null,
+      "stateResult": null
+    },
+    "1440": {
+      "overflowPx": 0,
+      "scrollHeight": 1156,
+      "bodyFontPx": 16,
+      "h1FontPx": 48.96,
+      "h1Ratio": 3.06,
+      "bodyBg": "rgb(14, 17, 22)",
+      "bgNotPure": true,
+      "cardCount": 2,
+      "cardRadii": [
+        14,
+        12
+      ],
+      "badCardRadii": [],
+      "kineticCount": 2,
+      "brokenImages": 0,
+      "consoleErrors": [],
+      "blockedRequests": [],
+      "axeInitial": [],
+      "axeState": [],
+      "midscrollCaptured": true,
+      "focusOk": true,
+      "stateResult": {
+        "exercised": true,
+        "tag": "button[button]",
+        "changed": true
+      }
+    }
+  },
+  "reducedMotion": {
+    "runningAnimations": 0,
+    "overflowPx": 0
+  },
+  "passed": true,
+  "failures": []
+}

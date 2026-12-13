@@ -6,6 +6,7 @@ Every build must pass all rules below before visual scoring.
 - **NO plain flat backgrounds:** Ban solid `#000`, `#fff`, `#09090b`, or `#0f172a` canvases with zero texture, grid, light, or shader craft. Require at least 2 layered surface techniques (`feTurbulence` grain, radial-masked geometry, interactive Canvas/shader backdrop, or directional light wash).
 - **NO AI dark-mode glow cliché:** Ban neon purple/indigo/cyan radial blobs floating behind centered hero text.
 - **NO unmotivated glassmorphism:** Ban heavy `backdrop-filter: blur(...)` smeared on every card without optical necessity.
+- **NO occluded backdrop layers (`z-index: -1` behind `body` background):** Place fixed grid/shader/canvas backdrop layers at `z-index: 0` with `<main>`/`<footer>` at `z-index: 2` so opaque `body` canvas fills never bury surface craft.
 
 ## Geometry & Color Clichés
 - **NO radius extremes or broken concentric nesting:** Ban blanket `0px` corners on non-brutalist sites and blanket `24px+` pill cards on dense UI. Primary `[data-card]` containers stay in `8px–14px` and controls in `6px–10px` with `InnerRadius = max(2px, OuterRadius - Padding)`.

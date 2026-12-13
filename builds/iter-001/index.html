@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vektor RS-9 — Electric Track Coupe Configurator</title>
+<style>
+:root {
+  --canvas: #0E1116;
+  --surface: #161B23;
+  --surface-deep: #11151C;
+  --border: #2A323F;
+  --border-hi: rgba(236, 234, 226, 0.14);
+  --ink: #ECEAE2;
+  --ink-muted: #A4AEBC;
+  --accent: #E8542A;
+  --accent-deep: #B53B19;
+  --display: 'DIN Alternate', 'Bahnschrift', 'Avenir Next Condensed', 'Helvetica Neue', sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --sans: 'Segoe UI', 'Liberation Sans', sans-serif;
+  --radius-outer: 14px;
+  --pad-card: 6px;
+  --radius-inner: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--canvas); color: var(--ink); scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 400 16px/1.6 var(--sans);
+  background-color: var(--canvas);
+  color: var(--ink);
+  position: relative;
+  overflow-x: hidden;
+}
+
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: #111317;
+  padding: .65rem 1rem;
+  font: 700 .85rem/1 var(--mono);
+  z-index: 90;
+  border-radius: 6px;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+/* Layer 1: Radial-masked drafting matrix (bg.ibelick.com mechanic) */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(236, 234, 226, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 234, 226, 0.085) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(ellipse 82% 68% at 62% 28%, #000 38%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 68% at 62% 28%, #000 38%, transparent 100%);
+}
+
+/* Layer 2: Directional warm overhead wash */
+.bg-wash {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 72% 44% at 52% 0%, rgba(232, 84, 42, 0.14), transparent 72%);
+}
+
+/* Layer 3: Interactive telemetry canvas backdrop in hero */
+#telemetry-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Layer 4: Inline SVG feTurbulence grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.035;
+}
+
+/* Scroll-Driven Progress Rail (Modern Web Guidance pattern) */
+.scroll-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 80;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .scroll-rail {
+      animation: grow-progress auto linear;
+      animation-timeline: scroll();
+    }
+  }
+}
+
+.wrap { width: min(1240px, calc(100% - 2.25rem)); margin-inline: auto; }
+main, .footer { position: relative; z-index: 2; }
+#configurator, #aero { scroll-margin-top: 76px; }
+
+/* Header */
+.topbar {
+  border-bottom: 1px solid var(--border);
+  background: #0E1116;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 58px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  text-decoration: none;
+  color: var(--ink);
+  font: 700 1.02rem/1 var(--display);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(232, 84, 42, 0.55);
+}
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.topnav a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  font: 600 .78rem/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.topnav a:hover { color: var(--ink); }
+.chassis-code {
+  padding: .35rem .6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font: 700 .72rem/1 var(--mono);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Hero Split Layout */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.18fr);
+  gap: 1.5rem 2.25rem;
+  padding-block: clamp(1.2rem, 2.8vw, 2.25rem);
+  align-items: stretch;
+}
+.hero > *, .aero-grid > * { min-width: 0; }
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.eyebrow {
+  margin: 0 0 .5rem;
+  font: 700 .75rem/1.2 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #FF8A68;
+}
+h1 {
+  margin: 0;
+  font: 700 clamp(2.05rem, 3.4vw, 3.35rem)/1.02 var(--display);
+  letter-spacing: -0.04em;
+  max-width: 15ch;
+}
+.mask-line {
+  display: block;
+  overflow: hidden;
+}
+.mask-inner {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes line-rise {
+    from { transform: translateY(105%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .mask-inner {
+    animation: line-rise 520ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+  .mask-line:nth-child(2) .mask-inner { animation-delay: 80ms; }
+}
+
+.lede {
+  margin: .8rem 0 1.1rem;
+  max-width: 44ch;
+  color: var(--ink-muted);
+}
+
+/* Uiverse 3D Tactile Press CTA + Track Switch */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .8rem;
+  margin-bottom: 1.15rem;
+}
+.tactile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 46px;
+  padding: .65rem 1.35rem;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--accent-deep);
+  background: linear-gradient(180deg, #EE633B 0%, var(--accent) 100%);
+  color: #111317;
+  font: 700 .84rem/1 var(--mono);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 4px 0 #7E260D, 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+.tactile-btn:hover { filter: brightness(1.06); }
+.switch-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 46px;
+  padding: .45rem .85rem;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 var(--border-hi);
+}
+.switch-label {
+  font: 700 .76rem/1 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.switch-btn {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid #3C4758;
+  background: #0D1015;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translateX(0);
+}
+.switch-btn[aria-checked="true"] {
+  background: var(--accent);
+  border-color: #FF8A68;
+}
+.switch-btn[aria-checked="true"] .switch-thumb {
+  background: #111317;
+  transform: translateX(22px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tactile-btn { transition: transform 140ms cubic-bezier(.22, 1, .36, 1), box-shadow 140ms ease; }
+  .tactile-btn:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 0 #7E260D;
+  }
+  .switch-thumb { transition: transform 220ms cubic-bezier(.22, 1.35, .36, 1), background-color 180ms ease; }
+}
+
+/* Telemetry Strip (tabular-nums) */
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 var(--border-hi);
+  overflow: hidden;
+}
+.metric-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: .62rem .75rem;
+  border-right: 1px solid var(--border);
+}
+.metric-cell:last-child { border-right: 0; }
+.metric-cell dt {
+  font: 700 .68rem/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--ink-muted);
+}
+.metric-cell dd {
+  margin: .2rem 0 0;
+  font: 700 1.02rem/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Concentric Sweet-Spot Configurator Card (14px outer - 6px pad = 8px inner) */
+.config-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-outer);
+  padding: 14px;
+  box-shadow: inset 0 1px 0 var(--border-hi), 0 20px 44px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .85rem;
+}
+.config-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid var(--border);
+}
+.config-title {
+  font: 700 .74rem/1.2 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.config-mode {
+  padding: .28rem .55rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-deep);
+  font: 700 .72rem/1 var(--mono);
+  color: #FF8A68;
+  white-space: nowrap;
+}
+.stage-well {
+  background: var(--surface-deep);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  padding: .75rem;
+}
+.coupe-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.stage-legend {
+  margin-top: .5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  font: 600 .72rem/1.2 var(--mono);
+  color: var(--ink-muted);
+}
+
+.livery-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+}
+.livery-btn {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 40px;
+  padding: .4rem .6rem;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border);
+  background: var(--surface-deep);
+  color: var(--ink);
+  font: 600 .76rem/1.15 var(--mono);
+  cursor: pointer;
+}
+.livery-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: rgba(232, 84, 42, 0.14);
+}
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* Kinetic Spec Ticker Band */
+.ticker-band {
+  border-block: 1px solid var(--border);
+  background: var(--surface-deep);
+  overflow: hidden;
+  padding-block: .68rem;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  font: 700 .78rem/1 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes marquee-slide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker-track { animation: marquee-slide 24s linear infinite; }
+}
+
+/* Below Fold: Aero Kit SVG-Stroke Checkboxes & Sector Ledger */
+.aero-section {
+  padding-block: clamp(1.8rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--border);
+}
+.aero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 1.5rem 2rem;
+  align-items: start;
+}
+h2 {
+  margin: 0 0 .5rem;
+  font: 700 clamp(1.65rem, 2.6vw, 2.3rem)/1.06 var(--display);
+  letter-spacing: -.03em;
+}
+.aero-copy p { margin: 0 0 1rem; color: var(--ink-muted); max-width: 46ch; }
+.aero-checks {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+.check-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+  padding: .75rem .9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+}
+.check-card:hover { border-color: #465366; }
+.check-left { display: flex; align-items: center; gap: .7rem; }
+.check-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.check-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1.5px solid #59677D;
+  background: var(--surface-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.check-input:checked + .check-box {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.check-input:focus-visible + .check-box {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.check-tick {
+  stroke: #111317;
+  stroke-width: 2.5;
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+}
+.check-input:checked + .check-box .check-tick { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .check-tick { transition: stroke-dashoffset 200ms cubic-bezier(.22, 1, .36, 1); }
+}
+.check-title { font: 600 .9rem/1.2 var(--sans); color: var(--ink); }
+.check-delta { font: 700 .78rem/1 var(--mono); font-variant-numeric: tabular-nums; color: #FF8A68; white-space: nowrap; }
+
+.ledger-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: inset 0 1px 0 var(--border-hi);
+}
+.table-scroll {
+  overflow-x: auto;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-deep);
+}
+.spec-table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  font: 500 .82rem/1.35 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.spec-table caption {
+  text-align: left;
+  padding: .6rem .8rem;
+  border-bottom: 1px solid var(--border);
+  font: 700 .7rem/1.2 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #FF8A68;
+}
+.spec-table th, .spec-table td {
+  padding: .58rem .8rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.spec-table th[scope="col"] { font-size: .7rem; color: var(--ink-muted); text-transform: uppercase; }
+.spec-table tbody tr:last-child th,
+.spec-table tbody tr:last-child td { border-bottom: 0; }
+.num { text-align: right; }
+
+.footer {
+  padding-block: 1.35rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem;
+  font: 600 .75rem/1.4 var(--mono);
+  color: var(--ink-muted);
+}
+
+@media (max-width: 940px) {
+  .hero { grid-template-columns: 1fr; }
+  .aero-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .topnav a { display: none; }
+  .brand { font-size: .92rem; }
+  .chassis-code { font-size: .66rem; padding: .3rem .45rem; }
+  .hero { padding-block: .8rem 1.05rem; gap: .85rem; }
+  h1 { font-size: 2.02rem; max-width: none; }
+  .lede { margin: .6rem 0 .85rem; font-size: .94rem; }
+  .hero-actions { display: grid; grid-template-columns: 1fr; gap: .5rem; margin-bottom: .5rem; }
+  .hero-actions .tactile-btn { width: 100%; justify-content: center; }
+  .hero-actions .switch-wrap { width: 100%; justify-content: space-between; }
+  .metric-cell { padding: .48rem .45rem; }
+  .metric-cell dt { font-size: .64rem; white-space: nowrap; }
+  .metric-cell dd { font-size: .86rem; }
+  .stage-legend { flex-direction: column; align-items: flex-start; gap: .2rem; font-size: .7rem; }
+  .livery-row { grid-template-columns: 1fr; }
+  .spec-table caption { font-size: .66rem; padding: .5rem .55rem; }
+  .spec-table th, .spec-table td { padding: .46rem .42rem; font-size: .72rem; }
+}
+</style>
+</head>
+<body id="top">
+<div class="scroll-rail" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-wash" aria-hidden="true"></div>
+<canvas id="telemetry-canvas" aria-hidden="true"></canvas>
+<svg class="grain-overlay" aria-hidden="true">
+  <filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+</svg>
+
+<a class="skip-link" href="#main">Skip to RS-9 configurator</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Vektor Motors · RS-9</a>
+    <nav class="topnav" aria-label="Vehicle sections">
+      <a href="#configurator">Chassis Deck</a>
+      <a href="#aero">Aero Package</a>
+      <span class="chassis-code">CHASSIS NO. 014</span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div>
+        <p class="eyebrow">800V Tri-Motor Track Architecture</p>
+        <h1 id="hero-title" data-kinetic-type>
+          <span class="mask-line"><span class="mask-inner">Carbon grip honed</span></span>
+          <span class="mask-line"><span class="mask-inner">for clean apex speed</span></span>
+        </h1>
+        <p class="lede">Active dual-plane wings, torque-vectoring rear hubs, and an anodised monocoque tub tuned for twenty-four-minute endurance stints.</p>
+
+        <div class="hero-actions">
+          <button type="button" class="tactile-btn" id="cycle-livery-btn" data-primary-control>Cycle Track Livery</button>
+          <div class="switch-wrap">
+            <span class="switch-label" id="track-label">Track Aero Mode</span>
+            <button type="button" class="switch-btn" id="track-switch" role="switch" aria-checked="false" aria-labelledby="track-label">
+              <span class="switch-thumb"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <dl class="metrics-strip">
+        <div class="metric-cell"><dt>Peak Output</dt><dd id="spec-power">720&nbsp;kW</dd></div>
+        <div class="metric-cell"><dt>DF @ 240</dt><dd id="spec-downforce">485&nbsp;kg</dd></div>
+        <div class="metric-cell"><dt>0–100 km/h</dt><dd id="spec-sprint">2.18&nbsp;s</dd></div>
+      </dl>
+    </div>
+
+    <aside class="config-card" id="configurator" data-card aria-labelledby="cfg-title">
+      <div class="config-head">
+        <span class="config-title" id="cfg-title">Telemetry &amp; Livery Deck</span>
+        <span class="config-mode" id="mode-pill">TOURING MAP · +12° WING</span>
+      </div>
+
+      <div class="stage-well">
+        <svg class="coupe-svg" id="coupe-svg" viewBox="0 0 560 220" role="img" aria-label="Vektor RS-9 side aerodynamic profile"></svg>
+        <div class="stage-legend">
+          <span id="livery-readout">LIVERY: VERMILION CORSA</span>
+          <span id="drag-readout">CD 0.29 · BAL 44/56</span>
+        </div>
+      </div>
+
+      <div class="livery-row" role="group" aria-label="Body livery selection">
+        <button type="button" class="livery-btn" data-livery="vermilion" aria-pressed="true">
+          <span class="swatch" style="background:#E8542A"></span>Vermilion
+        </button>
+        <button type="button" class="livery-btn" data-livery="brass" aria-pressed="false">
+          <span class="swatch" style="background:#D2A85A"></span>Forged Brass
+        </button>
+        <button type="button" class="livery-btn" data-livery="alpine" aria-pressed="false">
+          <span class="swatch" style="background:#4E8E76"></span>Moss Alpine
+        </button>
+      </div>
+    </aside>
+  </section>
+
+  <div class="ticker-band" data-kinetic-type aria-hidden="true">
+    <div class="ticker-track">
+      <span>SPA-FRANCORCHAMPS · 2:14.8</span><span>·</span>
+      <span>MAX LATERAL · 2.15 G</span><span>·</span>
+      <span>CELL TEMP WINDOW · 38 °C</span><span>·</span>
+      <span>CARBON BRAKE PEAK · 940 °C</span><span>·</span>
+      <span>SPA-FRANCORCHAMPS · 2:14.8</span><span>·</span>
+      <span>MAX LATERAL · 2.15 G</span><span>·</span>
+      <span>CELL TEMP WINDOW · 38 °C</span><span>·</span>
+      <span>CARBON BRAKE PEAK · 940 °C</span><span>·</span>
+    </div>
+  </div>
+
+  <section class="wrap aero-section" id="aero" aria-labelledby="aero-title">
+    <div class="aero-grid">
+      <div class="aero-copy">
+        <p class="eyebrow">Active Wind-Tunnel Calibration</p>
+        <h2 id="aero-title">Modular aero hardware calibrated to track grip</h2>
+        <p>Toggle underbody channels and carbon elements to see live downforce balance shift directly on the chassis telemetry deck above.</p>
+
+        <div class="aero-checks">
+          <label class="check-card">
+            <span class="check-left">
+              <input class="check-input" type="checkbox" data-aero="splitter" checked>
+              <span class="check-box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path class="check-tick" d="M2.5 7.2L5.6 10.3L11.5 3.8"/></svg></span>
+              <span class="check-title">Extended Carbon Front Splitter</span>
+            </span>
+            <span class="check-delta">+85&nbsp;kg</span>
+          </label>
+          <label class="check-card">
+            <span class="check-left">
+              <input class="check-input" type="checkbox" data-aero="diffuser" checked>
+              <span class="check-box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path class="check-tick" d="M2.5 7.2L5.6 10.3L11.5 3.8"/></svg></span>
+              <span class="check-title">6-Blade Venturi Rear Diffuser</span>
+            </span>
+            <span class="check-delta">+110&nbsp;kg</span>
+          </label>
+          <label class="check-card">
+            <span class="check-left">
+              <input class="check-input" type="checkbox" data-aero="cooling">
+              <span class="check-box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path class="check-tick" d="M2.5 7.2L5.6 10.3L11.5 3.8"/></svg></span>
+              <span class="check-title">Staggered Louvered Wheel Ducts</span>
+            </span>
+            <span class="check-delta">+40&nbsp;kg</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="ledger-card" data-card>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Chassis endurance sector ledger">
+          <table class="spec-table">
+            <caption>Circuit Validation · Track Pack Telemetry</caption>
+            <thead>
+              <tr>
+                <th scope="col">Circuit Sector</th>
+                <th scope="col" class="num">Trap Speed</th>
+                <th scope="col" class="num">Lateral Load</th>
+                <th scope="col" class="num">Regen Capture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Sector 1 · Raidillon</th>
+                <td class="num">268&nbsp;km/h</td>
+                <td class="num">2.08&nbsp;G</td>
+                <td class="num">210&nbsp;kW</td>
+              </tr>
+              <tr>
+                <th scope="row">Sector 2 · Pouhon</th>
+                <td class="num">234&nbsp;km/h</td>
+                <td class="num">2.15&nbsp;G</td>
+                <td class="num">165&nbsp;kW</td>
+              </tr>
+              <tr>
+                <th scope="row">Sector 3 · Blanchimont</th>
+                <td class="num">289&nbsp;km/h</td>
+                <td class="num">1.94&nbsp;G</td>
+                <td class="num">315&nbsp;kW</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span>VEKTOR MOTORSPORT ENGINEERING · STUTTGART</span>
+  <span>HOMOLOGATION BUILD RS-9</span>
+</footer>
+
+<script>
+(() => {
+  const liveries = [
+    { id: 'vermilion', name: 'VERMILION CORSA', body: '#E8542A', accent: '#FFA080', rim: '#D5D8DE' },
+    { id: 'brass', name: 'FORGED BRASS', body: '#D2A85A', accent: '#F2DCA4', rim: '#C8BFB0' },
+    { id: 'alpine', name: 'MOSS ALPINE', body: '#4E8E76', accent: '#9CD2BC', rim: '#D8DED9' }
+  ];
+  let liveryIdx = 0;
+  let trackMode = false;
+
+  const coupeSvg = document.getElementById('coupe-svg');
+  const specPower = document.getElementById('spec-power');
+  const specDown = document.getElementById('spec-downforce');
+  const specSprint = document.getElementById('spec-sprint');
+  const modePill = document.getElementById('mode-pill');
+  const liveryReadout = document.getElementById('livery-readout');
+  const dragReadout = document.getElementById('drag-readout');
+  const trackSwitch = document.getElementById('track-switch');
+
+  function aeroState() {
+    let frontDown = 130;
+    let rearDown = 160;
+    let cd = trackMode ? 0.31 : 0.27;
+    const opts = { splitter: false, diffuser: false, cooling: false };
+    document.querySelectorAll('.check-input').forEach((cb) => {
+      if (cb.checked) {
+        opts[cb.dataset.aero] = true;
+        if (cb.dataset.aero === 'splitter') { frontDown += 85; cd += 0.01; }
+        if (cb.dataset.aero === 'diffuser') { rearDown += 110; cd += 0.01; }
+        if (cb.dataset.aero === 'cooling') { frontDown += 24; rearDown += 16; cd += 0.01; }
+      }
+    });
+    if (trackMode) {
+      frontDown += 35;
+      rearDown += 110;
+    }
+    const totalDown = frontDown + rearDown;
+    const frontPct = Math.round((frontDown / totalDown) * 100);
+    const rearPct = 100 - frontPct;
+    return { totalDown, cd: cd.toFixed(2), balance: `${frontPct}/${rearPct}`, opts };
+  }
+
+  function renderWheel(cx, rim) {
+    return `
+      <circle cx="${cx}" cy="162" r="27" fill="#080A0D" stroke="#394354" stroke-width="4"/>
+      <circle cx="${cx}" cy="162" r="18" fill="#151A22" stroke="#536075" stroke-width="1.2"/>
+      <path d="M${cx - 8} 152 A12 12 0 0 1 ${cx + 8} 152" fill="none" stroke="#E8542A" stroke-width="3" stroke-linecap="round"/>
+      <g stroke="${rim}" stroke-width="1.8" stroke-linecap="round">
+        <line x1="${cx}" y1="146" x2="${cx}" y2="178"/>
+        <line x1="${cx - 16}" y1="162" x2="${cx + 16}" y2="162"/>
+        <line x1="${cx - 11}" y1="151" x2="${cx + 11}" y2="173"/>
+        <line x1="${cx + 11}" y1="151" x2="${cx - 11}" y2="173"/>
+      </g>
+      <circle cx="${cx}" cy="162" r="5" fill="#11151C" stroke="${rim}" stroke-width="1.5"/>
+    `;
+  }
+
+  function render() {
+    const liv = liveries[liveryIdx];
+    const aero = aeroState();
+    const kw = trackMode ? 840 : 720;
+    const sprint = trackMode ? '1.96' : '2.18';
+    const wingY = trackMode ? 76 : 89;
+    const wingAngle = trackMode ? '+22° WING' : '+12° WING';
+
+    specPower.textContent = `${kw}\u00A0kW`;
+    specDown.textContent = `${aero.totalDown}\u00A0kg`;
+    specSprint.textContent = `${sprint}\u00A0s`;
+    modePill.textContent = `${trackMode ? 'TRACK DRS' : 'TOURING MAP'} · ${wingAngle}`;
+    liveryReadout.textContent = `LIVERY:\u00A0${liv.name}`;
+    dragReadout.textContent = `CD\u00A0${aero.cd} · BAL\u00A0${aero.balance}`;
+
+    trackSwitch.setAttribute('aria-checked', String(trackMode));
+    document.querySelectorAll('.livery-btn').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.livery === liv.id));
+    });
+
+    const glowOpacity = trackMode ? '0.36' : '0.18';
+    const splitterMarkup = aero.opts.splitter
+      ? `<path d="M40 162 L106 162 L102 167 L44 167 Z" fill="#1F2630" stroke="${liv.accent}" stroke-width="1.2"/>`
+      : '';
+    const diffuserMarkup = aero.opts.diffuser
+      ? `<path d="M446 158 L502 152 L498 164 L446 164 Z" fill="#1A2029" stroke="${liv.accent}" stroke-width="1.2"/>
+         <line x1="464" y1="156" x2="462" y2="164" stroke="${liv.accent}" stroke-width="1.2"/>
+         <line x1="478" y1="155" x2="476" y2="164" stroke="${liv.accent}" stroke-width="1.2"/>
+         <line x1="491" y1="153" x2="489" y2="164" stroke="${liv.accent}" stroke-width="1.2"/>`
+      : '';
+    const ductsMarkup = aero.opts.cooling
+      ? `<g stroke="${liv.accent}" stroke-width="1.6" stroke-linecap="round">
+           <line x1="172" y1="130" x2="180" y2="124"/>
+           <line x1="179" y1="134" x2="187" y2="128"/>
+           <line x1="186" y1="138" x2="194" y2="132"/>
+         </g>`
+      : '';
+
+    coupeSvg.innerHTML = `
+      <defs>
+        <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="0.3">
+          <stop offset="0%" stop-color="${liv.accent}"/>
+          <stop offset="52%" stop-color="${liv.body}"/>
+          <stop offset="100%" stop-color="#313946"/>
+        </linearGradient>
+        <radialGradient id="floorWash" cx="50%" cy="86%" r="56%">
+          <stop offset="0%" stop-color="${liv.body}" stop-opacity="${glowOpacity}"/>
+          <stop offset="100%" stop-color="#11151C" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="560" height="220" fill="url(#floorWash)"/>
+      <line x1="26" y1="189" x2="534" y2="189" stroke="#2D3645" stroke-width="2"/>
+      <!-- Airflow lines -->
+      <path d="M22 128 Q145 78 320 74 T528 96" fill="none" stroke="#5A6B82" stroke-dasharray="6 5" stroke-width="1.4"/>
+      <path d="M18 148 Q160 110 340 100 T535 122" fill="none" stroke="${liv.accent}" stroke-opacity="0.52" stroke-width="1.5"/>
+      <!-- Active dual-plane rear wing + struts -->
+      <path d="M452 118 L466 ${wingY + 4} M476 118 L486 ${wingY + 4}" stroke="#6B788D" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M454 ${wingY} L512 ${wingY - 6} L506 ${wingY + 4} L458 ${wingY + 6} Z" fill="#232A35" stroke="${liv.accent}" stroke-width="1.5"/>
+      <!-- Coupe silhouette with wheel-arch cutouts -->
+      <path d="M56 158 L78 134 C118 112 162 108 214 90 C252 78 320 78 368 92 L456 112 L496 122 L496 154 L444 162 A34 34 0 0 0 380 162 L180 162 A34 34 0 0 0 116 162 L56 158 Z" fill="url(#bodyGrad)" stroke="#ECEAE2" stroke-opacity="0.45" stroke-width="1.6"/>
+      <!-- Side aero intake + lights -->
+      <path d="M286 128 L352 122 L344 146 L278 144 Z" fill="#10141B" stroke="#4D596B" stroke-width="1.2"/>
+      <path d="M62 142 L92 135" stroke="#ECEAE2" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M482 126 L496 128" stroke="#FF5E3A" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- Canopy glass -->
+      <path d="M196 108 C236 86 308 86 354 102 L330 116 L204 116 Z" fill="#0B0E13" stroke="#6B788D" stroke-width="1.3"/>
+      ${splitterMarkup}
+      ${diffuserMarkup}
+      ${ductsMarkup}
+      ${renderWheel(148, liv.rim)}
+      ${renderWheel(412, liv.rim)}
+    `;
+  }
+
+  document.getElementById('cycle-livery-btn').addEventListener('click', () => {
+    liveryIdx = (liveryIdx + 1) % liveries.length;
+    render();
+  });
+
+  trackSwitch.addEventListener('click', () => {
+    trackMode = !trackMode;
+    render();
+  });
+
+  document.querySelectorAll('.livery-btn').forEach((btn, idx) => {
+    btn.addEventListener('click', () => { liveryIdx = idx; render(); });
+  });
+
+  document.querySelectorAll('.check-input').forEach((cb) => {
+    cb.addEventListener('change', render);
+  });
+
+  // Fallback for browsers without native CSS scroll-timeline
+  if (!CSS.supports('animation-timeline', 'scroll()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const rail = document.querySelector('.scroll-rail');
+    window.addEventListener('scroll', () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      rail.style.transform = `scaleX(${Math.min(1, window.scrollY / max).toFixed(3)})`;
+    }, { passive: true });
+  }
+
+  // Interactive Canvas Telemetry Backdrop (disabled under prefers-reduced-motion)
+  const canvas = document.getElementById('telemetry-canvas');
+  const ctx = canvas.getContext('2d');
+  let pointerX = 0.65;
+  let pointerY = 0.3;
+  function drawCanvas() {
+    if (!ctx) return;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const gx = canvas.width * pointerX;
+    const gy = canvas.height * pointerY;
+    for (let x = 40; x < canvas.width; x += 64) {
+      for (let y = 40; y < canvas.height * 0.72; y += 64) {
+        const dist = Math.hypot(x - gx, y - gy);
+        const alpha = Math.max(0.05, 0.34 - dist / 900);
+        ctx.fillStyle = dist < 240 ? `rgba(232, 84, 42, ${alpha.toFixed(2)})` : `rgba(236, 234, 226, ${(alpha * 0.45).toFixed(2)})`;
+        ctx.fillRect(x, y, 2, 2);
+      }
+    }
+  }
+  drawCanvas();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.addEventListener('pointermove', (e) => {
+      pointerX = e.clientX / Math.max(1, window.innerWidth);
+      pointerY = e.clientY / Math.max(1, window.innerHeight);
+      drawCanvas();
+    }, { passive: true });
+    window.addEventListener('resize', drawCanvas, { passive: true });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
