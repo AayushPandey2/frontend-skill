@@ -54,3 +54,18 @@ The packaged candidate uses seeds 151/152 integrated and 153/154 integrated-repe
 The four archive manifests cover 16 initial runs, 37 challengers and repeats, 29 expanded validation records including the recovered extra, and six packaged runs. That gives 88 public pages and 440 initial width records. Of those, 295 completed narrow scripted probes, 140 recorded manual-review sequences and five V13-E records need selector or behavior review. The 17 attempts without pages account for 17 of 105 recorded public attempts, including interrupted and quota-limited processes. This is a completion metric, never a site defect rate. Five V12-old console messages describe autofocus blocked after a fragment change. No external request was recorded as blocked in the public manifests.
 
 The [license inventory](reports/checks/licenses.json) records lockfile declarations for test dependencies, including MPL-2.0 for axe-core. These tools are excluded from the installed skill. The copy includes the repository MIT license and uses no external runtime package. The optional gallery and SVG library remain in the repository. Metadata validation and upstream declarations do not establish rights to third-party assets or independent clearance of generated artwork. No competitor runtime code was imported.
+
+## Post-review stress test
+
+The [independent package review](reports/package-review.md) motivated a separate replay. The [observations](reports/checks/resize.jsonl) and [118 full-page captures](reports/checks/resize.tar.gz) cover all 59 pilot pages. At 320 px one page exceeded viewport width initially. With the root font set to 200%, 36 did. Seven pages had heading fragments beyond an ancestor that clips horizontal overflow, including six with no page excess. This CSS stress condition is neither browser zoom nor a conformance test. Fixed pixel sizes and hidden text require separate review.
+
+Both J repeats exceeded the viewport at enlarged text. V01-J clipped its headline [in the enlarged view](reports/checks/V01-J-enlarged.jpg) while reporting a 320 px document. Four matched original pages exceeded the viewport. These additional observations do not alter frozen scores.
+
+The reviewer also identified two missing assertions. A [targeted replay](reports/checks/recheck-j.jsonl) confirmed both J shipment pages reported counts of 2, 2, 2, 1 and 1 from initial through All at all five widths. V02-J updated its caption, pressed button and rendered gradient stop colors from Sand to Ink and back at all widths. These implementation-specific checks apply only to those J outputs. They cannot support cross-arm scoring.
+
+To reproduce, extract the baselines, reports and integrated site archives into the same new temporary folder. Run the following with that folder as EXTRACTED. The resize runner writes screenshots to a new temporary directory.
+
+```sh
+node evals/runners/resize.mjs "$(mktemp -d)" "${EXTRACTED:?}"/*-*
+node evals/runners/recheck-j.mjs "$EXTRACTED"
+```
