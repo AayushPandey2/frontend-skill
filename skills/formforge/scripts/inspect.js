@@ -60,7 +60,7 @@
       const parent = walker.currentNode.parentElement
       if (shown(parent) && !parent.closest('[aria-hidden=true],svg')) words.push(walker.currentNode.data)
     }
-    const visible = normalize(words.join(' '))
+    const visible = normalize(words.join(''))
     if (/[\p{Letter}\p{Number}]/u.test(visible) && !normalize(label).includes(visible))
       add(el, 'compare visible text with accessible name')
   }

@@ -12,6 +12,7 @@ test('in-page diagnostics distinguish local scroll, hidden icons, focus and stat
     <div style="overflow:auto"><div id="wide-child" style="width:600px">Rows</div></div>
     <button aria-label="Next">Next<span aria-hidden="true"> →</span></button>
     <button aria-label="Increase">+</button>
+    <button aria-label="Save"><span>Sa</span><span>ve</span></button>
     <button id="edit" aria-label="Edit item">Edit <span>item</span></button>`)
   const before=await page.content()
   const clean=await page.evaluate(inspect)
