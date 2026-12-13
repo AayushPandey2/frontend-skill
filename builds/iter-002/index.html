@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solvang — Tide &amp; Lunar Desk Chronometer</title>
+<style>
+:root {
+  --canvas: #F5F2EA;
+  --surface: #ECE7DB;
+  --surface-card: #E6DFCF;
+  --border: #C9C0AE;
+  --ink: #171614;
+  --ink-muted: #514B41;
+  --cobalt: #1F4A75;
+  --cobalt-deep: #153555;
+  --brass: #8A6D3B;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --sans: 'Segoe UI', 'Liberation Sans', sans-serif;
+  --outer-r: 14px;
+  --card-pad: 6px;
+  --inner-r: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--canvas); color: var(--ink); scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 400 16px/1.6 var(--sans);
+  background-color: var(--canvas);
+  color: var(--ink);
+  position: relative;
+  overflow-x: hidden;
+}
+
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+.dial-frame :focus-visible { outline-color: #9DD1F3; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--cobalt);
+  color: #F5F2EA;
+  padding: .65rem 1rem;
+  font: 600 .85rem/1 var(--mono);
+  z-index: 90;
+  border-radius: 6px;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+/* Layered Surface Craft (z-index: 0 above body canvas) */
+.bg-dots {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(23, 22, 20, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 66% at 64% 32%, #000 32%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 66% at 64% 32%, #000 32%, transparent 100%);
+}
+.bg-lightwash {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(175deg, rgba(138, 109, 59, 0.14) 0%, rgba(31, 74, 117, 0.06) 36%, transparent 72%);
+}
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.04;
+}
+
+.wrap { width: min(1220px, calc(100% - 2.25rem)); margin-inline: auto; }
+main, .footer { position: relative; z-index: 2; }
+#dial-studio, #caliber { scroll-margin-top: 76px; }
+
+/* Single-Row Opaque Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #F5F2EA;
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 58px;
+}
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .55rem;
+  text-decoration: none;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.brand-serif { font: 700 1.15rem/1 var(--serif); letter-spacing: -.01em; }
+.brand-tag { font: 600 .7rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); }
+.topnav { display: flex; align-items: center; gap: 1.2rem; }
+.topnav a {
+  text-decoration: none;
+  color: var(--ink-muted);
+  font: 600 .76rem/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.topnav a:hover { color: var(--ink); }
+.edition-chip {
+  padding: .34rem .58rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font: 700 .72rem/1 var(--mono);
+  color: var(--cobalt-deep);
+  white-space: nowrap;
+}
+
+/* Hero Section */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.12fr);
+  gap: 1.5rem 2.25rem;
+  padding-block: clamp(1.1rem, 2.8vw, 2.2rem);
+  align-items: stretch;
+  border-bottom: 1px solid var(--border);
+}
+.hero > *, .atelier-grid > * { min-width: 0; }
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+.eyebrow {
+  margin: 0 0 .45rem;
+  font: 700 .74rem/1.2 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cobalt-deep);
+}
+h1 {
+  margin: 0;
+  font: 400 clamp(2.1rem, 3.6vw, 3.35rem)/1.03 var(--serif);
+  letter-spacing: -0.03em;
+  max-width: 15ch;
+}
+.lede {
+  margin: .75rem 0 1.05rem;
+  max-width: 44ch;
+  color: var(--ink-muted);
+}
+
+/* Uiverse ::before Liquid Curtain CTA + Kinetic Vertical Text-Roll Button */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.05rem;
+}
+.curtain-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: .65rem 1.35rem;
+  border-radius: var(--inner-r);
+  border: 1px solid var(--cobalt-deep);
+  background: var(--cobalt);
+  color: #F5F2EA;
+  font: 700 .8rem/1 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  z-index: 1;
+  box-shadow: inset 0 1px 0 rgba(245, 242, 234, 0.25), 0 3px 0 #0D2036;
+}
+.curtain-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: translateY(102%);
+  z-index: -1;
+}
+.curtain-btn:hover::before, .curtain-btn:focus-visible::before { transform: translateY(0); }
+.curtain-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0D2036; }
+
+.roll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: .65rem 1.25rem;
+  border-radius: var(--inner-r);
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 .8rem/1 var(--mono);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 3px 0 #BFB6A4;
+}
+.roll-window {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: 1.35em;
+  overflow: hidden;
+}
+.roll-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.roll-inner > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.35em;
+  line-height: 1.35em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .curtain-btn::before { transition: transform 240ms cubic-bezier(.22, 1, .36, 1); }
+  .curtain-btn { transition: transform 140ms ease; }
+  .roll-inner { transition: transform 240ms cubic-bezier(.22, 1, .36, 1); }
+  .roll-btn:hover .roll-inner, .roll-btn:focus-visible .roll-inner { transform: translateY(-50%); }
+}
+
+.datum-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: var(--inner-r);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.datum-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: .58rem .72rem;
+  border-right: 1px solid var(--border);
+}
+.datum-cell:last-child { border-right: 0; }
+.datum-cell dt {
+  font: 700 .68rem/1.2 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.datum-cell dd {
+  margin: .2rem 0 0;
+  font: 700 .96rem/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Concentric Horology Card: 14px outer - 6px pad = 8px inner */
+.horology-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--outer-r);
+  padding: var(--card-pad);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .65rem;
+}
+.horology-card .card-head,
+.horology-card .dial-badges {
+  padding-inline: 6px;
+}
+.horology-card .card-head { padding-top: 4px; }
+.dial-frame {
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  position: relative;
+  border-radius: var(--inner-r);
+  border: 1px solid #2A2722;
+  background: #171614;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+}
+.card-kicker {
+  font: 700 .74rem/1.2 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.card-readout {
+  padding: .28rem .58rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--canvas);
+  font: 700 .74rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--cobalt-deep);
+  white-space: nowrap;
+}
+
+/* Interactive Daylight / Lume Dial Lens */
+.dial-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dial-layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dial-lume {
+  clip-path: inset(0 calc(100% - var(--split, 42%)) 0 0);
+}
+.lens-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 42%);
+  width: 2px;
+  background: #9DD1F3;
+  pointer-events: none;
+}
+.dial-badges {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  font: 600 .72rem/1.2 var(--mono);
+  color: var(--ink-muted);
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .5rem .7rem;
+  border-radius: var(--inner-r);
+  border: 1px solid var(--border);
+  background: var(--canvas);
+}
+.slider-row label {
+  font: 700 .72rem/1 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--cobalt);
+  cursor: pointer;
+}
+
+.phase-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .45rem;
+}
+.phase-btn {
+  min-height: 38px;
+  padding: .35rem .45rem;
+  border-radius: var(--inner-r);
+  border: 1px solid var(--border);
+  background: var(--canvas);
+  color: var(--ink);
+  font: 600 .74rem/1.15 var(--mono);
+  cursor: pointer;
+}
+.phase-btn[aria-pressed="true"] {
+  background: var(--cobalt);
+  border-color: var(--cobalt-deep);
+  color: #F5F2EA;
+}
+
+/* Kinetic Typographic Band (GPU-composited transform + opacity scroll shift) */
+.kinetic-band {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding-block: .9rem;
+  overflow: hidden;
+}
+.kinetic-line {
+  margin: 0;
+  text-align: center;
+  font: 400 clamp(1.1rem, 2vw, 1.65rem)/1.2 var(--serif);
+  color: var(--cobalt-deep);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes glide-band {
+      from { transform: translateX(-28px); opacity: 0.72; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .kinetic-line {
+      animation: glide-band linear both;
+      animation-timeline: view();
+      animation-range: entry 15% exit 70%;
+    }
+  }
+}
+
+/* Below Fold: Spotlight Reservation Input + Movement Calibration Ledger */
+.atelier-section {
+  padding-block: clamp(1.8rem, 4vw, 2.9rem);
+  border-bottom: 1px solid var(--border);
+}
+.atelier-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 1.5rem 2.15rem;
+  align-items: start;
+}
+h2 {
+  margin: 0 0 .5rem;
+  font: 400 clamp(1.65rem, 2.6vw, 2.25rem)/1.08 var(--serif);
+  letter-spacing: -.02em;
+}
+.atelier-copy > p { margin: 0 0 1rem; color: var(--ink-muted); max-width: 45ch; }
+
+.reserve-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--outer-r);
+  padding: var(--card-pad);
+}
+.reserve-inner {
+  border-radius: var(--inner-r);
+  padding: 10px;
+  background: var(--surface-card);
+}
+.reserve-label {
+  display: block;
+  margin-bottom: .4rem;
+  font: 700 .72rem/1.2 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.spotlight-field {
+  position: relative;
+  display: flex;
+  gap: .4rem;
+  padding: 3px;
+  border-radius: var(--inner-r);
+  border: 1px solid var(--border);
+  background: var(--canvas);
+  --spot-a: 0;
+}
+.spotlight-field:hover, .spotlight-field:focus-within {
+  --spot-a: 0.22;
+  background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgba(31, 74, 117, var(--spot-a)), var(--canvas) 75%);
+}
+.spotlight-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: .45rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 500 .88rem/1.2 var(--mono);
+  appearance: none;
+  box-shadow: none;
+}
+.spotlight-field .curtain-btn {
+  border-radius: 5px;
+  min-height: 42px;
+}
+.reserve-note {
+  width: 100%;
+  margin: .55rem 0 0;
+  padding: .5rem .65rem;
+  border-radius: 6px;
+  background: #DCE8F2;
+  border: 1px solid #96B5D1;
+  font: 600 .78rem/1.35 var(--mono);
+  color: var(--cobalt-deep);
+}
+
+.spec-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--outer-r);
+  padding: var(--card-pad);
+}
+.table-scroll {
+  overflow-x: auto;
+  border-radius: var(--inner-r);
+  border: 1px solid var(--border);
+  background: var(--canvas);
+}
+.cal-table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  font: 500 .82rem/1.35 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.cal-table caption {
+  text-align: left;
+  padding: .6rem .8rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  font: 700 .7rem/1.2 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--cobalt-deep);
+}
+.cal-table th, .cal-table td {
+  padding: .56rem .75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.cal-table th[scope="col"] { font-size: .68rem; color: var(--ink-muted); text-transform: uppercase; }
+.cal-table tbody tr:last-child th,
+.cal-table tbody tr:last-child td { border-bottom: 0; }
+.num { text-align: right; }
+
+.footer {
+  padding-block: 1.3rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem;
+  font: 600 .74rem/1.4 var(--mono);
+  color: var(--ink-muted);
+}
+
+@media (max-width: 940px) {
+  .hero { grid-template-columns: 1fr; }
+  .atelier-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .brand-tag, .topnav a[href="#dial-studio"] { display: none; }
+  .topnav { gap: .65rem; }
+  .topnav a { font-size: .7rem; }
+  .hero { padding-block: .65rem .9rem; gap: .75rem; }
+  .hero-copy { gap: .7rem; }
+  h1 { font-size: 2.02rem; max-width: none; }
+  .lede { margin: .45rem 0 .7rem; font-size: .92rem; line-height: 1.45; }
+  .hero-actions { display: grid; grid-template-columns: 1fr; gap: .42rem; margin-bottom: .15rem; }
+  .hero-actions .curtain-btn, .hero-actions .roll-btn { width: 100%; min-height: 42px; }
+  .datum-cell { padding: .42rem .42rem; }
+  .datum-cell dt { font-size: .62rem; white-space: nowrap; }
+  .datum-cell dd { font-size: .82rem; }
+  .dial-frame { aspect-ratio: 16 / 9; }
+  .phase-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spotlight-field { flex-direction: column; }
+  .cal-table caption { font-size: .66rem; padding: .5rem .55rem; }
+  .cal-table th, .cal-table td { padding: .46rem .42rem; font-size: .72rem; }
+}
+</style>
+</head>
+<body id="top">
+<div class="bg-dots" aria-hidden="true"></div>
+<div class="bg-lightwash" aria-hidden="true"></div>
+<svg class="grain-overlay" aria-hidden="true">
+  <filter id="paperGrain"><feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#paperGrain)"/>
+</svg>
+
+<a class="skip-link" href="#main">Skip to Solvang chronometer studio</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-serif">Solvang</span>
+      <span class="brand-tag">No. 04 Chronometer</span>
+    </a>
+    <nav class="topnav" aria-label="Horology sections">
+      <a href="#dial-studio">Lume Lens</a>
+      <a href="#caliber">Caliber Data</a>
+      <span class="edition-chip">420 PIECES</span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div>
+        <p class="eyebrow">Copenhagen Observatory · Tide Calibre</p>
+        <h1 id="hero-title">Synodic tides geared in solid naval brass</h1>
+        <p class="lede">Two coaxial astronomical trains track solar noon and the twelve-hour lunar ebb across a chamfered alabaster and sapphire case.</p>
+
+        <div class="hero-actions">
+          <button type="button" class="curtain-btn" id="lume-snap-btn">Toggle Nocturne Lume</button>
+          <a class="roll-btn" href="#caliber">
+            <span class="roll-window">
+              <span class="roll-inner">
+                <span>Inspect Caliber</span>
+                <span>42,000 Beats/Day</span>
+              </span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <dl class="datum-strip">
+        <div class="datum-cell"><dt>Lunar Cycle</dt><dd id="datum-age">14.8&nbsp;d</dd></div>
+        <div class="datum-cell"><dt>Tide Surge</dt><dd id="datum-surge">+2.6&nbsp;m</dd></div>
+        <div class="datum-cell"><dt>Lume Split</dt><dd id="datum-split">42%</dd></div>
+      </dl>
+    </div>
+
+    <aside class="horology-card" id="dial-studio" data-card aria-labelledby="dial-title">
+      <div class="card-head">
+        <span class="card-kicker" id="dial-title">Daylight / Nocturne Dial Lens</span>
+        <span class="card-readout" id="phase-readout">FULL TIDE · +2.6&nbsp;M</span>
+      </div>
+
+      <div class="dial-frame" id="dial-frame">
+        <div class="dial-layer">
+          <svg id="svg-day" viewBox="0 0 560 350" role="img" aria-label="Daylight brass dial view"></svg>
+        </div>
+        <div class="dial-layer dial-lume" id="lume-layer">
+          <svg id="svg-lume" viewBox="0 0 560 350" aria-hidden="true"></svg>
+        </div>
+        <div class="lens-divider" id="lens-divider" aria-hidden="true"></div>
+      </div>
+
+      <div class="dial-badges">
+        <span>NOCTURNE LUME (LEFT)</span>
+        <span>DAYLIGHT BRASS (RIGHT)</span>
+      </div>
+
+      <div class="slider-row">
+        <label for="lens-slider">Optical Lens Split</label>
+        <input type="range" id="lens-slider" min="20" max="80" value="42" data-primary-control>
+      </div>
+
+      <div class="phase-row" role="group" aria-label="Lunar tide preset">
+        <button type="button" class="phase-btn" data-phase="new" aria-pressed="false">New Moon</button>
+        <button type="button" class="phase-btn" data-phase="first" aria-pressed="false">1st Quarter</button>
+        <button type="button" class="phase-btn" data-phase="full" aria-pressed="true">Full Moon</button>
+        <button type="button" class="phase-btn" data-phase="last" aria-pressed="false">Last Quarter</button>
+      </div>
+    </aside>
+  </section>
+
+  <div class="kinetic-band">
+    <p class="kinetic-line" data-kinetic-type>C36000 Solid Brass · Hand-Blued Steel Hands · 72h Twin Barrel</p>
+  </div>
+
+  <section class="wrap atelier-section" id="caliber" aria-labelledby="cal-title">
+    <div class="atelier-grid">
+      <div class="atelier-copy">
+        <p class="eyebrow">Atelier Allocation · Winter Batch</p>
+        <h2 id="cal-title">Synchronized gears held to astronomical drift tolerances</h2>
+        <p>Every movement runs thirty-six days across four temperature positions before brass plates are sealed inside hand-lapped cases.</p>
+
+        <form class="reserve-box" id="reserve-form" data-card>
+          <div class="reserve-inner">
+            <label class="reserve-label" for="serial-input">Reserve Engraved Serial (001–420)</label>
+            <div class="spotlight-field" id="spotlight-field">
+              <input class="spotlight-input" id="serial-input" type="text" value="NO. 108 — NORDHAVN" aria-describedby="reserve-feedback">
+              <button type="submit" class="curtain-btn">Hold Number</button>
+            </div>
+            <p class="reserve-note" id="reserve-feedback" hidden>Allocation held cleanly.</p>
+          </div>
+        </form>
+      </div>
+
+      <div class="spec-card" data-card>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Caliber SL-04 gear train schedule">
+          <table class="cal-table">
+            <caption>Caliber SL-04 · Astronomical Gear Reduction</caption>
+            <thead>
+              <tr>
+                <th scope="col">Train</th>
+                <th scope="col" class="num">Period</th>
+                <th scope="col" class="num">Jewels</th>
+                <th scope="col" class="num">Annual Drift</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Lunar Synodic</th>
+                <td class="num">29.5305&nbsp;d</td>
+                <td class="num">7&nbsp;Ruby</td>
+                <td class="num">+1.2&nbsp;hr/yr</td>
+              </tr>
+              <tr>
+                <th scope="row">Semi-Diurnal Tide</th>
+                <td class="num">12&nbsp;h 25&nbsp;m</td>
+                <td class="num">11&nbsp;Ruby</td>
+                <td class="num">±4.0&nbsp;min/yr</td>
+              </tr>
+              <tr>
+                <th scope="row">Escapement Balance</th>
+                <td class="num">2.5&nbsp;Hz</td>
+                <td class="num">19&nbsp;Ruby</td>
+                <td class="num">±1.8&nbsp;s/day</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span>SOLVANG HOROLOGY · NYHAVN WORKSHOP</span>
+  <span>CALIBRE SL-04 OBSERVATORY ARCHIVE</span>
+</footer>
+
+<script>
+(() => {
+  const phases = {
+    new: { label: 'SPRING TIDE', age: '0.4\u00A0d', surge: '+2.8\u00A0m', arcDeg: -38, subDeg: 215, moonOffset: 20, waveAmp: 34 },
+    first: { label: 'NEAP EBB', age: '7.4\u00A0d', surge: '+1.1\u00A0m', arcDeg: -10, subDeg: 295, moonOffset: 10, waveAmp: 12 },
+    full: { label: 'FULL TIDE', age: '14.8\u00A0d', surge: '+2.6\u00A0m', arcDeg: 18, subDeg: 18, moonOffset: 0, waveAmp: 30 },
+    last: { label: 'NEAP FLOOD', age: '22.1\u00A0d', surge: '+1.3\u00A0m', arcDeg: 42, subDeg: 112, moonOffset: -10, waveAmp: 15 }
+  };
+
+  let curPhase = 'full';
+  let splitPct = 42;
+
+  const dialFrame = document.getElementById('dial-frame');
+  const slider = document.getElementById('lens-slider');
+  const svgDay = document.getElementById('svg-day');
+  const svgLume = document.getElementById('svg-lume');
+  const datumAge = document.getElementById('datum-age');
+  const datumSurge = document.getElementById('datum-surge');
+  const datumSplit = document.getElementById('datum-split');
+  const phaseReadout = document.getElementById('phase-readout');
+
+  function buildDialMarkup(isLume, ph) {
+    const bg = isLume ? '#0C1622' : '#ECE6D8';
+    const ring = isLume ? '#284562' : '#9E8B6B';
+    const tickColor = isLume ? '#8CD0F5' : '#171614';
+    const handColor = isLume ? '#9FE0FF' : '#1F4A75';
+    const accent = isLume ? '#9DD1F3' : '#8A6D3B';
+    const subFill = isLume ? '#132438' : '#DFD7C4';
+    const moonHi = isLume ? '#EAF6FF' : '#E6BE6C';
+    const moonLo = isLume ? '#7FBCE6' : '#9C7229';
+    const cid = isLume ? 'lume' : 'day';
+
+    let ticks = '';
+    for (let i = 0; i < 24; i++) {
+      const a = (i * 15 - 90) * Math.PI / 180;
+      const r1 = i % 2 === 0 ? 114 : 120;
+      const r2 = 128;
+      ticks += `<line x1="${(280 + Math.cos(a) * r1).toFixed(1)}" y1="${(175 + Math.sin(a) * r1).toFixed(1)}" x2="${(280 + Math.cos(a) * r2).toFixed(1)}" y2="${(175 + Math.sin(a) * r2).toFixed(1)}" stroke="${tickColor}" stroke-width="${i % 6 === 0 ? 2.8 : 1.3}" stroke-linecap="round"/>`;
+    }
+
+    const rad = (ph.arcDeg - 90) * Math.PI / 180;
+    const hx = (280 + Math.cos(rad) * 96).toFixed(1);
+    const hy = (175 + Math.sin(rad) * 96).toFixed(1);
+    const sRad = (ph.subDeg - 90) * Math.PI / 180;
+    const sx = (280 + Math.cos(sRad) * 68).toFixed(1);
+    const sy = (175 + Math.sin(sRad) * 68).toFixed(1);
+
+    return `
+      <defs>
+        <clipPath id="moonClip-${cid}"><circle cx="280" cy="130" r="28"/></clipPath>
+        <radialGradient id="moonGrad-${cid}" cx="38%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="${moonHi}"/>
+          <stop offset="100%" stop-color="${moonLo}"/>
+        </radialGradient>
+      </defs>
+      <rect width="560" height="350" fill="${bg}"/>
+      <circle cx="280" cy="175" r="144" fill="none" stroke="${ring}" stroke-width="10"/>
+      <circle cx="280" cy="175" r="136" fill="${isLume ? '#0F1C2C' : '#F5F1E8'}" stroke="${accent}" stroke-width="1.5"/>
+      ${ticks}
+      <!-- Clipped Sub-dial lunar aperture -->
+      <circle cx="280" cy="130" r="29" fill="${subFill}" stroke="${ring}" stroke-width="1.4"/>
+      <g clip-path="url(#moonClip-${cid})">
+        <circle cx="${280 + ph.moonOffset}" cy="130" r="16" fill="url(#moonGrad-${cid})"/>
+      </g>
+      <!-- Dynamic harmonic tide wave -->
+      <path d="M196 226 Q238 ${226 - ph.waveAmp} 280 226 T364 226" fill="none" stroke="${handColor}" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- Coaxial hands -->
+      <line x1="280" y1="175" x2="${hx}" y2="${hy}" stroke="${handColor}" stroke-width="4" stroke-linecap="round"/>
+      <line x1="280" y1="175" x2="${sx}" y2="${sy}" stroke="${accent}" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="280" cy="175" r="7" fill="${accent}" stroke="${bg}" stroke-width="2"/>
+    `;
+  }
+
+  function render() {
+    const ph = phases[curPhase];
+    dialFrame.style.setProperty('--split', `${splitPct}%`);
+    slider.value = String(splitPct);
+    datumAge.textContent = ph.age;
+    datumSurge.textContent = ph.surge;
+    datumSplit.textContent = `${splitPct}%`;
+    phaseReadout.textContent = `${ph.label} · ${ph.surge.toUpperCase()}`;
+
+    document.querySelectorAll('.phase-btn').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.phase === curPhase));
+    });
+
+    svgDay.innerHTML = buildDialMarkup(false, ph);
+    svgLume.innerHTML = buildDialMarkup(true, ph);
+  }
+
+  slider.addEventListener('input', () => {
+    splitPct = Number(slider.value);
+    render();
+  });
+
+  function updateFromPointer(clientX) {
+    const r = dialFrame.getBoundingClientRect();
+    const raw = Math.round(((clientX - r.left) / Math.max(1, r.width)) * 100);
+    splitPct = Math.max(20, Math.min(80, raw));
+    render();
+  }
+  let draggingDial = false;
+  dialFrame.addEventListener('pointerdown', (e) => { draggingDial = true; updateFromPointer(e.clientX); });
+  window.addEventListener('pointermove', (e) => { if (draggingDial) updateFromPointer(e.clientX); }, { passive: true });
+  window.addEventListener('pointerup', () => { draggingDial = false; });
+
+  document.getElementById('lume-snap-btn').addEventListener('click', () => {
+    splitPct = splitPct < 50 ? 74 : 28;
+    render();
+  });
+
+  document.querySelectorAll('.phase-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      curPhase = btn.dataset.phase;
+      render();
+    });
+  });
+
+  const field = document.getElementById('spotlight-field');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    field.addEventListener('pointermove', (e) => {
+      const r = field.getBoundingClientRect();
+      field.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(0)}px`);
+      field.style.setProperty('--my', `${(e.clientY - r.top).toFixed(0)}px`);
+    });
+  }
+
+  document.getElementById('reserve-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = document.getElementById('serial-input').value.trim() || 'NO. 108';
+    const fb = document.getElementById('reserve-feedback');
+    fb.textContent = `Serial ${val} provisionally reserved for 48 hours.`;
+    fb.hidden = false;
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

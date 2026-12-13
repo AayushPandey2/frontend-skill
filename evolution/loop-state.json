@@ -1,8 +1,9 @@
 {
-  "iteration": 1,
+  "iteration": 2,
   "activePromptVersion": "v001",
   "championsByDomain": {
-    "automotive-configurator": "iter-001"
+    "automotive-configurator": "iter-001",
+    "luxury-horology": "iter-002"
   },
   "recentVectors": [
     [
@@ -10,6 +11,12 @@
       "condensed-grotesque-split-mask-mono",
       "tactile-3d-press+spring-switch+svg-checkbox",
       "coupe-livery-aero-balance+scroll-progress-rail"
+    ],
+    [
+      "feTurbulence+masked-dots+lightwash",
+      "editorial-serif-gpu-view-glide",
+      "curtain-fill+centered-roll+hover-spotlight",
+      "concentric-14-6-8+daylight-lume-clip-lens"
     ]
   ],
   "outerLoopTriggerInterval": 3,

@@ -19,6 +19,7 @@ Every build must pass all rules below before visual scoring.
 
 ## Control, Motion & Copy Clichés
 - **NO lifeless buttons:** Ban default solid-color hover-darken buttons with zero tactile depth, specular edge, liquid sweep, magnetic pull, or border-beam craft.
-- **NO uniform fade-up slop:** Ban identical `opacity: 0, y: 20` scroll reveals across every section; animate GPU-composited properties only (`transform`, `opacity`, `clip-path`).
+- **NO uniform fade-up slop:** Ban identical `opacity: 0, y: 20` scroll reveals across every section; animate GPU-composited properties only (`transform`, `opacity`, `clip-path`) — never animate `letter-spacing` on scroll.
+- **NO unclipped SVG sub-dials or unguarded hover transforms:** Clip moving SVG elements inside aperture `<clipPath>` bounds, gate hover `transform` swaps inside `@media (prefers-reduced-motion: no-preference)`, and keep spotlight input gradients inactive (`opacity 0` / clean fill) at rest.
 - **NO `[hidden]` override or orphaned units:** Pair toggleable panels with `[hidden] { display: none !important; }` and bind paired numbers/units with `\u00A0` / `white-space: nowrap`.
 - **NO AI buzzword copy:** Ban `"Unleash"`, `"Elevate"`, `"Supercharge"`, `"Next-Gen"`, `"Revolutionize"`, `"Seamless"`, `"Cutting-edge"`, `"Built for the future"`, and fake personas like `"Sarah Jenkins"` or `"TechCorp"`.

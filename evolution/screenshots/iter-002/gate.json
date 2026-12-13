@@ -1,0 +1,103 @@
+{
+  "buildDir": "builds/iter-002",
+  "shotDir": "evolution/screenshots/iter-002",
+  "bytes": 27414,
+  "staticViolations": [],
+  "surfaceSignals": {
+    "grain": true,
+    "maskedGridOrDots": true,
+    "canvasBackdrop": false,
+    "directionalLightWash": true
+  },
+  "widths": {
+    "390": {
+      "overflowPx": 0,
+      "scrollHeight": 1688,
+      "bodyFontPx": 16,
+      "h1FontPx": 32.32,
+      "h1Ratio": 2.02,
+      "bodyBg": "rgb(245, 242, 234)",
+      "bgNotPure": true,
+      "cardCount": 3,
+      "cardRadii": [
+        14,
+        14,
+        14
+      ],
+      "badCardRadii": [],
+      "kineticCount": 1,
+      "brokenImages": 0,
+      "consoleErrors": [],
+      "blockedRequests": [],
+      "axeInitial": [],
+      "axeState": [],
+      "midscrollCaptured": false,
+      "focusOk": null,
+      "stateResult": {
+        "exercised": true,
+        "tag": "input[range]",
+        "changed": true
+      }
+    },
+    "768": {
+      "overflowPx": 0,
+      "scrollHeight": 1811,
+      "bodyFontPx": 16,
+      "h1FontPx": 33.6,
+      "h1Ratio": 2.1,
+      "bodyBg": "rgb(245, 242, 234)",
+      "bgNotPure": true,
+      "cardCount": 3,
+      "cardRadii": [
+        14,
+        14,
+        14
+      ],
+      "badCardRadii": [],
+      "kineticCount": 1,
+      "brokenImages": 0,
+      "consoleErrors": [],
+      "blockedRequests": [],
+      "axeInitial": [],
+      "axeState": [],
+      "midscrollCaptured": false,
+      "focusOk": null,
+      "stateResult": null
+    },
+    "1440": {
+      "overflowPx": 0,
+      "scrollHeight": 1238,
+      "bodyFontPx": 16,
+      "h1FontPx": 51.84,
+      "h1Ratio": 3.24,
+      "bodyBg": "rgb(245, 242, 234)",
+      "bgNotPure": true,
+      "cardCount": 3,
+      "cardRadii": [
+        14,
+        14,
+        14
+      ],
+      "badCardRadii": [],
+      "kineticCount": 1,
+      "brokenImages": 0,
+      "consoleErrors": [],
+      "blockedRequests": [],
+      "axeInitial": [],
+      "axeState": [],
+      "midscrollCaptured": true,
+      "focusOk": true,
+      "stateResult": {
+        "exercised": true,
+        "tag": "input[range]",
+        "changed": true
+      }
+    }
+  },
+  "reducedMotion": {
+    "runningAnimations": 0,
+    "overflowPx": 0
+  },
+  "passed": true,
+  "failures": []
+}
