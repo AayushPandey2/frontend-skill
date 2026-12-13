@@ -30,6 +30,10 @@ test('in-page diagnostics distinguish local scroll, hidden icons, focus and stat
   assert.deepEqual(changed.findings.map(f=>f.issue),[
     'compare visible text with accessible name','heading level skipped','outside viewport','check clipped control'])
   assert(!changed.findings.some(f=>f.element==='#wide-child'))
+  await page.setContent('<button style="width:28px;overflow-wrap:anywhere">Continue</button><button style="width:48px">Run now</button>')
+  const split=await page.evaluate(inspect)
+  assert.equal(split.overflow,0)
+  assert.deepEqual(split.findings.map(f=>f.issue),['check split word or identifier'])
   await page.setViewportSize({width:1024,height:700})
   assert.equal((await page.evaluate(inspect)).overflow,0)
 })

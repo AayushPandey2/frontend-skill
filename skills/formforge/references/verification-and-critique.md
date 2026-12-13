@@ -32,6 +32,7 @@ With a browser console or page evaluation tool, review then evaluate [inspect.js
 
 - For page overflow, inspect the first offending ancestor and its computed track, minimum size and intrinsic ratio. Resize through the failing interval. Keep intentional scrolling inside a named region. Hiding page overflow can conceal clipped actions.
 - For a name warning, inspect the accessibility tree after changing the value. Prefer native button text including the live amount. Preserve meaningful icon labels. The probe approximates text matching and cannot compute the accessible name or judge semantic equivalence.
+- For a split word, inspect the narrowest cell or control at actual size. Reallocate space or change the layout when letters stack. Preserve wrapping for long translations and intentional hyphenation. The heuristic covers short Latin letters and digits in leaf cells and buttons.
 - For a clipped control, inspect the actual focus ring and try the longest translation. A truncated secondary label may be intentional. Confirm before changing it.
 - Repeat the journey after each repair. A clean observation cannot prove accessibility, correct focus order, interaction outcomes or visual quality. Check contrast, keyboard access and the relevant project tests separately.
 

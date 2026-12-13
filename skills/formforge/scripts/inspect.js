@@ -39,6 +39,14 @@
       level = next
     }
     if (el.matches('img') && el.complete && !el.naturalWidth) add(el, 'image unavailable')
+    // A single token can split internally even when the document fits.
+    if (el.matches('th,td,button,[role=button],[role=cell]') &&
+        el.childElementCount === 0 && /^[A-Za-z0-9]{2,16}$/.test(el.textContent.trim())) {
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      const lines = new Set([...range.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top)))
+      if (lines.size > 1) add(el, 'check split word or identifier')
+    }
     if (!el.matches('button,a[href],[role=button],[role=link]')) continue
     if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth &&
         ['clip','hidden'].includes(getComputedStyle(el).overflowX)) {

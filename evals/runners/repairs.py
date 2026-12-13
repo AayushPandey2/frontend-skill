@@ -1,4 +1,4 @@
-"""Two isolated diagnostic demonstrations. Never overwrite a trial or include these in votes."""
+"""Isolated diagnostic demonstrations. Never overwrite a trial or include these in votes."""
 import argparse
 from pathlib import Path
 import tarfile
@@ -6,6 +6,13 @@ import tarfile
 ROOT = Path(__file__).resolve().parents[1]
 cases = [
     ('baselines', 'D01-old', ' aria-label="Reserve" aria-haspopup="dialog"', ' aria-haspopup="dialog"'),
+    ('reports', 'D02-old2', '    @media (forced-colors: active)', '''    @media (max-width: 24rem) {
+      main { padding-inline: .5rem; }
+      th, td { padding-inline: .25rem; overflow-wrap: normal; }
+      td .badge { padding-inline: .35em; }
+      td button { padding-inline: .5em; }
+    }
+    @media (forced-colors: active)'''),
     ('reports', 'V02-F', 'min-height: 540px; aspect-ratio: 1.15;', 'min-height: 540px; width: 100%; aspect-ratio: 1.15;')
 ]
 
