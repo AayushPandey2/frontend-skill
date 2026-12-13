@@ -1,0 +1,8 @@
+{
+  "iteration": 0,
+  "activePromptVersion": "v001",
+  "championsByDomain": {},
+  "recentVectors": [],
+  "outerLoopTriggerInterval": 3,
+  "lastOuterLoopIteration": 0
+}
