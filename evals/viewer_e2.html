@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formforge · Epoch 2 Browser Evidence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(12px,3vw,48px);background:#eeeae1;color:#22251e;font:1rem/1.5 system-ui,sans-serif}
+header,.controls{display:flex;flex-wrap:wrap;align-items:baseline;gap:1rem}
+header{border-bottom:1px solid;padding-bottom:1rem;justify-content:space-between}
+h1{font:normal clamp(2rem,4vw,4rem)/1.1 Georgia,serif;letter-spacing:-.045em;margin:0}
+small{font:600 .85rem monospace;letter-spacing:.08em}
+label{display:grid;gap:.35rem;font-size:.9rem;font-weight:600;max-width:100%}
+.controls{margin:1.5rem 0}
+select{min-height:44px;font:inherit;border:1px solid #858780;border-radius:4px;padding:0 .7em;background:white;color:inherit;max-width:100%}
+.comparison{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+section{display:grid;align-content:start;gap:1rem;min-width:0}
+figure{margin:0;background:#d9d6cd;display:grid;justify-items:center;padding:6px}
+img,video{display:block;height:auto;max-width:100%}
+:focus-visible{outline:3px solid #204da6;outline-offset:3px}
+@media(max-width:640px){.comparison{grid-template-columns:1fr}}
+</style>
+<header><h1>Browser evidence</h1><small>FORMFORGE / EPOCH 02</small></header>
+<main><div class="controls" role="group" aria-label="Compare captures">
+<label>Brief<select id="task">
+  <option value="D05">D05 · Fountain pen atelier</option>
+  <option value="D08">D08 · Salinity plot</option>
+  <option value="D14">D14 · Library card renewal</option>
+  <option value="D15">D15 · Expense triage</option>
+  <option value="D20">D20 · Tracking overflow repair</option>
+  <option value="D27">D27 · Transit arrival display</option>
+</select></label>
+<label>Width<select id="width"><option>320</option><option>390</option><option>768</option><option>1024</option><option selected>1440</option></select></label>
+<label>Capture<select id="capture">
+  <option value="viewport.jpg">First view</option>
+  <option value="full.jpg">Full page</option>
+  <option value="state.jpg">Changed state</option>
+  <option value="enlarged.jpg">320px @ 200% root text</option>
+  <option value="interaction.webm">Interaction at 390px</option>
+</select></label>
+</div>
+<div class="comparison">
+<section><label>Left<select id="left"></select></label><figure></figure></section>
+<section><label>Right<select id="right"></select></label><figure></figure></section>
+</div></main>
+<footer>Epoch 2 archived evidence viewer. Serves screenshots and 390px video only, never generated markup.</footer>
+<script>
+const runs=/*RUNS*/[]
+const byId=id=>document.getElementById(id)
+const task=byId('task'),width=byId('width'),capture=byId('capture')
+const names={
+  old:'Original + Browser', old2:'Original + Browser (Rep 2)',
+  probe:'Probe + Browser', probe2:'Probe + Browser (Rep 2)',
+  noprobe:'No-Probe + Browser', noprobe2:'No-Probe + Browser (Rep 2)',
+  parity:'Current (No Browser)', parity2:'Current (No Browser, Rep 2)',
+  none:'No Skill + Browser', none2:'No Skill + Browser (Rep 2)'
+}
+function render(){
+ const video=capture.value.endsWith('webm')
+ const enlarged=capture.value==='enlarged.jpg'
+ width.disabled=video||enlarged
+ if(video)width.value='390'
+ if(enlarged)width.value='320'
+ for(const side of ['left','right']){
+   const field=byId(side),figure=field.closest('section').querySelector('figure')
+   const preview=document.createElement(video?'video':'img')
+   if(video)preview.controls=true
+   preview.setAttribute(video?'aria-label':'alt',(names[field.value]||field.value)+' '+width.value+'px '+capture.selectedOptions[0].text)
+   preview.src='/'+task.value+'-'+field.value+'/'+width.value+'/'+capture.value
+   preview.onerror=()=>{if(preview.isConnected)figure.textContent='Capture unavailable for this run'}
+   figure.replaceChildren(preview)
+ }
+}
+function populate(){
+ for(const side of ['left','right']){
+   const field=byId(side),selection=field.value
+   const choices=runs.filter(x=>x.startsWith(task.value+'-')).map(x=>x.split('-')[1])
+   field.replaceChildren(...choices.map(id=>new Option(names[id]||id,id)))
+   field.value=choices.includes(selection)?selection:side==='left'?(choices.includes('old')?'old':choices[0]):(choices.includes('probe')?'probe':choices[0])
+ }
+ render()
+}
+task.onchange=populate
+for(const id of ['left','right','width','capture'])byId(id).onchange=render
+populate()
+</script>
+</html>
