@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Notifications/devsleonardo_red-goat-27.html",
     "raw_source_sha256": "7b99592f7d96690679bd093d23ba8adabb640aeac8c25a6e80bd8a6c46ed1456",
@@ -96,5 +96,7 @@
     "screenshot": "references/components/toasts-alerts/cmp-toasts-alerts-stacked/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "T6-mobile-onboarding"
+  ]
 }

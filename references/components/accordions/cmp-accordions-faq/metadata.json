@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://opensource.org/license/MIT",
-    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "license_notice": "Copyright (c) 2026 Formforge \u2014 MIT License (ORIGINAL_ADAPTATION)",
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "6b8ef1adb1c2bb6655f84c68d8ba60dcbc187e073ea98160f9c9a572a67e7901",
@@ -96,5 +96,7 @@
     "screenshot": "references/components/accordions/cmp-accordions-faq/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "T1-saas-landing"
+  ]
 }

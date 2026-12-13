@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "iteration": "iter-01",
+  "evaluator": "Independent Critic Research Agent (bd11f806) + Playwright verify-site.mjs",
+  "tasks": {
+    "T1-saas-landing": { "pass": true, "usability_functionality": 20, "visual_coherence": 15, "accessibility": 17, "responsive": 9, "maintainability": 7, "performance": 10, "provenance_license": 5, "total": 83 },
+    "T2-ops-dashboard": { "pass": true, "usability_functionality": 20, "visual_coherence": 15, "accessibility": 17, "responsive": 9, "maintainability": 7, "performance": 10, "provenance_license": 5, "total": 83 },
+    "T3-commerce-catalog": { "pass": false, "usability_functionality": 19, "visual_coherence": 15, "accessibility": 14, "responsive": 9, "maintainability": 7, "performance": 10, "provenance_license": 4, "total": 78 },
+    "T4-editorial-portfolio": { "pass": true, "usability_functionality": 20, "visual_coherence": 14, "accessibility": 17, "responsive": 9, "maintainability": 7, "performance": 10, "provenance_license": 5, "total": 82 },
+    "T5-dev-docs": { "pass": true, "usability_functionality": 19, "visual_coherence": 16, "accessibility": 18, "responsive": 10, "maintainability": 8, "performance": 10, "provenance_license": 4, "total": 85 },
+    "T6-mobile-onboarding": { "pass": true, "usability_functionality": 19, "visual_coherence": 15, "accessibility": 17, "responsive": 10, "maintainability": 7, "performance": 10, "provenance_license": 4, "total": 82 }
+  },
+  "average_total": 82.17,
+  "hard_gate_pass_count": 5,
+  "hard_gate_total": 6
+}

@@ -2,7 +2,17 @@
 
 A portable frontend skill for coding agents. Use it to design a new interface, change an existing one, repair a flow or review a rendered page.
 
-**Experimental build.** The [experiment record](research/hypotheses.md) and [blind comparisons](evals/reports/ballots.md) describe the tested variants. Website quality varies by brief and run. No release or general competitive win is claimed.
+**Experimental build (v2.0.0 reference-driven upgrade on branch `feat/reference-driven-skill-v2`).** Includes 200 Playwright/axe-verified UI primitives across 20 families, 7 visual design catalogs, deterministic retrieval, usage traceability checks, and release reports in [reports/](reports/10-final-acceptance-and-gaps.md). For frozen Epoch 1 comparisons see [research hypotheses](research/hypotheses.md) and [blind comparisons](evals/reports/ballots.md).
+
+## Reference Catalog & Traceability CLI (`v2.0.0`)
+
+```sh
+python3 scripts/build-index.py
+python3 scripts/validate-catalog.py
+python3 scripts/retrieve-references.py --brief "SaaS billing landing" --families buttons,tabs-segments,cards,forms --top 3
+python3 scripts/check-reference-usage.py <generated-site-dir>
+node scripts/verify-site.mjs <generated-site-dir>
+```
 
 [Compare the four pilot pages](evals/reports/comparison/README.md) · [Inspect three repairs](evals/repairs/README.md) · [Read the decision](evolution/README.md)
 

@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://opensource.org/license/MIT",
-    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "license_notice": "Copyright (c) 2026 Formforge \u2014 MIT License (ORIGINAL_ADAPTATION)",
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "be59e493493236ee9b48d6ea5f78738f224f4a76fc96d60b4b4cc8b3d35abe5f",
@@ -96,5 +96,7 @@
     "screenshot": "references/components/menus-popovers/cmp-menus-popovers-action-menu/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "T2-ops-dashboard"
+  ]
 }

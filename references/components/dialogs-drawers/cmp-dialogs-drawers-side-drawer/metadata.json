@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://opensource.org/license/MIT",
-    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "license_notice": "Copyright (c) 2026 Formforge \u2014 MIT License (ORIGINAL_ADAPTATION)",
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "99f75813c42332413be210add4bb3e8d5b2346c25423a2d347c9239333fecd87",
@@ -96,5 +96,7 @@
     "screenshot": "references/components/dialogs-drawers/cmp-dialogs-drawers-side-drawer/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "T3-commerce-catalog"
+  ]
 }

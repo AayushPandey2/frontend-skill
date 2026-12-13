@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanso Roasters — Coffee & Hardware</title>
+<style>
+/* Uiverse MIT adapted tokens & controls preserved: Copyright (c) 2023 Uiverse.io — MIT License */
+:root {
+  --ff-bg: #F3F6F0;
+  --ff-surface: #FFFFFF;
+  --ff-raised: #E6EDE4;
+  --ff-text: #1E3126;
+  --ff-muted: #4B6153;
+  --ff-accent: #235D3A;
+  --ff-accent-on: #FFFFFF;
+  --ff-border: #CAD8C9;
+  --ff-focus: #1D4ED8;
+  --ff-success: #235D3A;
+  --ff-warning: #92400E;
+  --ff-error: #B91C1C;
+  --ff-info: #1D4ED8;
+  --ff-disp: Avenir, 'Century Gothic', system-ui, sans-serif;
+  --ff-body: system-ui, sans-serif;
+  --ff-mono: ui-monospace, monospace;
+  --ff-h1: clamp(2rem, 4.5vw, 3.4rem);
+  --ff-h1-lh: 1.04;
+  --ff-h1-tr: -0.02em;
+  --ff-radius: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 84px; }
+body { margin: 0; font-family: var(--ff-body); background: var(--ff-bg); color: var(--ff-text); line-height: 1.58; }
+h1 { font-family: var(--ff-disp); font-size: var(--ff-h1); line-height: var(--ff-h1-lh); letter-spacing: var(--ff-h1-tr); margin: 0 0 12px; }
+h2, h3 { font-family: var(--ff-disp); margin: 0 0 8px; }
+code, pre, .mono { font-family: var(--ff-mono); }
+.num { font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (forced-colors: active) { button, input, select, dialog { border-color: ButtonText; } }
+.ff-bg-diagonal-hatching { background-color: var(--ff-bg, #f6f5f0); background-image: repeating-linear-gradient(45deg, transparent, transparent 14px, var(--ff-border) 14px, var(--ff-border) 15px); background-size: auto; }
+@media (prefers-reduced-motion: reduce) { .ff-bg-diagonal-hatching { background-attachment: scroll; } }
+
+.ff-stage { min-height: 100svh; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 20px; }
+.muted { color: var(--ff-muted); }
+
+.hdr { background: var(--ff-surface); border-bottom: 1px solid var(--ff-border); }
+.hdr__in { max-width: 1280px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cat-shell { max-width: 1280px; margin: 0 auto; padding: 24px 20px; display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; }
+@media (max-width: 820px) { .cat-shell { grid-template-columns: 1fr; } }
+.filters { background: var(--ff-surface); border: 1px solid var(--ff-border); border-radius: 8px; padding: 16px; display: grid; gap: 14px; }
+.grid-p { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 600px) { .grid-p { grid-template-columns: 1fr; } }
+.ff-car-product { background: var(--ff-surface); border: 1px solid var(--ff-border); border-radius: 8px; padding: 18px; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; border-top: 3px solid var(--ff-accent); }
+.ff-but-primary__b, .ff-sli-quantity__btn, .ff-sel-native select { min-height: 44px; font: inherit; }
+.ff-but-primary__b { padding: 8px 16px; background: var(--ff-accent); color: var(--ff-accent-on); border: 1px solid var(--ff-accent); border-radius: 6px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.ff-sli-quantity__btn { min-width: 44px; border: 1px solid var(--ff-border); background: var(--ff-raised); color: var(--ff-text); border-radius: 6px; font-weight: 700; cursor: pointer; }
+.ff-bad-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--ff-raised); border: 1px solid var(--ff-border); font: 600 11px/1.2 var(--ff-mono); justify-self: start; }
+.ff-toa-info { margin-top: 12px; padding: 10px 14px; border-left: 4px solid var(--ff-accent); background: var(--ff-surface); border-radius: 6px; font-weight: 600; }
+.ff-dia-side-drawer__dlg { border: 1px solid var(--ff-border); border-radius: 10px; background: var(--ff-surface); color: var(--ff-text); padding: 22px; max-width: min(440px, calc(100vw - 24px)); width: 100%; }
+.ff-dia-side-drawer__dlg:modal { overscroll-behavior: contain; }
+.ff-dia-side-drawer__dlg::backdrop { background: rgba(0,0,0,.55); overflow: hidden; overscroll-behavior: contain; }
+
+</style>
+</head>
+<body class="ff-bg-diagonal-hatching ff-stage">
+
+<header class="hdr"><div class="hdr__in">
+  <strong>KANSO ROASTERS // COLLECTION</strong>
+  <button id="open-cart-btn" type="button" class="ff-but-primary__b" onclick="openCart()">Bag (<span id="cart-count" class="num">0</span>)</button>
+</div></header>
+<div class="cat-shell">
+  <aside class="filters">
+    <h2 style="margin:0;font-size:1.1rem;">Filter Catalog</h2>
+    <div class="ff-sel-native"><label for="sort-sel" style="display:block;font-weight:600;">Sort Order<select id="sort-sel" onchange="drawProd()" style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);"><option value="feat">Featured</option><option value="asc">Price Low-High</option></select></label></div>
+    <div><label for="max-price" style="display:block;font-weight:600;">Max Price: $<span id="max-val" class="num">60</span></label><input id="max-price" type="range" min="15" max="60" value="60" oninput="drawProd()" style="width:100%;min-height:44px;accent-color:var(--ff-accent);"></div>
+    <label class="ff-che-pill-selection" style="display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;"><input id="only-bean" type="checkbox" onchange="drawProd()" style="width:18px;height:18px;accent-color:var(--ff-accent);"> Single-Origin Beans Only</label>
+  </aside>
+  <main>
+    <h1>Single-Origin &amp; Pour-Over</h1>
+    <div id="prod-toast" class="ff-toa-info" role="status" hidden></div>
+    <div id="prod-grid" class="grid-p" style="margin-top:12px;"></div>
+    <div id="prod-empty" class="ff-car-product" hidden style="margin-top:12px;"><h2>No items under cap</h2><p class="muted">Increase price slider or clear filters.</p><button type="button" class="ff-but-primary__b" style="justify-self:start;" onclick="resetCat()">Reset Filters</button></div>
+  </main>
+</div>
+<dialog id="cart-drawer" class="ff-dia-side-drawer__dlg" aria-labelledby="cart-h">
+  <h2 id="cart-h">Your Bag</h2>
+  <div id="cart-items" style="display:grid;gap:10px;margin:12px 0;"></div>
+  <p class="num"><strong>Subtotal:</strong> $<span id="cart-total">0</span></p>
+  <form method="dialog"><button type="submit" class="ff-sli-quantity__btn" style="padding:0 16px;">Close</button></form>
+</dialog>
+<script>
+const ITEMS=[
+  {id:'sidama',n:'Washed Sidama 250g',p:18,bean:true,cat:'Single Origin'},
+  {id:'dripper',n:'Kalita Ceramic Dripper',p:34,bean:false,cat:'Hardware'},
+  {id:'gesha',n:'Chiriqui Gesha Lot',p:28,bean:true,cat:'Single Origin'},
+  {id:'kettle',n:'Gooseneck Pour Kettle',p:54,bean:false,cat:'Hardware'}
+];
+const cart=[];
+function drawProd(){
+  const max=Number(document.getElementById('max-price').value);
+  document.getElementById('max-val').textContent=String(max);
+  const bean=document.getElementById('only-bean').checked;
+  const sort=document.getElementById('sort-sel').value;
+  let list=ITEMS.filter(x=>x.p<=max && (!bean||x.bean));
+  if(sort==='asc') list=[...list].sort((a,b)=>a.p-b.p);
+  document.getElementById('prod-grid').innerHTML=list.map(x=>`<article class="ff-car-product"><span class="ff-bad-tag">${x.cat}</span><div><h2>${x.n}</h2><p class="num"><strong>$${x.p}</strong></p></div><button type="button" class="ff-but-primary__b" data-add-cart onclick="addCart('${x.n}',${x.p})">Add to bag</button></article>`).join('');
+  document.getElementById('prod-empty').hidden = list.length > 0;
+}
+function resetCat(){ document.getElementById('max-price').value='60'; document.getElementById('only-bean').checked=false; drawProd(); }
+function syncCart(){
+  document.getElementById('cart-count').textContent=String(cart.reduce((a,b)=>a+b.q,0));
+  document.getElementById('cart-total').textContent=String(cart.reduce((a,b)=>a+b.q*b.p,0));
+  document.getElementById('cart-items').innerHTML=cart.length?cart.map((c,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span>${c.n} ($${c.p}) &times; ${c.q}</span><div style="display:flex;gap:6px;"><button type="button" class="ff-sli-quantity__btn" data-qty-plus onclick="qty(${i},1)">+</button><button type="button" class="ff-sli-quantity__btn" onclick="qty(${i},-1)">&minus;</button></div></div>`).join(''):'<p class="muted">Bag is currently empty.</p>';
+}
+function addCart(n,p){ const f=cart.find(c=>c.n===n); if(f) f.q++; else cart.push({n,p,q:1}); syncCart(); const t=document.getElementById('prod-toast'); t.hidden=false; t.textContent='Added '+n+' to bag'; }
+function qty(i,d){ cart[i].q+=d; if(cart[i].q<=0) cart.splice(i,1); syncCart(); }
+function openCart(){ document.getElementById('cart-drawer').showModal(); }
+drawProd(); syncCart();
+</script></body></html>

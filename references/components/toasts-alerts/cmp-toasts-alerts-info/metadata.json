@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Notifications/John-CFO_quiet-puma-22.html",
     "raw_source_sha256": "35a4942d664b3f68223c8cc2d82bee019638a25fea16c6d3005a61b3fcd892ce",
@@ -96,5 +96,7 @@
     "screenshot": "references/components/toasts-alerts/cmp-toasts-alerts-info/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "T3-commerce-catalog"
+  ]
 }

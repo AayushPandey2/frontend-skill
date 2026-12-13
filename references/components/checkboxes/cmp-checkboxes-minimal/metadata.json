@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Checkboxes/AIVIIID_hungry-robin-21.html",
     "raw_source_sha256": "a9eb76bf094753145b8c519ac536755e4a862696d2059947c2a99412584c8571",
@@ -96,5 +96,7 @@
     "screenshot": "references/components/checkboxes/cmp-checkboxes-minimal/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "T6-mobile-onboarding"
+  ]
 }

@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Tooltips/Quezaquo_bitter-wolverine-27.html",
     "raw_source_sha256": "dbb80bac632ba26379e0c57d154c05e4e9c18cf698cc87ad09be723addcc746a",
@@ -96,5 +96,7 @@
     "screenshot": "references/components/tooltips/cmp-tooltips-shortcut/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "T4-editorial-portfolio"
+  ]
 }

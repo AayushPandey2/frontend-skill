@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://opensource.org/license/MIT",
-    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "license_notice": "Copyright (c) 2026 Formforge \u2014 MIT License (ORIGINAL_ADAPTATION)",
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "31fd98d884770eb449c821c30e001c37e222c82034f729d9efa734e5d6689ca4",
@@ -96,5 +96,8 @@
     "screenshot": "references/components/dialogs-drawers/cmp-dialogs-drawers-form/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "H1-booking-workbench",
+    "T4-editorial-portfolio"
+  ]
 }

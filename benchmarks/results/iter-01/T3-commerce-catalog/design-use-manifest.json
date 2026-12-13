@@ -1,0 +1,66 @@
+{
+  "brief_summary": "Create an e-commerce coffee hardware & single-origin collection page for Kanso Roasters. Include origin/roast filter chips or checkboxes, sort select, max-price range slider, product cards with quick-add quantity steppers, and a slide-over cart drawer updating subtotal & item count live (including empty cart state and removal).",
+  "visual_system": {
+    "direction": "dir-commerce",
+    "palette": "pal-botanical",
+    "typography": "type-geometric-sans",
+    "background": "bg-diagonal-hatching",
+    "layout": "lay-catalog"
+  },
+  "components_used": [
+    {
+      "requirement": "Product grid cards",
+      "reference_id": "cmp-cards-product",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Botanical accent top border",
+      "license_notice_preserved": true,
+      "verification_status": "PENDING"
+    },
+    {
+      "requirement": "Origin filter checkbox",
+      "reference_id": "cmp-checkboxes-pill-selection",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Single-origin live filter",
+      "license_notice_preserved": true,
+      "verification_status": "PENDING"
+    },
+    {
+      "requirement": "Cart quantity steppers",
+      "reference_id": "cmp-sliders-steppers-quantity",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Live increment & removal",
+      "license_notice_preserved": true,
+      "verification_status": "PENDING"
+    },
+    {
+      "requirement": "Catalog sort select",
+      "reference_id": "cmp-selects-comboboxes-native",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Native sort dropdown",
+      "license_notice_preserved": true,
+      "verification_status": "PENDING"
+    },
+    {
+      "requirement": "Slide-over bag modal",
+      "reference_id": "cmp-dialogs-drawers-side-drawer",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Escape dismiss + focus return",
+      "license_notice_preserved": true,
+      "verification_status": "PENDING"
+    },
+    {
+      "requirement": "Add-to-bag button",
+      "reference_id": "cmp-buttons-primary",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Pal-botanical accent primary button",
+      "license_notice_preserved": true,
+      "verification_status": "PENDING"
+    }
+  ]
+}

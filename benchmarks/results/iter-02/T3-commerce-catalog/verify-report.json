@@ -1,0 +1,93 @@
+{
+  "siteDir": "benchmarks/results/iter-02/T3-commerce-catalog",
+  "verifiedAt": "2026-12-13T17:24:42.309Z",
+  "viewports": {
+    "360": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 72
+    },
+    "768": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 72
+    },
+    "1280": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 72
+    },
+    "1440": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 72
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "keyboard": {
+    "tabStopsTested": 9,
+    "focusVisibleFound": true,
+    "trapDetected": false
+  },
+  "reducedMotion": {
+    "pass": true,
+    "runningAnimations": 0
+  },
+  "interactions": [
+    {
+      "step": {
+        "type": "click_first",
+        "selector": "[data-add-cart]",
+        "expect_text_in": {
+          "selector": "#cart-count",
+          "text": "1"
+        }
+      },
+      "pass": true,
+      "detail": "text=\"1\""
+    },
+    {
+      "step": {
+        "type": "click_selector",
+        "selector": "#open-cart-btn",
+        "expect_visible": "#cart-drawer"
+      },
+      "pass": true,
+      "detail": "visible=true, escClosed=true"
+    },
+    {
+      "step": {
+        "type": "click_first",
+        "selector": "[data-qty-plus]",
+        "expect_text_in": {
+          "selector": "#cart-count",
+          "text": "2"
+        }
+      },
+      "pass": true,
+      "detail": "text=\"2\""
+    },
+    {
+      "step": {
+        "type": "press_escape",
+        "expect_hidden": "#cart-drawer"
+      },
+      "pass": true,
+      "detail": "hidden=true"
+    }
+  ],
+  "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "violations": []
+  },
+  "pass": true,
+  "undefinedTokens": []
+}

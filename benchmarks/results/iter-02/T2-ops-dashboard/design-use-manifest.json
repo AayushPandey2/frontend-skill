@@ -1,0 +1,84 @@
+{
+  "brief_summary": "Build an incident & cluster deployment dashboard for DispatchGrid. Include sidebar navigation, severity filter tabs (All / Critical / Degraded), live search input, batch row checkboxes with an action bar, a details drawer/modal (with Escape close & focus restore), an alert banner, and an empty-state reset when search matches nothing.",
+  "visual_system": {
+    "direction": "dir-dashboard",
+    "palette": "pal-dark-graphite",
+    "typography": "type-neo-grotesk",
+    "background": "bg-dot-matrix",
+    "layout": "lay-modular-dashboard"
+  },
+  "components_used": [
+    {
+      "requirement": "Sidebar console nav",
+      "reference_id": "cmp-navigation-primitives-sidebar-item",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Responsive 240px rail + count pills",
+      "license_notice_preserved": true,
+      "verification_status": "PASS"
+    },
+    {
+      "requirement": "Severity & count pills",
+      "reference_id": "cmp-badges-chips-count",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Color+label severity badges using --ff-error/--ff-warning",
+      "license_notice_preserved": true,
+      "verification_status": "PASS"
+    },
+    {
+      "requirement": "Incident search box",
+      "reference_id": "cmp-inputs-search",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Live search query filter",
+      "license_notice_preserved": true,
+      "verification_status": "PASS"
+    },
+    {
+      "requirement": "Severity tabs",
+      "reference_id": "cmp-tabs-segments-boxed",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Synced aria-selected + ArrowLeft/Right",
+      "license_notice_preserved": true,
+      "verification_status": "PASS"
+    },
+    {
+      "requirement": "Batch row selection",
+      "reference_id": "cmp-checkboxes-dense-table",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Working batch Acknowledge Selected control",
+      "license_notice_preserved": true,
+      "verification_status": "PASS"
+    },
+    {
+      "requirement": "Toolbar clear trigger",
+      "reference_id": "cmp-menus-popovers-action-menu",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Resets filter cleanly + syncs tabs",
+      "license_notice_preserved": true,
+      "verification_status": "PASS"
+    },
+    {
+      "requirement": "Incident inspection modal",
+      "reference_id": "cmp-dialogs-drawers-alert-dialog",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Native dialog showModal() + Escape focus restore",
+      "license_notice_preserved": true,
+      "verification_status": "PASS"
+    },
+    {
+      "requirement": "Zero-results recovery",
+      "reference_id": "cmp-feedback-identity-empty-state",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Clear filter recovery action",
+      "license_notice_preserved": true,
+      "verification_status": "PASS"
+    }
+  ]
+}

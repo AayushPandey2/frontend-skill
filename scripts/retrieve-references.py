@@ -6,17 +6,38 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / "references"
 
+SYNONYMS = {
+    "demo": ["contact", "sign-up"],
+    "trial": ["sign-up", "contact"],
+    "inquiry": ["contact"],
+    "commission": ["contact"],
+    "request": ["contact"],
+    "billing": ["pricing", "checkout", "segmented"],
+    "pricing": ["pricing", "segmented"],
+    "plan": ["pricing", "pricing-option"],
+    "filter": ["search", "pill-selection", "filter"],
+    "bag": ["side-drawer", "quantity", "product"],
+    "cart": ["side-drawer", "quantity", "product"],
+    "docs": ["nav-link", "copy-feedback", "compact"],
+    "sdk": ["boxed", "copy-feedback"],
+    "snippet": ["copy-feedback"],
+    "incident": ["dense-table", "alert-dialog", "empty-state"],
+    "severity": ["boxed", "status"],
+    "onboard": ["card", "settings", "file-picker"],
+}
+
 def score_candidate(item, tokens, theme, density):
-    text_blob = " ".join([
-        item["id"], item["title"], item["role"], item["semantic_role"],
-        " ".join(item.get("tags", {}).get("purpose", []))
-    ]).lower()
-    score = 0.0
+    expanded = set(tokens)
     for tok in tokens:
-        if tok in text_blob:
-            score += 4.0
+        expanded.update(SYNONYMS.get(tok, []))
+    role_blob = f"{item['id']} {item['role']}".lower()
+    text_blob = f"{role_blob} {item['title']} {item['semantic_role']} {' '.join(item.get('tags', {}).get('purpose', []))}".lower()
+    score = 0.0
+    for tok in expanded:
         if tok in item["role"].lower():
-            score += 3.0
+            score += 8.0
+        elif tok in text_blob:
+            score += 3.5
     if theme and theme in item.get("tags", {}).get("theme", []):
         score += 1.5
     if density and density == item.get("tags", {}).get("density"):
@@ -30,19 +51,27 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--brief", required=True)
     ap.add_argument("--families", default="")
-    ap.add_argument("--direction", default="editorial")
+    ap.add_argument("--direction", default="auto")
     ap.add_argument("--theme", default="light")
     ap.add_argument("--density", default="balanced")
     ap.add_argument("--top", type=int, default=3)
     args = ap.parse_args()
 
     manifest = json.loads((REF / "manifest.json").read_text(encoding="utf-8"))
-    tokens = [w for w in re.findall(r"[a-z0-9-]+", args.brief.lower()) if len(w) > 2]
+    tokens = [w for w in re.findall(r"[a-z0-9]+", args.brief.lower()) if len(w) > 2]
 
-    # Resolve design direction & linked visual system
-    dir_file = REF / "design-directions" / f"{args.direction}.json"
-    if not dir_file.is_file():
-        dir_file = REF / "design-directions" / "minimal.json"
+    # Resolve design direction from explicit flag or brief domain keywords
+    dir_slug = args.direction.lower()
+    if dir_slug == "auto" or not (REF / "design-directions" / f"{dir_slug}.json").is_file():
+        b_low = args.brief.lower()
+        if any(k in b_low for k in ("incident", "dashboard", "cluster", "console")): dir_slug = "dashboard"
+        elif any(k in b_low for k in ("shop", "cart", "commerce", "roasters", "catalog")): dir_slug = "commerce"
+        elif any(k in b_low for k in ("portfolio", "monograph", "architect", "editorial")): dir_slug = "editorial"
+        elif any(k in b_low for k in ("docs", "documentation", "sdk", "api", "engine")): dir_slug = "documentation"
+        elif any(k in b_low for k in ("mobile", "onboarding", "workspace setup")): dir_slug = "mobile"
+        elif any(k in b_low for k in ("intake", "scheduling", "clinic")): dir_slug = "minimal"
+        else: dir_slug = "product-led"
+    dir_file = REF / "design-directions" / f"{dir_slug}.json"
     direction = json.loads(dir_file.read_text(encoding="utf-8"))
 
     pal_slug = direction["recommended_palette"].replace("pal-", "")

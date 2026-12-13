@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://opensource.org/license/MIT",
-    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "license_notice": "Copyright (c) 2026 Formforge \u2014 MIT License (ORIGINAL_ADAPTATION)",
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "9d900bf23ba7df5cd24b16f4d8a2e937af18661cc9a8cf5f964fba21086ef817",
@@ -96,5 +96,9 @@
     "screenshot": "references/components/tabs-segments/cmp-tabs-segments-boxed/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "T2-ops-dashboard",
+    "T4-editorial-portfolio",
+    "T5-dev-docs"
+  ]
 }

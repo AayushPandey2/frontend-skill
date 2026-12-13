@@ -278,12 +278,19 @@ export async function verifySiteDir(siteDir, { outDir = siteDir, assertions = []
       await context.close();
     }
 
+    // Undefined CSS var(--ff-*) token audit across styles
+    const htmlRaw = fs.readFileSync(path.join(absSiteDir, 'index.html'), 'utf8');
+    const declaredVars = new Set([...htmlRaw.matchAll(/(--ff-[a-z0-9-]+)\s*:/gi)].map((m) => m[1]));
+    const usedVars = new Set([...htmlRaw.matchAll(/var\(\s*(--ff-[a-z0-9-]+)\s*\)/gi)].map((m) => m[1]));
+    report.undefinedTokens = [...usedVars].filter((v) => !declaredVars.has(v));
+
     const noOverflow = Object.values(report.viewports).every((v) => v.overflow === 0);
     const noProbeFindings = Object.values(report.viewports).every((v) => v.findings.length === 0);
     const interactionsOk = report.interactions.every((r) => r.pass);
     report.pass = (
       report.consoleErrors.length === 0 &&
       report.pageErrors.length === 0 &&
+      report.undefinedTokens.length === 0 &&
       noOverflow &&
       noProbeFindings &&
       report.axe.critical === 0 &&
@@ -332,7 +339,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     siteDir: rep.siteDir,
     pass: rep.pass,
     overflows: Object.fromEntries(Object.entries(rep.viewports).map(([k, v]) => [k, v.overflow])),
+    undefinedTokens: rep.undefinedTokens.length,
     axeCriticalSerious: rep.axe.critical + rep.axe.serious,
+    axeModerateMinor: rep.axe.moderate + rep.axe.minor,
     reducedMotion: rep.reducedMotion.pass,
     interactionsPassed: `${rep.interactions.filter((x) => x.pass).length}/${rep.interactions.length}`
   }));

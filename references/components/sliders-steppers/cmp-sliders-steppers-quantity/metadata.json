@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://opensource.org/license/MIT",
-    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "license_notice": "Copyright (c) 2026 Formforge \u2014 MIT License (ORIGINAL_ADAPTATION)",
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "c15e5a004d0922c5b7da3e37e622d83aefc5ee64b2b69a88d195d9454fef7804",
@@ -96,5 +96,7 @@
     "screenshot": "references/components/sliders-steppers/cmp-sliders-steppers-quantity/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "T3-commerce-catalog"
+  ]
 }

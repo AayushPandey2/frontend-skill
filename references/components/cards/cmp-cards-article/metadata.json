@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Cards/Adrwaan_dry-bullfrog-78.html",
     "raw_source_sha256": "b9eb15468ef25a87f38aea5fa024eb2f31ceae9cd2761843630db55a3d2440f7",
@@ -96,5 +96,7 @@
     "screenshot": "references/components/cards/cmp-cards-article/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "T4-editorial-portfolio"
+  ]
 }

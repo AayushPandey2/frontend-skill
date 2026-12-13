@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Checkboxes/AKAspidey01_itchy-wombat-76.html",
     "raw_source_sha256": "e95e50ec96306163335320a442b487cc3b8846d23f14bddc28daf6a39b393636",
@@ -96,5 +96,7 @@
     "screenshot": "references/components/checkboxes/cmp-checkboxes-draw-on/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "H1-booking-workbench"
+  ]
 }

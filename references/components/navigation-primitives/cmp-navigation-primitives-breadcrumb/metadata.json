@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://opensource.org/license/MIT",
-    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "license_notice": "Copyright (c) 2026 Formforge \u2014 MIT License (ORIGINAL_ADAPTATION)",
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "4bc09cd0c0094edadf3b317a452d3ca1b700f62e9ffd440fddaa4351dbc074db",
@@ -96,5 +96,8 @@
     "screenshot": "references/components/navigation-primitives/cmp-navigation-primitives-breadcrumb/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "H1-booking-workbench",
+    "T4-editorial-portfolio"
+  ]
 }

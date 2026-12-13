@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Inputs/Allyhere_slippery-fly-8.html",
     "raw_source_sha256": "623950d87f3c578c78bc0233b7aac173250cc58316192fc34f9b626b9c6c84f7",
@@ -96,5 +96,7 @@
     "screenshot": "references/components/inputs/cmp-inputs-email/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "H1-booking-workbench"
+  ]
 }

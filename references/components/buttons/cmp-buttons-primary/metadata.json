@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Buttons/0x-Sarthak_hungry-penguin-30.html",
     "raw_source_sha256": "9701ef0e2c77ec4e6053e5be27f2906d27a2ac1a4444fa3478369c56d01385e7",
@@ -97,5 +97,8 @@
     "screenshot": "references/components/buttons/cmp-buttons-primary/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "T3-commerce-catalog",
+    "T6-mobile-onboarding"
+  ]
 }

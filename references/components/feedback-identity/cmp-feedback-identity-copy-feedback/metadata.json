@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://opensource.org/license/MIT",
-    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "license_notice": "Copyright (c) 2026 Formforge \u2014 MIT License (ORIGINAL_ADAPTATION)",
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "3ce75adc13170edfc797fae5134a79bfb6a5fe5effd3c7a43129d845b65d0cff",
@@ -96,5 +96,7 @@
     "screenshot": "references/components/feedback-identity/cmp-feedback-identity-copy-feedback/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "T5-dev-docs"
+  ]
 }

@@ -35,6 +35,22 @@ class CatalogAndUsageTests(unittest.TestCase):
         self.assertEqual(len(data["candidates_by_family"]["tabs-segments"]), 3)
         self.assertEqual(data["visual_system"]["direction"]["id"], "dir-product-led")
 
+    def test_retrieve_synonym_ranks_contact_form_above_checkout(self):
+        proc = subprocess.run(
+            [
+                "python3", str(ROOT / "scripts/retrieve-references.py"),
+                "--brief", "SaaS landing page with request-demo form and inquiry",
+                "--direction", "product-led",
+                "--families", "forms",
+                "--top", "3",
+            ],
+            capture_output=True, text=True
+        )
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+        forms = json.loads(proc.stdout)["candidates_by_family"]["forms"]
+        self.assertEqual(forms[0]["id"], "cmp-forms-contact")
+        self.assertGreater(forms[0]["score_retrieval"], forms[1]["score_retrieval"])
+
     def test_usage_check_rejects_comment_only_claims(self):
         with tempfile.TemporaryDirectory() as tmp:
             tdir = Path(tmp)

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nora Lindholm Studio — Monograph</title>
+<style>
+/* Uiverse MIT adapted tokens & controls preserved: Copyright (c) 2023 Uiverse.io — MIT License */
+:root {
+  --ff-bg: #F6F0E7;
+  --ff-surface: #FFF9F1;
+  --ff-raised: #ECE3D6;
+  --ff-text: #2C221D;
+  --ff-muted: #635147;
+  --ff-accent: #9B3F25;
+  --ff-accent-on: #FFFFFF;
+  --ff-border: #D8C9BA;
+  --ff-focus: #1D4ED8;
+  --ff-success: #047857;
+  --ff-warning: #92400E;
+  --ff-error: #B91C1C;
+  --ff-info: #1D4ED8;
+  --ff-disp: Iowan Old Style, Georgia, 'Times New Roman', serif;
+  --ff-body: system-ui, -apple-system, sans-serif;
+  --ff-mono: ui-monospace, monospace;
+  --ff-h1: clamp(2.35rem, 5.2vw, 4.1rem);
+  --ff-h1-lh: 0.96;
+  --ff-h1-tr: -0.03em;
+  --ff-radius: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 84px; }
+body { margin: 0; font-family: var(--ff-body); background: var(--ff-bg); color: var(--ff-text); line-height: 1.58; }
+h1 { font-family: var(--ff-disp); font-size: var(--ff-h1); line-height: var(--ff-h1-lh); letter-spacing: var(--ff-h1-tr); margin: 0 0 12px; }
+h2, h3 { font-family: var(--ff-disp); margin: 0 0 8px; }
+code, pre, .mono { font-family: var(--ff-mono); }
+.num { font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (forced-colors: active) { button, input, select, dialog { border-color: ButtonText; } }
+.ff-bg-monochrome-grain { background-color: var(--ff-bg, #f6f5f0); background-image: repeating-linear-gradient(0deg, rgba(128,128,128,0.03) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(128,128,128,0.03) 0 1px, transparent 1px 3px); background-size: auto; }
+@media (prefers-reduced-motion: reduce) { .ff-bg-monochrome-grain { background-attachment: scroll; } }
+.ff-stage { min-height: 100svh; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 20px; }
+.muted { color: var(--ff-muted); }
+
+.asym { display: grid; grid-template-columns: 4fr 8fr; gap: 28px; align-items: start; }
+@media (max-width: 820px) { .asym { grid-template-columns: 1fr; } }
+.ff-car-article { background: var(--ff-surface); border: 1px solid var(--ff-text); border-radius: 2px; padding: 18px; display: grid; gap: 10px; }
+.ff-tab-boxed__tab, .ff-but-animated-cta__b, .ff-too-shortcut__b { min-height: 44px; padding: 8px 14px; border: 1px solid var(--ff-text); background: var(--ff-surface); color: var(--ff-text); border-radius: 2px; font: 600 .9rem/1.2 inherit; cursor: pointer; }
+.ff-tab-boxed__tab[aria-selected="true"], .ff-but-animated-cta__b { background: var(--ff-text); color: var(--ff-surface); }
+.ff-for-contact { display: grid; gap: 12px; background: var(--ff-surface); border: 1px solid var(--ff-text); padding: 20px; }
+.ff-for-contact input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--ff-border); background: var(--ff-surface); color: var(--ff-text); font: inherit; }
+.ff-dia-form__dlg { border: 1px solid var(--ff-text); background: var(--ff-surface); color: var(--ff-text); padding: 24px; max-width: min(460px, calc(100vw - 24px)); }
+.ff-dia-form__dlg:modal { overscroll-behavior: contain; }
+.ff-dia-form__dlg::backdrop { background: rgba(0,0,0,.55); overflow: hidden; overscroll-behavior: contain; }
+
+</style>
+</head>
+<body class="ff-bg-monochrome-grain ff-stage">
+
+<main class="wrap">
+  <header style="border-bottom:1px solid var(--ff-text);padding-bottom:14px;margin-bottom:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <strong>NORA LINDHOLM STUDIO</strong>
+    <span class="mono" style="font-size:12px;">[ NORDIC TIMBER &amp; CIVIC ARCHIVE ]</span>
+  </header>
+  <section class="asym">
+    <div>
+      <h1>Spatial Craft &amp; Acoustic Timber.</h1>
+      <p class="muted">Selected civic halls, coastal bathhouses, and adaptive brick reuse commissions (2021–2026).</p>
+      <div class="ff-too-shortcut" style="position:relative;margin-top:12px;">
+        <button type="button" class="ff-too-shortcut__b" aria-describedby="colophon-tip" aria-expanded="false" onclick="const t=document.getElementById('colophon-tip');t.hidden=!t.hidden;this.setAttribute('aria-expanded',String(!t.hidden));">Colophon Note</button>
+        <div id="colophon-tip" role="tooltip" hidden style="margin-top:6px;padding:8px 10px;background:var(--ff-text);color:var(--ff-surface);font-size:.82rem;">Printed in 12-column Nordic folio proportions.</div>
+      </div>
+    </div>
+    <div>
+      <div role="tablist" aria-label="Discipline Filter" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+        <button type="button" role="tab" aria-selected="true" class="ff-tab-boxed__tab" onclick="filt('all',this)">All</button>
+        <button type="button" role="tab" aria-selected="false" class="ff-tab-boxed__tab" onclick="filt('timber',this)">Timber</button>
+        <button type="button" role="tab" aria-selected="false" class="ff-tab-boxed__tab" onclick="filt('civic',this)">Civic</button>
+      </div>
+      <div id="proj-grid" style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));"></div>
+    </div>
+  </section>
+  <section style="margin-top:36px;">
+    <h2>Commission Inquiry</h2>
+    <form id="commission-form" class="ff-for-contact" novalidate onsubmit="sendComm(event)">
+      <label for="comm-name">Name <input id="comm-name" required></label>
+      <label for="comm-email">Email <input id="comm-email" type="email" required></label>
+      <button type="submit" class="ff-but-animated-cta__b">Submit Inquiry &rarr;</button>
+      <div id="comm-msg" role="status" hidden></div>
+    </form>
+  </section>
+  <dialog id="case-modal" class="ff-dia-form__dlg" aria-labelledby="case-h">
+    <h2 id="case-h">Project Monograph</h2>
+    <p id="case-p" class="muted"></p>
+    <form method="dialog"><button type="submit" class="ff-tab-boxed__tab">Close</button></form>
+  </dialog>
+</main>
+<script>
+const PROJS=[
+  {t:'Oslo Library Wing',c:'civic'},{t:'Sognefjord Sauna',c:'timber'},
+  {t:'Aarhus Timber Archive',c:'timber'},{t:'Malmo Transit Hall',c:'civic'}
+];
+function filt(c, el){
+  if(el){ el.parentElement.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected','false')); el.setAttribute('aria-selected','true'); }
+  const list=PROJS.filter(p=>c==='all'||p.c===c);
+  document.getElementById('proj-grid').innerHTML=list.map(p=>`<article class="ff-car-article project-card"><h2>${p.t}</h2><p class="muted">${p.c.toUpperCase()}</p><button type="button" class="ff-tab-boxed__tab" data-open-case onclick="openCase('${p.t}')">Read Monograph</button></article>`).join('');
+}
+function openCase(t){ document.getElementById('case-p').textContent=t+' structural joinery brief and daylit cross-sections.'; document.getElementById('case-modal').showModal(); }
+function sendComm(e){
+  e.preventDefault();
+  const n=document.getElementById('comm-name'), em=document.getElementById('comm-email'), m=document.getElementById('comm-msg');
+  m.hidden=false;
+  if(!n.value.trim()||!em.checkValidity()){ m.style.color='var(--ff-danger)'; m.textContent='Provide your name and a valid email.'; return; }
+  m.style.color='var(--ff-success)'; m.textContent='Inquiry recorded cleanly.';
+}
+filt('all');
+</script></body></html>

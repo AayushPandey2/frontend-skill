@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DispatchGrid — Operations Dashboard</title>
+<style>
+/* Uiverse MIT adapted tokens & controls preserved: Copyright (c) 2023 Uiverse.io — MIT License */
+:root {
+  --ff-bg: #101114;
+  --ff-surface: #1A1D22;
+  --ff-raised: #242932;
+  --ff-text: #F3F4F6;
+  --ff-muted: #ADB3BE;
+  --ff-accent: #93B4FF;
+  --ff-accent-on: #0E131D;
+  --ff-border: #3B424E;
+  --ff-focus: #93B4FF;
+  --ff-success: #34D399;
+  --ff-warning: #FBBF24;
+  --ff-error: #F87171;
+  --ff-info: #93B4FF;
+  --ff-disp: 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --ff-body: 'Helvetica Neue', system-ui, sans-serif;
+  --ff-mono: 'SFMono-Regular', ui-monospace, monospace;
+  --ff-h1: clamp(1.9rem, 4vw, 3.1rem);
+  --ff-h1-lh: 1.02;
+  --ff-h1-tr: -0.03em;
+  --ff-radius: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 84px; }
+body { margin: 0; font-family: var(--ff-body); background: var(--ff-bg); color: var(--ff-text); line-height: 1.58; }
+h1 { font-family: var(--ff-disp); font-size: var(--ff-h1); line-height: var(--ff-h1-lh); letter-spacing: var(--ff-h1-tr); margin: 0 0 12px; }
+h2, h3 { font-family: var(--ff-disp); margin: 0 0 8px; }
+code, pre, .mono { font-family: var(--ff-mono); }
+.num { font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (forced-colors: active) { button, input, select, dialog { border-color: ButtonText; } }
+.ff-bg-dot-matrix { background-color: var(--ff-bg, #f6f5f0); background-image: radial-gradient(circle, var(--ff-border) 1.2px, transparent 1.2px); background-size: 20px 20px; }
+@media (prefers-reduced-motion: reduce) { .ff-bg-dot-matrix { background-attachment: scroll; } }
+
+.ff-stage { min-height: 100svh; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 20px; }
+.muted { color: var(--ff-muted); }
+
+.shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100svh; }
+@media (max-width: 820px) { .shell { grid-template-columns: 1fr; } }
+.rail { background: var(--ff-surface); border-right: 1px solid var(--ff-border); padding: 18px; display: grid; gap: 14px; align-content: start; }
+@media (max-width: 820px) { .rail { border-right: 0; border-bottom: 1px solid var(--ff-border); } }
+.ff-nav-sidebar-item { display: grid; gap: 6px; }
+.ff-nav-sidebar-item button { min-height: 44px; text-align: left; padding: 8px 12px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--ff-text); font: inherit; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.ff-nav-sidebar-item button[aria-current="page"] { background: var(--ff-raised); border-color: var(--ff-border); font-weight: 700; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.ff-inp-search input { min-height: 44px; padding: 8px 14px; border: 1.5px solid var(--ff-border); border-radius: 6px; background: var(--ff-surface); color: var(--ff-text); font: inherit; width: min(280px, 100%); }
+.ff-tab-boxed__tab { min-height: 44px; padding: 8px 14px; border: 1px solid var(--ff-border); border-radius: 6px; background: var(--ff-surface); color: var(--ff-text); font: 600 .9rem/1.2 inherit; cursor: pointer; }
+.ff-tab-boxed__tab[aria-selected="true"] { background: var(--ff-accent); color: var(--ff-accent-on); border-color: var(--ff-accent); }
+.ff-che-dense-table { display: grid; grid-template-columns: minmax(160px, auto) 1fr auto; align-items: center; gap: 12px; padding: 12px 14px; background: var(--ff-surface); border: 1px solid var(--ff-border); border-radius: 6px; }
+@media (max-width: 640px) { .ff-che-dense-table { grid-template-columns: 1fr auto; } .ff-che-dense-table__msg { grid-column: 1 / -1; } }
+.ff-che-dense-table label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-weight: 600; }
+.ff-che-dense-table input { width: 18px; height: 18px; accent-color: var(--ff-accent); }
+.sev-pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; font: 700 11px/1.2 var(--ff-mono); text-transform: uppercase; border: 1px solid var(--ff-border); background: var(--ff-raised); }
+.sev-dot { width: 8px; height: 8px; border-radius: 50%; }
+.sev-dot--critical { background: var(--ff-error); }
+.sev-dot--degraded { background: var(--ff-warning); }
+.ff-fee-empty-state { padding: 24px; border: 1px solid var(--ff-border); border-radius: 8px; background: var(--ff-surface); display: grid; gap: 10px; justify-items: start; }
+.ff-bad-count { padding: 3px 9px; border-radius: 999px; background: var(--ff-raised); border: 1px solid var(--ff-border); font: 700 12px/1.2 var(--ff-mono); }
+.ff-dia-alert-dialog__dlg { border: 1px solid var(--ff-border); border-radius: 8px; background: var(--ff-surface); color: var(--ff-text); padding: 22px; max-width: min(460px, calc(100vw - 24px)); }
+.ff-dia-alert-dialog__dlg:modal { overscroll-behavior: contain; }
+.ff-dia-alert-dialog__dlg::backdrop { background: rgba(0,0,0,.65); overflow: hidden; overscroll-behavior: contain; }
+.btn { min-height: 44px; padding: 8px 14px; border: 1px solid var(--ff-border); border-radius: 6px; background: var(--ff-raised); color: var(--ff-text); font: 600 .9rem/1.2 inherit; cursor: pointer; white-space: nowrap; }
+
+</style>
+</head>
+<body class="ff-bg-dot-matrix ff-stage">
+
+<div class="shell">
+  <aside class="rail">
+    <strong>DISPATCHGRID // OPS</strong>
+    <nav class="ff-nav-sidebar-item" aria-label="Console Views">
+      <button type="button" aria-current="page" onclick="setSev('all')"><span>Incidents</span><span class="ff-bad-count num" id="nav-cnt">5</span></button>
+      <button type="button" onclick="setSev('critical')"><span>Critical Queue</span><span class="ff-bad-count num">2</span></button>
+    </nav>
+    <div style="display:grid;gap:8px;padding-top:8px;border-top:1px solid var(--ff-border);">
+      <div id="batch-bar" class="ff-bad-count" aria-live="polite">0 selected for ack</div>
+      <button type="button" id="ack-btn" class="btn" onclick="ackSelected()" disabled>Acknowledge Selected</button>
+    </div>
+  </aside>
+  <main class="wrap" style="margin:0;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+      <h1 style="margin:0;">Cluster Incident Feed</h1>
+      <span class="ff-bad-count">Region Mesh: Healthy</span>
+    </div>
+    <div class="toolbar">
+      <div id="sev-tabs" role="tablist" aria-label="Severity filter" style="display:flex;gap:6px;">
+        <button type="button" role="tab" data-sev="all" aria-selected="true" class="ff-tab-boxed__tab" onclick="setSev('all')">All</button>
+        <button type="button" role="tab" data-sev="critical" aria-selected="false" tabindex="-1" class="ff-tab-boxed__tab" onclick="setSev('critical')">Critical</button>
+        <button type="button" role="tab" data-sev="degraded" aria-selected="false" tabindex="-1" class="ff-tab-boxed__tab" onclick="setSev('degraded')">Degraded</button>
+      </div>
+      <div class="ff-inp-search"><label for="incident-search" style="position:absolute;left:-9999px;">Filter incidents</label><input id="incident-search" type="search" placeholder="Search region or ID…" oninput="render()"></div>
+      <button type="button" class="btn ff-men-action-menu__tr" onclick="clr()">Clear filter</button>
+    </div>
+    <div id="rows" style="display:grid;gap:10px;"></div>
+    <div id="empty" class="ff-fee-empty-state" hidden>
+      <h2>No matching incidents</h2>
+      <p class="muted">Adjust the search query or reset severity filters.</p>
+      <button type="button" class="btn" onclick="clr()">Clear filter</button>
+    </div>
+    <dialog id="incident-dialog" class="ff-dia-alert-dialog__dlg" aria-labelledby="dlg-h">
+      <h2 id="dlg-h">Incident Inspection</h2>
+      <p id="dlg-body" class="muted"></p>
+      <form method="dialog"><button type="submit" class="btn">Close</button></form>
+    </dialog>
+  </main>
+</div>
+<script>
+
+document.querySelectorAll('[role="tablist"]').forEach(bar=>{
+  const tabs=[...bar.querySelectorAll('[role="tab"]')];
+  tabs.forEach((t,i)=>t.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault();
+      const next=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];
+      next.click(); next.focus();
+    }
+  }));
+});
+
+const ROWS=[
+  {id:'INC-101',reg:'eu-west-1',sev:'critical',msg:'Ingress shard latency > 800ms'},
+  {id:'INC-102',reg:'eu-west-2',sev:'degraded',msg:'Replica lag 420ms on read pool'},
+  {id:'INC-103',reg:'us-east-1',sev:'critical',msg:'Worker queue retry threshold'},
+  {id:'INC-104',reg:'ap-south-1',sev:'degraded',msg:'Cache eviction elevated'},
+  {id:'INC-105',reg:'us-west-2',sev:'degraded',msg:'Webhook delivery backoff'}
+];
+let sev='all', sel=new Set();
+function syncTabUI(){
+  document.querySelectorAll('#sev-tabs [role=tab]').forEach(t=>{
+    const on = t.dataset.sev === sev;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+  });
+}
+function setSev(s){ sev=s; syncTabUI(); render(); }
+function clr(){ sev='all'; document.getElementById('incident-search').value=''; syncTabUI(); render(); }
+function syncBatch(){
+  document.getElementById('batch-bar').textContent=sel.size+' selected for ack';
+  document.getElementById('ack-btn').disabled = sel.size===0;
+}
+function toggleSel(id, cb){ if(cb.checked) sel.add(id); else sel.delete(id); syncBatch(); }
+function ackSelected(){
+  const n = sel.size; sel.clear(); syncBatch(); render();
+  document.getElementById('batch-bar').textContent='Acknowledged '+n+' incident(s)';
+}
+function openDlg(id){ const r=ROWS.find(x=>x.id===id); document.getElementById('dlg-body').textContent=r.id+' ['+r.reg+'] — '+r.msg; document.getElementById('incident-dialog').showModal(); }
+function render(){
+  const q=document.getElementById('incident-search').value.trim().toLowerCase();
+  const list=ROWS.filter(r=>(sev==='all'||r.sev===sev)&&(!q||(r.reg+' '+r.id+' '+r.msg).toLowerCase().includes(q)));
+  document.getElementById('rows').innerHTML=list.map(r=>`<div class="ff-che-dense-table incident-row"><label><input type="checkbox" ${sel.has(r.id)?'checked':''} onchange="toggleSel('${r.id}',this)"><span>${r.id} · ${r.reg}</span></label><div class="ff-che-dense-table__msg" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span class="sev-pill"><span class="sev-dot sev-dot--${r.sev}" aria-hidden="true"></span>${r.sev}</span><span class="muted">${r.msg}</span></div><button type="button" class="btn" data-open-incident="${r.id}" onclick="openDlg('${r.id}')">Inspect</button></div>`).join('');
+  document.getElementById('empty').hidden=list.length>0;
+}
+render(); syncBatch();
+</script></body></html>

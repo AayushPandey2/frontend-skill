@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Inputs/Alanav29_tough-ape-65.html",
     "raw_source_sha256": "d685d38cb9fd0cf5de1db351fb77eab87fc7f6ff1e50dfcf99c09d19e02c9ea5",
@@ -96,5 +96,8 @@
     "screenshot": "references/components/inputs/cmp-inputs-search/preview/preview.png",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [
+    "T2-ops-dashboard",
+    "T5-dev-docs"
+  ]
 }
