@@ -26,13 +26,14 @@ Rank audit and critique findings P0 through P3. Record the file, viewport, state
 
 Use the project’s build, test and lint commands within scope. Missing tooling leaves the corresponding result UNVERIFIED. Check the console and inspect the accessibility tree in both resting and changed states. Compare visible labels with names including changing values. Keyboard-test focus after a row is removed, a panel collapses or a request fails.
 
-```javascript
-// Run in the browser console after opening the affected state.
-[...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter((h, i, a) => i && +h.tagName[1] - +a[i-1].tagName[1] > 1);
-document.documentElement.scrollWidth > document.documentElement.clientWidth;
-[...document.querySelectorAll('img')].filter(img => img.complete && !img.naturalWidth);
-getComputedStyle(document.querySelector('main')).getPropertyValue('--surface').trim();
-```
+## Inspect an actual state
+
+With a browser console or page evaluation tool, review then evaluate [inspect.js](../scripts/inspect.js) as one expression. It returns viewport width, scroll excess in CSS pixels, focus, motion and a bounded list of suspect elements. Run it after content settles, again after changing state, and at each affected width. No installation or page mutation is needed. When script execution is unavailable, perform the checks manually.
+
+- For page overflow, inspect the first offending ancestor and its computed track, minimum size and intrinsic ratio. Resize through the failing interval. Keep intentional scrolling inside a named region. Hiding page overflow can conceal clipped actions.
+- For a name warning, inspect the accessibility tree after changing the value. Prefer native button text including the live amount. Preserve meaningful icon labels. The probe approximates text matching and cannot compute the accessible name or judge semantic equivalence.
+- For a clipped control, inspect the actual focus ring and try the longest translation. A truncated secondary label may be intentional. Confirm before changing it.
+- Repeat the journey after each repair. A clean observation cannot prove accessibility, correct focus order, interaction outcomes or visual quality. Check contrast, keyboard access and the relevant project tests separately.
 
 ```css
 :root { --focus: #1657B8; --surface: #FAF9F6; --ink: #111111; }

@@ -1,0 +1,67 @@
+// Evaluate this expression in the page at each tested size and state.
+// Read-only observations. No network, storage, event dispatch or page changes.
+(() => {
+  const root = document.documentElement
+  const width = root.clientWidth
+  const shown = el => el.getClientRects().length && getComputedStyle(el).visibility === 'visible'
+  const path = el => {
+    const parts = []
+    for (; el && el !== root; el = el.parentElement) {
+      if (el.id) {
+        parts.unshift('#' + CSS.escape(el.id))
+        break
+      }
+      const pos = Array.prototype.indexOf.call(el.parentElement.children, el) + 1
+      parts.unshift(el.localName + ':nth-child(' + pos + ')')
+    }
+    return parts.join(' > ') || 'html'
+  }
+  const findings = []
+  const add = (el, issue, px) => findings.push({element: path(el), issue, ...(px ? {px} : {})})
+  const normalize = value => value.toLowerCase().replace(/\s+/g, ' ').trim()
+  const overflow = Math.max(0, root.scrollWidth - width)
+  const elements = [...document.body.querySelectorAll('*')].filter(shown)
+  let level = 0
+  for (const el of elements) {
+    if (overflow) {
+      const {left, right} = el.getBoundingClientRect()
+      const excess = Math.ceil(Math.max(-left, right - width))
+      if (excess > 0) {
+        let ancestor = el.parentElement
+        while (ancestor && ancestor !== document.body &&
+               getComputedStyle(ancestor).overflowX === 'visible') ancestor = ancestor.parentElement
+        if (!ancestor || ancestor === document.body) add(el, 'outside viewport', excess)
+      }
+    }
+    if (el.matches('h1,h2,h3,h4,h5,h6') && !el.closest('[aria-hidden=true]')) {
+      const next = Number(el.localName[1])
+      if (level && next > level + 1) add(el, 'heading level skipped')
+      level = next
+    }
+    if (el.matches('img') && el.complete && !el.naturalWidth) add(el, 'image unavailable')
+    if (!el.matches('button,a[href],[role=button],[role=link]')) continue
+    if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth &&
+        ['clip','hidden'].includes(getComputedStyle(el).overflowX)) {
+      add(el, 'check clipped control', el.scrollWidth - el.clientWidth)
+    }
+    const label = el.getAttribute('aria-label')
+    if (!label || el.hasAttribute('aria-labelledby')) continue
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+    const words = []
+    while (walker.nextNode()) {
+      const parent = walker.currentNode.parentElement
+      if (shown(parent) && !parent.closest('[aria-hidden=true],svg')) words.push(walker.currentNode.data)
+    }
+    const visible = normalize(words.join(' '))
+    if (/[\p{Letter}\p{Number}]/u.test(visible) && !normalize(label).includes(visible))
+      add(el, 'compare visible text with accessible name')
+  }
+  return {
+    width, overflow,
+    focus: document.activeElement === document.body ? null : path(document.activeElement),
+    reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    runningAnimations: document.getAnimations().filter(a => a.playState === 'running').length,
+    findings: findings.slice(0, 30),
+    omitted: Math.max(0, findings.length - 30)
+  }
+})()

@@ -14,7 +14,7 @@ Start with the user’s goal, real content, primary action and evidence of succe
 
 Design around the most important artifact or decision. Set reading order, type roles, contrast and alignment with real strings at the narrowest width. Keep meaningful content and actions available without animation. Build the complete path, including cancellation, failure and recovery where applicable. Derive labels, totals and disabled states from one source. Keep visible words and values in accessible names. Restore focus after changes, including when the trigger disappears.
 
-Verify the outcome by pointer and keyboard. Inspect narrow and wide renders, text zoom, contrast, reduced motion, console and project tests. Fix in-scope defects and repeat affected checks. Report what changed and cite observed evidence. Mark missing checks UNVERIFIED. Never infer a working feature from source alone.
+Verify the outcome by pointer and keyboard. Inspect narrow, intermediate and wide renders, text zoom, contrast, reduced motion, console and project tests. When possible evaluate the [browser probe](scripts/inspect.js) on the initial and changed views. Confirm each flag visually or in the accessibility tree. Fix in-scope defects and repeat affected checks. Report what changed and cite observed evidence. Mark missing checks UNVERIFIED. Never infer a working feature from source alone.
 
 ## Route by the unresolved decision
 

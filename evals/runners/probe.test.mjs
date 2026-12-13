@@ -1,0 +1,35 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright'
+import {readFile} from 'node:fs/promises'
+
+const inspect=await readFile(new URL('../../skills/formforge/scripts/inspect.js',import.meta.url),'utf8')
+test('in-page diagnostics distinguish local scroll, hidden icons, focus and state changes',async t=>{
+  const browser=await chromium.launch()
+  t.after(()=>browser.close())
+  const page=await browser.newPage({viewport:{width:320,height:640},reducedMotion:'reduce'})
+  await page.setContent(`<h1>Records</h1>
+    <div style="overflow:auto"><div id="wide-child" style="width:600px">Rows</div></div>
+    <button aria-label="Next">Next<span aria-hidden="true"> →</span></button>
+    <button aria-label="Increase">+</button>
+    <button id="edit" aria-label="Edit item">Edit <span>item</span></button>`)
+  const before=await page.content()
+  const clean=await page.evaluate(inspect)
+  assert.equal(clean.overflow,0)
+  assert.deepEqual(clean.findings,[])
+  assert.equal(clean.reducedMotion,true)
+  assert.equal(await page.content(),before)
+  await page.locator('#edit').focus()
+  await page.evaluate(()=>{
+    document.querySelector('#edit span').textContent='estimate'
+    document.body.insertAdjacentHTML('beforeend','<h3>Totals</h3><div id="wide" style="width:540px">Extra</div><button style="width:40px;overflow:hidden;white-space:nowrap">See remaining records</button>')
+  })
+  const changed=await page.evaluate(inspect)
+  assert.equal(changed.focus,'#edit')
+  assert(changed.overflow>0)
+  assert.deepEqual(changed.findings.map(f=>f.issue),[
+    'compare visible text with accessible name','heading level skipped','outside viewport','check clipped control'])
+  assert(!changed.findings.some(f=>f.element==='#wide-child'))
+  await page.setViewportSize({width:1024,height:700})
+  assert.equal((await page.evaluate(inspect)).overflow,0)
+})
