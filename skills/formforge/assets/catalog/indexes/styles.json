@@ -1,7 +1,7 @@
 {
   "schemaVersion": "5.0.0",
   "category": "styles",
-  "count": 10,
+  "count": 25,
   "items": [
     {
       "id": "dir-commerce",
@@ -352,6 +352,546 @@
       "validationStatus": "accepted",
       "dir": "styles/dir-technical",
       "adaptedSha256": "cbdf32b365bc51f5afd487f86c6fc8de8e30545c4e4cd1626833b16e4db3625a"
+    },
+    {
+      "id": "sty-architectural-plate",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "architectural-plate",
+      "summary": "Elevation-inspired grids, indexed plate numbering, disciplined captions, and soft-rounded surfaced controls.",
+      "intentTags": [
+        "style",
+        "architectural-plate",
+        "editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "spacious",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 413,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-architectural-plate",
+      "adaptedSha256": "9f09c0c4814a6b8d569618ad8674fa6cdac7d8dccb120157d6ee51843c4b709e"
+    },
+    {
+      "id": "sty-bauhaus-construct",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "bauhaus-construct",
+      "summary": "Primary geometric forms, strong asymmetric tension, functional hierarchy, and rounded tactile buttons.",
+      "intentTags": [
+        "style",
+        "bauhaus-construct",
+        "editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 400,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-bauhaus-construct",
+      "adaptedSha256": "1347e1b5beb0beaabd7aeb51605c57ab6d238e497e37c97337899cb2203c1a37"
+    },
+    {
+      "id": "sty-cinematic-stage",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "cinematic-stage",
+      "summary": "Full-bleed dark viewing stage with restrained typographic overlays and clear focus traps.",
+      "intentTags": [
+        "style",
+        "cinematic-stage",
+        "immersive"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "spacious",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 379,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-cinematic-stage",
+      "adaptedSha256": "e67345a265113b5e12bd269e54daec147bef246022669fbdf15b5a9eaf119890"
+    },
+    {
+      "id": "sty-generative-art",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "generative-art",
+      "summary": "Seeded procedural contours and network motifs harmonized with clean task-focused UI surfaces.",
+      "intentTags": [
+        "style",
+        "generative-art",
+        "immersive"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "organic",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 382,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-generative-art",
+      "adaptedSha256": "14b5b40dc1d02abaf3200569a5b77456e62a3c1e2e0d30757a6c6e5a306e8b75"
+    },
+    {
+      "id": "sty-industrial-spec",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "industrial-spec",
+      "summary": "High-contrast technical specification sheets, registration plates, tabular numerals, and crisp state indicators.",
+      "intentTags": [
+        "style",
+        "industrial-spec",
+        "marketing"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "compact",
+      "geometry": "soft-rect",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 406,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-industrial-spec",
+      "adaptedSha256": "5dc006a8b16f7268ed78a34e4cb63e4e06a5dd432ce2f8f2ef67446196b1843c"
+    },
+    {
+      "id": "sty-japanese-minimal",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "japanese-minimal",
+      "summary": "Generous ma whitespace, quiet hairline divisions, restrained palette, and serene typographic cadence.",
+      "intentTags": [
+        "style",
+        "japanese-minimal",
+        "editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "spacious",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 393,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-japanese-minimal",
+      "adaptedSha256": "94196bea42308033c4607c4a1f4b13cd57594a4078280a5fff1e6207425cd7ba"
+    },
+    {
+      "id": "sty-kinetic-type",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "kinetic-type",
+      "summary": "Display type scale shifts driven by scroll/hover with instant legible resting state for reduced motion.",
+      "intentTags": [
+        "style",
+        "kinetic-type",
+        "immersive"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "spacious",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 388,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-kinetic-type",
+      "adaptedSha256": "147e3de09262a804f8258d293a8b28c860f0f45baa808ca6ae036035afbf0666"
+    },
+    {
+      "id": "sty-neo-brutalist-soft",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "neo-brutalist-soft",
+      "summary": "High-contrast ink borders and offset elevation paired with compliant >=4px rounded interactive surfaces.",
+      "intentTags": [
+        "style",
+        "neo-brutalist-soft",
+        "marketing"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "soft-rect",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 403,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-neo-brutalist-soft",
+      "adaptedSha256": "263a164e3294e37fcde8554bce5e784ad3c235531434ce0041f1e0985651b3ac"
+    },
+    {
+      "id": "sty-operational-dense",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "operational-dense",
+      "summary": "Zero-fluff dense task console prioritizing scanability, keyboard navigation, and status clarity.",
+      "intentTags": [
+        "style",
+        "operational-dense",
+        "application"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "compact",
+      "geometry": "soft-rect",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 395,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-operational-dense",
+      "adaptedSha256": "da6ab4c4d0a41f18f416975b1a03e00e197d950397efb58612d2209c2b00d255"
+    },
+    {
+      "id": "sty-quiet-luxury",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "quiet-luxury",
+      "summary": "Muted stone and ivory surfaces, editorial serif titles, subtle borders, and generous image breathing room.",
+      "intentTags": [
+        "style",
+        "quiet-luxury",
+        "commerce"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "spacious",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 386,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-quiet-luxury",
+      "adaptedSha256": "36116aef5e3aeb1af96d937e048a6ae519e74fa8558e05d72ba1fbff42c2c4c2"
+    },
+    {
+      "id": "sty-retro-futurism",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "retro-futurism",
+      "summary": "Phosphor accents on dark graphite, crisp hairline grids, and motion-reduced static telemetry fallback.",
+      "intentTags": [
+        "style",
+        "retro-futurism",
+        "immersive"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "soft-rect",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 389,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-retro-futurism",
+      "adaptedSha256": "c6a0f4b485406125352cd1cff02a0a111a42108d687fc739ccfbb3421f2f652f"
+    },
+    {
+      "id": "sty-scandinavian-craft",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "scandinavian-craft",
+      "summary": "Light natural grounds, honest product photography framing, crisp humanist sans, and approachable rounded cards.",
+      "intentTags": [
+        "style",
+        "scandinavian-craft",
+        "marketing"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "spacious",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 410,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-scandinavian-craft",
+      "adaptedSha256": "703b84664eb268cec7553d1dee5fd818552e4abba3364e67b6eecf2616d1ff7a"
+    },
+    {
+      "id": "sty-scientific-journal",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "scientific-journal",
+      "summary": "Instrument-inspired plots, clean coordinate labeling, accessible tables, and calm high-contrast reading bands.",
+      "intentTags": [
+        "style",
+        "scientific-journal",
+        "editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 411,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-scientific-journal",
+      "adaptedSha256": "bc260aff0fe8cf74d7207a09aefb7bd099714d82cbfcd887397652486c20f79a"
+    },
+    {
+      "id": "sty-swiss-international",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "swiss-international",
+      "summary": "Strict modular grid, flush-left grotesk typography, clear mathematical rules, and rounded surfaced controls.",
+      "intentTags": [
+        "style",
+        "swiss-international",
+        "editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 414,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-swiss-international",
+      "adaptedSha256": "c97479063b12d2f503dc496af32c56ea53bfd01a13f96c8fdcd33d083ead0729"
+    },
+    {
+      "id": "sty-wabi-sabi",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "wabi-sabi",
+      "summary": "Warm mineral paper tones, subtle surface grain, unhurried editorial pacing, and organic curves.",
+      "intentTags": [
+        "style",
+        "wabi-sabi",
+        "editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "spacious",
+      "geometry": "organic",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 364,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-wabi-sabi",
+      "adaptedSha256": "42be0d839818456e65be55d0eeda488eb579fc5901cc200a080c110da2175008"
     }
   ]
 }

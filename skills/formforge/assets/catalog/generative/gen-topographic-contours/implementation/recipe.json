@@ -1,0 +1,7 @@
+{
+  "generator": "contour",
+  "defaultSeed": 42,
+  "rings": 6,
+  "width": 480,
+  "height": 240
+}

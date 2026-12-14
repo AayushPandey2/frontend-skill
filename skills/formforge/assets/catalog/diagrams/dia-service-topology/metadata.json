@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static",
+    "aria": [
+      "role-img-title"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 855,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/diagram.svg"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "be85d1bf4c4b94ad63096417592ecff380c7c4d1ea08e15e4d76fac221f1dde2",
+    "adaptedSha256": "be85d1bf4c4b94ad63096417592ecff380c7c4d1ea08e15e4d76fac221f1dde2"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.82
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "id": "dia-service-topology",
+  "category": "diagrams",
+  "family": "topology",
+  "semanticRole": "diagram",
+  "summary": "Accessible SVG node-edge topology diagram with semantic title and description",
+  "intentTags": [
+    "diagram",
+    "architecture",
+    "ai",
+    "devtools",
+    "network"
+  ]
+}

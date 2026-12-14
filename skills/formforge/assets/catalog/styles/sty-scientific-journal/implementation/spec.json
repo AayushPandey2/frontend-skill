@@ -1,0 +1,9 @@
+{
+  "id": "sty-scientific-journal",
+  "title": "Scientific Observatory",
+  "slug": "scientific-journal",
+  "archetype": "editorial",
+  "density": "balanced",
+  "geometry": "rounded",
+  "summary": "Instrument-inspired plots, clean coordinate labeling, accessible tables, and calm high-contrast reading bands."
+}

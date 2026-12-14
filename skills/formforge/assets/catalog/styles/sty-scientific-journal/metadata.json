@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static fallback under prefers-reduced-motion: reduce",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 411,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json",
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "bc260aff0fe8cf74d7207a09aefb7bd099714d82cbfcd887397652486c20f79a",
+    "adaptedSha256": "bc260aff0fe8cf74d7207a09aefb7bd099714d82cbfcd887397652486c20f79a"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.82
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "id": "sty-scientific-journal",
+  "category": "styles",
+  "family": "design-language",
+  "semanticRole": "scientific-journal",
+  "summary": "Instrument-inspired plots, clean coordinate labeling, accessible tables, and calm high-contrast reading bands.",
+  "intentTags": [
+    "style",
+    "scientific-journal",
+    "editorial"
+  ],
+  "spec": {
+    "id": "sty-scientific-journal",
+    "title": "Scientific Observatory",
+    "slug": "scientific-journal",
+    "archetype": "editorial",
+    "density": "balanced",
+    "geometry": "rounded",
+    "principles": [
+      "Instrument-inspired plots, clean coordinate labeling, accessible tables, and calm high-contrast reading bands."
+    ],
+    "recommended_palette": "pal-warm-editorial",
+    "recommended_typography": "type-editorial-serif-sans",
+    "recommended_background": "bg-fine-grid",
+    "recommended_layout": "lay-editorial-asymmetric"
+  }
+}

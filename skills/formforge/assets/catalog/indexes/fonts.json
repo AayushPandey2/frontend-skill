@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "5.0.0",
+  "category": "fonts",
+  "count": 1,
+  "items": [
+    {
+      "id": "fnt-fontsource-system-stacks",
+      "version": "5.0.0",
+      "category": "fonts",
+      "family": "offline-stacks",
+      "semanticRole": "font-stack",
+      "summary": "Verified offline-safe system and Fontsource-compatible font stack descriptors",
+      "intentTags": [
+        "fonts",
+        "typography"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 625,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "fonts/fnt-fontsource-system-stacks",
+      "adaptedSha256": "9f98ea9265d8b5c8b830bac0630f9fb4cae693117e005e2c0e7d0a9114e62e2f"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "sty-swiss-international",
+  "title": "Swiss International Grid",
+  "slug": "swiss-international",
+  "archetype": "editorial",
+  "density": "balanced",
+  "geometry": "rounded",
+  "summary": "Strict modular grid, flush-left grotesk typography, clear mathematical rules, and rounded surfaced controls."
+}

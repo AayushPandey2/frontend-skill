@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.25
+  },
+  "density": "spacious",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static fallback under prefers-reduced-motion: reduce",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 379,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json",
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "e67345a265113b5e12bd269e54daec147bef246022669fbdf15b5a9eaf119890",
+    "adaptedSha256": "e67345a265113b5e12bd269e54daec147bef246022669fbdf15b5a9eaf119890"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.82
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "id": "sty-cinematic-stage",
+  "category": "styles",
+  "family": "design-language",
+  "semanticRole": "cinematic-stage",
+  "summary": "Full-bleed dark viewing stage with restrained typographic overlays and clear focus traps.",
+  "intentTags": [
+    "style",
+    "cinematic-stage",
+    "immersive"
+  ],
+  "spec": {
+    "id": "sty-cinematic-stage",
+    "title": "Cinematic Widescreen",
+    "slug": "cinematic-stage",
+    "archetype": "immersive",
+    "density": "spacious",
+    "geometry": "rounded",
+    "principles": [
+      "Full-bleed dark viewing stage with restrained typographic overlays and clear focus traps."
+    ],
+    "recommended_palette": "pal-warm-editorial",
+    "recommended_typography": "type-neo-grotesk",
+    "recommended_background": "bg-fine-grid",
+    "recommended_layout": "lay-product-led-split"
+  }
+}

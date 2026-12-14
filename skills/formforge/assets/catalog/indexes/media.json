@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "5.0.0",
+  "category": "media",
+  "count": 1,
+  "items": [
+    {
+      "id": "med-architectural-plate",
+      "version": "5.0.0",
+      "category": "media",
+      "family": "svg",
+      "semanticRole": "illustration-plate",
+      "summary": "Vector architectural elevation plate for editorial and spatial briefs",
+      "intentTags": [
+        "media",
+        "architecture",
+        "editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 408,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "media/svg/med-architectural-plate",
+      "adaptedSha256": "48dced37a0f4da694edfdb02b3cf5ba81f84ea9bc9f6964a4d6f2eb5e2b3fa45"
+    }
+  ]
+}

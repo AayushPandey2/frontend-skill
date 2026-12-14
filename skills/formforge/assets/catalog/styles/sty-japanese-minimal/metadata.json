@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.25
+  },
+  "density": "spacious",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static fallback under prefers-reduced-motion: reduce",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 393,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json",
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "94196bea42308033c4607c4a1f4b13cd57594a4078280a5fff1e6207425cd7ba",
+    "adaptedSha256": "94196bea42308033c4607c4a1f4b13cd57594a4078280a5fff1e6207425cd7ba"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.82
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "id": "sty-japanese-minimal",
+  "category": "styles",
+  "family": "design-language",
+  "semanticRole": "japanese-minimal",
+  "summary": "Generous ma whitespace, quiet hairline divisions, restrained palette, and serene typographic cadence.",
+  "intentTags": [
+    "style",
+    "japanese-minimal",
+    "editorial"
+  ],
+  "spec": {
+    "id": "sty-japanese-minimal",
+    "title": "Japanese Minimalism",
+    "slug": "japanese-minimal",
+    "archetype": "editorial",
+    "density": "spacious",
+    "geometry": "rounded",
+    "principles": [
+      "Generous ma whitespace, quiet hairline divisions, restrained palette, and serene typographic cadence."
+    ],
+    "recommended_palette": "pal-warm-editorial",
+    "recommended_typography": "type-editorial-serif-sans",
+    "recommended_background": "bg-fine-grid",
+    "recommended_layout": "lay-editorial-asymmetric"
+  }
+}

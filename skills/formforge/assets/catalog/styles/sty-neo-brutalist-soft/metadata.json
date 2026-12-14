@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "soft-rect",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static fallback under prefers-reduced-motion: reduce",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 403,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json",
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "263a164e3294e37fcde8554bce5e784ad3c235531434ce0041f1e0985651b3ac",
+    "adaptedSha256": "263a164e3294e37fcde8554bce5e784ad3c235531434ce0041f1e0985651b3ac"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.82
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "id": "sty-neo-brutalist-soft",
+  "category": "styles",
+  "family": "design-language",
+  "semanticRole": "neo-brutalist-soft",
+  "summary": "High-contrast ink borders and offset elevation paired with compliant >=4px rounded interactive surfaces.",
+  "intentTags": [
+    "style",
+    "neo-brutalist-soft",
+    "marketing"
+  ],
+  "spec": {
+    "id": "sty-neo-brutalist-soft",
+    "title": "Soft Neo-Brutalist",
+    "slug": "neo-brutalist-soft",
+    "archetype": "marketing",
+    "density": "balanced",
+    "geometry": "soft-rect",
+    "principles": [
+      "High-contrast ink borders and offset elevation paired with compliant >=4px rounded interactive surfaces."
+    ],
+    "recommended_palette": "pal-warm-editorial",
+    "recommended_typography": "type-neo-grotesk",
+    "recommended_background": "bg-fine-grid",
+    "recommended_layout": "lay-product-led-split"
+  }
+}

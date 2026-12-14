@@ -39,12 +39,12 @@
       "id": "M05",
       "title": "Composition, IR, initial adapters, responsive behavior, state graph",
       "status": "COMPLETED",
-      "commit": null
+      "commit": "e53ffac"
     },
     {
       "id": "M06",
       "title": "Media/icons/copy, motion/effects/scenes, product/diagram libraries",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "commit": null
     },
     {
@@ -91,5 +91,5 @@
     }
   ],
   "blockers": [],
-  "nextStep": "M06: Implement motion choreography and expand creative catalog libraries"
+  "nextStep": "M07: Implement procedural generators, component genome evolution, and reference intelligence"
 }

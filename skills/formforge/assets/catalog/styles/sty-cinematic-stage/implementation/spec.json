@@ -1,0 +1,9 @@
+{
+  "id": "sty-cinematic-stage",
+  "title": "Cinematic Widescreen",
+  "slug": "cinematic-stage",
+  "archetype": "immersive",
+  "density": "spacious",
+  "geometry": "rounded",
+  "summary": "Full-bleed dark viewing stage with restrained typographic overlays and clear focus traps."
+}

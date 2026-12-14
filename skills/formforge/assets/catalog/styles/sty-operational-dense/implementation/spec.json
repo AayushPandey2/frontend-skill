@@ -1,0 +1,9 @@
+{
+  "id": "sty-operational-dense",
+  "title": "Operational Telemetry",
+  "slug": "operational-dense",
+  "archetype": "application",
+  "density": "compact",
+  "geometry": "soft-rect",
+  "summary": "Zero-fluff dense task console prioritizing scanability, keyboard navigation, and status clarity."
+}

@@ -1,0 +1,1 @@
+.ff-cmd-open,.ff-cmd-input,.ff-cmd-panel{border-radius:var(--ff-radius,8px);border:1px solid var(--ff-border,#d5dbe3)}.ff-cmd-open{padding:.6rem 1rem;background:var(--ff-surface,#fff);color:var(--ff-text,#16181d);transition:transform .16s ease}.ff-cmd-panel{margin-top:.5rem;padding:.75rem;background:var(--ff-surface,#fff)}.ff-cmd-input{width:100%;padding:.5rem .75rem}

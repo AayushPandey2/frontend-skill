@@ -1,0 +1,23 @@
+{
+  "semanticTag": "button",
+  "requiredAttributes": [
+    "type",
+    "aria-expanded"
+  ],
+  "surfaceTraits": [
+    "rounded",
+    "elevated",
+    "bordered"
+  ],
+  "interactionTraits": [
+    "spring-press",
+    "shimmer-trace"
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled"
+  ]
+}

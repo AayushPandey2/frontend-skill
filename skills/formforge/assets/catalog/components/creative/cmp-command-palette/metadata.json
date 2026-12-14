@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [
+    "default",
+    "open",
+    "filtered",
+    "focus-visible"
+  ],
+  "optionalStates": [],
+  "motionClass": "state",
+  "motionTriggers": [
+    "click",
+    "keydown"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static fallback under prefers-reduced-motion: reduce",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 1597,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/component.html",
+    "implementation/component.css",
+    "implementation/component.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": "cases.json",
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "75617337ebde0d14b0b3e339de11e0544175d7acef137d77c662d469b348445f",
+    "adaptedSha256": "75617337ebde0d14b0b3e339de11e0544175d7acef137d77c662d469b348445f"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.82
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "id": "cmp-command-palette",
+  "category": "components",
+  "family": "command-palette",
+  "semanticRole": "command-palette",
+  "summary": "Keyboard-accessible command palette with live filtering and Escape close",
+  "intentTags": [
+    "command",
+    "search",
+    "palette",
+    "keyboard",
+    "application"
+  ],
+  "signatureSelectors": [
+    ".ff-cmd-palette"
+  ]
+}

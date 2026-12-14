@@ -1,0 +1,9 @@
+{
+  "id": "sty-kinetic-type",
+  "title": "Kinetic Typography Stage",
+  "slug": "kinetic-type",
+  "archetype": "immersive",
+  "density": "spacious",
+  "geometry": "rounded",
+  "summary": "Display type scale shifts driven by scroll/hover with instant legible resting state for reduced motion."
+}

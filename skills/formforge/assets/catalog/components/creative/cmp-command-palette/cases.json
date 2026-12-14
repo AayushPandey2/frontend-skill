@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-command-palette",
+  "cases": [
+    {
+      "name": "open-filter-escape",
+      "keyboard": true
+    }
+  ]
+}

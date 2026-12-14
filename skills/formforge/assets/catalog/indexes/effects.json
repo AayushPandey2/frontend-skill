@@ -1,7 +1,7 @@
 {
   "schemaVersion": "5.0.0",
   "category": "effects",
-  "count": 8,
+  "count": 9,
   "items": [
     {
       "id": "ff-ast-0005",
@@ -279,6 +279,44 @@
       "validationStatus": "accepted",
       "dir": "effects/spotlight-bento",
       "adaptedSha256": "53965cb3242a0dbeac43528df2ee0f35fa630ecbb14b214a1185f1f084aeccc8"
+    },
+    {
+      "id": "fx-orbital-mesh-canvas",
+      "version": "5.0.0",
+      "category": "effects",
+      "family": "canvas-atmosphere",
+      "semanticRole": "canvas-effect",
+      "summary": "Lifecycle-managed orbital field canvas with reduced-motion and no-GPU CSS fallback",
+      "intentTags": [
+        "effect",
+        "canvas",
+        "ai",
+        "immersive",
+        "orbital"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "ambient",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 1717,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "effects/fx-orbital-mesh-canvas",
+      "adaptedSha256": "5a7bc79fe2720ad3c68869bc7e296fe056467727dd9b008e2646a0bea240651f"
     }
   ]
 }

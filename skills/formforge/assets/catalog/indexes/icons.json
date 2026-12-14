@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "5.0.0",
+  "category": "icons",
+  "count": 1,
+  "items": [
+    {
+      "id": "icn-ui-core-set",
+      "version": "5.0.0",
+      "category": "icons",
+      "family": "ui-glyphs",
+      "semanticRole": "icons",
+      "summary": "Consistent 24x24 2px-stroke local SVG interface icons (ISC-compatible original set)",
+      "intentTags": [
+        "icons",
+        "ui"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 764,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "icons/icn-ui-core-set",
+      "adaptedSha256": "b7bdd336fffc9c7621f6bbc4550d775ad5158cf287a94bbd256c7cd0ba2cd583"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "5.0.0",
   "category": "components",
-  "count": 200,
+  "count": 202,
   "items": [
     {
       "id": "cmp-accordions-borderless",
@@ -1962,6 +1962,49 @@
       "validationStatus": "accepted",
       "dir": "components/primitives/checkboxes/cmp-checkboxes-pill-selection",
       "adaptedSha256": "6463c5d4d042c4119b0b3e7acaa6adc521c45e668846f2fcb9c65b24817ac080"
+    },
+    {
+      "id": "cmp-command-palette",
+      "version": "5.0.0",
+      "category": "components",
+      "family": "command-palette",
+      "semanticRole": "command-palette",
+      "summary": "Keyboard-accessible command palette with live filtering and Escape close",
+      "intentTags": [
+        "command",
+        "search",
+        "palette",
+        "keyboard",
+        "application"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "state",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [
+        "default",
+        "open",
+        "filtered",
+        "focus-visible"
+      ],
+      "resourceCost": {
+        "bytes": 1597,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "components/creative/cmp-command-palette",
+      "adaptedSha256": "75617337ebde0d14b0b3e339de11e0544175d7acef137d77c662d469b348445f"
     },
     {
       "id": "cmp-dialogs-drawers-alert-dialog",
@@ -5082,6 +5125,47 @@
       "validationStatus": "accepted",
       "dir": "components/composite/navigation-primitives/cmp-navigation-primitives-step-nav",
       "adaptedSha256": "c3e399a41abf6ca6f5aa126e6e714e5c1d067694389cc9cf2fbfbbf16a8f302d"
+    },
+    {
+      "id": "cmp-pricing-configurator",
+      "version": "5.0.0",
+      "category": "components",
+      "family": "pricing-configurator",
+      "semanticRole": "pricing-configurator",
+      "summary": "Interactive seat and billing cadence pricing configurator with live subtotal",
+      "intentTags": [
+        "pricing",
+        "commerce",
+        "configurator",
+        "calculator"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "data",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [
+        "default",
+        "updated",
+        "focus-visible"
+      ],
+      "resourceCost": {
+        "bytes": 1132,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "components/creative/cmp-pricing-configurator",
+      "adaptedSha256": "2592be9038a5844f020c5d72634375d46137e7e65cc064267e2ecf618236965a"
     },
     {
       "id": "cmp-radio-buttons-card",

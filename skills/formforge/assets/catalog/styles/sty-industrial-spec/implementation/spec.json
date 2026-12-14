@@ -1,0 +1,9 @@
+{
+  "id": "sty-industrial-spec",
+  "title": "Industrial Hardware Spec",
+  "slug": "industrial-spec",
+  "archetype": "marketing",
+  "density": "compact",
+  "geometry": "soft-rect",
+  "summary": "High-contrast technical specification sheets, registration plates, tabular numerals, and crisp state indicators."
+}

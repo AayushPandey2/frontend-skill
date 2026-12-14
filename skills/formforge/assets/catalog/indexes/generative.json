@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "5.0.0",
+  "category": "generative",
+  "count": 1,
+  "items": [
+    {
+      "id": "gen-topographic-contours",
+      "version": "5.0.0",
+      "category": "generative",
+      "family": "svg-recipe",
+      "semanticRole": "procedural-contours",
+      "summary": "Seeded deterministic SVG contour wave recipe",
+      "intentTags": [
+        "generative",
+        "procedural",
+        "contours"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 97,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "generative/gen-topographic-contours",
+      "adaptedSha256": "d09d746dd7ce9a52c0785a0dcc5acbe80db388c26dc82c7777a9851b941fa39f"
+    }
+  ]
+}

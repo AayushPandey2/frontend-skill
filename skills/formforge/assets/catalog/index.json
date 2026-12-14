@@ -1,29 +1,46 @@
 {
   "schemaVersion": "5.0.0",
   "generatedFrom": "assets/catalog/**/metadata.json",
-  "totalItems": 300,
-  "acceptedItems": 300,
+  "totalItems": 329,
+  "acceptedItems": 329,
   "countsByStatus": {
-    "accepted": 300,
+    "accepted": 329,
     "experimental": 0,
     "quarantined": 0,
     "retired": 0
   },
   "countsByCategory": {
+    "anti-patterns": 1,
     "backgrounds": 16,
-    "components": 200,
+    "components": 202,
     "compositions": 21,
-    "effects": 8,
+    "data-visualization": 1,
+    "diagrams": 1,
+    "effects": 9,
+    "fonts": 1,
     "foundations": 23,
+    "generative": 1,
+    "genomes": 1,
+    "icons": 1,
     "materials": 1,
+    "media": 1,
+    "metaphors": 1,
     "moments": 3,
     "motifs": 4,
     "motion": 10,
+    "objects": 1,
+    "patterns": 1,
     "product-experiences": 2,
     "scenes": 2,
-    "styles": 10
+    "styles": 25
   },
   "byId": {
+    "ant-generic-bento-slop": {
+      "dir": "anti-patterns/ant-generic-bento-slop",
+      "category": "anti-patterns",
+      "family": "composition-anti-pattern",
+      "validationStatus": "accepted"
+    },
     "bg-concentric-rings": {
       "dir": "backgrounds/bg-concentric-rings",
       "category": "backgrounds",
@@ -382,6 +399,12 @@
       "dir": "components/primitives/checkboxes/cmp-checkboxes-pill-selection",
       "category": "components",
       "family": "checkboxes",
+      "validationStatus": "accepted"
+    },
+    "cmp-command-palette": {
+      "dir": "components/creative/cmp-command-palette",
+      "category": "components",
+      "family": "command-palette",
       "validationStatus": "accepted"
     },
     "cmp-dialogs-drawers-alert-dialog": {
@@ -864,6 +887,12 @@
       "family": "navigation-primitives",
       "validationStatus": "accepted"
     },
+    "cmp-pricing-configurator": {
+      "dir": "components/creative/cmp-pricing-configurator",
+      "category": "components",
+      "family": "pricing-configurator",
+      "validationStatus": "accepted"
+    },
     "cmp-radio-buttons-card": {
       "dir": "components/primitives/radio-buttons/cmp-radio-buttons-card",
       "category": "components",
@@ -1284,6 +1313,12 @@
       "family": "tooltips",
       "validationStatus": "accepted"
     },
+    "dia-service-topology": {
+      "dir": "diagrams/dia-service-topology",
+      "category": "diagrams",
+      "family": "topology",
+      "validationStatus": "accepted"
+    },
     "dir-commerce": {
       "dir": "styles/dir-commerce",
       "category": "styles",
@@ -1342,6 +1377,12 @@
       "dir": "styles/dir-technical",
       "category": "styles",
       "family": "design-language",
+      "validationStatus": "accepted"
+    },
+    "dv-accessible-bar-metric": {
+      "dir": "data-visualization/dv-accessible-bar-metric",
+      "category": "data-visualization",
+      "family": "bar-chart",
       "validationStatus": "accepted"
     },
     "ff-ast-0001": {
@@ -1524,6 +1565,36 @@
       "family": "spacing",
       "validationStatus": "accepted"
     },
+    "fnt-fontsource-system-stacks": {
+      "dir": "fonts/fnt-fontsource-system-stacks",
+      "category": "fonts",
+      "family": "offline-stacks",
+      "validationStatus": "accepted"
+    },
+    "fx-orbital-mesh-canvas": {
+      "dir": "effects/fx-orbital-mesh-canvas",
+      "category": "effects",
+      "family": "canvas-atmosphere",
+      "validationStatus": "accepted"
+    },
+    "gen-topographic-contours": {
+      "dir": "generative/gen-topographic-contours",
+      "category": "generative",
+      "family": "svg-recipe",
+      "validationStatus": "accepted"
+    },
+    "gnm-tactile-button": {
+      "dir": "genomes/gnm-tactile-button",
+      "category": "genomes",
+      "family": "button-genome",
+      "validationStatus": "accepted"
+    },
+    "icn-ui-core-set": {
+      "dir": "icons/icn-ui-core-set",
+      "category": "icons",
+      "family": "ui-glyphs",
+      "validationStatus": "accepted"
+    },
     "lay-bento-feature": {
       "dir": "compositions/pages/lay-bento-feature",
       "category": "compositions",
@@ -1582,6 +1653,18 @@
       "dir": "compositions/pages/lay-typographic-feature",
       "category": "compositions",
       "family": "pages",
+      "validationStatus": "accepted"
+    },
+    "med-architectural-plate": {
+      "dir": "media/svg/med-architectural-plate",
+      "category": "media",
+      "family": "svg",
+      "validationStatus": "accepted"
+    },
+    "met-orbital-routing": {
+      "dir": "metaphors/met-orbital-routing",
+      "category": "metaphors",
+      "family": "visual-metaphor",
       "validationStatus": "accepted"
     },
     "mot-button-press": {
@@ -1644,6 +1727,12 @@
       "family": "states",
       "validationStatus": "accepted"
     },
+    "obj-parametric-orbit": {
+      "dir": "objects/obj-parametric-orbit",
+      "category": "objects",
+      "family": "geometric-object",
+      "validationStatus": "accepted"
+    },
     "pal-botanical": {
       "dir": "foundations/palettes/pal-botanical",
       "category": "foundations",
@@ -1704,6 +1793,12 @@
       "family": "palettes",
       "validationStatus": "accepted"
     },
+    "pat-asymmetric-specimen": {
+      "dir": "patterns/pat-asymmetric-specimen",
+      "category": "patterns",
+      "family": "composition-pattern",
+      "validationStatus": "accepted"
+    },
     "sec-bento": {
       "dir": "compositions/sections/sec-bento",
       "category": "compositions",
@@ -1762,6 +1857,96 @@
       "dir": "compositions/sections/sec-social-proof",
       "category": "compositions",
       "family": "sections",
+      "validationStatus": "accepted"
+    },
+    "sty-architectural-plate": {
+      "dir": "styles/sty-architectural-plate",
+      "category": "styles",
+      "family": "design-language",
+      "validationStatus": "accepted"
+    },
+    "sty-bauhaus-construct": {
+      "dir": "styles/sty-bauhaus-construct",
+      "category": "styles",
+      "family": "design-language",
+      "validationStatus": "accepted"
+    },
+    "sty-cinematic-stage": {
+      "dir": "styles/sty-cinematic-stage",
+      "category": "styles",
+      "family": "design-language",
+      "validationStatus": "accepted"
+    },
+    "sty-generative-art": {
+      "dir": "styles/sty-generative-art",
+      "category": "styles",
+      "family": "design-language",
+      "validationStatus": "accepted"
+    },
+    "sty-industrial-spec": {
+      "dir": "styles/sty-industrial-spec",
+      "category": "styles",
+      "family": "design-language",
+      "validationStatus": "accepted"
+    },
+    "sty-japanese-minimal": {
+      "dir": "styles/sty-japanese-minimal",
+      "category": "styles",
+      "family": "design-language",
+      "validationStatus": "accepted"
+    },
+    "sty-kinetic-type": {
+      "dir": "styles/sty-kinetic-type",
+      "category": "styles",
+      "family": "design-language",
+      "validationStatus": "accepted"
+    },
+    "sty-neo-brutalist-soft": {
+      "dir": "styles/sty-neo-brutalist-soft",
+      "category": "styles",
+      "family": "design-language",
+      "validationStatus": "accepted"
+    },
+    "sty-operational-dense": {
+      "dir": "styles/sty-operational-dense",
+      "category": "styles",
+      "family": "design-language",
+      "validationStatus": "accepted"
+    },
+    "sty-quiet-luxury": {
+      "dir": "styles/sty-quiet-luxury",
+      "category": "styles",
+      "family": "design-language",
+      "validationStatus": "accepted"
+    },
+    "sty-retro-futurism": {
+      "dir": "styles/sty-retro-futurism",
+      "category": "styles",
+      "family": "design-language",
+      "validationStatus": "accepted"
+    },
+    "sty-scandinavian-craft": {
+      "dir": "styles/sty-scandinavian-craft",
+      "category": "styles",
+      "family": "design-language",
+      "validationStatus": "accepted"
+    },
+    "sty-scientific-journal": {
+      "dir": "styles/sty-scientific-journal",
+      "category": "styles",
+      "family": "design-language",
+      "validationStatus": "accepted"
+    },
+    "sty-swiss-international": {
+      "dir": "styles/sty-swiss-international",
+      "category": "styles",
+      "family": "design-language",
+      "validationStatus": "accepted"
+    },
+    "sty-wabi-sabi": {
+      "dir": "styles/sty-wabi-sabi",
+      "category": "styles",
+      "family": "design-language",
       "validationStatus": "accepted"
     },
     "type-condensed-display-neutral": {
@@ -1826,6 +2011,42 @@
     }
   },
   "items": [
+    {
+      "id": "ant-generic-bento-slop",
+      "version": "5.0.0",
+      "category": "anti-patterns",
+      "family": "composition-anti-pattern",
+      "semanticRole": "anti-pattern",
+      "summary": "Unmotivated identical rounded card grids with generic eyebrow tags and placeholder metrics",
+      "intentTags": [
+        "anti-pattern",
+        "originality",
+        "copy"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 257,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "anti-patterns/ant-generic-bento-slop",
+      "adaptedSha256": "bb077f398d8ae79a7c974ae917412223db7ddeec8cdf34df19fa1cf2c881d5bd"
+    },
     {
       "id": "bg-concentric-rings",
       "version": "5.0.0",
@@ -4135,6 +4356,49 @@
       "validationStatus": "accepted",
       "dir": "components/primitives/checkboxes/cmp-checkboxes-pill-selection",
       "adaptedSha256": "6463c5d4d042c4119b0b3e7acaa6adc521c45e668846f2fcb9c65b24817ac080"
+    },
+    {
+      "id": "cmp-command-palette",
+      "version": "5.0.0",
+      "category": "components",
+      "family": "command-palette",
+      "semanticRole": "command-palette",
+      "summary": "Keyboard-accessible command palette with live filtering and Escape close",
+      "intentTags": [
+        "command",
+        "search",
+        "palette",
+        "keyboard",
+        "application"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "state",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [
+        "default",
+        "open",
+        "filtered",
+        "focus-visible"
+      ],
+      "resourceCost": {
+        "bytes": 1597,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "components/creative/cmp-command-palette",
+      "adaptedSha256": "75617337ebde0d14b0b3e339de11e0544175d7acef137d77c662d469b348445f"
     },
     {
       "id": "cmp-dialogs-drawers-alert-dialog",
@@ -7257,6 +7521,47 @@
       "adaptedSha256": "c3e399a41abf6ca6f5aa126e6e714e5c1d067694389cc9cf2fbfbbf16a8f302d"
     },
     {
+      "id": "cmp-pricing-configurator",
+      "version": "5.0.0",
+      "category": "components",
+      "family": "pricing-configurator",
+      "semanticRole": "pricing-configurator",
+      "summary": "Interactive seat and billing cadence pricing configurator with live subtotal",
+      "intentTags": [
+        "pricing",
+        "commerce",
+        "configurator",
+        "calculator"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "data",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [
+        "default",
+        "updated",
+        "focus-visible"
+      ],
+      "resourceCost": {
+        "bytes": 1132,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "components/creative/cmp-pricing-configurator",
+      "adaptedSha256": "2592be9038a5844f020c5d72634375d46137e7e65cc064267e2ecf618236965a"
+    },
+    {
       "id": "cmp-radio-buttons-card",
       "version": "5.0.0",
       "category": "components",
@@ -9987,6 +10292,44 @@
       "adaptedSha256": "9c5a532afaee685a9c9306c59de5f8d1c89d0f2478b9a04c92cd7ac779ec695b"
     },
     {
+      "id": "dia-service-topology",
+      "version": "5.0.0",
+      "category": "diagrams",
+      "family": "topology",
+      "semanticRole": "diagram",
+      "summary": "Accessible SVG node-edge topology diagram with semantic title and description",
+      "intentTags": [
+        "diagram",
+        "architecture",
+        "ai",
+        "devtools",
+        "network"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 855,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "diagrams/dia-service-topology",
+      "adaptedSha256": "be85d1bf4c4b94ad63096417592ecff380c7c4d1ea08e15e4d76fac221f1dde2"
+    },
+    {
       "id": "dir-commerce",
       "version": "5.0.0",
       "category": "styles",
@@ -10335,6 +10678,44 @@
       "validationStatus": "accepted",
       "dir": "styles/dir-technical",
       "adaptedSha256": "cbdf32b365bc51f5afd487f86c6fc8de8e30545c4e4cd1626833b16e4db3625a"
+    },
+    {
+      "id": "dv-accessible-bar-metric",
+      "version": "5.0.0",
+      "category": "data-visualization",
+      "family": "bar-chart",
+      "semanticRole": "chart",
+      "summary": "Honest SVG bar encoding paired with a screen-reader accessible data table",
+      "intentTags": [
+        "chart",
+        "data",
+        "analytics",
+        "finance",
+        "dashboard"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "data",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 1013,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "data-visualization/dv-accessible-bar-metric",
+      "adaptedSha256": "22f49c4a44656ce60a5aa75514032a3c94e5bc6faf8dc5ab33d6dd1f2200c6f7"
     },
     {
       "id": "ff-ast-0001",
@@ -11372,6 +11753,185 @@
       "adaptedSha256": "321c9d10c3028efb7bdb129f632193186aa94107b82fa8fcc56621afc9ee0bef"
     },
     {
+      "id": "fnt-fontsource-system-stacks",
+      "version": "5.0.0",
+      "category": "fonts",
+      "family": "offline-stacks",
+      "semanticRole": "font-stack",
+      "summary": "Verified offline-safe system and Fontsource-compatible font stack descriptors",
+      "intentTags": [
+        "fonts",
+        "typography"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 625,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "fonts/fnt-fontsource-system-stacks",
+      "adaptedSha256": "9f98ea9265d8b5c8b830bac0630f9fb4cae693117e005e2c0e7d0a9114e62e2f"
+    },
+    {
+      "id": "fx-orbital-mesh-canvas",
+      "version": "5.0.0",
+      "category": "effects",
+      "family": "canvas-atmosphere",
+      "semanticRole": "canvas-effect",
+      "summary": "Lifecycle-managed orbital field canvas with reduced-motion and no-GPU CSS fallback",
+      "intentTags": [
+        "effect",
+        "canvas",
+        "ai",
+        "immersive",
+        "orbital"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "ambient",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 1717,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "effects/fx-orbital-mesh-canvas",
+      "adaptedSha256": "5a7bc79fe2720ad3c68869bc7e296fe056467727dd9b008e2646a0bea240651f"
+    },
+    {
+      "id": "gen-topographic-contours",
+      "version": "5.0.0",
+      "category": "generative",
+      "family": "svg-recipe",
+      "semanticRole": "procedural-contours",
+      "summary": "Seeded deterministic SVG contour wave recipe",
+      "intentTags": [
+        "generative",
+        "procedural",
+        "contours"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 97,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "generative/gen-topographic-contours",
+      "adaptedSha256": "d09d746dd7ce9a52c0785a0dcc5acbe80db388c26dc82c7777a9851b941fa39f"
+    },
+    {
+      "id": "gnm-tactile-button",
+      "version": "5.0.0",
+      "category": "genomes",
+      "family": "button-genome",
+      "semanticRole": "genome",
+      "summary": "Recombinable button genome binding native button semantics with spring press and token radius",
+      "intentTags": [
+        "genome",
+        "buttons"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "gesture",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 332,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "genomes/gnm-tactile-button",
+      "adaptedSha256": "e1576eaf2c85b18a84f9b0271be7662afe0c7022c8d124c37b78c88e328a8816"
+    },
+    {
+      "id": "icn-ui-core-set",
+      "version": "5.0.0",
+      "category": "icons",
+      "family": "ui-glyphs",
+      "semanticRole": "icons",
+      "summary": "Consistent 24x24 2px-stroke local SVG interface icons (ISC-compatible original set)",
+      "intentTags": [
+        "icons",
+        "ui"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 764,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "icons/icn-ui-core-set",
+      "adaptedSha256": "b7bdd336fffc9c7621f6bbc4550d775ad5158cf287a94bbd256c7cd0ba2cd583"
+    },
+    {
       "id": "lay-bento-feature",
       "version": "5.0.0",
       "category": "compositions",
@@ -11720,6 +12280,78 @@
       "validationStatus": "accepted",
       "dir": "compositions/pages/lay-typographic-feature",
       "adaptedSha256": "213f4d6d70a7f8b4c9cf228e2aa4f554a998a62848741884e3e534c4b31ed2a6"
+    },
+    {
+      "id": "med-architectural-plate",
+      "version": "5.0.0",
+      "category": "media",
+      "family": "svg",
+      "semanticRole": "illustration-plate",
+      "summary": "Vector architectural elevation plate for editorial and spatial briefs",
+      "intentTags": [
+        "media",
+        "architecture",
+        "editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 408,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "media/svg/med-architectural-plate",
+      "adaptedSha256": "48dced37a0f4da694edfdb02b3cf5ba81f84ea9bc9f6964a4d6f2eb5e2b3fa45"
+    },
+    {
+      "id": "met-orbital-routing",
+      "version": "5.0.0",
+      "category": "metaphors",
+      "family": "visual-metaphor",
+      "semanticRole": "network-metaphor",
+      "summary": "Visualizes distributed routing and signal latency along clean orbital paths",
+      "intentTags": [
+        "ai",
+        "devtools",
+        "metaphor"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 140,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "metaphors/met-orbital-routing",
+      "adaptedSha256": "32dae3440a0e17c65f043b3f49a73a84ddfe46e01fa06b6080cfa21d9e4e0000"
     },
     {
       "id": "mot-button-press",
@@ -12072,6 +12704,42 @@
       "adaptedSha256": "ae2182dbc378ac2674bf5e491b25744fb71b6898de1b6372e7deb461b9e9edb7"
     },
     {
+      "id": "obj-parametric-orbit",
+      "version": "5.0.0",
+      "category": "objects",
+      "family": "geometric-object",
+      "semanticRole": "orbital-object",
+      "summary": "Parametric orbital ring SVG object with reduced-motion static geometry",
+      "intentTags": [
+        "object",
+        "ai",
+        "immersive"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 395,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "objects/obj-parametric-orbit",
+      "adaptedSha256": "0a27b80898286dcca64d0eac1a7d9761d1f7f53e17e351e1cea72eaeb48227be"
+    },
+    {
       "id": "pal-botanical",
       "version": "5.0.0",
       "category": "foundations",
@@ -12410,6 +13078,43 @@
       "validationStatus": "accepted",
       "dir": "foundations/palettes/pal-warm-editorial",
       "adaptedSha256": "7dd38479379f7d33f7fc62acaf6440e09b5c3630a1cde572baa1d7cae7cd27f4"
+    },
+    {
+      "id": "pat-asymmetric-specimen",
+      "version": "5.0.0",
+      "category": "patterns",
+      "family": "composition-pattern",
+      "semanticRole": "specimen-split",
+      "summary": "Asymmetric editorial copy column paired with interactive live specimen",
+      "intentTags": [
+        "pattern",
+        "hero",
+        "marketing",
+        "editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 168,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "patterns/pat-asymmetric-specimen",
+      "adaptedSha256": "7874c74af65af769e1c1712e4e0a968810ac6526724a93b7f6b1c8cce9a955f2"
     },
     {
       "id": "sec-bento",
@@ -12760,6 +13465,546 @@
       "validationStatus": "accepted",
       "dir": "compositions/sections/sec-social-proof",
       "adaptedSha256": "39cd59db2f4e4921417e86cc693ae6ad9818333c5ac6d7092507cb66e87294ac"
+    },
+    {
+      "id": "sty-architectural-plate",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "architectural-plate",
+      "summary": "Elevation-inspired grids, indexed plate numbering, disciplined captions, and soft-rounded surfaced controls.",
+      "intentTags": [
+        "style",
+        "architectural-plate",
+        "editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "spacious",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 413,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-architectural-plate",
+      "adaptedSha256": "9f09c0c4814a6b8d569618ad8674fa6cdac7d8dccb120157d6ee51843c4b709e"
+    },
+    {
+      "id": "sty-bauhaus-construct",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "bauhaus-construct",
+      "summary": "Primary geometric forms, strong asymmetric tension, functional hierarchy, and rounded tactile buttons.",
+      "intentTags": [
+        "style",
+        "bauhaus-construct",
+        "editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 400,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-bauhaus-construct",
+      "adaptedSha256": "1347e1b5beb0beaabd7aeb51605c57ab6d238e497e37c97337899cb2203c1a37"
+    },
+    {
+      "id": "sty-cinematic-stage",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "cinematic-stage",
+      "summary": "Full-bleed dark viewing stage with restrained typographic overlays and clear focus traps.",
+      "intentTags": [
+        "style",
+        "cinematic-stage",
+        "immersive"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "spacious",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 379,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-cinematic-stage",
+      "adaptedSha256": "e67345a265113b5e12bd269e54daec147bef246022669fbdf15b5a9eaf119890"
+    },
+    {
+      "id": "sty-generative-art",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "generative-art",
+      "summary": "Seeded procedural contours and network motifs harmonized with clean task-focused UI surfaces.",
+      "intentTags": [
+        "style",
+        "generative-art",
+        "immersive"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "organic",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 382,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-generative-art",
+      "adaptedSha256": "14b5b40dc1d02abaf3200569a5b77456e62a3c1e2e0d30757a6c6e5a306e8b75"
+    },
+    {
+      "id": "sty-industrial-spec",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "industrial-spec",
+      "summary": "High-contrast technical specification sheets, registration plates, tabular numerals, and crisp state indicators.",
+      "intentTags": [
+        "style",
+        "industrial-spec",
+        "marketing"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "compact",
+      "geometry": "soft-rect",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 406,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-industrial-spec",
+      "adaptedSha256": "5dc006a8b16f7268ed78a34e4cb63e4e06a5dd432ce2f8f2ef67446196b1843c"
+    },
+    {
+      "id": "sty-japanese-minimal",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "japanese-minimal",
+      "summary": "Generous ma whitespace, quiet hairline divisions, restrained palette, and serene typographic cadence.",
+      "intentTags": [
+        "style",
+        "japanese-minimal",
+        "editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "spacious",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 393,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-japanese-minimal",
+      "adaptedSha256": "94196bea42308033c4607c4a1f4b13cd57594a4078280a5fff1e6207425cd7ba"
+    },
+    {
+      "id": "sty-kinetic-type",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "kinetic-type",
+      "summary": "Display type scale shifts driven by scroll/hover with instant legible resting state for reduced motion.",
+      "intentTags": [
+        "style",
+        "kinetic-type",
+        "immersive"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "spacious",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 388,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-kinetic-type",
+      "adaptedSha256": "147e3de09262a804f8258d293a8b28c860f0f45baa808ca6ae036035afbf0666"
+    },
+    {
+      "id": "sty-neo-brutalist-soft",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "neo-brutalist-soft",
+      "summary": "High-contrast ink borders and offset elevation paired with compliant >=4px rounded interactive surfaces.",
+      "intentTags": [
+        "style",
+        "neo-brutalist-soft",
+        "marketing"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "soft-rect",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 403,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-neo-brutalist-soft",
+      "adaptedSha256": "263a164e3294e37fcde8554bce5e784ad3c235531434ce0041f1e0985651b3ac"
+    },
+    {
+      "id": "sty-operational-dense",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "operational-dense",
+      "summary": "Zero-fluff dense task console prioritizing scanability, keyboard navigation, and status clarity.",
+      "intentTags": [
+        "style",
+        "operational-dense",
+        "application"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "compact",
+      "geometry": "soft-rect",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 395,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-operational-dense",
+      "adaptedSha256": "da6ab4c4d0a41f18f416975b1a03e00e197d950397efb58612d2209c2b00d255"
+    },
+    {
+      "id": "sty-quiet-luxury",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "quiet-luxury",
+      "summary": "Muted stone and ivory surfaces, editorial serif titles, subtle borders, and generous image breathing room.",
+      "intentTags": [
+        "style",
+        "quiet-luxury",
+        "commerce"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "spacious",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 386,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-quiet-luxury",
+      "adaptedSha256": "36116aef5e3aeb1af96d937e048a6ae519e74fa8558e05d72ba1fbff42c2c4c2"
+    },
+    {
+      "id": "sty-retro-futurism",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "retro-futurism",
+      "summary": "Phosphor accents on dark graphite, crisp hairline grids, and motion-reduced static telemetry fallback.",
+      "intentTags": [
+        "style",
+        "retro-futurism",
+        "immersive"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "soft-rect",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 389,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-retro-futurism",
+      "adaptedSha256": "c6a0f4b485406125352cd1cff02a0a111a42108d687fc739ccfbb3421f2f652f"
+    },
+    {
+      "id": "sty-scandinavian-craft",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "scandinavian-craft",
+      "summary": "Light natural grounds, honest product photography framing, crisp humanist sans, and approachable rounded cards.",
+      "intentTags": [
+        "style",
+        "scandinavian-craft",
+        "marketing"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "spacious",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 410,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-scandinavian-craft",
+      "adaptedSha256": "703b84664eb268cec7553d1dee5fd818552e4abba3364e67b6eecf2616d1ff7a"
+    },
+    {
+      "id": "sty-scientific-journal",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "scientific-journal",
+      "summary": "Instrument-inspired plots, clean coordinate labeling, accessible tables, and calm high-contrast reading bands.",
+      "intentTags": [
+        "style",
+        "scientific-journal",
+        "editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 411,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-scientific-journal",
+      "adaptedSha256": "bc260aff0fe8cf74d7207a09aefb7bd099714d82cbfcd887397652486c20f79a"
+    },
+    {
+      "id": "sty-swiss-international",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "swiss-international",
+      "summary": "Strict modular grid, flush-left grotesk typography, clear mathematical rules, and rounded surfaced controls.",
+      "intentTags": [
+        "style",
+        "swiss-international",
+        "editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 414,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-swiss-international",
+      "adaptedSha256": "c97479063b12d2f503dc496af32c56ea53bfd01a13f96c8fdcd33d083ead0729"
+    },
+    {
+      "id": "sty-wabi-sabi",
+      "version": "5.0.0",
+      "category": "styles",
+      "family": "design-language",
+      "semanticRole": "wabi-sabi",
+      "summary": "Warm mineral paper tones, subtle surface grain, unhurried editorial pacing, and organic curves.",
+      "intentTags": [
+        "style",
+        "wabi-sabi",
+        "editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "spacious",
+      "geometry": "organic",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 364,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "styles/sty-wabi-sabi",
+      "adaptedSha256": "42be0d839818456e65be55d0eeda488eb579fc5901cc200a080c110da2175008"
     },
     {
       "id": "type-condensed-display-neutral",
