@@ -27,12 +27,12 @@
       "id": "M03",
       "title": "Move catalog, migrate valid assets, indexes, provenance, compatibility wrappers",
       "status": "COMPLETED",
-      "commit": null
+      "commit": "cba238f"
     },
     {
       "id": "M04",
       "title": "Brief/brand, DNA, style graph, joint resolver, token system",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "commit": null
     },
     {
@@ -91,5 +91,5 @@
     }
   ],
   "blockers": [],
-  "nextStep": "M04: Implement planning, intelligence (Design DNA, motifs, knowledge graph, style fusion), joint beam selection, and DTCG 2025.10 token system"
+  "nextStep": "M05: Implement composition grammar, Design IR, Vanilla/React adapters, and compile CLI"
 }

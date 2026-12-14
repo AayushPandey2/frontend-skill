@@ -5,7 +5,15 @@ import { createRequire } from "node:module";
 import { SKILL_ROOT, projectWorkspaceDir, runDir } from "./lib/core/paths.mjs";
 import { EXIT_CODES, FormforgeError, badArgs, blockedError } from "./lib/core/errors.mjs";
 import { getThresholds, getCapabilities, getPolicyBundleDigest } from "./lib/core/config.mjs";
-import { readJson } from "./lib/core/io.mjs";
+import { readJson, writeJsonAtomic, ensureDir } from "./lib/core/io.mjs";
+import { sha256 } from "./lib/core/hash.mjs";
+import { normalizeBrief } from "./lib/planning/brief.mjs";
+import { extractBrandIdentity } from "./lib/planning/brand.mjs";
+import { buildContentPlan } from "./lib/planning/content.mjs";
+import { buildInventory } from "./lib/planning/inventory.mjs";
+import { generateDesignDna } from "./lib/intelligence/dna.mjs";
+import { solveJointSelection } from "./lib/selection/solve.mjs";
+import { buildTokenSystem } from "./lib/tokens/export.mjs";
 import { formatOutput, logError } from "./lib/core/logging.mjs";
 import { resolveRoute } from "./lib/routing/resolve.mjs";
 import { getRuntimeCapabilities } from "./lib/providers/capabilities.mjs";
@@ -118,6 +126,149 @@ async function cmdStatus(flags) {
   };
 }
 
+function requireProject(flags) {
+  if (!flags.project || typeof flags.project !== "string") {
+    throw badArgs("Missing required --project PATH argument");
+  }
+  return path.resolve(flags.project);
+}
+
+function resolveActiveRunId(projectRoot, flags) {
+  if (flags.run && typeof flags.run === "string") return flags.run;
+  const stPath = path.join(projectWorkspaceDir(projectRoot), "state.json");
+  if (fs.existsSync(stPath)) {
+    const st = readJson(stPath);
+    if (st.activeRunId) return st.activeRunId;
+  }
+  throw badArgs("Missing --run ID and no active run found in .formforge/state.json");
+}
+
+async function cmdInit(flags) {
+  const projectRoot = requireProject(flags);
+  if (!flags.brief || typeof flags.brief !== "string") {
+    throw badArgs("init requires --brief PATH (or inline text via --input)");
+  }
+  const runId = flags.run || `run-${Date.now().toString(36)}`;
+  const rDir = runDir(projectRoot, runId);
+  ensureDir(path.join(rDir, "plan"));
+  ensureDir(path.join(rDir, "selection"));
+
+  const rawInput = fs.existsSync(flags.brief) ? readJson(path.resolve(flags.brief)) : { rawBrief: flags.brief };
+  const brief = normalizeBrief(rawInput, { runId });
+  const brand = extractBrandIdentity(brief, projectRoot);
+  const mode = flags.mode || "standard";
+
+  writeJsonAtomic(path.join(projectWorkspaceDir(projectRoot), "project.json"), {
+    schemaVersion: "5.0.0",
+    projectRoot,
+    stack: brief.stack,
+    routes: brief.routes,
+    constraints: brief.constraints,
+    mode,
+  });
+  writeJsonAtomic(path.join(rDir, "run.json"), {
+    schemaVersion: "5.0.0",
+    runId,
+    mode,
+    nodeVersion: process.version,
+    policyDigest: getPolicyBundleDigest(),
+    briefDigest: sha256(brief),
+    createdAt: new Date().toISOString(),
+  });
+  writeJsonAtomic(path.join(rDir, "plan/brief.json"), brief);
+  writeJsonAtomic(path.join(rDir, "plan/brand.json"), brand);
+  writeJsonAtomic(path.join(projectWorkspaceDir(projectRoot), "state.json"), {
+    schemaVersion: "5.0.0",
+    activeRunId: runId,
+    state: "NEW",
+    updatedAt: new Date().toISOString(),
+  });
+  return { ok: true, projectRoot, runId, state: "NEW", briefId: brief.id, domain: brief.domain, archetype: brief.experienceArchetype };
+}
+
+async function cmdPlan(flags) {
+  const projectRoot = requireProject(flags);
+  const runId = resolveActiveRunId(projectRoot, flags);
+  const rDir = runDir(projectRoot, runId);
+  const briefPath = path.join(rDir, "plan/brief.json");
+  const brief = flags.input
+    ? normalizeBrief(readJson(path.resolve(flags.input)), { runId })
+    : readJson(briefPath);
+  const brand = fs.existsSync(path.join(rDir, "plan/brand.json"))
+    ? readJson(path.join(rDir, "plan/brand.json"))
+    : extractBrandIdentity(brief, projectRoot);
+
+  const dna = generateDesignDna(brief, brand);
+  const content = buildContentPlan(brief);
+  const inventory = buildInventory(brief);
+
+  writeJsonAtomic(path.join(rDir, "plan/brief.json"), brief);
+  writeJsonAtomic(path.join(rDir, "plan/brand.json"), brand);
+  writeJsonAtomic(path.join(rDir, "plan/content.json"), content);
+  writeJsonAtomic(path.join(rDir, "plan/design-dna.json"), dna);
+  writeJsonAtomic(path.join(rDir, "plan/inventory.json"), inventory);
+  writeJsonAtomic(path.join(projectWorkspaceDir(projectRoot), "state.json"), {
+    schemaVersion: "5.0.0",
+    activeRunId: runId,
+    state: "PLANNED",
+    updatedAt: new Date().toISOString(),
+  });
+  return { ok: true, runId, state: "PLANNED", dnaId: dna.id, instanceCount: inventory.instances.length };
+}
+
+async function cmdSelect(flags) {
+  const projectRoot = requireProject(flags);
+  const runId = resolveActiveRunId(projectRoot, flags);
+  const rDir = runDir(projectRoot, runId);
+  const brief = readJson(path.join(rDir, "plan/brief.json"));
+  const brand = readJson(path.join(rDir, "plan/brand.json"));
+  const dna = readJson(path.join(rDir, "plan/design-dna.json"));
+  const inventory = readJson(path.join(rDir, "plan/inventory.json"));
+
+  const solved = solveJointSelection(brief, dna, { inventory, projectRoot });
+  const tokens = buildTokenSystem(solved.chosenItems, dna, brand);
+
+  writeJsonAtomic(path.join(rDir, "plan/concepts.json"), solved.concepts);
+  writeJsonAtomic(path.join(rDir, "plan/background-plan.json"), solved.backgroundPlan);
+  writeJsonAtomic(path.join(rDir, "plan/tokens.json"), tokens);
+  writeJsonAtomic(path.join(rDir, "selection/scores.json"), solved.selection);
+  writeJsonAtomic(path.join(projectWorkspaceDir(projectRoot), "state.json"), {
+    schemaVersion: "5.0.0",
+    activeRunId: runId,
+    state: "SELECTED",
+    updatedAt: new Date().toISOString(),
+  });
+
+  const chosen = flags.category
+    ? solved.selection.chosenCombination.items.filter((x) => x.category === flags.category)
+    : solved.selection.chosenCombination.items;
+  return {
+    ok: true,
+    runId,
+    state: "SELECTED",
+    evaluatedCount: solved.selection.evaluatedCandidates.length,
+    chosen,
+    escalations: solved.selection.researchEscalations,
+  };
+}
+
+async function cmdExportTokens(flags) {
+  const projectRoot = requireProject(flags);
+  const runId = resolveActiveRunId(projectRoot, flags);
+  const rDir = runDir(projectRoot, runId);
+  const tokens = readJson(path.join(rDir, "plan/tokens.json"));
+  if (!flags.out || typeof flags.out !== "string") {
+    throw badArgs("export tokens requires --out PATH");
+  }
+  const outPath = path.resolve(flags.out);
+  if (outPath.endsWith(".css")) {
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, tokens.css);
+  } else {
+    writeJsonAtomic(outPath, tokens.dtcg);
+  }
+  return { ok: true, runId, outPath, contrastPass: tokens.contrastChecks?.aaPass };
+}
 function unimplemented(cmdName, milestone) {
   throw blockedError(
     `Subcommand '${cmdName}' requires ${milestone} module integration (not yet wired).`,
@@ -209,13 +360,17 @@ async function dispatch(argv) {
       break;
     }
     case "init":
+      data = await cmdInit(flags);
+      break;
     case "plan":
+      data = await cmdPlan(flags);
+      break;
     case "select":
-      unimplemented(cmd, "M04");
+      data = await cmdSelect(flags);
       break;
     case "export":
       if (sub !== "tokens") throw badArgs(`Unknown export target '${sub || ""}'. Expected: tokens`);
-      unimplemented("export tokens", "M04");
+      data = await cmdExportTokens(flags);
       break;
     case "compile":
       unimplemented("compile", "M05");
