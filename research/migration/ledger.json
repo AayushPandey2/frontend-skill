@@ -57,13 +57,13 @@
       "id": "M08",
       "title": "Browser harness and modular inspectors, provenance/usage/evidence",
       "status": "COMPLETED",
-      "commit": "pending"
+      "commit": "efec0a4"
     },
     {
       "id": "M09",
       "title": "Gate, provider capabilities, critique and calibration",
-      "status": "PENDING",
-      "commit": null
+      "status": "COMPLETED",
+      "commit": "pending"
     },
     {
       "id": "M10",
@@ -91,5 +91,5 @@
     }
   ],
   "blockers": [],
-  "nextStep": "M09: Persistent cryptographic gate, review calibration, hook delegation, host adapters & standalone install"
+  "nextStep": "M10: Prototype tournaments, perception overlays, originality fingerprinting, and scoped surgery"
 }

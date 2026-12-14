@@ -29,7 +29,7 @@ export function inspectStaticProvenance(ctx) {
     }
   }
 
-  return makeFinding({
+  const ref003 = makeFinding({
     ruleId: "REF-003",
     inspectorId: "static/provenance",
     status: issues.length === 0 ? "PASS" : "FAIL",
@@ -42,4 +42,40 @@ export function inspectStaticProvenance(ctx) {
     reproducibleConditions: ctx.conditions,
     correctionHint: "Restore canonical asset hashes and NOTICE.txt attributions",
   });
+
+  const licIssues = [];
+  if (!fs.existsSync(noticePath)) {
+    licIssues.push("Missing compiled NOTICE.txt license file");
+  }
+  for (const rec of records) {
+    if (rec.excluded) continue;
+    try {
+      const item = getCatalogItemById(rec.assetId);
+      const lic = item.provenance?.license || "";
+      if (!lic || /proprietary|unknown|unlicensed/i.test(lic)) {
+        licIssues.push(`Disallowed redistribution license '${lic}' on ${rec.assetId}`);
+      }
+      if (item.provenance?.notice && !notices.includes(item.provenance.notice)) {
+        licIssues.push(`Missing notice text for ${rec.assetId}`);
+      }
+    } catch {
+      licIssues.push(`Unresolvable license provenance for ${rec.assetId}`);
+    }
+  }
+
+  const lic001 = makeFinding({
+    ruleId: "LIC-001",
+    inspectorId: "static/provenance",
+    status: licIssues.length === 0 ? "PASS" : "FAIL",
+    route: ctx.route,
+    viewport: ctx.viewport,
+    observed: { licIssues, recordCount: records.length },
+    expected: "All bundled assets carry permissive redistribution licenses and required third-party notices",
+    evidencePointer: ctx.evidenceFile,
+    evidenceHash: ctx.evidenceHash,
+    reproducibleConditions: ctx.conditions,
+    correctionHint: "Include verified permissive licenses and NOTICE.txt attributions",
+  });
+
+  return [ref003, lic001];
 }

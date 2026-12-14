@@ -494,12 +494,15 @@ export async function runAudit({
               continue;
             }
             const fn = getInspector(inspectorId);
-            const res = fn(ctx);
-            if (res._usageSummary) {
-              latestUsageSummary = res._usageSummary;
-              delete res._usageSummary;
+            const rawRes = fn(ctx);
+            const resList = Array.isArray(rawRes) ? rawRes : [rawRes];
+            for (const res of resList) {
+              if (res._usageSummary) {
+                latestUsageSummary = res._usageSummary;
+                delete res._usageSummary;
+              }
+              findings.push(res);
             }
-            findings.push(res);
           }
         } finally {
           await context.close().catch(() => {});

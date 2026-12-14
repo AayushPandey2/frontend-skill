@@ -286,7 +286,7 @@ describe("M08 12-Category Mutation Matrix & Baseline Defect Reproductions", () =
       concepts: { concepts: [{ id: "c1", sectionFlow: ["a"] }, { id: "c2", sectionFlow: ["b"] }, { id: "c3", sectionFlow: ["c"] }] },
       review: { independenceLevel: "self", approved: true, totalScore: 99 },
     });
-    assert.equal(selfBlockedCoh.status, "BLOCKED");
+    assert.equal(selfBlockedCoh[0].status, "BLOCKED");
 
     // Cat 10: Evidence tampering / overwritten screenshot duplicate path
     const evVerifyFail = getInspector("evidence/verify")({

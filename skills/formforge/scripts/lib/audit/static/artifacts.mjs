@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+import { getRouting } from "../../core/config.mjs";
+import { SKILL_ROOT } from "../../core/paths.mjs";
 import { validateSchema } from "../../core/schema.mjs";
 import { makeFinding } from "../evidence/report.mjs";
 
@@ -40,7 +42,7 @@ export function inspectStaticArtifacts(ctx) {
     issues.push("Background plan missing full candidate evaluation");
   }
 
-  return makeFinding({
+  const ref001 = makeFinding({
     ruleId: "REF-001",
     inspectorId: "static/artifacts",
     status: issues.length === 0 ? "PASS" : "FAIL",
@@ -53,4 +55,38 @@ export function inspectStaticArtifacts(ctx) {
     reproducibleConditions: ctx.conditions,
     correctionHint: "Regenerate missing planning or selection artifacts cleanly",
   });
+
+  const routingIssues = [];
+  try {
+    const routing = getRouting();
+    const seen = new Set();
+    for (const r of routing.routes || []) {
+      if (!r.handler) routingIssues.push(`Route '${r.id}' missing handler`);
+      for (const alias of r.aliases || []) {
+        if (seen.has(alias)) routingIssues.push(`Duplicate alias '${alias}'`);
+        seen.add(alias);
+      }
+    }
+    if (!fs.existsSync(path.join(SKILL_ROOT, "SKILL.md"))) {
+      routingIssues.push("Missing SKILL.md in SKILL_ROOT");
+    }
+  } catch (err) {
+    routingIssues.push(err.message);
+  }
+
+  const route001 = makeFinding({
+    ruleId: "ROUTE-001",
+    inspectorId: "static/artifacts",
+    status: routingIssues.length === 0 ? "PASS" : "FAIL",
+    route: ctx.route,
+    viewport: ctx.viewport,
+    observed: { routingIssues },
+    expected: "Routing table aliases resolve uniquely without collisions and skill package root is intact",
+    evidencePointer: ctx.evidenceFile,
+    evidenceHash: ctx.evidenceHash,
+    reproducibleConditions: ctx.conditions,
+    correctionHint: "Fix duplicate aliases or missing handlers in assets/policy/routing.json",
+  });
+
+  return [ref001, route001];
 }

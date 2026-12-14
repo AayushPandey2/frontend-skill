@@ -20,6 +20,9 @@ import { compileRun } from "./lib/compiler/emit.mjs";
 import { validateSourceRecord } from "./lib/research/sources.mjs";
 import { resolveMediaPlan } from "./lib/research/acquire.mjs";
 import { runAudit } from "./lib/audit/runner.mjs";
+import { createReviewRequest } from "./lib/review/request.mjs";
+import { ingestReviewReport } from "./lib/review/validate.mjs";
+import { evaluateGate } from "./lib/lifecycle/gate.mjs";
 import { formatOutput, logError } from "./lib/core/logging.mjs";
 import { resolveRoute } from "./lib/routing/resolve.mjs";
 import { getRuntimeCapabilities } from "./lib/providers/capabilities.mjs";
@@ -433,13 +436,37 @@ async function dispatch(argv) {
       });
       return { asJson, code: res.exitCode, data: res };
     }
-    case "review":
+    case "review": {
       if (!["request", "ingest"].includes(sub)) throw badArgs(`Unknown review subcommand '${sub || ""}'`);
-      unimplemented(`review ${sub}`, "M09");
+      const projectRoot = requireProject(flags);
+      const runId = resolveActiveRunId(projectRoot, flags);
+      const mode = typeof flags.mode === "string" ? flags.mode : "full";
+      if (sub === "request") {
+        data = createReviewRequest({ projectRoot, runId, mode });
+      } else {
+        const res = ingestReviewReport({
+          projectRoot,
+          runId,
+          reportPath: flags.report,
+          publicKeyPath: flags["public-key"] || null,
+          mode,
+        });
+        if (!res.ok) return { asJson, code: EXIT_CODES.RULE_FAILURE, data: res };
+        data = res;
+      }
       break;
-    case "gate":
-      unimplemented("gate", "M09");
-      break;
+    }
+    case "gate": {
+      const projectRoot = requireProject(flags);
+      const runId = resolveActiveRunId(projectRoot, flags);
+      const res = await evaluateGate({
+        projectRoot,
+        runId,
+        scope: typeof flags.scope === "string" ? flags.scope : "full",
+        allowLimitations: Boolean(flags["allow-limitations"]),
+      });
+      return { asJson, code: res.exitCode, data: res };
+    }
     case "prototype":
       unimplemented("prototype", "M10");
       break;

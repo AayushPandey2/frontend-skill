@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
  * Thin provider hook adapter for Formforge V5.
- * Delegates directly to the canonical project gate without separate pass rules.
+ * Delegates directly to canonical lifecycle/gate freshness checks without separate pass rules.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { projectWorkspaceDir } from "./lib/core/paths.mjs";
 import { readJson } from "./lib/core/io.mjs";
+import { verifyStoredGate } from "./lib/lifecycle/gate.mjs";
 import { detectProvider, getProviderSpec } from "./lib/providers/detect.mjs";
 import { formatClaudeHook } from "./lib/providers/claude.mjs";
 import { formatCodexHook } from "./lib/providers/codex.mjs";
@@ -28,10 +29,8 @@ export function evaluateHook(projectRoot, env = process.env) {
     return { provider, hookSupport: spec.hookSupport, decision: "NOT_ACTIVE", output: null, exitCode: 0 };
   }
 
-  const gatePath = path.join(ws, "runs", activeRunId, "gate.json");
-  const gateResult = fs.existsSync(gatePath)
-    ? readJson(gatePath)
-    : { decision: "BLOCKED", reasons: [`Active run ${activeRunId} has no gate.json receipt yet`] };
+  // Recomputes cryptographic digests live so post-acceptance source/policy edits invalidate old seals
+  const gateResult = verifyStoredGate(projectRoot, activeRunId);
 
   if (provider === "claude") {
     return { provider, hookSupport: spec.hookSupport, decision: gateResult.decision, output: formatClaudeHook(gateResult), exitCode: 0 };

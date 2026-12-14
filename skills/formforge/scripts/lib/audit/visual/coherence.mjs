@@ -39,7 +39,7 @@ export function inspectVisualCoherence(ctx) {
   const review = ctx.review;
   const isIndependent = review && review.independenceLevel && !["self", "SELF_REVIEW"].includes(review.independenceLevel);
   if (!review || !isIndependent) {
-    return makeFinding({
+    const blockedArt1 = makeFinding({
       ruleId: "ART-001",
       inspectorId: "visual/coherence",
       status: "BLOCKED",
@@ -55,10 +55,12 @@ export function inspectVisualCoherence(ctx) {
       reproducibleConditions: ctx.conditions,
       correctionHint: "Run formforge review request and ingest an independent visual review report",
     });
+    if (!isExpressive) return [blockedArt1];
+    return [blockedArt1, makeFinding({ ...blockedArt1, ruleId: "ART-002", expected: `Independent motif review >= ${minScore}` })];
   }
 
   const pass = review.approved === true && Number(review.totalScore || 0) >= minScore;
-  return makeFinding({
+  const art001 = makeFinding({
     ruleId: "ART-001",
     inspectorId: "visual/coherence",
     status: pass ? "PASS" : "FAIL",
@@ -76,4 +78,12 @@ export function inspectVisualCoherence(ctx) {
     reproducibleConditions: ctx.conditions,
     correctionHint: "Address art direction feedback and re-submit for independent review",
   });
+
+  if (!isExpressive) return [art001];
+  const art002 = makeFinding({
+    ...art001,
+    ruleId: "ART-002",
+    expected: `Independent expressive motif and signature interaction alignment review >= ${minScore}`,
+  });
+  return [art001, art002];
 }

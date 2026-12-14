@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "5.0.0",
+  "provider": "claude",
+  "hookSupport": "supported",
+  "hookEvent": "Stop",
+  "subagentContextIsolation": "supported",
+  "entrypoint": "scripts/formforge.mjs",
+  "hookCommand": "node scripts/hook.mjs",
+  "installNotes": "Install canonical skills/formforge bundle and wire Stop hook to scripts/hook.mjs.",
+  "source": "https://code.claude.com/docs/en/hooks"
+}
