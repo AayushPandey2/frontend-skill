@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://formforge.dev/schemas/experiment.schema.json",
+  "title": "Formforge Experiment Record",
+  "type": "object",
+  "required": [
+    "schemaVersion", "id", "hypothesis", "fixedInputs", "variable",
+    "baselineRef", "candidateRef", "metrics", "uncertainty", "costs",
+    "artifacts", "outcome", "promotionDecision"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string", "pattern": "^5\\.\\d+\\.\\d+$" },
+    "id": { "type": "string", "minLength": 1 },
+    "createdAt": { "type": "string" },
+    "hypothesis": { "type": "string", "minLength": 5 },
+    "fixedInputs": { "type": "object" },
+    "variable": { "type": "string" },
+    "baselineRef": { "type": "string" },
+    "candidateRef": { "type": "string" },
+    "metrics": { "type": "object" },
+    "uncertainty": { "type": "object" },
+    "costs": { "type": "object" },
+    "artifacts": { "type": "array", "items": { "type": "string" } },
+    "outcome": { "type": "string", "enum": ["IMPROVED", "NEUTRAL", "REGRESSED", "BLOCKED"] },
+    "promotionDecision": { "type": "string", "enum": ["PROMOTE", "KEEP_EXPERIMENT", "REVERT", "QUARANTINE"] }
+  },
+  "additionalProperties": true
+}

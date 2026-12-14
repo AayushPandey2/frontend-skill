@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "sample-brief",
+  "rawBrief": "Describe the subject, target audience, primary user task, content facts, and technical constraints.",
+  "audience": null,
+  "domain": "general-service",
+  "experienceArchetype": "marketing",
+  "primaryUserTask": "Explore capabilities and complete primary action",
+  "contentFacts": [],
+  "constraints": [],
+  "stack": "vanilla",
+  "userPins": {},
+  "assetAvailability": {
+    "clientPhotos": [],
+    "clientLogos": [],
+    "brandGuide": null
+  },
+  "motionProfile": "product",
+  "routes": [
+    {
+      "id": "home",
+      "path": "/",
+      "title": "Home",
+      "assertions": [
+        { "id": "primary-action", "type": "click_selector", "selector": "[data-ff-trigger]", "expectText": "" }
+      ]
+    }
+  ],
+  "knownUnknowns": []
+}

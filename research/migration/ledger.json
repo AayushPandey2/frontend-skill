@@ -15,12 +15,12 @@
       "id": "M01",
       "title": "Upstream research, source/license matrix, migration plan",
       "status": "COMPLETED",
-      "commit": null
+      "commit": "cecc6c2"
     },
     {
       "id": "M02",
       "title": "Portable package, canonical core paths/schemas/routing, policy registry",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "commit": null
     },
     {
@@ -91,5 +91,5 @@
     }
   ],
   "blockers": [],
-  "nextStep": "M02: Build portable skills/formforge runtime package, schemas, policy registry, routing, and ASD-STE100 docs"
+  "nextStep": "M03: Implement catalog subsystem, migrate 297 existing assets into skills/formforge/assets/catalog/, and generate derived indexes & THIRD_PARTY_NOTICES.md"
 }

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "5.0.0",
+  "viewports": [320, 390, 768, 1024, 1440],
+  "referenceCoverage": 1,
+  "candidateEvaluationCoverage": 1,
+  "requiredFunctionalPassRate": 1,
+  "catalogAcceptedPassRate": 1,
+  "mandatoryFailuresAllowed": 0,
+  "mandatoryBlockedAllowed": 0,
+  "horizontalOverflowTolerancePx": 0,
+  "brokenRequiredAssetsAllowed": 0,
+  "minimumApplicableRadiusPx": 4,
+  "minimumExpressiveConcepts": 3,
+  "maximumStaticEligibleFamiliesExpressive": 3,
+  "maximumDesktopImmersiveWebGLContexts": 4,
+  "minimumFullReviewScore": 90,
+  "maximumRepairRounds": 3,
+  "maximumImprovementIterations": 10,
+  "stopAfterConsecutiveNonImprovements": 3,
+  "benchmarkTargetBlindPreference": 0.70
+}

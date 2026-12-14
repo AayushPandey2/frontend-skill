@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "sample-dna",
+  "visualThesis": "Subject-grounded visual identity",
+  "principles": ["Establish clear visual hierarchy around the user task."],
+  "traits": {
+    "symmetry": 0.5,
+    "density": 0.5,
+    "depth": 0.4,
+    "contrast": 0.75,
+    "typographicExpressiveness": 0.6,
+    "motionEnergy": 0.4,
+    "warmth": 0.5,
+    "technicality": 0.5,
+    "formality": 0.5,
+    "editorialCharacter": 0.5
+  },
+  "motif": {
+    "primary": "structural grid",
+    "secondary": null,
+    "semanticLink": "Derived from brief subject"
+  },
+  "tone": "clear-and-grounded",
+  "motionPersonality": "precise-restrained",
+  "compositionGrammar": "asymmetric-modular",
+  "avoid": ["unmotivated-card-grid", "placeholder-copy"],
+  "userPins": {}
+}

@@ -1,0 +1,347 @@
+{
+  "schemaVersion": "5.0.0",
+  "allowedThresholdOverrides": [
+    "minimumExpressiveConcepts",
+    "maximumDesktopImmersiveWebGLContexts"
+  ],
+  "nonWaivableKeys": [
+    "referenceCoverage",
+    "candidateEvaluationCoverage",
+    "requiredFunctionalPassRate",
+    "mandatoryFailuresAllowed",
+    "mandatoryBlockedAllowed",
+    "horizontalOverflowTolerancePx",
+    "brokenRequiredAssetsAllowed",
+    "minimumApplicableRadiusPx"
+  ],
+  "selectionWeightKeys": [
+    "domainTaskFit",
+    "visualDnaFit",
+    "siblingCompatibility",
+    "stateCompleteness",
+    "accessibility",
+    "responsiveSuitability",
+    "motion",
+    "performance",
+    "originalityContribution"
+  ],
+  "defaultWeights": {
+    "domainTaskFit": 0.20,
+    "visualDnaFit": 0.15,
+    "siblingCompatibility": 0.15,
+    "stateCompleteness": 0.12,
+    "accessibility": 0.12,
+    "responsiveSuitability": 0.10,
+    "motion": 0.07,
+    "performance": 0.05,
+    "originalityContribution": 0.04
+  },
+  "executionModes": {
+    "fast": {
+      "concepts": 1,
+      "prototypeTournament": false,
+      "scope": "narrow",
+      "description": "Single scoped direction for narrow patches and quick verification."
+    },
+    "standard": {
+      "concepts": 2,
+      "prototypeTournament": true,
+      "scope": "full",
+      "description": "Standard build with structural alternatives and full verification."
+    },
+    "deep": {
+      "concepts": 3,
+      "prototypeTournament": true,
+      "scope": "full-with-research",
+      "description": "Creative tournament, external source research, and full cross-state verification."
+    }
+  },
+  "motionProfiles": {
+    "quiet": {
+      "enforceStaticFamilyCap": false,
+      "maxWebglContexts": 0,
+      "allowAmbientMotion": false,
+      "weights": {
+        "domainTaskFit": 0.22,
+        "visualDnaFit": 0.14,
+        "siblingCompatibility": 0.14,
+        "stateCompleteness": 0.14,
+        "accessibility": 0.14,
+        "responsiveSuitability": 0.11,
+        "motion": 0.03,
+        "performance": 0.06,
+        "originalityContribution": 0.02
+      }
+    },
+    "product": {
+      "enforceStaticFamilyCap": false,
+      "maxWebglContexts": 1,
+      "allowAmbientMotion": false,
+      "weights": {
+        "domainTaskFit": 0.20,
+        "visualDnaFit": 0.15,
+        "siblingCompatibility": 0.15,
+        "stateCompleteness": 0.13,
+        "accessibility": 0.12,
+        "responsiveSuitability": 0.10,
+        "motion": 0.06,
+        "performance": 0.05,
+        "originalityContribution": 0.04
+      }
+    },
+    "expressive": {
+      "enforceStaticFamilyCap": true,
+      "maxWebglContexts": 2,
+      "allowAmbientMotion": true,
+      "weights": {
+        "domainTaskFit": 0.18,
+        "visualDnaFit": 0.17,
+        "siblingCompatibility": 0.15,
+        "stateCompleteness": 0.11,
+        "accessibility": 0.11,
+        "responsiveSuitability": 0.09,
+        "motion": 0.09,
+        "performance": 0.04,
+        "originalityContribution": 0.06
+      }
+    },
+    "immersive": {
+      "enforceStaticFamilyCap": true,
+      "maxWebglContexts": 4,
+      "allowAmbientMotion": true,
+      "weights": {
+        "domainTaskFit": 0.17,
+        "visualDnaFit": 0.17,
+        "siblingCompatibility": 0.15,
+        "stateCompleteness": 0.10,
+        "accessibility": 0.10,
+        "responsiveSuitability": 0.09,
+        "motion": 0.11,
+        "performance": 0.04,
+        "originalityContribution": 0.07
+      }
+    }
+  },
+  "domains": {
+    "ai": {
+      "keywords": ["\\bai\\b", "\\bllm", "machine learning", "neural", "inference", "agentic", "model"],
+      "defaultArchetype": "marketing",
+      "defaultMotionProfile": "expressive",
+      "density": "balanced",
+      "taskVisibility": "high",
+      "imagePolicy": "product-ui-or-procedural",
+      "performanceMaxBytes": 2000000,
+      "sections": ["interactive-capabilities", "architecture-trace", "benchmarks-or-proof", "getting-started"]
+    },
+    "devtools": {
+      "keywords": ["developer", "devtool", "\\bcli\\b", "\\bsdk\\b", "\\bapi\\b", "compiler", "database", "infra", "runtime"],
+      "defaultArchetype": "documentation",
+      "defaultMotionProfile": "product",
+      "density": "compact",
+      "taskVisibility": "high",
+      "imagePolicy": "code-and-diagram",
+      "performanceMaxBytes": 1500000,
+      "sections": ["live-workbench", "protocol-overview", "install-steps", "reference-index"]
+    },
+    "enterprise": {
+      "keywords": ["enterprise", "saas", "b2b", "compliance", "security", "workflow", "crm", "erp"],
+      "defaultArchetype": "marketing",
+      "defaultMotionProfile": "product",
+      "density": "balanced",
+      "taskVisibility": "high",
+      "imagePolicy": "product-ui",
+      "performanceMaxBytes": 1800000,
+      "sections": ["workflow-demonstration", "capabilities", "security-evidence", "deployment"]
+    },
+    "finance": {
+      "keywords": ["fintech", "finance", "bank", "ledger", "treasury", "trading", "payment", "accounting", "invoice"],
+      "defaultArchetype": "application",
+      "defaultMotionProfile": "quiet",
+      "density": "compact",
+      "taskVisibility": "critical",
+      "imagePolicy": "honest-data-viz",
+      "performanceMaxBytes": 1400000,
+      "sections": ["account-summary", "transactions-ledger", "controls", "audit-trail"]
+    },
+    "research": {
+      "keywords": ["research", "science", "laboratory", "lab", "physics", "biology", "observatory", "paper", "dataset"],
+      "defaultArchetype": "editorial",
+      "defaultMotionProfile": "product",
+      "density": "balanced",
+      "taskVisibility": "high",
+      "imagePolicy": "diagrams-and-data",
+      "performanceMaxBytes": 1800000,
+      "sections": ["thesis", "methodology", "findings-data", "publications"]
+    },
+    "education": {
+      "keywords": ["education", "course", "academy", "learning", "university", "curriculum", "tutorial"],
+      "defaultArchetype": "documentation",
+      "defaultMotionProfile": "product",
+      "density": "balanced",
+      "taskVisibility": "high",
+      "imagePolicy": "illustrations-and-diagrams",
+      "performanceMaxBytes": 1600000,
+      "sections": ["curriculum", "interactive-lesson", "progress", "enrollment"]
+    },
+    "health": {
+      "keywords": ["health", "medical", "clinic", "hospital", "patient", "telehealth", "wellness", "therapy"],
+      "defaultArchetype": "marketing",
+      "defaultMotionProfile": "quiet",
+      "density": "spacious",
+      "taskVisibility": "critical",
+      "imagePolicy": "authentic-or-labeled-standin",
+      "performanceMaxBytes": 1400000,
+      "sections": ["care-access", "services", "practitioners", "appointment-booking"]
+    },
+    "legal": {
+      "keywords": ["legal", "law", "attorney", "counsel", "regulatory", "contract", "policy"],
+      "defaultArchetype": "editorial",
+      "defaultMotionProfile": "quiet",
+      "density": "spacious",
+      "taskVisibility": "critical",
+      "imagePolicy": "minimal-typographic",
+      "performanceMaxBytes": 1200000,
+      "sections": ["practice-areas", "precedents", "counsel", "consultation"]
+    },
+    "ecommerce": {
+      "keywords": ["ecommerce", "shop", "store", "retail", "cart", "checkout", "catalog", "merchandise"],
+      "defaultArchetype": "commerce",
+      "defaultMotionProfile": "product",
+      "density": "balanced",
+      "taskVisibility": "high",
+      "imagePolicy": "product-photography-priority",
+      "performanceMaxBytes": 2200000,
+      "sections": ["featured-goods", "variant-configurator", "specifications", "bag-checkout"]
+    },
+    "luxury": {
+      "keywords": ["luxury", "atelier", "bespoke", "couture", "watch", "horology", "jewelry", "fragrance"],
+      "defaultArchetype": "commerce",
+      "defaultMotionProfile": "expressive",
+      "density": "spacious",
+      "taskVisibility": "medium",
+      "imagePolicy": "editorial-photography",
+      "performanceMaxBytes": 2500000,
+      "sections": ["campaign-opening", "craft-materials", "edition-showcase", "private-inquiry"]
+    },
+    "hospitality": {
+      "keywords": ["hotel", "hospitality", "resort", "guesthouse", "lodge", "booking", "travel", "spa"],
+      "defaultArchetype": "marketing",
+      "defaultMotionProfile": "product",
+      "density": "spacious",
+      "taskVisibility": "high",
+      "imagePolicy": "client-location-photography",
+      "performanceMaxBytes": 2200000,
+      "sections": ["place-arrival", "rooms-spaces", "amenities", "reservation"]
+    },
+    "restaurant": {
+      "keywords": ["restaurant", "bakery", "cafe", "coffee", "bistro", "dining", "menu", "kitchen", "wine"],
+      "defaultArchetype": "marketing",
+      "defaultMotionProfile": "product",
+      "density": "spacious",
+      "taskVisibility": "high",
+      "imagePolicy": "craft-detail-photography",
+      "performanceMaxBytes": 2000000,
+      "sections": ["house-story", "seasonal-menu", "hours-location", "table-booking"]
+    },
+    "architecture": {
+      "keywords": ["architect", "architecture", "urbanism", "spatial", "interior", "building", "monograph"],
+      "defaultArchetype": "editorial",
+      "defaultMotionProfile": "expressive",
+      "density": "spacious",
+      "taskVisibility": "medium",
+      "imagePolicy": "architectural-plates",
+      "performanceMaxBytes": 2400000,
+      "sections": ["practice-thesis", "selected-works", "materials-drawings", "studio-contact"]
+    },
+    "fashion": {
+      "keywords": ["fashion", "apparel", "garment", "lookbook", "collection", "runway", "textile"],
+      "defaultArchetype": "editorial",
+      "defaultMotionProfile": "expressive",
+      "density": "spacious",
+      "taskVisibility": "medium",
+      "imagePolicy": "editorial-lookbook",
+      "performanceMaxBytes": 2500000,
+      "sections": ["season-cover", "lookbook-sequence", "fabric-notes", "stockists"]
+    },
+    "gaming": {
+      "keywords": ["game", "gaming", "esports", "studio", "rpg", "indie game", "interactive world"],
+      "defaultArchetype": "immersive",
+      "defaultMotionProfile": "immersive",
+      "density": "balanced",
+      "taskVisibility": "medium",
+      "imagePolicy": "world-scenes-and-shaders",
+      "performanceMaxBytes": 3000000,
+      "sections": ["world-entrance", "mechanics-showcase", "lore-chapters", "wishlist-release"]
+    },
+    "music": {
+      "keywords": ["music", "audio", "synth", "record label", "album", "festival", "concert", "sound"],
+      "defaultArchetype": "immersive",
+      "defaultMotionProfile": "expressive",
+      "density": "balanced",
+      "taskVisibility": "medium",
+      "imagePolicy": "waveform-and-editorial",
+      "performanceMaxBytes": 2500000,
+      "sections": ["listening-stage", "releases-catalog", "tour-dates", "merch-tickets"]
+    },
+    "culture": {
+      "keywords": ["museum", "gallery", "exhibition", "culture", "archive", "festival", "cinema", "art"],
+      "defaultArchetype": "editorial",
+      "defaultMotionProfile": "expressive",
+      "density": "spacious",
+      "taskVisibility": "medium",
+      "imagePolicy": "curated-plates",
+      "performanceMaxBytes": 2200000,
+      "sections": ["curatorial-note", "exhibition-rooms", "program-calendar", "visit-tickets"]
+    },
+    "portfolio": {
+      "keywords": ["portfolio", "designer", "photographer", "studio", "creative director", "monograph"],
+      "defaultArchetype": "editorial",
+      "defaultMotionProfile": "expressive",
+      "density": "spacious",
+      "taskVisibility": "medium",
+      "imagePolicy": "work-first",
+      "performanceMaxBytes": 2200000,
+      "sections": ["statement", "index-of-works", "case-detail", "availability"]
+    },
+    "documentation": {
+      "keywords": ["docs", "documentation", "manual", "reference", "guide", "handbook", "specification"],
+      "defaultArchetype": "documentation",
+      "defaultMotionProfile": "quiet",
+      "density": "compact",
+      "taskVisibility": "critical",
+      "imagePolicy": "minimal-diagrams",
+      "performanceMaxBytes": 1200000,
+      "sections": ["quickstart", "concept-guides", "api-reference", "troubleshooting"]
+    },
+    "operations": {
+      "keywords": ["dashboard", "operations", "telemetry", "queue", "monitor", "analytics", "admin", "console"],
+      "defaultArchetype": "application",
+      "defaultMotionProfile": "quiet",
+      "density": "compact",
+      "taskVisibility": "critical",
+      "imagePolicy": "honest-charts-only",
+      "performanceMaxBytes": 1400000,
+      "sections": ["status-overview", "active-queues", "filters-inspector", "action-log"]
+    },
+    "mobile-utility": {
+      "keywords": ["mobile", "settings", "onboarding", "preferences", "account flow", "ios", "android"],
+      "defaultArchetype": "mobile",
+      "defaultMotionProfile": "product",
+      "density": "balanced",
+      "taskVisibility": "critical",
+      "imagePolicy": "minimal-icons",
+      "performanceMaxBytes": 1200000,
+      "sections": ["primary-flow", "controls-list", "confirmation-state", "recovery"]
+    },
+    "general-service": {
+      "keywords": ["service", "consulting", "agency", "workshop", "repair"],
+      "defaultArchetype": "marketing",
+      "defaultMotionProfile": "product",
+      "density": "balanced",
+      "taskVisibility": "high",
+      "imagePolicy": "authentic-context",
+      "performanceMaxBytes": 1800000,
+      "sections": ["service-scope", "process", "case-proof", "contact"]
+    }
+  }
+}

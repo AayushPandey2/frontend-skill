@@ -1,0 +1,25 @@
+{
+  "name": "formforge-skill",
+  "version": "5.0.0",
+  "description": "Portable executable frontend design architecture, selection, compilation, and browser-verified audit runtime.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "formforge": "./scripts/formforge.mjs"
+  },
+  "scripts": {
+    "doctor": "node ./scripts/formforge.mjs doctor",
+    "route": "node ./scripts/formforge.mjs route",
+    "catalog:validate": "node ./scripts/formforge.mjs catalog validate"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "axe-core": "4.14.1",
+    "playwright": "1.66.0",
+    "postcss": "8.5.6"
+  }
+}

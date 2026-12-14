@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://formforge.dev/schemas/policy.schema.json",
+  "title": "Formforge Policy Bundle",
+  "type": "object",
+  "required": ["schemaVersion"],
+  "properties": {
+    "schemaVersion": { "type": "string", "pattern": "^5\\.\\d+\\.\\d+$" },
+    "viewports": { "type": "array", "items": { "type": "integer", "minimum": 240, "maximum": 3840 }, "minItems": 1 },
+    "referenceCoverage": { "type": "number", "minimum": 0, "maximum": 1 },
+    "candidateEvaluationCoverage": { "type": "number", "minimum": 0, "maximum": 1 },
+    "requiredFunctionalPassRate": { "type": "number", "minimum": 0, "maximum": 1 },
+    "catalogAcceptedPassRate": { "type": "number", "minimum": 0, "maximum": 1 },
+    "mandatoryFailuresAllowed": { "type": "integer", "minimum": 0 },
+    "mandatoryBlockedAllowed": { "type": "integer", "minimum": 0 },
+    "horizontalOverflowTolerancePx": { "type": "number", "minimum": 0 },
+    "brokenRequiredAssetsAllowed": { "type": "integer", "minimum": 0 },
+    "minimumApplicableRadiusPx": { "type": "number", "minimum": 0 },
+    "minimumExpressiveConcepts": { "type": "integer", "minimum": 1 },
+    "maximumStaticEligibleFamiliesExpressive": { "type": "integer", "minimum": 0 },
+    "maximumDesktopImmersiveWebGLContexts": { "type": "integer", "minimum": 0 },
+    "minimumFullReviewScore": { "type": "number", "minimum": 0, "maximum": 100 },
+    "maximumRepairRounds": { "type": "integer", "minimum": 1 },
+    "maximumImprovementIterations": { "type": "integer", "minimum": 1 },
+    "stopAfterConsecutiveNonImprovements": { "type": "integer", "minimum": 1 },
+    "benchmarkTargetBlindPreference": { "type": "number", "minimum": 0, "maximum": 1 }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://formforge.dev/schemas/routing.schema.json",
+  "title": "Formforge Routing Registry",
+  "type": "object",
+  "required": ["schemaVersion", "defaultContextBudgetTokens", "roadmaps", "commands"],
+  "properties": {
+    "schemaVersion": { "type": "string", "pattern": "^5\\.\\d+\\.\\d+$" },
+    "defaultContextBudgetTokens": { "type": "integer", "minimum": 500 },
+    "roadmaps": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["id", "ref", "keywords", "defaultMotionProfile"],
+        "properties": {
+          "id": { "type": "string" },
+          "ref": { "type": "string" },
+          "keywords": { "type": "array", "items": { "type": "string" } },
+          "defaultMotionProfile": { "type": "string", "enum": ["quiet", "product", "expressive", "immersive"] }
+        }
+      }
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "aliases", "intent", "workflow", "allowed_modes", "required_inputs",
+          "roadmap_strategy", "required_capabilities", "allowed_writes", "read_refs",
+          "optional_refs", "required_artifacts", "gate_profile"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "aliases": { "type": "array", "items": { "type": "string" } },
+          "intent": { "type": "string" },
+          "workflow": { "type": "string" },
+          "allowed_modes": { "type": "array", "items": { "type": "string" } },
+          "required_inputs": { "type": "array", "items": { "type": "string" } },
+          "roadmap_strategy": { "type": "string" },
+          "required_capabilities": { "type": "array", "items": { "type": "string" } },
+          "allowed_writes": { "type": "array", "items": { "type": "string" } },
+          "read_refs": { "type": "array", "items": { "type": "string" } },
+          "optional_refs": { "type": "array", "items": { "type": "string" } },
+          "required_artifacts": { "type": "array", "items": { "type": "string" } },
+          "gate_profile": { "type": "string" },
+          "context_budget_tokens": { "type": "integer", "minimum": 200 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
