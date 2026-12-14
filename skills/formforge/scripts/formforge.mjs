@@ -14,6 +14,9 @@ import { buildInventory } from "./lib/planning/inventory.mjs";
 import { generateDesignDna } from "./lib/intelligence/dna.mjs";
 import { solveJointSelection } from "./lib/selection/solve.mjs";
 import { buildTokenSystem } from "./lib/tokens/export.mjs";
+import { buildCompositionPlan } from "./lib/composition/plan.mjs";
+import { buildDesignIr } from "./lib/compiler/ir.mjs";
+import { compileRun } from "./lib/compiler/emit.mjs";
 import { formatOutput, logError } from "./lib/core/logging.mjs";
 import { resolveRoute } from "./lib/routing/resolve.mjs";
 import { getRuntimeCapabilities } from "./lib/providers/capabilities.mjs";
@@ -227,9 +230,14 @@ async function cmdSelect(flags) {
 
   const solved = solveJointSelection(brief, dna, { inventory, projectRoot });
   const tokens = buildTokenSystem(solved.chosenItems, dna, brand);
+  const content = readJson(path.join(rDir, "plan/content.json"));
+  const composition = buildCompositionPlan(brief, dna, solved.chosenItems);
+  const ir = buildDesignIr({ brief, dna, content, inventory, composition, selectedItems: solved.chosenItems });
 
   writeJsonAtomic(path.join(rDir, "plan/concepts.json"), solved.concepts);
   writeJsonAtomic(path.join(rDir, "plan/background-plan.json"), solved.backgroundPlan);
+  writeJsonAtomic(path.join(rDir, "plan/composition-plan.json"), composition);
+  writeJsonAtomic(path.join(rDir, "plan/design-ir.json"), ir);
   writeJsonAtomic(path.join(rDir, "plan/tokens.json"), tokens);
   writeJsonAtomic(path.join(rDir, "selection/scores.json"), solved.selection);
   writeJsonAtomic(path.join(projectWorkspaceDir(projectRoot), "state.json"), {
@@ -372,9 +380,12 @@ async function dispatch(argv) {
       if (sub !== "tokens") throw badArgs(`Unknown export target '${sub || ""}'. Expected: tokens`);
       data = await cmdExportTokens(flags);
       break;
-    case "compile":
-      unimplemented("compile", "M05");
+    case "compile": {
+      const projectRoot = requireProject(flags);
+      const runId = resolveActiveRunId(projectRoot, flags);
+      data = compileRun({ projectRoot, runId, dryRun: Boolean(flags["dry-run"]) });
       break;
+    }
     case "research":
       if (!["plan", "ingest"].includes(sub)) throw badArgs(`Unknown research subcommand '${sub || ""}'`);
       unimplemented(`research ${sub}`, "M07");
