@@ -69,13 +69,13 @@
       "id": "M10",
       "title": "Prototype tournament, visual perception, originality and scoped surgery",
       "status": "COMPLETED",
-      "commit": "pending"
+      "commit": "17c3f82"
     },
     {
       "id": "M11",
       "title": "Learning, ablation, bounded improvement, promotion/retirement",
-      "status": "PENDING",
-      "commit": null
+      "status": "COMPLETED",
+      "commit": "pending"
     },
     {
       "id": "M12",
@@ -91,5 +91,5 @@
     }
   ],
   "blockers": [],
-  "nextStep": "M11: Learning loop, project/skill memory isolation, root-cause classifier, and promotion/retirement gates"
+  "nextStep": "M12: Optional local Formforge Studio (read-only API consumer), followed by M13 benchmarks, parity port, cleanup, and release verification"
 }
