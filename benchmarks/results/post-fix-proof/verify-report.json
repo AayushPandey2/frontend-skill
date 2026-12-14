@@ -1,0 +1,51 @@
+{
+  "siteDir": "benchmarks/results/post-fix-proof",
+  "verifiedAt": "2026-12-14T03:48:53.978Z",
+  "viewports": {
+    "360": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 120
+    },
+    "768": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 120
+    },
+    "1280": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 120
+    },
+    "1440": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 120
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "keyboard": {
+    "tabStopsTested": 10,
+    "focusVisibleFound": true,
+    "trapDetected": false
+  },
+  "reducedMotion": {
+    "pass": true,
+    "runningAnimations": 0
+  },
+  "interactions": [],
+  "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "violations": []
+  },
+  "pass": true,
+  "undefinedTokens": []
+}

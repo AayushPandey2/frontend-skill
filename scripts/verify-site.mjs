@@ -292,10 +292,13 @@ export async function verifySiteDir(siteDir, { outDir = siteDir, assertions = []
       await context.close();
     }
 
-    // Undefined CSS var(--ff-*) token audit across styles
-    const htmlRaw = fs.readFileSync(path.join(absSiteDir, 'index.html'), 'utf8');
-    const declaredVars = new Set([...htmlRaw.matchAll(/(--ff-[a-z0-9-]+)\s*:/gi)].map((m) => m[1]));
-    const usedVars = new Set([...htmlRaw.matchAll(/var\(\s*(--ff-[a-z0-9-]+)\s*\)/gi)].map((m) => m[1]));
+    // Undefined CSS var(--ff-*) token audit across HTML and CSS files in siteDir
+    const styleRaw = fs.readdirSync(absSiteDir)
+      .filter((f) => f.endsWith('.html') || f.endsWith('.css'))
+      .map((f) => fs.readFileSync(path.join(absSiteDir, f), 'utf8'))
+      .join('\n');
+    const declaredVars = new Set([...styleRaw.matchAll(/(--ff-[a-z0-9-]+)\s*:/gi)].map((m) => m[1]));
+    const usedVars = new Set([...styleRaw.matchAll(/var\(\s*(--ff-[a-z0-9-]+)\s*\)/gi)].map((m) => m[1]));
     report.undefinedTokens = [...usedVars].filter((v) => !declaredVars.has(v));
 
     const noOverflow = Object.values(report.viewports).every((v) => v.overflow === 0);

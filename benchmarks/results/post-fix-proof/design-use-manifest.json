@@ -1,0 +1,82 @@
+{
+  "brief_summary": "Vellum Trace SaaS observability landing page (post-fix two-agent proof)",
+  "roadmap": "saas-landing",
+  "roadmap_path": "guides/roadmaps/saas-landing.md",
+  "design_tokens_path": "design-tokens.css",
+  "fonts": {
+    "display": "Bricolage Grotesque",
+    "body": "Plus Jakarta Sans",
+    "mono": "JetBrains Mono",
+    "source": "google-fonts"
+  },
+  "visual_system": {
+    "direction": "dir-product-led",
+    "palette": "pal-technical-blue",
+    "typography": "type-neo-grotesk",
+    "background": "bg-dot-matrix",
+    "layout": "lay-product-led-split",
+    "motion": "mot-button-press"
+  },
+  "components_used": [
+    {
+      "requirement": "Sticky section navigation bar",
+      "reference_id": "cmp-navigation-primitives-bottom-nav",
+      "source_path": "references/components/navigation-primitives/cmp-navigation-primitives-bottom-nav",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Adapted .ff-nav-bottom-nav into sticky top hairline navigation bar with aria-current tracking",
+      "license_notice_preserved": true,
+      "verification_status": "PENDING"
+    },
+    {
+      "requirement": "Architectural crosshair primary CTA",
+      "reference_id": "cmp-buttons-animated-cta",
+      "source_path": "references/components/buttons/cmp-buttons-animated-cta",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Adapted .ff-but-animated-cta__b specular handoff CTA with reduced-motion fallback",
+      "license_notice_preserved": true,
+      "verification_status": "PENDING"
+    },
+    {
+      "requirement": "Interactive hero telemetry mode tabs",
+      "reference_id": "cmp-tabs-segments-boxed",
+      "source_path": "references/components/tabs-segments/cmp-tabs-segments-boxed",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Adapted .ff-tab-boxed 3-mode inspector (Flamegraph / Tail Rules / Cost Ledger)",
+      "license_notice_preserved": true,
+      "verification_status": "PENDING"
+    },
+    {
+      "requirement": "Expandable shard telemetry bento cards",
+      "reference_id": "cmp-cards-interactive",
+      "source_path": "references/components/cards/cmp-cards-interactive",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Adapted .ff-car-interactive into 7fr/5fr asymmetric shard cards with live specs toggle",
+      "license_notice_preserved": true,
+      "verification_status": "PENDING"
+    },
+    {
+      "requirement": "Validated sandbox provisioning form",
+      "reference_id": "cmp-forms-contact",
+      "source_path": "references/components/forms/cmp-forms-contact",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Adapted .ff-for-contact with email/workload validation and aria-invalid focus handoff",
+      "license_notice_preserved": true,
+      "verification_status": "PENDING"
+    },
+    {
+      "requirement": "Validation alert & confirmation live toasts",
+      "reference_id": "cmp-toasts-alerts-error",
+      "source_path": "references/components/toasts-alerts/cmp-toasts-alerts-error",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Adapted .ff-toa-error role=alert validation summary + .ff-toa-success confirmation banner",
+      "license_notice_preserved": true,
+      "verification_status": "PENDING"
+    }
+  ]
+}
