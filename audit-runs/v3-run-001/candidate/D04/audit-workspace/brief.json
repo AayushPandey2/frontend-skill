@@ -1,0 +1,15 @@
+{
+  "site_id": "D04",
+  "brief_summary": "Tadao & Partners architectural monograph with live orthographic elevation vs acoustic section blueprint",
+  "domain": "architecture-studio",
+  "audience": "Cultural institutions, museum curators, and private patrons",
+  "motion_profile": "expressive",
+  "roadmap": "editorial-portfolio",
+  "planned_background": "bg-diagonal-hatching",
+  "stack": "vanilla-html-css-js",
+  "constraints": [
+    "Zero horizontal overflow across 320/390/768/1024/1440",
+    "100% eligible reference coverage",
+    "WCAG AA contrast + reduced-motion"
+  ]
+}

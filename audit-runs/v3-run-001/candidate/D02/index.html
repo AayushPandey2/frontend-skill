@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vespera Stoneware — Architectural Kiln Editions</title>
+  <link rel="stylesheet" href="design-tokens.css">
+</head>
+<body class="ff-bg-monochrome-grain">
+  <!-- Uiverse MIT adapted license preserved -->
+  <header class="studio-header">
+    <a href="#top" class="studio-wordmark">Vespera Stoneware</a>
+    <nav class="ff-nav-nav-link" aria-label="Studio navigation">
+      <a class="ff-nav-nav-link__a" href="#catalog" aria-current="page">Editions</a>
+      <a class="ff-nav-nav-link__a" href="#reserve">Commission</a>
+    </nav>
+    <div class="ff-dia-side-drawer">
+      <button type="button" id="bag-open" class="bag-trigger">Bag <span id="bag-count">0</span></button>
+    </div>
+  </header>
+
+  <main class="shell" id="top">
+    <section class="editorial-hero" aria-labelledby="hero-h1">
+      <div>
+        <p class="eyebrow">Kiln Firing No. 04 // High-Fire Reduction</p>
+        <h1 id="hero-h1">Thrown Chamotte Vessels Shaped for Quiet Rooms.</h1>
+        <p class="studio-note">Wheel-thrown architectural stoneware and wood-ash tea bowls fired at 1,280°C in numbered seasonal batches.</p>
+      </div>
+
+      <div class="glaze-studio-card">
+        <div class="glaze-header">
+          <span>Active Glaze Selection</span>
+          <strong id="sku-readout">VSP-BAS · Raw Basalt</strong>
+        </div>
+        <div id="swatch-sample" class="vessel-preview-swatch" style="background:#2A2826;color:#F5F1EA;">
+          <span>CONE 10 REDUCTION</span>
+          <span id="glaze-surface">Dry basalt slip</span>
+        </div>
+        <fieldset class="ff-rad-outlined" id="glaze-radios">
+          <legend>Select Mineral Glaze Finish</legend>
+          <label class="ff-rad-outlined__o">
+            <span><input type="radio" name="glaze" value="VSP-BAS" data-glaze="Raw Basalt" data-hex="#2A2826" data-ink="#F5F1EA" data-note="Dry basalt slip" checked> Raw Basalt</span>
+            <span>Matte Iron</span>
+          </label>
+          <label class="ff-rad-outlined__o">
+            <span><input type="radio" name="glaze" value="VSP-OCH" data-glaze="Smoked Ochre" data-hex="#B24B2E" data-ink="#FFFFFF" data-note="Wood-ash iron wash"> Smoked Ochre</span>
+            <span>Kiln Flame</span>
+          </label>
+          <label class="ff-rad-outlined__o">
+            <span><input type="radio" name="glaze" value="VSP-CHK" data-glaze="Chalk Slip" data-hex="#E4DDD0" data-ink="#1B1917" data-note="Kaolin brushed body"> Chalk Slip</span>
+            <span>Unvitrified</span>
+          </label>
+        </fieldset>
+      </div>
+    </section>
+
+    <section id="catalog" aria-label="Vessel Catalog">
+      <div class="filter-bar">
+        <div class="ff-bad-selectable" role="group" aria-label="Filter editions">
+          <button type="button" class="ff-bad-selectable__chip" aria-pressed="true" data-filter="all">All Vessels</button>
+          <button type="button" class="ff-bad-selectable__chip" aria-pressed="false" data-filter="kiln">Kiln No. 04</button>
+          <button type="button" class="ff-bad-selectable__chip" aria-pressed="false" data-filter="bowls">Tea Bowls</button>
+          <button type="button" class="ff-bad-selectable__chip" aria-pressed="false" data-filter="plinths">Plinths</button>
+        </div>
+        <span style="font-family:var(--ff-mono);font-size:0.8rem;color:var(--ff-muted);" id="catalog-count">3 EDITIONS SHOWN</span>
+      </div>
+
+      <div class="vessel-grid">
+        <article class="ff-car-product" data-cat="bowls kiln">
+          <div class="vessel-silhouette" aria-hidden="true">
+            <svg viewBox="0 0 220 140">
+              <line x1="20" y1="112" x2="200" y2="112" stroke="#D5C9B9" stroke-width="1"/>
+              <path class="glaze-body" d="M45 34 C50 84 74 102 110 102 C146 102 170 84 175 34 Z" fill="#2A2826" fill-opacity="0.14" stroke="#1B1917" stroke-width="1.6"/>
+              <line x1="82" y1="102" x2="138" y2="102" stroke="#B24B2E" stroke-width="2.5"/>
+              <text x="110" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5C544C">132 MM · FOOT RING</text>
+            </svg>
+          </div>
+          <div>
+            <div class="vessel-meta"><span>TEA BOWL</span><span>$165.00</span></div>
+            <h2>Kuro Raku Chawan</h2>
+            <p class="vessel-desc">Heavy foot-ring tea bowl trimmed damp for radiant heat retention during gongfu service.</p>
+          </div>
+          <div class="ff-but-animated-cta">
+            <button type="button" class="ff-but-animated-cta__b add-btn" data-name="Kuro Raku Chawan" data-price="165">
+              <span>Add to Bag</span>
+              <span class="ff-but-animated-cta__a" aria-hidden="true">&#8594;</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="ff-car-product" data-cat="plinths kiln">
+          <div class="vessel-silhouette" aria-hidden="true">
+            <svg viewBox="0 0 220 140">
+              <line x1="20" y1="114" x2="200" y2="114" stroke="#D5C9B9" stroke-width="1"/>
+              <rect class="glaze-body" x="62" y="22" width="96" height="88" fill="#2A2826" fill-opacity="0.14" stroke="#1B1917" stroke-width="1.6"/>
+              <line x1="62" y1="44" x2="158" y2="44" stroke="#B24B2E" stroke-width="2"/>
+              <text x="110" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5C544C">210 MM · HOLLOW SLAB</text>
+            </svg>
+          </div>
+          <div>
+            <div class="vessel-meta"><span>PLINTH</span><span>$340.00</span></div>
+            <h2>Kiln Monolith Plinth</h2>
+            <p class="vessel-desc">Slab-built hollow stoneware riser stamped with grog texture for botanical or gallery staging.</p>
+          </div>
+          <div class="ff-but-animated-cta">
+            <button type="button" class="ff-but-animated-cta__b add-btn" data-name="Kiln Monolith Plinth" data-price="340">
+              <span>Add to Bag</span>
+              <span class="ff-but-animated-cta__a" aria-hidden="true">&#8594;</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="ff-car-product" data-cat="bowls">
+          <div class="vessel-silhouette" aria-hidden="true">
+            <svg viewBox="0 0 220 140">
+              <line x1="20" y1="112" x2="200" y2="112" stroke="#D5C9B9" stroke-width="1"/>
+              <ellipse cx="110" cy="40" rx="74" ry="16" fill="none" stroke="#1B1917" stroke-width="1.6"/>
+              <path class="glaze-body" d="M36 40 C48 92 78 104 110 104 C142 104 172 92 184 40 Z" fill="#2A2826" fill-opacity="0.14" stroke="#1B1917" stroke-width="1.6"/>
+              <text x="110" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5C544C">285 MM · FLARED BASIN</text>
+            </svg>
+          </div>
+          <div>
+            <div class="vessel-meta"><span>SERVING BOWL</span><span>$210.00</span></div>
+            <h2>Kamogawa Shallow Dish</h2>
+            <p class="vessel-desc">Wide flared basin finished in unglazed chamotte rim with translucent pine-ash pooling inside.</p>
+          </div>
+          <div class="ff-but-animated-cta">
+            <button type="button" class="ff-but-animated-cta__b add-btn" data-name="Kamogawa Shallow Dish" data-price="210">
+              <span>Add to Bag</span>
+              <span class="ff-but-animated-cta__a" aria-hidden="true">&#8594;</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="footer-studio" id="reserve" aria-label="Trade commission and bag live status">
+      <form class="ff-for-checkout" id="trade-form" novalidate>
+        <label for="trade-email"><strong>Architect &amp; Hospitality Tableware Dispatch</strong></label>
+        <div class="ff-for-checkout__row">
+          <input id="trade-email" type="email" placeholder="studio@architecture.jp" aria-describedby="trade-err" required>
+          <button type="submit" class="bag-trigger">Request Trade Sheet</button>
+        </div>
+        <p id="trade-err" class="field-error" role="alert" hidden>Please provide a valid studio email.</p>
+      </form>
+
+      <div class="ff-toa-success" role="status" aria-live="polite">
+        <span id="bag-toast">Studio dispatch ready — select a glaze finish or add any vessel to your bag.</span>
+        <button type="button" id="open-bag-inline" class="bag-trigger">Inspect Bag</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="ff-dia-side-drawer__dlg" id="bag-dialog" aria-labelledby="bag-title">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 id="bag-title" style="margin:0;font-family:var(--ff-disp);">Studio Bag</h2>
+      <button type="button" id="bag-close" class="qty-btn" aria-label="Close bag">&times;</button>
+    </div>
+    <p id="bag-summary" style="margin:0;font-family:var(--ff-mono);font-size:0.85rem;color:var(--ff-muted);">0 items</p>
+    <div id="bag-items"></div>
+    <div style="border-top:1px solid var(--ff-border);padding-top:14px;display:grid;gap:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--ff-mono);">
+        <span>Estimated Subtotal</span>
+        <strong id="bag-subtotal">$0.00</strong>
+      </div>
+      <form id="bag-checkout-form" novalidate style="display:grid;gap:8px;">
+        <label for="bag-res-email" style="font-family:var(--ff-mono);font-size:0.78rem;">Reservation Email</label>
+        <input id="bag-res-email" type="email" placeholder="collector@domain.com" aria-describedby="bag-res-err" required>
+        <p id="bag-res-err" class="field-error" role="alert" hidden>Add at least one vessel and a valid email to reserve.</p>
+        <button type="submit" class="ff-but-animated-cta__b">Reserve Kiln Edition <span aria-hidden="true">&#8594;</span></button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    const bag = [];
+    let activeGlaze = 'Raw Basalt (VSP-BAS)';
+    const toastEl = document.getElementById('bag-toast');
+
+    document.querySelectorAll('#glaze-radios input[type="radio"]').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        activeGlaze = `${inp.dataset.glaze} (${inp.value})`;
+        document.getElementById('sku-readout').textContent = `${inp.value} · ${inp.dataset.glaze}`;
+        const box = document.getElementById('swatch-sample');
+        box.style.backgroundColor = inp.dataset.hex;
+        box.style.color = inp.dataset.ink;
+        document.querySelectorAll('.glaze-body').forEach((el) => el.setAttribute('fill', inp.dataset.hex));
+        document.getElementById('glaze-surface').textContent = inp.dataset.note;
+        toastEl.textContent = 'Glaze active: ' + activeGlaze;
+      });
+    });
+
+    document.querySelectorAll('.ff-bad-selectable__chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.ff-bad-selectable__chip').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+        chip.setAttribute('aria-pressed', 'true');
+        const f = chip.dataset.filter;
+        let visible = 0;
+        document.querySelectorAll('.ff-car-product').forEach((card) => {
+          const cats = card.dataset.cat.split(' ');
+          const show = f === 'all' || cats.includes(f);
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+        document.getElementById('catalog-count').textContent = `${visible} EDITIONS SHOWN`;
+      });
+    });
+
+    function renderBag() {
+      const totalItems = bag.reduce((s, x) => s + x.qty, 0);
+      const totalPrice = bag.reduce((s, x) => s + x.qty * x.price, 0);
+      document.getElementById('bag-count').textContent = String(totalItems);
+      document.getElementById('bag-summary').textContent = totalItems === 1 ? '1 item' : `${totalItems} items`;
+      document.getElementById('bag-subtotal').textContent = `$${totalPrice.toFixed(2)}`;
+      const list = document.getElementById('bag-items');
+      list.innerHTML = '';
+      bag.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'qty-row';
+        row.innerHTML = `<div><strong>${item.name}</strong><br><small style="color:var(--ff-muted)">${item.glaze} · $${item.price}</small></div><div><button type="button" class="qty-btn dec" data-idx="${idx}" aria-label="Decrease quantity">-</button> <span style="font-family:var(--ff-mono);padding:0 6px;">${item.qty}</span> <button type="button" class="qty-btn inc" data-idx="${idx}" aria-label="Increase quantity">+</button></div>`;
+        list.appendChild(row);
+      });
+      list.querySelectorAll('.dec').forEach((b) => b.addEventListener('click', () => {
+        const it = bag[Number(b.dataset.idx)];
+        if (it.qty > 1) it.qty -= 1; else bag.splice(Number(b.dataset.idx), 1);
+        renderBag();
+      }));
+      list.querySelectorAll('.inc').forEach((b) => b.addEventListener('click', () => {
+        bag[Number(b.dataset.idx)].qty += 1;
+        renderBag();
+      }));
+    }
+
+    document.querySelectorAll('.add-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.name;
+        const price = Number(btn.dataset.price);
+        const found = bag.find((x) => x.name === name && x.glaze === activeGlaze);
+        if (found) found.qty += 1; else bag.push({ name, price, glaze: activeGlaze, qty: 1 });
+        renderBag();
+        toastEl.textContent = `Added ${name} (${activeGlaze}) to bag — ${bag.reduce((s, x) => s + x.qty, 0)} item total.`;
+      });
+    });
+
+    const bagDlg = document.getElementById('bag-dialog');
+    document.getElementById('bag-open').addEventListener('click', () => bagDlg.showModal());
+    document.getElementById('open-bag-inline').addEventListener('click', () => bagDlg.showModal());
+    document.getElementById('bag-close').addEventListener('click', () => bagDlg.close());
+
+    document.getElementById('trade-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('trade-email');
+      const err = document.getElementById('trade-err');
+      if (!inp.value || !inp.value.includes('@')) {
+        inp.setAttribute('aria-invalid', 'true');
+        err.hidden = false;
+        return;
+      }
+      inp.setAttribute('aria-invalid', 'false');
+      err.hidden = true;
+      toastEl.textContent = 'Trade catalog sent to ' + inp.value;
+    });
+
+    document.getElementById('bag-checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('bag-res-email');
+      const err = document.getElementById('bag-res-err');
+      if (bag.length === 0 || !inp.value || !inp.value.includes('@')) {
+        inp.setAttribute('aria-invalid', 'true');
+        err.hidden = false;
+        return;
+      }
+      inp.setAttribute('aria-invalid', 'false');
+      err.hidden = true;
+      const total = bag.reduce((s, x) => s + x.qty * x.price, 0);
+      bag.length = 0;
+      renderBag();
+      bagDlg.close();
+      toastEl.textContent = `Reserved kiln batch ($${total.toFixed(2)}) for ${inp.value}.`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kestrel Trace — Deterministic Execution Replay</title>
+  <link rel="stylesheet" href="design-tokens.css">
+</head>
+<body class="ff-bg-fine-grid">
+  <!-- Uiverse MIT adapted license preserved -->
+  <header class="topbar">
+    <a href="#top" class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>KESTREL TRACE // V3.4</a>
+    <nav class="ff-nav-nav-link" aria-label="Primary sections">
+      <button type="button" id="nav-drawer-btn" class="ff-nav-nav-link__toggle" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
+      <div class="ff-nav-nav-link__links" id="primary-nav-links" data-open="false">
+        <a class="ff-nav-nav-link__a" href="#workbench" aria-current="page">Workbench</a>
+        <a class="ff-nav-nav-link__a" href="#architecture">Engine</a>
+        <a class="ff-nav-nav-link__a" href="#updates">Changelog</a>
+      </div>
+    </nav>
+    <div class="ff-dia-form">
+      <button type="button" id="open-sandbox" class="btn-outline">Request Sandbox</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="hero-workbench" id="workbench" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <div>
+          <p class="hud-tag">[ KERNEL EBPF // ZERO-COPY CAPTURE ]</p>
+          <h1 id="hero-title">Replay Distributed Fork States Locally.</h1>
+          <p class="lede">Record production RPC boundaries at sub-millisecond overhead and scrub through exact thread interleavings on any workstation.</p>
+          <div class="ff-but-animated-cta">
+            <button type="button" id="hero-cta" class="ff-but-animated-cta__b">
+              <span>Inspect Live Node</span>
+              <span class="ff-but-animated-cta__a" aria-hidden="true">&#8594;</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cli-box" aria-label="CLI installation options">
+          <div class="cli-switches">
+            <button type="button" class="cli-pill" aria-pressed="true" data-cmd="npm install -g @kestrel/cli">NPM</button>
+            <button type="button" class="cli-pill" aria-pressed="false" data-cmd="cargo install kestrel-cli">Cargo</button>
+            <button type="button" class="cli-pill" aria-pressed="false" data-cmd="docker run --rm kestrel/node:3.4">Docker</button>
+          </div>
+          <div class="cli-command">
+            <code id="cli-text">npm install -g @kestrel/cli</code>
+            <button type="button" id="copy-cli" class="btn-outline">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="ff-tab-pill">
+          <div class="ff-tab-pill__bar" role="tablist" aria-label="Telemetry pipeline stage">
+            <button type="button" role="tab" aria-selected="true" class="ff-tab-pill__tab" data-view="Ingest">Ingest</button>
+            <button type="button" role="tab" aria-selected="false" class="ff-tab-pill__tab" data-view="Replay">Replay</button>
+            <button type="button" role="tab" aria-selected="false" class="ff-tab-pill__tab" data-view="Diff">Diff</button>
+          </div>
+          <div class="ff-tab-pill__pan" role="tabpanel" id="view-readout">
+            <div class="span-meta">
+              <span id="stage-region">NODE: eu-central-01 // 0.42 ms p99</span>
+              <span id="stage-lock">FRAMES: 1,420 RECORDED</span>
+            </div>
+            <div class="span-bars">
+              <div class="span-row">
+                <span class="span-label">wal.fsync</span>
+                <div class="span-track"><div class="span-fill" id="bar-1" style="transform:scaleX(0.74);"></div></div>
+                <span class="span-val" id="val-1">0.42 ms</span>
+              </div>
+              <div class="span-row">
+                <span class="span-label">raft.commit</span>
+                <div class="span-track"><div class="span-fill" id="bar-2" style="transform:scaleX(0.52);"></div></div>
+                <span class="span-val" id="val-2">0.29 ms</span>
+              </div>
+              <div class="span-row">
+                <span class="span-label">ebpf.ring</span>
+                <div class="span-track"><div class="span-fill" id="bar-3" style="transform:scaleX(0.28);"></div></div>
+                <span class="span-val" id="val-3">0.11 ms</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-ledger" id="architecture" aria-label="Core subsystem telemetry">
+      <article class="ff-car-interactive" id="card-ebpf">
+        <h2>01 / Syscall Ringbuffer</h2>
+        <p>Pinned per-CPU ringbuffers capture gRPC payloads without garbage-collection pauses or socket duplication.</p>
+        <button type="button" class="ff-car-interactive__b" aria-pressed="false" data-inspect="Pinned 64MB zero-copy buffer active.">Inspect Spec</button>
+      </article>
+      <article class="ff-car-interactive" id="card-clock">
+        <h2>02 / Logical Clock Lock</h2>
+        <p>Seeded PRNG and monotonic clock shims guarantee byte-identical state reproduction under replay.</p>
+        <button type="button" class="ff-car-interactive__b" aria-pressed="false" data-inspect="Deterministic seed verified across 48 edge regions.">Inspect Spec</button>
+      </article>
+      <article class="ff-car-interactive" id="card-diff">
+        <h2>03 / Divergence Bisect</h2>
+        <p>Pinpoint the exact instruction frame where a branch trace departed from baseline latency envelopes.</p>
+        <button type="button" class="ff-car-interactive__b" aria-pressed="false" data-inspect="Bisect depth: 18us per instruction step.">Inspect Spec</button>
+      </article>
+    </section>
+
+    <section class="lower-grid" id="updates" aria-label="Release digest and notifications">
+      <form class="ff-for-newsletter" id="digest-form" novalidate>
+        <label for="digest-email"><strong>Engineering Changelog &amp; Kernel ABI Advisories</strong></label>
+        <div class="ff-for-newsletter__row">
+          <input id="digest-email" type="email" placeholder="ops@company.dev" aria-describedby="digest-help digest-error" required>
+          <button type="submit" class="btn-outline">Subscribe</button>
+        </div>
+        <p id="digest-error" class="field-error" role="alert" hidden>Enter a valid engineering email address.</p>
+        <small id="digest-help">Monthly kernel probe benchmarks only. Zero marketing relays.</small>
+      </form>
+
+      <div class="ff-toa-success" id="status-toast" role="status" aria-live="polite">
+        <span id="toast-msg">Telemetry channel ready — select a pipeline stage or open sandbox provisioning.</span>
+        <button type="button" id="dismiss-toast" class="btn-outline">Acknowledge</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="ff-dia-form__dlg" id="sandbox-dialog" aria-labelledby="dlg-title">
+    <h2 id="dlg-title" style="margin:0;font-family:var(--ff-disp);">Provision Replay Sandbox</h2>
+    <p style="margin:6px 0 0;color:var(--ff-muted);font-size:0.9rem;">Assigns an isolated eBPF collector node for 72 hours.</p>
+    <form class="dlg-form-stack" id="sandbox-form" novalidate>
+      <label for="s-email">Operator Email</label>
+      <input id="s-email" type="email" required placeholder="ops@kestrel-eval.io" aria-describedby="s-email-err">
+      <p id="s-email-err" class="field-error" role="alert" hidden>Provide a valid operator email containing @.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;">
+        <button type="button" id="close-sandbox" class="btn-outline">Cancel</button>
+        <button type="submit" class="ff-but-animated-cta__b">Provision Cluster</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const stageData = {
+      Ingest: { region: 'NODE: eu-central-01 // 0.42 ms p99', lock: 'FRAMES: 1,420 RECORDED', w: ['scaleX(0.74)', 'scaleX(0.52)', 'scaleX(0.28)'], v: ['0.42 ms', '0.29 ms', '0.11 ms'] },
+      Replay: { region: 'NODE: us-east-04 // 0.31 ms deterministic', lock: 'SNAPSHOT: 100% LOCKED', w: ['scaleX(0.54)', 'scaleX(0.38)', 'scaleX(0.19)'], v: ['0.31 ms', '0.18 ms', '0.07 ms'] },
+      Diff: { region: 'DIFF: branch-b vs main // +0.04 ms', lock: 'DIVERGENCE: 0 SPANS', w: ['scaleX(0.86)', 'scaleX(0.41)', 'scaleX(0.33)'], v: ['0.49 ms', '0.22 ms', '0.14 ms'] }
+    };
+    const toastMsg = document.getElementById('toast-msg');
+
+    const navBtn = document.getElementById('nav-drawer-btn');
+    const navLinks = document.getElementById('primary-nav-links');
+    navBtn.addEventListener('click', () => {
+      const open = navBtn.getAttribute('aria-expanded') !== 'true';
+      navBtn.setAttribute('aria-expanded', String(open));
+      navLinks.setAttribute('data-open', String(open));
+    });
+
+    document.querySelectorAll('.ff-tab-pill__tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.ff-tab-pill__tab').forEach((t) => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        const d = stageData[tab.dataset.view];
+        document.getElementById('stage-region').textContent = d.region;
+        document.getElementById('stage-lock').textContent = d.lock;
+        ['bar-1', 'bar-2', 'bar-3'].forEach((id, i) => {
+          document.getElementById(id).style.transform = d.w[i];
+          document.getElementById('val-' + (i + 1)).textContent = d.v[i];
+        });
+      });
+    });
+
+    document.querySelectorAll('.cli-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cli-pill').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        document.getElementById('cli-text').textContent = btn.dataset.cmd;
+        toastMsg.textContent = 'CLI command updated: ' + btn.dataset.cmd;
+      });
+    });
+
+    document.getElementById('copy-cli').addEventListener('click', () => {
+      const cmd = document.getElementById('cli-text').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cmd).catch(() => {});
+      toastMsg.textContent = 'Copied to clipboard: ' + cmd;
+    });
+
+    document.querySelectorAll('.ff-car-interactive__b').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(next));
+        toastMsg.textContent = next ? btn.dataset.inspect : 'Telemetry channel ready.';
+      });
+    });
+
+    const dlg = document.getElementById('sandbox-dialog');
+    document.getElementById('open-sandbox').addEventListener('click', () => dlg.showModal());
+    document.getElementById('hero-cta').addEventListener('click', () => dlg.showModal());
+    document.getElementById('close-sandbox').addEventListener('click', () => dlg.close());
+
+    document.getElementById('sandbox-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('s-email');
+      const err = document.getElementById('s-email-err');
+      if (!inp.value || !inp.value.includes('@')) {
+        inp.setAttribute('aria-invalid', 'true');
+        err.hidden = false;
+        return;
+      }
+      inp.setAttribute('aria-invalid', 'false');
+      err.hidden = true;
+      dlg.close();
+      toastMsg.textContent = 'Provisioned cluster sandbox for ' + inp.value;
+    });
+
+    document.getElementById('digest-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('digest-email');
+      const err = document.getElementById('digest-error');
+      if (!inp.value || !inp.value.includes('@')) {
+        inp.setAttribute('aria-invalid', 'true');
+        err.hidden = false;
+        return;
+      }
+      inp.setAttribute('aria-invalid', 'false');
+      err.hidden = true;
+      toastMsg.textContent = 'Subscribed ' + inp.value + ' to Kernel ABI advisories.';
+    });
+
+    document.getElementById('dismiss-toast').addEventListener('click', () => {
+      toastMsg.textContent = 'Status acknowledged.';
+    });
+  </script>
+</body>
+</html>

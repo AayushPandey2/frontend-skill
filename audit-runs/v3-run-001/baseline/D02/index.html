@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vespera Stoneware — V2 Baseline</title>
+  <link rel="stylesheet" href="design-tokens.css">
+</head>
+<body>
+  <header><strong>Vespera</strong><button type="button" id="bag-open">Bag (<span id="bag-count">0</span>)</button></header>
+  <main>
+    <h1>Ceramic Vessels</h1>
+    <div class="filters">
+      <button type="button" data-filter="all">All Vessels</button>
+      <button type="button" data-filter="bowls">Tea Bowls</button>
+      <button type="button" data-filter="plinths">Plinths</button>
+    </div>
+    <div id="swatch-row">
+      <button type="button" data-sku="VSP-BAS" data-glaze="Raw Basalt">Raw Basalt</button>
+      <button type="button" data-sku="VSP-OCH" data-glaze="Smoked Ochre">Smoked Ochre</button>
+      <span id="sku-readout">VSP-BAS</span>
+    </div>
+    <section class="catalog">
+      <article class="vessel" data-cat="bowls"><h2>Kuro Raku Chawan</h2><button type="button" class="add-btn">Add to Bag</button></article>
+      <article class="vessel" data-cat="plinths"><h2>Kiln Monolith</h2><button type="button" class="add-btn">Add to Bag</button></article>
+    </section>
+  </main>
+  <dialog id="bag-dialog"><h2>Bag</h2><p id="bag-summary">0 items</p></dialog>
+  <script>
+    let count = 0;
+    document.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.vessel').forEach((v) => { v.hidden = b.dataset.filter !== 'all' && v.dataset.cat !== b.dataset.filter; });
+    }));
+    document.querySelectorAll('[data-sku]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('sku-readout').textContent = b.dataset.sku;
+    }));
+    document.querySelectorAll('.add-btn').forEach((b) => b.addEventListener('click', () => {
+      count += 1;
+      document.getElementById('bag-count').textContent = String(count);
+      document.getElementById('bag-summary').textContent = count + ' item';
+    }));
+    document.getElementById('bag-open').addEventListener('click', () => document.getElementById('bag-dialog').showModal());
+  </script>
+</body>
+</html>

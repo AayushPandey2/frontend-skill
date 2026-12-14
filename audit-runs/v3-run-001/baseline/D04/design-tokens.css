@@ -1,0 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+:root { --bg: #f9fafb; --ink: #111827; --accent: #b91c1c; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+:focus-visible { outline: 2px solid var(--accent); }
+/* Unintended fixed panel overflows 320px */
+.drawing-frame { width: 420px; border: 1px solid #d1d5db; padding: 16px; margin-top: 16px; }

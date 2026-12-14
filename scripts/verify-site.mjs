@@ -171,7 +171,7 @@ async function runAssertions(page, assertions = []) {
   return outcomes;
 }
 
-export async function verifySiteDir(siteDir, { outDir = siteDir, assertions = [], viewports = [360, 768, 1280, 1440] } = {}) {
+export async function verifySiteDir(siteDir, { outDir = siteDir, assertions = [], viewports = [320, 390, 768, 1024, 1440] } = {}) {
   const absSiteDir = path.resolve(siteDir);
   const absOutDir = path.resolve(outDir);
   fs.mkdirSync(absOutDir, { recursive: true });
@@ -233,8 +233,8 @@ export async function verifySiteDir(siteDir, { outDir = siteDir, assertions = []
         }
         await page.screenshot({ path: path.join(absOutDir, 'desktop-1440.png'), fullPage: true });
       }
-      if (width === 360) {
-        await page.screenshot({ path: path.join(absOutDir, 'mobile-360.png'), fullPage: true });
+      if (width === 390) {
+        await page.screenshot({ path: path.join(absOutDir, 'mobile-390.png'), fullPage: true });
       }
       await context.close();
     }

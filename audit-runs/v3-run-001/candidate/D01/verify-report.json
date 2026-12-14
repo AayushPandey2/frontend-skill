@@ -1,0 +1,103 @@
+{
+  "siteDir": "audit-runs/v3-run-001/candidate/D01",
+  "verifiedAt": "2026-12-14T10:00:28.513Z",
+  "viewports": {
+    "320": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 99
+    },
+    "390": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 99
+    },
+    "768": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 99
+    },
+    "1024": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 99
+    },
+    "1440": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 99
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "keyboard": {
+    "tabStopsTested": 10,
+    "focusVisibleFound": true,
+    "trapDetected": false
+  },
+  "reducedMotion": {
+    "pass": true,
+    "runningAnimations": 0
+  },
+  "interactions": [
+    {
+      "step": {
+        "type": "click_text",
+        "text": "Replay",
+        "expect_text": "us-east-04"
+      },
+      "pass": true,
+      "detail": "Found \"us-east-04\""
+    },
+    {
+      "step": {
+        "type": "click_text",
+        "text": "Cargo",
+        "expect_text": "cargo install kestrel-cli"
+      },
+      "pass": true,
+      "detail": "Found \"cargo install kestrel-cli\""
+    },
+    {
+      "step": {
+        "type": "click_text",
+        "text": "Request Sandbox"
+      },
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "step": {
+        "type": "type",
+        "selector": "dialog input[type='email']",
+        "value": "ops@kestrel-eval.io",
+        "expect_text": "ops@kestrel-eval.io"
+      },
+      "pass": true,
+      "detail": "Found \"ops@kestrel-eval.io\""
+    },
+    {
+      "step": {
+        "type": "click_text",
+        "text": "Provision Cluster",
+        "expect_text": "Provisioned"
+      },
+      "pass": true,
+      "detail": "Found \"Provisioned\""
+    }
+  ],
+  "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "violations": []
+  },
+  "pass": true,
+  "undefinedTokens": []
+}

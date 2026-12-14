@@ -1,0 +1,15 @@
+{
+  "site_id": "D01",
+  "brief_summary": "Kestrel Trace deterministic execution replay engine and live telemetry workbench",
+  "domain": "developer-infrastructure",
+  "audience": "Systems engineers and distributed backend operators",
+  "motion_profile": "expressive",
+  "roadmap": "saas-landing",
+  "planned_background": "bg-fine-grid",
+  "stack": "vanilla-html-css-js",
+  "constraints": [
+    "Zero horizontal overflow across 320/390/768/1024/1440",
+    "100% eligible reference coverage",
+    "WCAG AA contrast + reduced-motion"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "baseline_commit": "4754eb2",
+  "baseline_branch": "feat/formforge-v2",
+  "policy_id": "frontend-design-v3-deny",
+  "policy_version": "3.0.0",
+  "policy_path": "skills/formforge/runtime/strict-design-deny-rules.json",
+  "policy_sha256": "2135c8fcecd7596fbeadab56301d90b473b81b6e8c46acd199b4831e8a8d08ba",
+  "policy_rule_count": 44,
+  "catalog_manifest_sha256": "2be7fcfb9bd15af0549e9ac0671b82cdda228d0b7a18476c4d9888b879629646",
+  "catalog_counts": {
+    "components_accepted": 200,
+    "components_static": 40,
+    "components_animated": 160,
+    "components_candidate": 0,
+    "components_rejected": 0,
+    "assets_svg": 15,
+    "laboratory_recipes": 12,
+    "visual_design-directions": 10,
+    "visual_backgrounds": 10,
+    "visual_palettes": 10,
+    "visual_typography": 10,
+    "visual_layouts": 10,
+    "visual_sections": 10,
+    "visual_motion": 10
+  },
+  "frozen_at": "2026-12-14T15:05:00+05:30"
+}

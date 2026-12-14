@@ -1,0 +1,88 @@
+{
+  "controls": [
+    {
+      "instance": "primary.nav",
+      "family": "navigation-primitives",
+      "semantic_role": "navigation",
+      "selector": ".ff-nav-nav-link",
+      "required_states": [
+        "default",
+        "focus-visible"
+      ],
+      "motion_suitability": "static",
+      "applicable": true
+    },
+    {
+      "instance": "hero.cta",
+      "family": "buttons",
+      "semantic_role": "primary-cta",
+      "selector": "#hero-cta",
+      "required_states": [
+        "default",
+        "focus-visible"
+      ],
+      "motion_suitability": "gesture",
+      "applicable": true
+    },
+    {
+      "instance": "replay.tabs",
+      "family": "tabs-segments",
+      "semantic_role": "tablist",
+      "selector": ".ff-tab-pill",
+      "required_states": [
+        "default",
+        "focus-visible"
+      ],
+      "motion_suitability": "state",
+      "applicable": true
+    },
+    {
+      "instance": "architecture.cards",
+      "family": "cards",
+      "semantic_role": "spec-cards",
+      "selector": "#card-ebpf",
+      "required_states": [
+        "default",
+        "focus-visible"
+      ],
+      "motion_suitability": "gesture",
+      "applicable": true
+    },
+    {
+      "instance": "digest.form",
+      "family": "forms",
+      "semantic_role": "form",
+      "selector": "#digest-form",
+      "required_states": [
+        "default",
+        "focus-visible"
+      ],
+      "motion_suitability": "state",
+      "applicable": true
+    },
+    {
+      "instance": "sandbox.dialog",
+      "family": "dialogs-drawers",
+      "semantic_role": "dialog",
+      "selector": "#sandbox-dialog",
+      "required_states": [
+        "default",
+        "focus-visible"
+      ],
+      "motion_suitability": "state",
+      "applicable": true
+    },
+    {
+      "instance": "status.toast",
+      "family": "toasts-alerts",
+      "semantic_role": "toast",
+      "selector": "#status-toast",
+      "required_states": [
+        "default",
+        "focus-visible"
+      ],
+      "motion_suitability": "state",
+      "applicable": true
+    }
+  ]
+}

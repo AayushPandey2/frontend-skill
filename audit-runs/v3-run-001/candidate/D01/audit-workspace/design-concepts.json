@@ -1,0 +1,30 @@
+{
+  "winner_id": "c1",
+  "selection_rationale": "Asymmetric 35/65 telemetry split puts interactive replay controls above the fold instead of generic marketing copy.",
+  "concepts": [
+    {
+      "id": "c1",
+      "layout_skeleton": "asymmetric-workbench-split",
+      "palette_family": "obsidian-phosphor",
+      "typography_pair": "Syne + Plus Jakarta Sans",
+      "signature_interaction": "replay-stage-tab-flame-scrub",
+      "selected": true
+    },
+    {
+      "id": "c2",
+      "layout_skeleton": "terminal-cli-monolith",
+      "palette_family": "graphite-amber",
+      "typography_pair": "Clash + IBM Plex Mono",
+      "signature_interaction": "cli-diff-inspector",
+      "selected": false
+    },
+    {
+      "id": "c3",
+      "layout_skeleton": "node-topology-rail",
+      "palette_family": "slate-cobalt",
+      "typography_pair": "Bricolage + JetBrains Mono",
+      "signature_interaction": "topology-scrubber",
+      "selected": false
+    }
+  ]
+}

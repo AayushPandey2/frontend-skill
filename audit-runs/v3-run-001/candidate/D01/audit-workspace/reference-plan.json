@@ -1,0 +1,109 @@
+{
+  "plans": [
+    {
+      "instance": "primary.nav",
+      "family": "navigation-primitives",
+      "candidates_considered": [
+        "cmp-navigation-primitives-nav-link",
+        "cmp-navigation-primitives-back-link",
+        "cmp-navigation-primitives-bottom-nav"
+      ],
+      "selected_id": "cmp-navigation-primitives-nav-link",
+      "version": "2.0.0",
+      "sourcePath": "catalog/components/navigation-primitives/cmp-navigation-primitives-nav-link",
+      "sourceHash": "cd6fd423043084c5441b34e8e6a26213e55832e4c0034bbeaf239dab2cab9025",
+      "motionTrigger": "click",
+      "expectedEvidence": "flex header landmark navigation with aria-current active highlight"
+    },
+    {
+      "instance": "hero.cta",
+      "family": "buttons",
+      "candidates_considered": [
+        "cmp-buttons-animated-cta",
+        "cmp-buttons-destructive",
+        "cmp-buttons-floating-action"
+      ],
+      "selected_id": "cmp-buttons-animated-cta",
+      "version": "2.0.0",
+      "sourcePath": "catalog/components/buttons/cmp-buttons-animated-cta",
+      "sourceHash": "20db814f54d5f8b660730489155da9156ba29fd1b941afa97e3eef10a8097c24",
+      "motionTrigger": "hover",
+      "expectedEvidence": "crosshair pseudo-frame + translateY lift and translateX arrow handoff"
+    },
+    {
+      "instance": "replay.tabs",
+      "family": "tabs-segments",
+      "candidates_considered": [
+        "cmp-tabs-segments-pill",
+        "cmp-tabs-segments-boxed",
+        "cmp-tabs-segments-count"
+      ],
+      "selected_id": "cmp-tabs-segments-pill",
+      "version": "2.0.0",
+      "sourcePath": "catalog/components/tabs-segments/cmp-tabs-segments-pill",
+      "sourceHash": "a69061f1bedf285140b59df5d1ffa6b706193400913205d232c8613940bcf331",
+      "motionTrigger": "click",
+      "expectedEvidence": "ARIA tablist updating live flamegraph latencies + translateY(-2px) selected shift"
+    },
+    {
+      "instance": "architecture.cards",
+      "family": "cards",
+      "candidates_considered": [
+        "cmp-cards-interactive",
+        "cmp-cards-article",
+        "cmp-cards-feature"
+      ],
+      "selected_id": "cmp-cards-interactive",
+      "version": "2.0.0",
+      "sourcePath": "catalog/components/cards/cmp-cards-interactive",
+      "sourceHash": "0532f139c6c273ab719b7a6cd54511b1f5efc25622108fde29c0872e849e6170",
+      "motionTrigger": "hover",
+      "expectedEvidence": "tactile surface lift translateY(-4px) with aria-pressed spec inspection"
+    },
+    {
+      "instance": "digest.form",
+      "family": "forms",
+      "candidates_considered": [
+        "cmp-forms-newsletter",
+        "cmp-forms-checkout",
+        "cmp-forms-contact"
+      ],
+      "selected_id": "cmp-forms-newsletter",
+      "version": "2.0.0",
+      "sourcePath": "catalog/components/forms/cmp-forms-newsletter",
+      "sourceHash": "642b3b2ab233e3db1aa25a37bdd938952fc5265a83f33ccabcdffb2f1ffefe98",
+      "motionTrigger": "focus",
+      "expectedEvidence": "inline email validation with aria-invalid feedback and focus-within lift"
+    },
+    {
+      "instance": "sandbox.dialog",
+      "family": "dialogs-drawers",
+      "candidates_considered": [
+        "cmp-dialogs-drawers-form",
+        "cmp-dialogs-drawers-alert-dialog",
+        "cmp-dialogs-drawers-bottom-sheet"
+      ],
+      "selected_id": "cmp-dialogs-drawers-form",
+      "version": "2.0.0",
+      "sourcePath": "catalog/components/dialogs-drawers/cmp-dialogs-drawers-form",
+      "sourceHash": "bdf36dc85880271cccccbaeb70cf6597e950743f6e39c7d69e48b5d19cb694e6",
+      "motionTrigger": "click",
+      "expectedEvidence": "native modal showModal() provisioning form with scale/translateY entrance & Esc dismissal"
+    },
+    {
+      "instance": "status.toast",
+      "family": "toasts-alerts",
+      "candidates_considered": [
+        "cmp-toasts-alerts-success",
+        "cmp-toasts-alerts-error",
+        "cmp-toasts-alerts-info"
+      ],
+      "selected_id": "cmp-toasts-alerts-success",
+      "version": "2.0.0",
+      "sourcePath": "catalog/components/toasts-alerts/cmp-toasts-alerts-success",
+      "sourceHash": "de8c0dc60ae25b9b7f7ae1df13eb66c946ba6cf5eeafac5d597245ac14378e64",
+      "motionTrigger": "hover",
+      "expectedEvidence": "aria-live status banner with translateX nudge feedback"
+    }
+  ]
+}

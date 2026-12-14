@@ -1,0 +1,38 @@
+{
+  "schema_version": "3.0.0",
+  "tasks": [
+    {
+      "id": "D01",
+      "brief_file": "benchmarks/briefs/development/D01.md",
+      "assertions": [
+        {"type": "click_text", "text": "Replay", "expect_text": "us-east-04"},
+        {"type": "click_text", "text": "Cargo", "expect_text": "cargo install kestrel-cli"},
+        {"type": "click_text", "text": "Request Sandbox"},
+        {"type": "type", "selector": "dialog input[type='email']", "value": "ops@kestrel-eval.io", "expect_text": "ops@kestrel-eval.io"},
+        {"type": "click_text", "text": "Provision Cluster", "expect_text": "Provisioned"}
+      ]
+    },
+    {
+      "id": "D02",
+      "brief_file": "benchmarks/briefs/development/D02.md",
+      "assertions": [
+        {"type": "click_text", "text": "Tea Bowls", "expect_text": "Kuro Raku Chawan"},
+        {"type": "click_text", "text": "Smoked Ochre", "expect_text": "VSP-OCH"},
+        {"type": "click_text", "text": "Add to Bag", "expect_text": "1 item"},
+        {"type": "click_text", "text": "Bag (1)", "expect_visible": "dialog[open]"},
+        {"type": "press_escape", "expect_hidden": "dialog[open]"}
+      ]
+    },
+    {
+      "id": "D04",
+      "brief_file": "benchmarks/briefs/development/D04.md",
+      "assertions": [
+        {"type": "click_text", "text": "02 / Naoshima Stone Cistern", "expect_text": "1,420 m2"},
+        {"type": "click_text", "text": "Acoustic Section", "expect_text": "RT60"},
+        {"type": "click_text", "text": "Request Monograph"},
+        {"type": "type", "selector": "dialog input[type='email']", "value": "curator@tadao-archive.jp", "expect_text": "curator@tadao-archive.jp"},
+        {"type": "click_text", "text": "Submit Inquiry", "expect_text": "Dossier logged"}
+      ]
+    }
+  ]
+}

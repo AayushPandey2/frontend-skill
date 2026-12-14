@@ -1,0 +1,28 @@
+{
+  "current": {
+    "site_id": "D04",
+    "domain": "architecture-studio",
+    "hero_skeleton": "swiss-hairline-folio-rail",
+    "palette": "pal-ink-and-paper",
+    "typography": "type-display-serif-text-serif",
+    "background": "bg-diagonal-hatching"
+  },
+  "priors": [
+    {
+      "site_id": "D01",
+      "domain": "developer-infrastructure",
+      "hero_skeleton": "asymmetric-workbench-split",
+      "palette": "pal-dark-graphite",
+      "typography": "type-condensed-display-neutral",
+      "background": "bg-fine-grid"
+    },
+    {
+      "site_id": "D02",
+      "domain": "editorial-ecommerce",
+      "hero_skeleton": "editorial-glaze-studio-grid",
+      "palette": "pal-rose-editorial",
+      "typography": "type-editorial-serif-sans",
+      "background": "bg-monochrome-grain"
+    }
+  ]
+}

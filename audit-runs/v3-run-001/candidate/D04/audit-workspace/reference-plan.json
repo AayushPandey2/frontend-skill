@@ -1,0 +1,124 @@
+{
+  "plans": [
+    {
+      "instance": "archive.nav",
+      "family": "navigation-primitives",
+      "candidates_considered": [
+        "cmp-navigation-primitives-nav-link",
+        "cmp-navigation-primitives-back-link",
+        "cmp-navigation-primitives-bottom-nav"
+      ],
+      "selected_id": "cmp-navigation-primitives-nav-link",
+      "version": "2.0.0",
+      "sourcePath": "catalog/components/navigation-primitives/cmp-navigation-primitives-nav-link",
+      "sourceHash": "cd6fd423043084c5441b34e8e6a26213e55832e4c0034bbeaf239dab2cab9025",
+      "motionTrigger": "click",
+      "expectedEvidence": "hairline top archive navigation with vermilion active indicator"
+    },
+    {
+      "instance": "works.tabs",
+      "family": "tabs-segments",
+      "candidates_considered": [
+        "cmp-tabs-segments-pill",
+        "cmp-tabs-segments-boxed",
+        "cmp-tabs-segments-count"
+      ],
+      "selected_id": "cmp-tabs-segments-pill",
+      "version": "2.0.0",
+      "sourcePath": "catalog/components/tabs-segments/cmp-tabs-segments-pill",
+      "sourceHash": "a69061f1bedf285140b59df5d1ffa6b706193400913205d232c8613940bcf331",
+      "motionTrigger": "click",
+      "expectedEvidence": "index plate tablist translating label translateX(4px) and recalculating structural SVG datum"
+    },
+    {
+      "instance": "view.toggle",
+      "family": "buttons",
+      "candidates_considered": [
+        "cmp-buttons-secondary",
+        "cmp-buttons-animated-cta",
+        "cmp-buttons-destructive"
+      ],
+      "selected_id": "cmp-buttons-secondary",
+      "version": "2.0.0",
+      "sourcePath": "catalog/components/buttons/cmp-buttons-secondary",
+      "sourceHash": "3edf33e21435c9b192f638060b9e22fc71a08ed42aa806d8b44b61b9af3fbb49",
+      "motionTrigger": "click",
+      "expectedEvidence": "acoustic section toggle scaling orthographic blueprint transform and RT60 wave opacity"
+    },
+    {
+      "instance": "plate.cta",
+      "family": "buttons",
+      "candidates_considered": [
+        "cmp-buttons-animated-cta",
+        "cmp-buttons-destructive",
+        "cmp-buttons-floating-action"
+      ],
+      "selected_id": "cmp-buttons-animated-cta",
+      "version": "2.0.0",
+      "sourcePath": "catalog/components/buttons/cmp-buttons-animated-cta",
+      "sourceHash": "20db814f54d5f8b660730489155da9156ba29fd1b941afa97e3eef10a8097c24",
+      "motionTrigger": "hover",
+      "expectedEvidence": "0px crosshair-framed inquiry button with hover arrow displacement"
+    },
+    {
+      "instance": "method.cards",
+      "family": "cards",
+      "candidates_considered": [
+        "cmp-cards-interactive",
+        "cmp-cards-article",
+        "cmp-cards-feature"
+      ],
+      "selected_id": "cmp-cards-interactive",
+      "version": "2.0.0",
+      "sourcePath": "catalog/components/cards/cmp-cards-interactive",
+      "sourceHash": "0532f139c6c273ab719b7a6cd54511b1f5efc25622108fde29c0872e849e6170",
+      "motionTrigger": "hover",
+      "expectedEvidence": "interactive structural spec disclosure with aria-expanded joinery data and hover lift"
+    },
+    {
+      "instance": "monograph.dialog",
+      "family": "dialogs-drawers",
+      "candidates_considered": [
+        "cmp-dialogs-drawers-form",
+        "cmp-dialogs-drawers-alert-dialog",
+        "cmp-dialogs-drawers-bottom-sheet"
+      ],
+      "selected_id": "cmp-dialogs-drawers-form",
+      "version": "2.0.0",
+      "sourcePath": "catalog/components/dialogs-drawers/cmp-dialogs-drawers-form",
+      "sourceHash": "bdf36dc85880271cccccbaeb70cf6597e950743f6e39c7d69e48b5d19cb694e6",
+      "motionTrigger": "click",
+      "expectedEvidence": "modal monograph request sheet with scale/translateY entrance & Esc dismissal"
+    },
+    {
+      "instance": "inquiry.form",
+      "family": "forms",
+      "candidates_considered": [
+        "cmp-forms-contact",
+        "cmp-forms-checkout",
+        "cmp-forms-feedback"
+      ],
+      "selected_id": "cmp-forms-contact",
+      "version": "2.0.0",
+      "sourcePath": "catalog/components/forms/cmp-forms-contact",
+      "sourceHash": "8ec65cd3e91f2368f07b2e765c02e02e9fd670e7dcee6bdac7902f10086f0361",
+      "motionTrigger": "click",
+      "expectedEvidence": "accessible site location, gross area, email, and scope validation inside monograph modal"
+    },
+    {
+      "instance": "dossier.banner",
+      "family": "toasts-alerts",
+      "candidates_considered": [
+        "cmp-toasts-alerts-info",
+        "cmp-toasts-alerts-error",
+        "cmp-toasts-alerts-inline-alert"
+      ],
+      "selected_id": "cmp-toasts-alerts-info",
+      "version": "2.0.0",
+      "sourcePath": "catalog/components/toasts-alerts/cmp-toasts-alerts-info",
+      "sourceHash": "8a2ff089a2e701c0541ac44c70308ae61dc666f388adde79e6467f60f090f12c",
+      "motionTrigger": "hover",
+      "expectedEvidence": "live status region banner with vermilion rule and translateX hover nudge"
+    }
+  ]
+}

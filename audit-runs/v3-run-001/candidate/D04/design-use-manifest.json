@@ -1,0 +1,69 @@
+{
+  "roadmap": "editorial-portfolio",
+  "design_tokens_path": "design-tokens.css",
+  "visual_system": {
+    "direction": "dir-editorial",
+    "background": "bg-diagonal-hatching",
+    "palette": "pal-ink-and-paper",
+    "typography": "type-display-serif-text-serif",
+    "layout": "lay-minimal-one-page"
+  },
+  "components_used": [
+    {
+      "requirement": "navigation",
+      "reference_id": "cmp-navigation-primitives-nav-link",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "license_notice_preserved": true
+    },
+    {
+      "requirement": "tablist",
+      "reference_id": "cmp-tabs-segments-pill",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "license_notice_preserved": true
+    },
+    {
+      "requirement": "secondary-toggle",
+      "reference_id": "cmp-buttons-secondary",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "license_notice_preserved": true
+    },
+    {
+      "requirement": "primary-cta",
+      "reference_id": "cmp-buttons-animated-cta",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "license_notice_preserved": true
+    },
+    {
+      "requirement": "archive-cards",
+      "reference_id": "cmp-cards-interactive",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "license_notice_preserved": true
+    },
+    {
+      "requirement": "dialog",
+      "reference_id": "cmp-dialogs-drawers-form",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "license_notice_preserved": true
+    },
+    {
+      "requirement": "form",
+      "reference_id": "cmp-forms-contact",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "license_notice_preserved": true
+    },
+    {
+      "requirement": "toast",
+      "reference_id": "cmp-toasts-alerts-info",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "license_notice_preserved": true
+    }
+  ]
+}
