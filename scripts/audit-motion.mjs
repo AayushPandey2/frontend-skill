@@ -141,8 +141,8 @@ export async function auditMotionDir(siteDir) {
 
       const before = await sampleNode(page, targ);
       const slug = item.test_id || `inst-${i}`;
-      await page.screenshot({ path: path.join(tracesDir, `${slug}-before.png`) });
-      if (i === 0 || (slug.includes('wave') || slug.includes('slider'))) {
+      const captureCanonical = i === 0 || slug.includes('wave') || slug.includes('slider');
+      if (captureCanonical) {
         await page.screenshot({ path: path.join(tracesDir, 'motion-before.png') });
       }
 
@@ -159,15 +159,13 @@ export async function auditMotionDir(siteDir) {
 
       await page.waitForTimeout(45);
       const mid = await sampleNode(page, targ);
-      await page.screenshot({ path: path.join(tracesDir, `${slug}-mid.png`) });
-      if (i === 0 || (slug.includes('wave') || slug.includes('slider'))) {
+      if (captureCanonical) {
         await page.screenshot({ path: path.join(tracesDir, 'motion-mid.png') });
       }
 
       await page.waitForTimeout(340);
       const settled = await sampleNode(page, targ);
-      await page.screenshot({ path: path.join(tracesDir, `${slug}-settled.png`) });
-      if (i === 0 || (slug.includes('wave') || slug.includes('slider'))) {
+      if (captureCanonical) {
         await page.screenshot({ path: path.join(tracesDir, 'motion-settled.png') });
       }
 
