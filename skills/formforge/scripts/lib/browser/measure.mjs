@@ -56,11 +56,25 @@ export async function measureDomSnapshot() {
       return pair.map((v, i) => (v.endsWith("%") ? (parseFloat(v) * (i ? rect.height : rect.width)) / 100 : parseFloat(v)));
     });
 
+    let effectiveRadii = radii.flat();
+    if (isControl) {
+      const group = e.closest('[role="group"]');
+      if (group && /flex/.test(getComputedStyle(group).display)) {
+        const groupBtns = [...group.querySelectorAll(':scope > button, :scope > a[href], :scope > [role="button"]')].filter(visible);
+        const gIdx = groupBtns.indexOf(e);
+        if (groupBtns.length >= 2 && gIdx >= 0) {
+          if (gIdx === 0) effectiveRadii = [...radii[0], ...radii[2]];
+          else if (gIdx === groupBtns.length - 1) effectiveRadii = [...radii[1], ...radii[3]];
+          else continue;
+        }
+      }
+    }
+
     surfaces.push({
       selector: pathOf(e),
       kind,
       radii,
-      minRadiusPx: Math.min(...radii.flat(), rect.width / 2, rect.height / 2),
+      minRadiusPx: Math.min(...effectiveRadii, rect.width / 2, rect.height / 2),
     });
   }
 
@@ -181,16 +195,30 @@ export async function measureDomSnapshot() {
     inspectIssues,
     controls: all
       .filter((e) => e.matches(controlSelector))
-      .map((e) => ({
-        selector: pathOf(e),
-        tag: e.localName,
-        visible: visible(e),
-        text: (e.innerText || "").trim(),
-        accessibleName: e.getAttribute("aria-label") || (e.innerText || "").trim() || e.getAttribute("title") || "",
-        ref: e.closest("[data-reference]")?.dataset.reference || null,
-        bg: getComputedStyle(e).backgroundColor,
-        border: getComputedStyle(e).borderWidth,
-      })),
+      .map((e) => {
+        const labelText = (e.labels && e.labels[0]?.innerText) || e.closest("label")?.innerText || "";
+        const labelledBy = (e.getAttribute("aria-labelledby") || "")
+          .split(/\s+/)
+          .map((id) => document.getElementById(id)?.innerText || "")
+          .join(" ");
+        return {
+          selector: pathOf(e),
+          tag: e.localName,
+          visible: visible(e),
+          text: (e.innerText || "").trim(),
+          accessibleName:
+            e.getAttribute("aria-label") ||
+            labelledBy.trim() ||
+            labelText.trim() ||
+            (e.innerText || "").trim() ||
+            e.getAttribute("title") ||
+            e.getAttribute("placeholder") ||
+            "",
+          ref: e.closest("[data-reference]")?.dataset.reference || null,
+          bg: getComputedStyle(e).backgroundColor,
+          border: getComputedStyle(e).borderWidth,
+        };
+      }),
     backgrounds: all
       .concat(document.body)
       .filter((e) => visible(e) && (getComputedStyle(e).backgroundImage !== "none" || /ff-bg-/.test(e.className)))

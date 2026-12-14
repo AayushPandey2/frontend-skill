@@ -62,19 +62,33 @@ export function emit({ ir, tokens, brief, content, depsClosure }, writePlan, pro
   writeAtomic(path.join(distDir, "design-tokens.css"), `${tokens.css}\n${bgCss}\n`);
   writtenFiles.push("dist/design-tokens.css");
 
-  const btnItem = depsClosure.find((x) => x.category === "components" && x.family === "buttons")
-    || depsClosure.find((x) => x.category === "components")
-    || null;
+  const allComponents = depsClosure.filter((x) => x.category === "components");
+  const btnItem = allComponents.find((x) => x.family === "buttons") || allComponents[0] || null;
+  const secondaryComponents = allComponents.filter((x) => x.id !== btnItem?.id);
 
   let ctaMarkup = `<button type="button" data-ff-trigger="true" class="ff-cta-fallback">${esc(content.primaryActionLabel)}</button>`;
   const componentCssLinks = [];
   const componentScripts = [];
 
-  if (btnItem) {
-    const htmlEntry = btnItem.implementationEntries.find((e) => e.endsWith(".html"));
-    const cssEntry = btnItem.implementationEntries.find((e) => e.endsWith(".css"));
-    const jsEntry = btnItem.implementationEntries.find((e) => e.endsWith(".mjs") || e.endsWith(".js"));
+  const emitCompAssets = (comp) => {
+    const cssEntry = (comp.implementationEntries || []).find((e) => e.endsWith(".css"));
+    const jsEntry = (comp.implementationEntries || []).find((e) => e.endsWith(".mjs") || e.endsWith(".js"));
+    if (cssEntry) {
+      const rel = `assets/${comp.id}/${path.basename(cssEntry)}`;
+      writeAtomic(path.join(distDir, rel), readItemEntry(comp, cssEntry));
+      writtenFiles.push(`dist/${rel}`);
+      componentCssLinks.push(`<link rel="stylesheet" href="${rel}">`);
+    }
+    if (jsEntry) {
+      const rel = `assets/${comp.id}/${path.basename(jsEntry)}`;
+      writeAtomic(path.join(distDir, rel), readItemEntry(comp, jsEntry));
+      writtenFiles.push(`dist/${rel}`);
+      componentScripts.push(`<script type="module" src="${rel}"></script>`);
+    }
+  };
 
+  if (btnItem) {
+    const htmlEntry = (btnItem.implementationEntries || []).find((e) => e.endsWith(".html"));
     if (htmlEntry) {
       const rawHtml = readItemEntry(btnItem, htmlEntry);
       ctaMarkup = rawHtml.replace(/(<button[^>]*>)(?:<span>)?[^<]+/, (_, start) => `${start}${esc(content.primaryActionLabel)}`);
@@ -82,20 +96,21 @@ export function emit({ ir, tokens, brief, content, depsClosure }, writePlan, pro
         ctaMarkup = ctaMarkup.replace("<button", '<button data-ff-trigger="true"');
       }
     }
-    if (cssEntry) {
-      const rel = `assets/${btnItem.id}/${path.basename(cssEntry)}`;
-      writeAtomic(path.join(distDir, rel), readItemEntry(btnItem, cssEntry));
-      writtenFiles.push(`dist/${rel}`);
-      componentCssLinks.push(`<link rel="stylesheet" href="${rel}">`);
-    }
-    if (jsEntry) {
-      const rel = `assets/${btnItem.id}/${path.basename(jsEntry)}`;
-      writeAtomic(path.join(distDir, rel), readItemEntry(btnItem, jsEntry));
-      writtenFiles.push(`dist/${rel}`);
-      componentScripts.push(`<script type="module" src="${rel}"></script>`);
-    }
+    emitCompAssets(btnItem);
     nodeMappings.push({ nodeId: "hero-primary-cta", assetId: btnItem.id, file: "dist/index.html" });
   }
+
+  const secondarySlotsMarkup = secondaryComponents
+    .map((comp) => {
+      const htmlEntry = (comp.implementationEntries || []).find((e) => e.endsWith(".html"));
+      const rawHtml = htmlEntry
+        ? readItemEntry(comp, htmlEntry).replaceAll("data-ff-trigger", "data-ff-subtrigger")
+        : `<div class="${esc((comp.signatureSelectors?.[0] || "ff-slot").replace(/^\./, ""))}">${esc(comp.summary)}</div>`;
+      emitCompAssets(comp);
+      nodeMappings.push({ nodeId: `slot-${comp.family}-${comp.id}`, assetId: comp.id, file: "dist/index.html" });
+      return `<div class="ff-comp-slot" data-reference="${esc(comp.id)}">${rawHtml}</div>`;
+    })
+    .join("\n");
 
   const noticeText = [
     "Formforge V5 Generated Build — Third-Party Notices",
@@ -180,6 +195,7 @@ export function emit({ ir, tokens, brief, content, depsClosure }, writePlan, pro
   </header>
   <main id="main-content">
     ${sectionsMarkup}
+    ${secondarySlotsMarkup ? `<section class="ff-sec ff-band" data-region="interactive-controls" data-surface="true"><h2>Interactive Controls</h2>${secondarySlotsMarkup}</section>` : ""}
   </main>
   <footer class="ff-footer">
     <span>Formforge V5 Vanilla Adapter</span>

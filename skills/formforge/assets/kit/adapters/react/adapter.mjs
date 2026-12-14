@@ -13,6 +13,12 @@ const esc = (s) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
+const escJsTpl = (s) =>
+  esc(s)
+    .replaceAll("\\", "\\\\")
+    .replaceAll("`", "\\`")
+    .replaceAll("${", "\\${");
+
 export function detect(projectRoot) {
   const pkgPath = path.join(projectRoot, "package.json");
   if (!fs.existsSync(pkgPath)) return { detected: false, stack: "react" };
@@ -77,21 +83,50 @@ export function emit(ctx, writePlan, projectRoot) {
   writeAtomic(path.join(distDir, "system.css"), systemCss);
   writtenFiles.push("src/design-tokens.css", "src/system.css", "dist/design-tokens.css", "dist/system.css");
 
-  const btnItem = depsClosure.find((x) => x.category === "components" && x.family === "buttons")
-    || depsClosure.find((x) => x.category === "components")
-    || null;
+  const allComponents = depsClosure.filter((x) => x.category === "components");
+  const btnItem = allComponents.find((x) => x.family === "buttons") || allComponents[0] || null;
+  const secondaryComponents = allComponents.filter((x) => x.id !== btnItem?.id);
 
   const componentCssLinks = [];
-  if (btnItem) {
-    const cssEntry = btnItem.implementationEntries.find((e) => e.endsWith(".css"));
+  const componentScripts = [];
+  const emitCompAssets = (comp, includeJs = true) => {
+    const cssEntry = (comp.implementationEntries || []).find((e) => e.endsWith(".css"));
+    const jsEntry = includeJs ? (comp.implementationEntries || []).find((e) => e.endsWith(".mjs") || e.endsWith(".js")) : null;
     if (cssEntry) {
-      const rel = `assets/${btnItem.id}/${path.basename(cssEntry)}`;
-      writeAtomic(path.join(distDir, rel), readItemEntry(btnItem, cssEntry));
+      const rel = `assets/${comp.id}/${path.basename(cssEntry)}`;
+      writeAtomic(path.join(distDir, rel), readItemEntry(comp, cssEntry));
       writtenFiles.push(`dist/${rel}`);
       componentCssLinks.push(`<link rel="stylesheet" href="${rel}">`);
     }
+    if (jsEntry) {
+      const rel = `assets/${comp.id}/${path.basename(jsEntry)}`;
+      writeAtomic(path.join(distDir, rel), readItemEntry(comp, jsEntry));
+      writtenFiles.push(`dist/${rel}`);
+      componentScripts.push(`<script type="module" src="${rel}"></script>`);
+    }
+  };
+
+  if (btnItem) {
+    // Emit stylesheet for primary React button; behavior is owned natively by React/state handler
+    emitCompAssets(btnItem, false);
     nodeMappings.push({ nodeId: "hero-primary-cta", assetId: btnItem.id, file: "src/App.jsx" });
   }
+
+  const secondaryHtmlBlocks = secondaryComponents
+    .map((comp) => {
+      const htmlEntry = (comp.implementationEntries || []).find((e) => e.endsWith(".html"));
+      const rawHtml = htmlEntry
+        ? readItemEntry(comp, htmlEntry).replaceAll("data-ff-trigger", "data-ff-subtrigger")
+        : `<div class="${esc((comp.signatureSelectors?.[0] || "ff-slot").replace(/^\./, ""))}">${esc(comp.summary)}</div>`;
+      emitCompAssets(comp, true);
+      nodeMappings.push({ nodeId: `slot-${comp.family}-${comp.id}`, assetId: comp.id, file: "dist/app.mjs" });
+      return `<div class="ff-comp-slot" data-reference="${esc(comp.id)}">${rawHtml}</div>`;
+    })
+    .join("");
+  const escapedSecondaryTpl = secondaryHtmlBlocks
+    .replaceAll("\\", "\\\\")
+    .replaceAll("`", "\\`")
+    .replaceAll("${", "\\${");
 
   const appJsx = `import React, { useState } from "react";
 import "./design-tokens.css";
@@ -151,33 +186,35 @@ createRoot(document.getElementById("root")).render(<App />);
     writtenFiles.push("package.json");
   }
 
-  // Emit standalone ESM runtime bundle in dist/ so Playwright verification works even without Vite installed
+  // Emit standalone ESM runtime bundle in dist/ so Playwright verification works without full DOM teardown on click
   const appMjs = `const root = document.getElementById("root");
-let expanded = false;
-function render() {
-  root.innerHTML = \`
-    <header class="ff-header"><span>${esc(brief.id)}</span><nav aria-label="Primary"><a href="#main-content">Skip to content</a></nav></header>
-    <main id="main-content">
-      <section class="ff-sec ff-hero" data-region="hero">
-        <div class="ff-hero-copy">
-          <p class="ff-eyebrow">${esc(brief.domain)} · ${esc(brief.experienceArchetype)}</p>
-          <h1>${esc(content.headline)}</h1>
-          <p class="ff-lead">${esc(content.summary)}</p>
-          <div class="ff-cta-wrap" data-reference="${esc(btnItem?.id || "original-cta")}">
-            <button type="button" data-ff-trigger="true" class="${esc((btnItem?.signatureSelectors?.[0] || ".ff-cta").replace(/^\./, ""))}" aria-controls="ff-result" aria-expanded="\${String(expanded)}">${esc(content.primaryActionLabel)}</button>
-          </div>
-          <output id="ff-result" class="ff-result" \${expanded ? "" : "hidden"}>Verified: ${esc(brief.primaryUserTask)}</output>
+root.innerHTML = \`
+  <header class="ff-header"><span>${escJsTpl(brief.id)}</span><nav aria-label="Primary"><a href="#main-content">Skip to content</a></nav></header>
+  <main id="main-content">
+    <section class="ff-sec ff-hero" data-region="hero">
+      <div class="ff-hero-copy">
+        <p class="ff-eyebrow">${escJsTpl(brief.domain)} · ${escJsTpl(brief.experienceArchetype)}</p>
+        <h1>${escJsTpl(content.headline)}</h1>
+        <p class="ff-lead">${escJsTpl(content.summary)}</p>
+        <div class="ff-cta-wrap" data-reference="${escJsTpl(btnItem?.id || "original-cta")}">
+          <button type="button" data-ff-trigger="true" class="${escJsTpl((btnItem?.signatureSelectors?.[0] || ".ff-cta").replace(/^\./, ""))}" aria-controls="ff-result" aria-expanded="false">${escJsTpl(content.primaryActionLabel)}</button>
         </div>
-      </section>
-    </main>
-    <footer class="ff-footer"><span>Formforge V5 React Adapter</span><span><a href="NOTICE.txt">Notices</a></span></footer>
-  \`;
-  root.querySelector("[data-ff-trigger]")?.addEventListener("click", () => {
-    expanded = !expanded;
-    render();
+        <output id="ff-result" class="ff-result" hidden>Verified: ${escJsTpl(brief.primaryUserTask)}</output>
+      </div>
+    </section>
+    ${escapedSecondaryTpl ? `<section class="ff-sec ff-band" data-region="interactive-controls" data-surface="true"><h2>Interactive Controls</h2>${escapedSecondaryTpl}</section>` : ""}
+  </main>
+  <footer class="ff-footer"><span>Formforge V5 React Adapter</span><span><a href="NOTICE.txt">Notices</a></span></footer>
+\`;
+const btn = root.querySelector("[data-ff-trigger]");
+const out = root.querySelector("#ff-result");
+if (btn && out) {
+  btn.addEventListener("click", () => {
+    const nextOpen = out.hidden;
+    out.hidden = !nextOpen;
+    btn.setAttribute("aria-expanded", String(nextOpen));
   });
 }
-render();
 `;
   writeAtomic(path.join(distDir, "app.mjs"), appMjs);
   writtenFiles.push("dist/app.mjs");
@@ -213,6 +250,7 @@ render();
 <body class="ff-bg-${esc(bgItem?.semanticRole || "plain")}">
   <div id="root"></div>
   <script type="module" src="app.mjs"></script>
+  ${componentScripts.join("\n  ")}
 </body>
 </html>
 `;

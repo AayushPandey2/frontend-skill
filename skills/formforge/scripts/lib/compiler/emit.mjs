@@ -80,7 +80,7 @@ export function compileRun({ projectRoot, runId, dryRun = false }) {
         sourceHash: item.contentHashes?.sourceSha256 || sha256(item.id),
         adaptedHash: item.contentHashes?.adaptedSha256 || sha256(item.id),
         substantiveMechanism: item.summary,
-        behaviorTests: mapping ? ["click-or-toggle"] : ["computed-background"],
+        behaviorTests: item.category === "backgrounds" ? ["computed-background"] : ["click-or-toggle"],
         excluded: false,
         exclusionReason: null,
         verified: false,

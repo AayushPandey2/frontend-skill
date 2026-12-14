@@ -35,6 +35,12 @@
     cursor: pointer;
   }
 
+  a {
+    color: var(--ff-text, #16181d);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
   :focus-visible {
     outline: 3px solid var(--ff-focus, #1747d6);
     outline-offset: 3px;
