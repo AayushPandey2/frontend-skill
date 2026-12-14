@@ -1,0 +1,12 @@
+{
+  "id": "cmp-buttons-destructive",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/3bdel3ziz-T/brown-earwig-37",
+  "author": "3bdel3ziz-T",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "a97690d9b1531c14dc289ca01eac9288efa96376d22d78647c8f527708e767e1",
+  "adaptedSha256": "31157db8458d6e052498ab820fe1894e393563bae0ab5f668c377cbbcfc5f6bb",
+  "legacyVersionHash": "31157db8458d6e052498ab820fe1894e393563bae0ab5f668c377cbbcfc5f6bb"
+}

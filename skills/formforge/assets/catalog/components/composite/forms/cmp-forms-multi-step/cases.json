@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-forms-multi-step",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-for-multi-step",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

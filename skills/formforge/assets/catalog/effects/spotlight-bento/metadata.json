@@ -1,0 +1,76 @@
+{
+  "id": "ff-rec-0009",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "effects",
+  "family": "interactive-surfaces",
+  "semanticRole": "spotlight-bento",
+  "summary": "Combine pointer-lit disclosures with keyboard tabs, a popover and a confirmation dialog.",
+  "intentTags": [
+    "effects",
+    "spotlight-bento"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.65
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "gesture",
+  "motionTriggers": [
+    "pointer"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Native disclosures and one inline PointerEvent handler per card.",
+    "aria": [
+      "keyboard",
+      "reduced-motion"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 5743,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "Native disclosures and one inline PointerEvent handler per card.",
+  "implementationEntries": [
+    "implementation/controls.js",
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://rauno.me/craft/interaction-design",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "53965cb3242a0dbeac43528df2ee0f35fa630ecbb14b214a1185f1f084aeccc8",
+    "adaptedSha256": "53965cb3242a0dbeac43528df2ee0f35fa630ecbb14b214a1185f1f084aeccc8"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.8
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-REC-0009"
+}

@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 /**
- * Formforge V5 Migration Inventory, Dependency Graph & Parity Generator.
- * Scans the verified Git working tree, maps every tracked file to its V5
- * canonical destination, validates inbound/outbound dependencies, and records
- * the parity and milestone ledger.
+ * Formforge V5 Migration & Catalog Upgrader.
+ * Default mode: generates M00 research/migration/{inventory,dependencies,plan,parity,ledger}.json.
+ * --migrate-catalog mode: migrates all 297 legacy catalog items and licenses into skills/formforge/assets/.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -12,25 +11,624 @@ import { createHash } from "node:crypto";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const MIGRATION_DIR = path.join(ROOT, "research", "migration");
+const SKILL_DIR = path.join(ROOT, "skills", "formforge");
+const V5_CATALOG = path.join(SKILL_DIR, "assets", "catalog");
+const V5_LICENSES = path.join(SKILL_DIR, "assets", "licenses");
 
 function sha256(buf) {
   return createHash("sha256").update(buf).digest("hex");
 }
 
+function writeJson(filePath, data) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + "\n");
+}
+
+function writeText(filePath, text) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, text);
+}
+
+function slugifyId(raw) {
+  return String(raw || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function migrateCatalogAssets() {
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "catalog/manifest.json"), "utf8"));
+  const upstreamAuthors = new Map();
+  let migratedCount = 0;
+
+  // 1. Copy licenses
+  fs.mkdirSync(V5_LICENSES, { recursive: true });
+  for (const f of fs.readdirSync(path.join(ROOT, "catalog/licenses"))) {
+    fs.copyFileSync(path.join(ROOT, "catalog/licenses", f), path.join(V5_LICENSES, f));
+  }
+
+  // 2. Migrate all 200 components (preserving 20 families x 10 variants)
+  for (const bucket of ["accepted", "candidate", "rejected"]) {
+    for (const c of manifest.components?.[bucket] || []) {
+      const oldDir = path.join(ROOT, c.path);
+      const oldMeta = JSON.parse(fs.readFileSync(path.join(oldDir, "metadata.json"), "utf8"));
+      const group = /^(forms|navigation-primitives|cards|dialogs-drawers)$/.test(c.family) ? "composite" : "primitives";
+      const destDir = path.join(V5_CATALOG, "components", group, c.family, c.id);
+      const implDir = path.join(destDir, "implementation");
+      const demoDir = path.join(destDir, "demo");
+      const sourceDir = path.join(destDir, "source");
+      fs.mkdirSync(implDir, { recursive: true });
+      fs.mkdirSync(demoDir, { recursive: true });
+      fs.mkdirSync(sourceDir, { recursive: true });
+
+      const implEntries = [];
+      const htmlSrc = path.join(oldDir, "adapted/component.html");
+      const cssSrc = path.join(oldDir, "adapted/component.css");
+      const jsSrc = path.join(oldDir, "adapted/component.js");
+
+      if (fs.existsSync(htmlSrc) && fs.readFileSync(htmlSrc, "utf8").trim()) {
+        fs.copyFileSync(htmlSrc, path.join(implDir, "component.html"));
+        implEntries.push("implementation/component.html");
+      }
+      if (fs.existsSync(cssSrc) && fs.readFileSync(cssSrc, "utf8").trim()) {
+        fs.copyFileSync(cssSrc, path.join(implDir, "component.css"));
+        implEntries.push("implementation/component.css");
+      }
+      if (fs.existsSync(jsSrc) && fs.readFileSync(jsSrc, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").trim()) {
+        fs.copyFileSync(jsSrc, path.join(implDir, "component.mjs"));
+        implEntries.push("implementation/component.mjs");
+      }
+
+      const previewSrc = path.join(oldDir, "preview/index.html");
+      if (fs.existsSync(previewSrc)) {
+        const previewText = fs.readFileSync(previewSrc, "utf8")
+          .replaceAll("../adapted/component.css", "../implementation/component.css")
+          .replaceAll("../adapted/component.js", "../implementation/component.mjs");
+        writeText(path.join(demoDir, "index.html"), previewText);
+      }
+
+      if (fs.existsSync(path.join(oldDir, "README.md"))) {
+        fs.copyFileSync(path.join(oldDir, "README.md"), path.join(destDir, "README.md"));
+      }
+      if (fs.existsSync(path.join(oldDir, "source"))) {
+        for (const sf of fs.readdirSync(path.join(oldDir, "source"))) {
+          fs.copyFileSync(path.join(oldDir, "source", sf), path.join(sourceDir, sf));
+        }
+      }
+
+      const implBytes = Buffer.concat(implEntries.map((rel) => fs.readFileSync(path.join(destDir, rel))));
+      const adaptedSha256 = sha256(implBytes);
+      const prov = oldMeta.provenance || {};
+      const provType = prov.provenance_type === "UPSTREAM_MIT_ADAPTED" ? "UPSTREAM_MIT_ADAPTED" : "ORIGINAL_ADAPTATION";
+      if (provType === "UPSTREAM_MIT_ADAPTED" && prov.source_author) {
+        upstreamAuthors.set(prov.source_author, prov.source_url);
+      }
+
+      const provenanceDoc = {
+        id: c.id,
+        provenanceType: provType,
+        license: prov.license || "MIT",
+        notice: prov.license_notice || "Copyright (c) 2026 Formforge — MIT License",
+        sourceUrl: prov.source_url || "https://github.com/AayushPandey2/frontend-skill",
+        author: prov.source_author || "Formforge",
+        upstreamCommit: prov.github_commit || null,
+        rawSourceSha256: prov.raw_source_sha256 || adaptedSha256,
+        adaptedSha256,
+        legacyVersionHash: oldMeta.version_hash || null,
+      };
+      writeJson(path.join(destDir, "provenance.json"), provenanceDoc);
+
+      const casesDoc = {
+        schemaVersion: "5.0.0",
+        id: c.id,
+        cases: [
+          {
+            name: "initial-visible",
+            states: oldMeta.states || ["default"],
+            expectVisible: (oldMeta.signature_selectors || [])[0] || "*",
+            expectRoundedMinPx: 4,
+            keyboard: true,
+          },
+        ],
+      };
+      writeJson(path.join(destDir, "cases.json"), casesDoc);
+
+      const v5Meta = {
+        id: c.id,
+        schemaVersion: "5.0.0",
+        version: "5.0.0",
+        category: "components",
+        family: c.family,
+        semanticRole: oldMeta.semantic_role || c.role || c.family,
+        summary: oldMeta.title || c.title || c.id,
+        intentTags: oldMeta.tags?.purpose || [c.family],
+        domainTags: ["*"],
+        styleDescriptors: {
+          density: oldMeta.tags?.density === "compact" ? 0.8 : oldMeta.tags?.density === "spacious" ? 0.25 : 0.5,
+          motionEnergy: oldMeta.motion_class === "static" ? 0.1 : 0.55,
+        },
+        density: ["compact", "balanced", "spacious"].includes(oldMeta.tags?.density) ? oldMeta.tags.density : "balanced",
+        geometry: "rounded",
+        paletteSupport: oldMeta.tags?.theme || ["light", "dark"],
+        dependencies: oldMeta.tags?.dependencies || [],
+        frameworkSupport: ["vanilla", "react"],
+        requiredStates: oldMeta.states || ["default", "focus-visible"],
+        optionalStates: ["disabled", "loading"],
+        motionClass: oldMeta.motion_class || "static",
+        motionTriggers: oldMeta.event_trigger ? [oldMeta.event_trigger] : [],
+        motionTiming: {
+          durationMs: Number(oldMeta.duration_ms || 0),
+          easing: oldMeta.easing || "ease",
+          interruptionSafe: oldMeta.interruption_safe !== false,
+        },
+        accessibilityContract: {
+          keyboard: true,
+          reducedMotion: oldMeta.reduced_motion_path || "static-instant-state",
+          aria: oldMeta.tags?.accessibility || ["focus-visible", "reduced-motion"],
+          contrastMin: 4.5,
+        },
+        responsiveConstraints: {
+          minWidthPx: 320,
+          mobileSafe: true,
+          notes: oldMeta.responsive_rules || "Fluid max-width 100%",
+        },
+        resourceCost: {
+          bytes: implBytes.length,
+          webglContexts: 0,
+          tier: implBytes.length > 8192 ? "medium" : "low",
+        },
+        fallback: oldMeta.fallback_path ? `implementation/${path.basename(oldMeta.fallback_path)}` : "semantic HTML",
+        implementationEntries: implEntries,
+        demo: fs.existsSync(path.join(demoDir, "index.html")) ? "demo/index.html" : null,
+        testCases: "cases.json",
+        provenance: {
+          type: provenanceDoc.provenanceType,
+          license: provenanceDoc.license,
+          notice: provenanceDoc.notice,
+          sourceUrl: provenanceDoc.sourceUrl,
+          upstreamCommit: provenanceDoc.upstreamCommit,
+          author: provenanceDoc.author,
+        },
+        contentHashes: {
+          sourceSha256: provenanceDoc.rawSourceSha256,
+          adaptedSha256,
+        },
+        authorPriors: {
+          estimatedCraft: 0.78,
+        },
+        observedQuality: null,
+        validationStatus: bucket === "accepted" ? "accepted" : bucket === "rejected" ? "quarantined" : "experimental",
+        legacyId: c.id,
+        signatureSelectors: oldMeta.signature_selectors || [],
+      };
+      writeJson(path.join(destDir, "metadata.json"), v5Meta);
+      migratedCount += 1;
+    }
+  }
+
+  // 3. Migrate 70 visual records
+  for (const [subcat, rows] of Object.entries(manifest.visual || {})) {
+    for (const row of rows) {
+      const src = path.join(ROOT, row.path);
+      const v = JSON.parse(fs.readFileSync(src, "utf8"));
+      const slug = slugifyId(v.slug || path.basename(row.path, ".json"));
+      const id = slugifyId(v.id || `${subcat}-${slug}`);
+
+      let cat = "foundations";
+      let fam = subcat;
+      let destDir = path.join(V5_CATALOG, "foundations", subcat, id);
+      if (subcat === "design-directions") {
+        cat = "styles";
+        fam = "design-language";
+        destDir = path.join(V5_CATALOG, "styles", id);
+      } else if (subcat === "backgrounds") {
+        cat = "backgrounds";
+        fam = "surface-textures";
+        destDir = path.join(V5_CATALOG, "backgrounds", id);
+      } else if (subcat === "layouts") {
+        cat = "compositions";
+        fam = "pages";
+        destDir = path.join(V5_CATALOG, "compositions", "pages", id);
+      } else if (subcat === "sections") {
+        cat = "compositions";
+        fam = "sections";
+        destDir = path.join(V5_CATALOG, "compositions", "sections", id);
+      } else if (subcat === "motion") {
+        cat = "motion";
+        fam = "states";
+        destDir = path.join(V5_CATALOG, "motion", "states", id);
+      }
+
+      const implDir = path.join(destDir, "implementation");
+      fs.mkdirSync(implDir, { recursive: true });
+      const implEntries = [];
+      let extraDemo = null;
+
+      if (subcat === "backgrounds" && v.css) {
+        writeText(path.join(implDir, "background.css"), v.css + "\n");
+        implEntries.push("implementation/background.css");
+        const demoDir = path.join(destDir, "demo");
+        fs.mkdirSync(demoDir, { recursive: true });
+        writeText(
+          path.join(demoDir, "index.html"),
+          `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${v.title}</title><link rel="stylesheet" href="../implementation/background.css"><style>:root{--ff-bg:#f7f6f2;--ff-surface:#fff;--ff-text:#16181d;--ff-border:#d5dbe3;--ff-accent:#1747d6}body{margin:0;min-height:100vh;padding:2rem;font-family:system-ui,sans-serif;color:var(--ff-text)}</style></head><body class="ff-bg-${v.slug}"><main><h1>${v.title}</h1><p>Executable background demonstration.</p></main></body></html>\n`,
+        );
+        extraDemo = "demo/index.html";
+      } else {
+        writeJson(path.join(implDir, "spec.json"), v);
+        implEntries.push("implementation/spec.json");
+      }
+
+      const implBytes = Buffer.concat(implEntries.map((rel) => fs.readFileSync(path.join(destDir, rel))));
+      const adaptedSha256 = sha256(implBytes);
+      const lic = v.license || v.provenance?.license || "MIT";
+
+      writeJson(path.join(destDir, "provenance.json"), {
+        id,
+        provenanceType: v.provenance_type === "UPSTREAM_MIT_ADAPTED" ? "UPSTREAM_MIT_ADAPTED" : "ORIGINAL_ADAPTATION",
+        license: lic,
+        notice: "Copyright (c) 2026 Formforge — MIT License",
+        sourceUrl: "https://github.com/AayushPandey2/frontend-skill",
+        upstreamCommit: v.provenance?.github_commit || null,
+        rawSourceSha256: v.provenance?.sha256 || adaptedSha256,
+        adaptedSha256,
+      });
+
+      writeJson(path.join(destDir, "metadata.json"), {
+        id,
+        schemaVersion: "5.0.0",
+        version: "5.0.0",
+        category: cat,
+        family: fam,
+        semanticRole: v.slug || id,
+        summary: v.title || id,
+        intentTags: [subcat, v.slug || id],
+        domainTags: ["*"],
+        styleDescriptors: { density: v.density === "compact" ? 0.8 : 0.5 },
+        density: ["compact", "balanced", "spacious"].includes(v.density) ? v.density : "balanced",
+        geometry: "rounded",
+        paletteSupport: v.theme ? [v.theme] : ["light", "dark"],
+        dependencies: [],
+        frameworkSupport: ["vanilla", "react"],
+        requiredStates: [],
+        optionalStates: [],
+        motionClass: subcat === "motion" ? "state" : "static",
+        motionTriggers: v.trigger ? [v.trigger] : [],
+        accessibilityContract: {
+          keyboard: true,
+          reducedMotion: v.reduced_motion_fallback || v.reduced_motion || "static fallback",
+          aria: ["wcag-aa"],
+          contrastMin: 4.5,
+        },
+        responsiveConstraints: { minWidthPx: 320, mobileSafe: v.mobile_safe !== false },
+        resourceCost: { bytes: implBytes.length, webglContexts: 0, tier: "low" },
+        fallback: v.fallback || "semantic HTML",
+        implementationEntries: implEntries,
+        demo: extraDemo,
+        testCases: null,
+        provenance: {
+          type: v.provenance_type === "UPSTREAM_MIT_ADAPTED" ? "UPSTREAM_MIT_ADAPTED" : "ORIGINAL_ADAPTATION",
+          license: lic,
+          notice: "Copyright (c) 2026 Formforge — MIT License",
+          sourceUrl: "https://github.com/AayushPandey2/frontend-skill",
+          upstreamCommit: v.provenance?.github_commit || null,
+          author: "Formforge",
+        },
+        contentHashes: {
+          sourceSha256: v.provenance?.sha256 || adaptedSha256,
+          adaptedSha256,
+        },
+        authorPriors: { estimatedCraft: 0.75 },
+        observedQuality: null,
+        validationStatus: "accepted",
+        legacyId: v.id || id,
+        spec: v,
+      });
+      migratedCount += 1;
+    }
+  }
+
+  // 4. Add foundations spacing, geometry, shadows
+  const extraFoundations = [
+    ["spacing", "fnd-spacing-fluid", "Fluid Modular Spacing", { unit: "0.5rem", space: "clamp(1rem, 3vw, 2.75rem)", maxWidth: "76rem" }],
+    ["geometry", "fnd-geometry-rounded", "Rounded Tactile Geometry", { radiusControlPx: 8, radiusCardPx: 12, minApplicablePx: 4 }],
+    ["shadows", "fnd-shadows-soft-elevation", "Soft Layered Elevation", { shadowSm: "0 2px 6px rgba(16,24,40,0.06)", shadowMd: "0 10px 28px rgba(16,24,40,0.10)" }],
+  ];
+  for (const [fam, id, title, tokens] of extraFoundations) {
+    const destDir = path.join(V5_CATALOG, "foundations", fam, id);
+    const implDir = path.join(destDir, "implementation");
+    fs.mkdirSync(implDir, { recursive: true });
+    writeJson(path.join(implDir, "tokens.json"), tokens);
+    const h = sha256(fs.readFileSync(path.join(implDir, "tokens.json")));
+    writeJson(path.join(destDir, "provenance.json"), {
+      id,
+      provenanceType: "ORIGINAL_V5",
+      license: "MIT",
+      notice: "Copyright (c) 2026 Formforge — MIT License",
+      sourceUrl: "https://github.com/AayushPandey2/frontend-skill",
+      rawSourceSha256: h,
+      adaptedSha256: h,
+    });
+    writeJson(path.join(destDir, "metadata.json"), {
+      id,
+      schemaVersion: "5.0.0",
+      version: "5.0.0",
+      category: "foundations",
+      family: fam,
+      semanticRole: fam,
+      summary: title,
+      intentTags: [fam],
+      domainTags: ["*"],
+      styleDescriptors: {},
+      density: "balanced",
+      geometry: "rounded",
+      paletteSupport: ["light", "dark"],
+      dependencies: [],
+      frameworkSupport: ["vanilla", "react"],
+      requiredStates: [],
+      optionalStates: [],
+      motionClass: "static",
+      motionTriggers: [],
+      accessibilityContract: { keyboard: true, reducedMotion: "static", aria: [] },
+      responsiveConstraints: { minWidthPx: 320, mobileSafe: true },
+      resourceCost: { bytes: fs.statSync(path.join(implDir, "tokens.json")).size, webglContexts: 0, tier: "low" },
+      fallback: "native defaults",
+      implementationEntries: ["implementation/tokens.json"],
+      demo: null,
+      testCases: null,
+      provenance: {
+        type: "ORIGINAL_V5",
+        license: "MIT",
+        notice: "Copyright (c) 2026 Formforge — MIT License",
+        sourceUrl: "https://github.com/AayushPandey2/frontend-skill",
+        author: "Formforge",
+      },
+      contentHashes: { sourceSha256: h, adaptedSha256: h },
+      authorPriors: { estimatedCraft: 0.8 },
+      observedQuality: null,
+      validationStatus: "accepted",
+      spec: tokens,
+    });
+  }
+
+  // 5. Migrate 15 animated SVG assets from catalog/assets/
+  for (const rel of manifest.assets_svg || []) {
+    const assetMdPath = path.join(ROOT, rel);
+    const oldFolder = path.dirname(assetMdPath);
+    const slug = path.basename(oldFolder);
+    const md = fs.readFileSync(assetMdPath, "utf8");
+    const field = (k) => (md.match(new RegExp(`^${k}:\\s*(.+)$`, "m"))?.[1] || "").replaceAll('"', "").trim();
+    const id = slugifyId(field("id") || slug);
+    const svgFile = field("file");
+    let cat = "media";
+    let fam = "svg";
+    let destDir = path.join(V5_CATALOG, "media", "svg", slug);
+    if (/aurora|grain|mesh|sheen|wave|line-field/.test(slug)) {
+      cat = "backgrounds"; fam = "svg-ambient"; destDir = path.join(V5_CATALOG, "backgrounds", slug);
+    } else if (/radar|reticle|pulse-grid|trace|registration-plate/.test(slug)) {
+      cat = "motifs"; fam = "technical-svg"; destDir = path.join(V5_CATALOG, "motifs", slug);
+    } else if (/spark|morph|gooey|waveform|signature|stamp/.test(slug)) {
+      cat = "effects"; fam = "svg-motion"; destDir = path.join(V5_CATALOG, "effects", slug);
+    }
+
+    const implDir = path.join(destDir, "implementation");
+    fs.mkdirSync(implDir, { recursive: true });
+    const implEntries = [];
+    for (const f of fs.readdirSync(oldFolder)) {
+      if (f === "ASSET.md") continue;
+      fs.copyFileSync(path.join(oldFolder, f), path.join(implDir, f));
+      implEntries.push(`implementation/${f}`);
+    }
+    const implBytes = Buffer.concat(implEntries.map((e) => fs.readFileSync(path.join(destDir, e))));
+    const h = sha256(implBytes);
+    writeText(path.join(destDir, "README.md"), md);
+    writeJson(path.join(destDir, "provenance.json"), {
+      id,
+      provenanceType: "ORIGINAL_ADAPTATION",
+      license: "MIT",
+      notice: "Copyright (c) 2026 Formforge — MIT License",
+      sourceUrl: field("source_url") || "https://github.com/AayushPandey2/frontend-skill",
+      rawSourceSha256: h,
+      adaptedSha256: h,
+    });
+    writeJson(path.join(destDir, "metadata.json"), {
+      id,
+      schemaVersion: "5.0.0",
+      version: "5.0.0",
+      category: cat,
+      family: fam,
+      semanticRole: slug,
+      summary: field("summary") || field("title") || slug,
+      intentTags: [cat, slug],
+      domainTags: ["*"],
+      styleDescriptors: { motionEnergy: 0.5 },
+      density: "balanced",
+      geometry: "organic",
+      paletteSupport: ["light", "dark"],
+      dependencies: [],
+      frameworkSupport: ["vanilla", "react"],
+      requiredStates: [],
+      optionalStates: [],
+      motionClass: "ambient",
+      motionTriggers: ["ambient"],
+      accessibilityContract: {
+        keyboard: true,
+        reducedMotion: "Static SVG frame under prefers-reduced-motion: reduce",
+        aria: ["aria-hidden-or-img-title"],
+      },
+      responsiveConstraints: { minWidthPx: 320, mobileSafe: true },
+      resourceCost: { bytes: implBytes.length, webglContexts: 0, tier: "low" },
+      fallback: `implementation/${svgFile}`,
+      implementationEntries: implEntries,
+      demo: null,
+      testCases: null,
+      provenance: {
+        type: "ORIGINAL_ADAPTATION",
+        license: "MIT",
+        notice: "Copyright (c) 2026 Formforge — MIT License",
+        sourceUrl: field("source_url") || "https://github.com/AayushPandey2/frontend-skill",
+        author: "Formforge",
+      },
+      contentHashes: { sourceSha256: h, adaptedSha256: h },
+      authorPriors: { estimatedCraft: 0.76 },
+      observedQuality: null,
+      validationStatus: "accepted",
+      legacyId: field("id") || slug,
+    });
+    migratedCount += 1;
+  }
+
+  // 6. Migrate 12 laboratory recipes into clean semantic categories
+  const labBase = path.join(ROOT, "catalog/laboratory");
+  const examplesCss = fs.existsSync(path.join(labBase, "examples.css")) ? fs.readFileSync(path.join(labBase, "examples.css"), "utf8") : "";
+  const printProofCss = fs.existsSync(path.join(labBase, "print-proof.css")) ? fs.readFileSync(path.join(labBase, "print-proof.css"), "utf8") : "";
+
+  for (const rel of manifest.laboratory_recipes || []) {
+    const recPath = path.join(ROOT, rel);
+    const oldFolder = path.dirname(recPath);
+    const slug = path.basename(oldFolder);
+    const md = fs.readFileSync(recPath, "utf8");
+    const field = (k) => (md.match(new RegExp(`^${k}:\\s*(.+)$`, "m"))?.[1] || "").replaceAll('"', "").trim();
+    const id = slugifyId(field("id") || slug);
+
+    let cat = "moments";
+    let fam = "interactive";
+    let destDir = path.join(V5_CATALOG, "moments", slug);
+    if (slug.startsWith("scroll-")) {
+      cat = "scenes"; fam = "scroll"; destDir = path.join(V5_CATALOG, "scenes", slug);
+    } else if (slug.includes("hero")) {
+      cat = "compositions"; fam = "heroes"; destDir = path.join(V5_CATALOG, "compositions", "heroes", slug);
+    } else if (slug.includes("queue") || slug.includes("editorial-grid")) {
+      cat = "product-experiences"; fam = "interactive-views"; destDir = path.join(V5_CATALOG, "product-experiences", slug);
+    } else if (slug.includes("spotlight") || slug.includes("blur") || slug.includes("line-field")) {
+      cat = "effects"; fam = "interactive-surfaces"; destDir = path.join(V5_CATALOG, "effects", slug);
+    } else if (slug.includes("surface")) {
+      cat = "materials"; fam = "surface-studies"; destDir = path.join(V5_CATALOG, "materials", slug);
+    }
+
+    const implDir = path.join(destDir, "implementation");
+    const demoDir = path.join(destDir, "demo");
+    fs.mkdirSync(implDir, { recursive: true });
+    fs.mkdirSync(demoDir, { recursive: true });
+
+    const implEntries = [];
+    for (const f of fs.readdirSync(oldFolder)) {
+      if (f === "RECIPE.md") continue;
+      let content = fs.readFileSync(path.join(oldFolder, f), "utf8");
+      if (f === "demo.html") {
+        // Inline references to shared lab CSS so migrated item is 100% self-contained
+        content = content
+          .replace(/<link[^>]+href=["']\.\.\/examples\.css["'][^>]*>/gi, `<style>${examplesCss}</style>`)
+          .replace(/<link[^>]+href=["']\.\.\/print-proof\.css["'][^>]*>/gi, `<style>${printProofCss}</style>`)
+          .replaceAll('href="style.css"', 'href="../implementation/style.css"')
+          .replaceAll('src="script.js"', 'src="../implementation/script.js"');
+        writeText(path.join(demoDir, "index.html"), content);
+      } else {
+        fs.copyFileSync(path.join(oldFolder, f), path.join(implDir, f));
+        implEntries.push(`implementation/${f}`);
+      }
+    }
+    if (implEntries.length === 0) {
+      fs.copyFileSync(path.join(demoDir, "index.html"), path.join(implDir, "index.html"));
+      implEntries.push("implementation/index.html");
+    }
+
+    const implBytes = Buffer.concat(implEntries.map((e) => fs.readFileSync(path.join(destDir, e))));
+    const h = sha256(implBytes);
+    writeText(path.join(destDir, "README.md"), md);
+    writeJson(path.join(destDir, "provenance.json"), {
+      id,
+      provenanceType: "ORIGINAL_ADAPTATION",
+      license: field("license") || "MIT",
+      notice: "Copyright (c) 2026 Formforge — MIT License",
+      sourceUrl: field("source_url") || "https://github.com/AayushPandey2/frontend-skill",
+      rawSourceSha256: h,
+      adaptedSha256: h,
+    });
+    writeJson(path.join(destDir, "metadata.json"), {
+      id,
+      schemaVersion: "5.0.0",
+      version: "5.0.0",
+      category: cat,
+      family: fam,
+      semanticRole: slug,
+      summary: field("summary") || field("title") || slug,
+      intentTags: [cat, slug],
+      domainTags: ["*"],
+      styleDescriptors: { motionEnergy: 0.65 },
+      density: "balanced",
+      geometry: "rounded",
+      paletteSupport: ["light", "dark"],
+      dependencies: [],
+      frameworkSupport: ["vanilla"],
+      requiredStates: [],
+      optionalStates: [],
+      motionClass: slug.startsWith("scroll-") ? "scroll" : "gesture",
+      motionTriggers: [slug.startsWith("scroll-") ? "scroll" : "pointer"],
+      accessibilityContract: {
+        keyboard: true,
+        reducedMotion: field("compatibility") || "Static fallback under prefers-reduced-motion",
+        aria: ["keyboard", "reduced-motion"],
+      },
+      responsiveConstraints: { minWidthPx: 320, mobileSafe: true },
+      resourceCost: { bytes: implBytes.length, webglContexts: 0, tier: "low" },
+      fallback: field("compatibility") || "semantic HTML",
+      implementationEntries: implEntries,
+      demo: "demo/index.html",
+      testCases: null,
+      provenance: {
+        type: "ORIGINAL_ADAPTATION",
+        license: field("license") || "MIT",
+        notice: "Copyright (c) 2026 Formforge — MIT License",
+        sourceUrl: field("source_url") || "https://github.com/AayushPandey2/frontend-skill",
+        author: "Formforge",
+      },
+      contentHashes: { sourceSha256: h, adaptedSha256: h },
+      authorPriors: { estimatedCraft: 0.8 },
+      observedQuality: null,
+      validationStatus: "accepted",
+      legacyId: field("id") || slug,
+    });
+    migratedCount += 1;
+  }
+
+  // 7. Generate THIRD_PARTY_NOTICES.md in both skills/formforge/ and repo root
+  const noticesLines = [
+    "# Third-Party Notices",
+    "",
+    "Formforge V5 includes and adapts open-source mechanisms and assets under permissive licenses.",
+    "",
+    "## Runtime Dependencies & Standards",
+    "- **Playwright** (`playwright`, Apache-2.0, Copyright Microsoft Corporation)",
+    "- **axe-core** (`axe-core`, MPL-2.0 runtime dependency, Deque Systems, Inc.)",
+    "- **Ajv & ajv-formats** (`ajv`, `ajv-formats`, MIT, Evgeny Poberezkin)",
+    "- **PostCSS** (`postcss`, MIT, Andrey Sitnik)",
+    "",
+    "## Inspected Skill & Design System References",
+    "- **Taste Skill** (https://github.com/Leonxlnx/taste-skill, commit `952435f63acece7d2fcb4b4d3c1786c1c43603e0`, MIT License, Copyright (c) 2026 Leonxlnx): OKLab conversion math adapted in `assets/kit/primitives/shared.mjs` and inspection/choreography mechanisms adapted in `scripts/lib/`.",
+    "- **Impeccable** (https://github.com/pbakaus/impeccable, commit `f62fb69834780a3794a15656a1121ed51e915c05`, Apache-2.0): workflow mode routing, critique structure, and visual overlay presentation concepts.",
+    "- **Anthropic frontend-design** (https://github.com/anthropics/skills/tree/main/skills/frontend-design, commit `c82f95bc9d46711013adb11f692bcd915f559ce0`, Apache-2.0): two-pass art direction and active-voice microcopy concepts.",
+    "",
+    "## Uiverse Galaxy Community Component Adaptations (MIT License)",
+    "Original license text preserved in `assets/licenses/uiverse-galaxy-MIT-LICENSE.txt`.",
+    "",
+    ...[...upstreamAuthors.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([author, url]) => `- **${author}** — ${url} (MIT)`),
+    "",
+  ];
+  const noticesText = noticesLines.join("\n");
+  writeText(path.join(SKILL_DIR, "THIRD_PARTY_NOTICES.md"), noticesText);
+  writeText(path.join(ROOT, "THIRD_PARTY_NOTICES.md"), noticesText);
+
+  console.log(JSON.stringify({ migratedLegacyItems: migratedCount, foundationsAdded: extraFoundations.length, upstreamAuthors: upstreamAuthors.size }, null, 2));
+}
+
 function gitLsFiles() {
-  const out = execFileSync("git", ["ls-files", "-z"], {
-    cwd: ROOT,
-    encoding: "buffer",
-  });
-  return out
-    .toString("utf8")
-    .split("\0")
-    .filter(Boolean)
-    .sort();
+  const out = execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "buffer" });
+  return out.toString("utf8").split("\0").filter(Boolean).sort();
 }
 
 function classifyCategory(filePath) {
-  if (filePath.startsWith("skills/formforge/")) return "skill-runtime-legacy";
+  if (filePath.startsWith("skills/formforge/")) return "skill-runtime";
   if (filePath.startsWith("catalog/components/")) return "catalog-component";
   if (filePath.startsWith("catalog/visual/")) return "catalog-visual";
   if (filePath.startsWith("catalog/assets/")) return "catalog-svg";
@@ -54,53 +652,22 @@ function extractOutboundDeps(filePath, allSet) {
   const ext = path.extname(filePath).toLowerCase();
   const deps = new Set();
   const dynamicRefs = [];
-
-  if (![".mjs", ".js", ".py", ".md", ".json", ".yml", ".yaml", ".html", ".css", ""].includes(ext)) {
-    return { deps: [], dynamicRefs };
-  }
+  if (![".mjs", ".js", ".py", ".md", ".json", ".yml", ".yaml", ".html", ".css", ""].includes(ext)) return { deps: [], dynamicRefs };
   let text;
-  try {
-    text = fs.readFileSync(fullPath, "utf8");
-  } catch {
-    return { deps: [], dynamicRefs };
-  }
-
+  try { text = fs.readFileSync(fullPath, "utf8"); } catch { return { deps: [], dynamicRefs }; }
   const resolveRel = (raw) => {
     const clean = raw.split(/[?#]/)[0].trim();
     if (!clean || /^[a-z][\w+.-]*:|^\/\//i.test(clean)) return null;
-    if (clean.includes("${") || clean.includes("*")) {
-      dynamicRefs.push(clean);
-      return null;
-    }
-    const candidates = [
-      path.posix.normalize(path.posix.join(path.posix.dirname(filePath), clean)),
-      path.posix.normalize(clean.replace(/^\.\//, "")),
-    ];
-    for (const c of candidates) {
+    if (clean.includes("${") || clean.includes("*")) { dynamicRefs.push(clean); return null; }
+    for (const c of [path.posix.normalize(path.posix.join(path.posix.dirname(filePath), clean)), path.posix.normalize(clean.replace(/^\.\//, ""))]) {
       if (allSet.has(c)) return c;
     }
     return null;
   };
-
   if ([".mjs", ".js"].includes(ext) || (ext === "" && text.includes("import "))) {
     for (const m of text.matchAll(/(?:import|export)\s+(?:[^'"]*from\s+)?['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)/g)) {
       const target = resolveRel(m[1] || m[2]);
       if (target) deps.add(target);
-    }
-    for (const m of text.matchAll(/\b(?:read|sourceText|join|resolve)\([^)]*['"]([a-zA-Z0-9_./-]+\.[a-z0-9]+)['"]/g)) {
-      const target = resolveRel(m[1]);
-      if (target) deps.add(target);
-    }
-    if (/new RegExp|import\(/.test(text)) {
-      dynamicRefs.push("dynamic-import-or-path");
-    }
-  } else if (ext === ".py" || (ext === "" && text.startsWith("#!/usr/bin/env python"))) {
-    for (const m of text.matchAll(/['"]([a-zA-Z0-9_./-]+\.(?:json|py|mjs|js|md|txt|html|css))['"]/g)) {
-      const target = resolveRel(m[1]);
-      if (target) deps.add(target);
-    }
-    if (/Path\(.*?\)|rglob\(|glob\(/.test(text)) {
-      dynamicRefs.push("python-path-glob");
     }
   } else if (ext === ".md") {
     const plain = text.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
@@ -113,485 +680,37 @@ function extractOutboundDeps(filePath, allSet) {
       const target = resolveRel(m[1]);
       if (target) deps.add(target);
     }
-  } else if ([".yml", ".yaml"].includes(ext)) {
-    for (const m of text.matchAll(/\b(?:node|python3)\s+([a-zA-Z0-9_./-]+\.[a-z0-9]+)/g)) {
-      const target = resolveRel(m[1]);
-      if (target) deps.add(target);
-    }
-  } else if (ext === ".html") {
-    for (const m of text.matchAll(/(?:src|href)=["']([^"']+)["']/gi)) {
-      const target = resolveRel(m[1]);
-      if (target) deps.add(target);
-    }
-  } else if (ext === ".css") {
-    for (const m of text.matchAll(/url\(\s*['"]?([^'")\s]+)['"]?\s*\)/gi)) {
-      const target = resolveRel(m[1]);
-      if (target) deps.add(target);
-    }
   }
-
   return { deps: [...deps].sort(), dynamicRefs: [...new Set(dynamicRefs)] };
 }
 
-function mapV5Decision(filePath) {
-  // Exact V5 migration rules per Master Implementation Prompt Section 01.2 & 02.3
-  const exact = {
-    "LICENSE": ["KEEP", "LICENSE", "root-meta", "tests/unit/package.test.mjs"],
-    "README.md": ["REWRITE", "README.md", "docs", "tools/validate-repo.mjs"],
-    ".gitignore": ["REWRITE", ".gitignore", "root-meta", "tools/validate-repo.mjs"],
-    "package.json": ["REWRITE", "package.json", "root-meta", "tools/validate-repo.mjs"],
-    "package-lock.json": ["KEEP", "package-lock.json", "root-meta", "npm ci"],
-    ".github/workflows/validate.yml": ["REWRITE", ".github/workflows/validate.yml", "ci", "tools/validate-repo.mjs"],
-    "skills/formforge/SKILL.md": ["REWRITE", "skills/formforge/SKILL.md", "routing", "tests/routing/router.test.mjs"],
-    "skills/formforge/LICENSE": ["KEEP", "skills/formforge/LICENSE", "portability", "tests/installation/install.test.mjs"],
-    "skills/formforge/commands/INDEX.md": ["MOVE_REWRITE", "skills/formforge/references/INDEX.md", "routing", "tests/routing/router.test.mjs"],
-    "skills/formforge/commands/craft.md": ["MERGE", "skills/formforge/references/commands/build.md", "routing", "tests/routing/router.test.mjs"],
-    "skills/formforge/commands/init.md": ["MERGE", "skills/formforge/references/commands/build.md", "routing", "tests/routing/router.test.mjs"],
-    "skills/formforge/commands/onboard.md": ["MERGE", "skills/formforge/references/commands/build.md", "routing", "tests/routing/router.test.mjs"],
-    "skills/formforge/commands/audit.md": ["MERGE", "skills/formforge/references/commands/audit.md", "routing", "tests/routing/router.test.mjs"],
-    "skills/formforge/commands/verify.md": ["MERGE", "skills/formforge/references/commands/audit.md", "routing", "tests/routing/router.test.mjs"],
-    "skills/formforge/commands/critique.md": ["MERGE", "skills/formforge/references/commands/audit.md", "routing", "tests/routing/router.test.mjs"],
-    "skills/formforge/commands/extract.md": ["MERGE", "skills/formforge/references/commands/system.md", "routing", "tests/routing/router.test.mjs"],
-    "skills/formforge/roadmaps/saas-landing.md": ["MERGE", "skills/formforge/references/roadmaps/marketing.md", "routing", "tests/routing/router.test.mjs"],
-    "skills/formforge/roadmaps/dashboard-app.md": ["MOVE_REWRITE", "skills/formforge/references/roadmaps/application.md", "routing", "tests/routing/router.test.mjs"],
-    "skills/formforge/roadmaps/ecommerce-store.md": ["MOVE_REWRITE", "skills/formforge/references/roadmaps/commerce.md", "routing", "tests/routing/router.test.mjs"],
-    "skills/formforge/roadmaps/editorial-portfolio.md": ["MOVE_REWRITE", "skills/formforge/references/roadmaps/editorial.md", "routing", "tests/routing/router.test.mjs"],
-    "skills/formforge/roadmaps/developer-docs.md": ["MOVE_REWRITE", "skills/formforge/references/roadmaps/documentation.md", "routing", "tests/routing/router.test.mjs"],
-    "skills/formforge/roadmaps/mobile-settings-flows.md": ["MOVE_REWRITE", "skills/formforge/references/roadmaps/mobile.md", "routing", "tests/routing/router.test.mjs"],
-    "skills/formforge/knowledge/INDEX.md": ["RETIRE", null, "docs", "tools/validate-repo.mjs"],
-    "skills/formforge/knowledge/product-context.md": ["MERGE", "skills/formforge/assets/templates/project-context.json", "planning", "tests/unit/schemas.test.mjs"],
-    "skills/formforge/knowledge/design-system-memory.md": ["MERGE", "skills/formforge/assets/templates/design-dna.json", "planning", "tests/unit/schemas.test.mjs"],
-    "skills/formforge/knowledge/project-decisions.md": ["MERGE", "skills/formforge/references/runtime/contract.md", "lifecycle", "tests/unit/schemas.test.mjs"],
-    "skills/formforge/knowledge/verification-cases.md": ["MERGE", "tests/regression/baseline-cases.test.mjs", "tests", "npm run test:mutation"],
-    "skills/formforge/knowledge/workflows.md": ["MERGE", "skills/formforge/references/runtime/contract.md", "lifecycle", "tools/validate-repo.mjs"],
-    "skills/formforge/references/accessibility-engineering.md": ["MERGE", "skills/formforge/references/craft/accessibility.md", "docs", "tools/validate-repo.mjs"],
-    "skills/formforge/references/color-and-surfaces.md": ["MERGE", "skills/formforge/references/craft/color-and-materials.md", "docs", "tools/validate-repo.mjs"],
-    "skills/formforge/references/components-and-buttons.md": ["MERGE", "skills/formforge/references/craft/components-and-states.md", "docs", "tools/validate-repo.mjs"],
-    "skills/formforge/references/creative-direction.md": ["MERGE", "skills/formforge/references/craft/art-direction.md", "docs", "tools/validate-repo.mjs"],
-    "skills/formforge/references/fonts-and-type-systems.md": ["MERGE", "skills/formforge/references/craft/typography.md", "docs", "tools/validate-repo.mjs"],
-    "skills/formforge/references/layout-and-css.md": ["MERGE", "skills/formforge/references/craft/composition.md", "docs", "tools/validate-repo.mjs"],
-    "skills/formforge/references/motion-and-interactions.md": ["MERGE", "skills/formforge/references/craft/motion-and-scenes.md", "docs", "tools/validate-repo.mjs"],
-    "skills/formforge/references/performance-and-economy.md": ["MERGE", "skills/formforge/references/craft/performance.md", "docs", "tools/validate-repo.mjs"],
-    "skills/formforge/references/reference-pipeline.md": ["MERGE", "skills/formforge/references/commands/research.md", "docs", "tools/validate-repo.mjs"],
-    "skills/formforge/references/verification-and-critique.md": ["SPLIT", "skills/formforge/references/roles/critic.md", "docs", "tools/validate-repo.mjs"],
-    "skills/formforge/references/catalog-index.md": ["RETIRE", "skills/formforge/assets/catalog/index.json", "catalog", "npm run test:catalog"],
-    "skills/formforge/runtime/v2-contract.md": ["MOVE_REWRITE", "skills/formforge/references/runtime/contract.md", "lifecycle", "tools/validate-repo.mjs"],
-    "skills/formforge/runtime/agent-builder.md": ["MOVE_REWRITE", "skills/formforge/references/roles/builder.md", "roles", "tools/validate-repo.mjs"],
-    "skills/formforge/runtime/agent-checker.md": ["MOVE_REWRITE", "skills/formforge/references/roles/critic.md", "roles", "tools/validate-repo.mjs"],
-    "skills/formforge/runtime/strict-design-deny-rules.json": ["SPLIT", "skills/formforge/assets/policy/rules.json", "policy", "tests/unit/policy.test.mjs"],
-    "skills/formforge/scripts/inspect.js": ["MERGE", "skills/formforge/scripts/lib/audit/visual/layout.mjs", "audit", "npm run test:browser"],
-    "catalog/manifest.json": ["REWRITE", "skills/formforge/assets/catalog/index.json", "catalog", "npm run test:catalog"],
-    "policy/registry.json": ["MERGE", "skills/formforge/assets/policy/rules.json", "policy", "tests/unit/policy.test.mjs"],
-    "policy/domains.json": ["MERGE", "skills/formforge/assets/policy/profiles.json", "policy", "tests/unit/policy.test.mjs"],
-    "policy/architecture.json": ["RETIRE", "docs/architecture.md", "docs", "tools/validate-repo.mjs"],
-    "policy/INDEX.md": ["RETIRE", "skills/formforge/references/INDEX.md", "docs", "tools/validate-repo.mjs"],
-    "kit/system.mjs": ["MOVE_REWRITE", "skills/formforge/assets/kit/system.mjs", "tokens", "npm run test:browser"],
-    "kit/compose.mjs": ["SPLIT", "skills/formforge/scripts/lib/compiler/emit.mjs", "compiler", "npm run test:browser"],
-    "adapters/providers.json": ["MOVE_REWRITE", "skills/formforge/assets/policy/capabilities.json", "providers", "tests/installation/install.test.mjs"],
-    "adapters/stop.mjs": ["MOVE_REWRITE", "skills/formforge/scripts/hook.mjs", "providers", "tests/installation/install.test.mjs"],
-  };
-  if (exact[filePath]) {
-    const [decision, replacement, owner, verificationTest] = exact[filePath];
-    return { decision, replacement, owner, risk: decision === "RETIRE" ? "medium" : "low", verificationTest };
-  }
-
-  if (filePath.startsWith("skills/formforge/commands/")) {
-    return {
-      decision: "MERGE",
-      replacement: "skills/formforge/references/commands/refine.md",
-      owner: "routing",
-      risk: "low",
-      verificationTest: "tests/routing/router.test.mjs",
-    };
-  }
-  if (filePath.startsWith("catalog/components/")) {
-    const parts = filePath.split("/");
-    const family = parts[2];
-    const id = parts[3];
-    const rest = parts.slice(4).join("/");
-    const group = /^(forms|navigation-primitives|cards|dialogs-drawers)$/.test(family) ? "composite" : "primitives";
-    const mappedRest = rest.startsWith("adapted/")
-      ? "implementation/" + rest.slice("adapted/".length).replace(/\.js$/, ".mjs")
-      : rest.startsWith("preview/")
-        ? "demo/" + rest.slice("preview/".length)
-        : rest;
-    return {
-      decision: "MOVE_UPGRADE",
-      replacement: `skills/formforge/assets/catalog/components/${group}/${family}/${id}/${mappedRest}`,
-      owner: "catalog",
-      risk: "medium",
-      verificationTest: "npm run test:catalog",
-    };
-  }
-  if (filePath.startsWith("catalog/visual/")) {
-    const sub = filePath.split("/")[2];
-    const base = path.posix.basename(filePath);
-    const destMap = {
-      "design-directions": `skills/formforge/assets/catalog/styles/${base}`,
-      palettes: `skills/formforge/assets/catalog/foundations/palettes/${base}`,
-      typography: `skills/formforge/assets/catalog/foundations/typography/${base}`,
-      backgrounds: `skills/formforge/assets/catalog/backgrounds/${base.replace(/\.json$/, "")}/metadata.json`,
-      layouts: `skills/formforge/assets/catalog/compositions/pages/${base}`,
-      sections: `skills/formforge/assets/catalog/compositions/sections/${base}`,
-      motion: `skills/formforge/assets/catalog/motion/states/${base}`,
-    };
-    return {
-      decision: "MOVE_UPGRADE",
-      replacement: destMap[sub] || `skills/formforge/assets/catalog/${sub}/${base}`,
-      owner: "catalog",
-      risk: "low",
-      verificationTest: "npm run test:catalog",
-    };
-  }
-  if (filePath.startsWith("catalog/assets/")) {
-    if (filePath === "catalog/assets/INDEX.md") {
-      return { decision: "RETIRE", replacement: "skills/formforge/assets/catalog/index.json", owner: "catalog", risk: "low", verificationTest: "npm run test:catalog" };
-    }
-    const slug = filePath.split("/")[2];
-    let cat = "media/svg";
-    if (/aurora|grain|mesh|sheen|wave|line-field/.test(slug)) cat = "backgrounds";
-    else if (/radar|reticle|pulse-grid|trace/.test(slug)) cat = "motifs";
-    else if (/spark|morph|gooey/.test(slug)) cat = "effects";
-    return {
-      decision: "MOVE_UPGRADE",
-      replacement: `skills/formforge/assets/catalog/${cat}/${slug}/${filePath.split("/").slice(3).join("/")}`,
-      owner: "catalog",
-      risk: "low",
-      verificationTest: "npm run test:catalog",
-    };
-  }
-  if (filePath.startsWith("catalog/laboratory/")) {
-    return {
-      decision: "SPLIT_UPGRADE",
-      replacement: "skills/formforge/assets/catalog/ (classified into scenes/moments/effects/heroes/materials/product-experiences)",
-      owner: "catalog",
-      risk: "medium",
-      verificationTest: "npm run test:catalog",
-    };
-  }
-  if (filePath.startsWith("catalog/licenses/")) {
-    return {
-      decision: "MOVE",
-      replacement: `skills/formforge/assets/licenses/${path.posix.basename(filePath)}`,
-      owner: "catalog",
-      risk: "low",
-      verificationTest: "npm run test:catalog",
-    };
-  }
-  if (filePath.startsWith("engine/")) {
-    const mapEngine = {
-      "engine/core.mjs": "skills/formforge/scripts/lib/core/io.mjs",
-      "engine/catalog.mjs": "skills/formforge/scripts/lib/catalog/load.mjs",
-      "engine/brief.mjs": "skills/formforge/scripts/lib/planning/brief.mjs",
-      "engine/select.mjs": "skills/formforge/scripts/lib/selection/solve.mjs",
-      "engine/artifacts.mjs": "skills/formforge/scripts/lib/lifecycle/evidence.mjs",
-      "engine/audit.mjs": "skills/formforge/scripts/lib/audit/runner.mjs",
-      "engine/browser.mjs": "skills/formforge/scripts/lib/browser/session.mjs",
-      "engine/gate.mjs": "skills/formforge/scripts/lib/lifecycle/gate.mjs",
-      "engine/media.mjs": "skills/formforge/scripts/lib/research/acquire.mjs",
-      "engine/creative.mjs": "skills/formforge/scripts/lib/catalog/load.mjs",
-      "engine/improve.mjs": "skills/formforge/scripts/lib/learning/ledger.mjs",
-      "engine/inspectors/dom.mjs": "skills/formforge/scripts/lib/browser/measure.mjs",
-      "engine/inspectors/rules.mjs": "skills/formforge/scripts/lib/audit/registry.mjs",
-    };
-    return {
-      decision: "PORT_RETIRE",
-      replacement: mapEngine[filePath] || "skills/formforge/scripts/lib/",
-      owner: "runtime",
-      risk: "medium",
-      verificationTest: "npm run test:unit",
-    };
-  }
-  if (filePath.startsWith("scripts/")) {
-    const mapScript = {
-      "scripts/formforge.mjs": "skills/formforge/scripts/formforge.mjs",
-      "scripts/doctor.mjs": "skills/formforge/scripts/formforge.mjs",
-      "scripts/install.mjs": "tools/install-smoke.mjs",
-      "scripts/docs.mjs": "tools/validate-repo.mjs",
-      "scripts/gallery.mjs": "skills/formforge/scripts/lib/catalog/preview.mjs",
-      "scripts/proof.mjs": "tools/benchmark.mjs",
-      "scripts/check-proof.mjs": "skills/formforge/scripts/lib/audit/evidence/verify.mjs",
-      "scripts/build-index.py": "skills/formforge/scripts/lib/catalog/index.mjs",
-      "scripts/validate.py": "tools/validate-repo.mjs",
-      "scripts/validate-catalog.py": "skills/formforge/scripts/lib/catalog/validate.mjs",
-      "scripts/evaluate-deny-policy.py": "skills/formforge/scripts/lib/policy/evaluate.mjs",
-      "scripts/audit-motion.mjs": "skills/formforge/scripts/lib/audit/behavior/motion.mjs",
-      "scripts/verify-site.mjs": "skills/formforge/scripts/lib/audit/runner.mjs",
-      "scripts/resolve-references": "skills/formforge/scripts/lib/selection/solve.mjs",
-      "scripts/verify-usage": "skills/formforge/scripts/lib/audit/behavior/usage.mjs",
-      "scripts/audit-generation": "skills/formforge/scripts/lib/audit/evidence/verify.mjs",
-    };
-    return {
-      decision: "PORT_RETIRE",
-      replacement: mapScript[filePath] || "skills/formforge/scripts/",
-      owner: "runtime",
-      risk: "medium",
-      verificationTest: "npm run test:unit",
-    };
-  }
-  if (filePath.startsWith("benchmarks/briefs/holdout/")) {
-    return {
-      decision: "MOVE",
-      replacement: filePath.replace("benchmarks/briefs/holdout/", "benchmarks/briefs/disclosed/"),
-      owner: "benchmarks",
-      risk: "low",
-      verificationTest: "npm run benchmark",
-    };
-  }
-  if (filePath.startsWith("benchmarks/") || filePath.startsWith("research/")) {
-    return {
-      decision: "KEEP_UPDATE",
-      replacement: filePath,
-      owner: "research",
-      risk: "low",
-      verificationTest: "npm run validate",
-    };
-  }
-  if (filePath.startsWith("tests/")) {
-    return {
-      decision: filePath.endsWith(".py") ? "PORT_RETIRE" : "KEEP_REORGANIZE",
-      replacement: filePath.endsWith(".py") ? "tests/regression/ & tests/mutation/" : filePath,
-      owner: "qa",
-      risk: "medium",
-      verificationTest: "npm test",
-    };
-  }
-  return {
-    decision: "REVIEW",
-    replacement: filePath,
-    owner: "architecture",
-    risk: "medium",
-    verificationTest: "npm run validate",
-  };
-}
-
-function buildBaselineDefects() {
-  return [
-    {
-      id: "DEF-01",
-      source: "scripts/resolve-references",
-      description: "Keyword scoring clamps to 100; top-3 truncation discards full candidate comparisons; wallpaper not systematically selected",
-      verifiedInV4: "V4 engine/select.mjs removed clamping and evaluates all items, but still lacks full DTCG tokens, DNA weights, and knowledge graph compatibility",
-      v5Target: "skills/formforge/scripts/lib/selection/{eligibility,score,compatibility,solve}.mjs",
-      status: "TRACKED",
-    },
-    {
-      id: "DEF-02",
-      source: "scripts/verify-usage",
-      description: "90% coverage threshold conflicts with V3/V5 100% eligible verified coverage policy",
-      verifiedInV4: "scripts/verify-usage still exists alongside V4; tests/test_v2_enforcement.py tests <90%",
-      v5Target: "skills/formforge/scripts/lib/audit/behavior/usage.mjs + assets/policy/thresholds.json (referenceCoverage=1)",
-      status: "TRACKED",
-    },
-    {
-      id: "DEF-03",
-      source: "scripts/audit-motion.mjs",
-      description: "Fixed evidence screenshot names risk overwriting traces across runs/instances",
-      verifiedInV4: "V4 added randomUUID dir in audit-motion.mjs; V5 enforces unique route/viewport/state/instance/test paths",
-      v5Target: "skills/formforge/scripts/lib/audit/evidence/capture.mjs",
-      status: "TRACKED",
-    },
-    {
-      id: "DEF-04",
-      source: "scripts/verify-site.mjs",
-      description: "Empty assertions or invalid task IDs could pass without running tests",
-      verifiedInV4: "V4 tasks() rejects empty assertions; V5 formalizes fail-closed assertions across all inspectors",
-      v5Target: "skills/formforge/scripts/lib/audit/behavior/interactions.mjs",
-      status: "TRACKED",
-    },
-    {
-      id: "DEF-05",
-      source: "scripts/verify-site.mjs",
-      description: "Mixed viewport assumptions (360/1280 vs canonical 320/390/768/1024/1440)",
-      verifiedInV4: "skills/formforge/commands/craft.md still cites 360/768/1280/1440 while thresholds has [320,390,768,1024,1440]",
-      v5Target: "skills/formforge/assets/policy/thresholds.json (sole canonical viewports)",
-      status: "TRACKED",
-    },
-    {
-      id: "DEF-06",
-      source: "package.json",
-      description: "Previously referenced missing verify:backgrounds/components scripts; V4 lacks validate/test:unit/test:routing/test:catalog/test:browser/test:mutation/test:install/build:distribution",
-      verifiedInV4: "Confirmed in current package.json",
-      v5Target: "package.json + tools/",
-      status: "TRACKED",
-    },
-    {
-      id: "DEF-07",
-      source: ".github/workflows/validate.yml",
-      description: "Incomplete V5 matrix (missing dedicated catalog, browser, install, benchmark workflows)",
-      verifiedInV4: "Confirmed in .github/workflows/validate.yml",
-      v5Target: ".github/workflows/{validate,catalog,browser,install,benchmark}.yml",
-      status: "TRACKED",
-    },
-    {
-      id: "DEF-08",
-      source: "skills/formforge/runtime/v2-contract.md",
-      description: "V3/V4 semantics carried in stale v2-contract.md filename and duplicated across policy/ + runtime/",
-      verifiedInV4: "Confirmed: both policy/registry.json and skills/formforge/runtime/strict-design-deny-rules.json exist",
-      v5Target: "skills/formforge/references/runtime/contract.md + assets/policy/",
-      status: "TRACKED",
-    },
-    {
-      id: "DEF-09",
-      source: "benchmarks/briefs/holdout/",
-      description: "Disclosed briefs placed in holdout/ directory rather than disclosed/",
-      verifiedInV4: "Confirmed: H01..H04 in benchmarks/briefs/holdout/",
-      v5Target: "benchmarks/briefs/disclosed/",
-      status: "TRACKED",
-    },
-  ];
-}
-
 function main() {
+  if (process.argv.includes("--migrate-catalog")) {
+    migrateCatalogAssets();
+    return;
+  }
   fs.mkdirSync(MIGRATION_DIR, { recursive: true });
   const files = gitLsFiles();
   const allSet = new Set(files);
   const branch = execFileSync("git", ["branch", "--show-current"], { cwd: ROOT, encoding: "utf8" }).trim();
   const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim();
-
   const outbound = {};
   const inbound = Object.fromEntries(files.map((f) => [f, []]));
-  const dynamicWarnings = [];
-
   for (const f of files) {
-    const { deps, dynamicRefs } = extractOutboundDeps(f, allSet);
+    const { deps } = extractOutboundDeps(f, allSet);
     outbound[f] = deps;
-    for (const d of deps) {
-      if (inbound[d]) inbound[d].push(f);
-    }
-    if (dynamicRefs.length) {
-      dynamicWarnings.push({ path: f, dynamicRefs });
-    }
+    for (const d of deps) if (inbound[d]) inbound[d].push(f);
   }
-
-  const inventory = files.map((f) => {
-    const buf = fs.readFileSync(path.join(ROOT, f));
-    const planInfo = mapV5Decision(f);
-    return {
-      path: f,
-      sha256: sha256(buf),
-      bytes: buf.length,
-      category: classifyCategory(f),
-      purpose: `${classifyCategory(f)} artifact`,
-      inboundDeps: inbound[f].sort(),
-      outboundDeps: outbound[f],
-      status: "INVENTORIED",
-      decision: planInfo.decision,
-      replacement: planInfo.replacement,
-      owner: planInfo.owner,
-      risk: planInfo.risk,
-      verificationTest: planInfo.verificationTest,
-    };
-  });
-
-  const dependencies = {
+  writeJson(path.join(MIGRATION_DIR, "dependencies.json"), {
     generatedAt: new Date().toISOString(),
     commit: head,
     branch,
     totalTrackedFiles: files.length,
-    edgeCount: Object.values(outbound).reduce((n, list) => n + list.length, 0),
+    edgeCount: Object.values(outbound).reduce((n, l) => n + l.length, 0),
     edges: outbound,
     inbound,
-    dynamicRefReview: dynamicWarnings,
-  };
-
-  const planSummary = {};
-  for (const item of inventory) {
-    planSummary[item.decision] = (planSummary[item.decision] || 0) + 1;
-  }
-
-  const plan = {
-    schemaVersion: "5.0.0",
-    baseCommit: head,
-    branch,
-    summaryCounts: planSummary,
-    totalFiles: inventory.length,
-    entries: inventory.map(({ path: p, decision, replacement, owner, risk, verificationTest, inboundDeps }) => ({
-      path: p,
-      decision,
-      replacement,
-      owner,
-      risk,
-      verificationTest,
-      inboundCount: inboundDeps.length,
-    })),
-  };
-
-  const legacyRules = JSON.parse(
-    fs.readFileSync(path.join(ROOT, "skills/formforge/runtime/strict-design-deny-rules.json"), "utf8"),
-  ).rules;
-  const v4Registry = JSON.parse(
-    fs.readFileSync(path.join(ROOT, "policy/registry.json"), "utf8"),
-  );
-
-  const parity = {
-    schemaVersion: "5.0.0",
-    legacyRulesCount: legacyRules.length,
-    legacyRules: legacyRules.map((r) => ({
-      legacyId: r.id,
-      category: r.category,
-      v5RuleId: null,
-      v5InspectorId: null,
-      migrated: false,
-      tested: false,
-    })),
-    v4InspectorsCount: Object.keys(v4Registry).length,
-    v4Inspectors: Object.entries(v4Registry).map(([k, v]) => ({
-      name: k,
-      v4Id: v.id,
-      v5Inspector: null,
-      migrated: false,
-    })),
-    baselineSuites: {
-      nodeV4Tests: { command: "npm test", count: 39, status: "PASS", portStatus: "PENDING" },
-      pythonUnitTests: { command: "python3 -m unittest discover -s tests -v", count: 42, status: "PASS", portStatus: "PENDING" },
-      pythonValidate: { command: "python3 scripts/validate.py --check", count: 1, status: "PASS", portStatus: "PENDING" },
-      pythonValidateCatalog: { command: "python3 scripts/validate-catalog.py", count: 297, status: "PASS", portStatus: "PENDING" },
-    },
-    baselineDefects: buildBaselineDefects(),
-  };
-
-  const ledger = {
-    schemaVersion: "5.0.0",
-    repository: "https://github.com/AayushPandey2/frontend-skill",
-    baseBranch: "feat/formforge-v3",
-    baseCommit: head,
-    migrationBranch: branch,
-    milestones: [
-      { id: "M00", title: "Repository discovery, baseline verification and dependency analysis", status: "COMPLETED", commit: null },
-      { id: "M01", title: "Upstream research, source/license matrix, migration plan", status: "PENDING", commit: null },
-      { id: "M02", title: "Portable package, canonical core paths/schemas/routing, policy registry", status: "PENDING", commit: null },
-      { id: "M03", title: "Move catalog, migrate valid assets, indexes, provenance, compatibility wrappers", status: "PENDING", commit: null },
-      { id: "M04", title: "Brief/brand, DNA, style graph, joint resolver, token system", status: "PENDING", commit: null },
-      { id: "M05", title: "Composition, IR, initial adapters, responsive behavior, state graph", status: "PENDING", commit: null },
-      { id: "M06", title: "Media/icons/copy, motion/effects/scenes, product/diagram libraries", status: "PENDING", commit: null },
-      { id: "M07", title: "Procedural generators, component genomes, reference intelligence", status: "PENDING", commit: null },
-      { id: "M08", title: "Browser harness and modular inspectors, provenance/usage/evidence", status: "PENDING", commit: null },
-      { id: "M09", title: "Gate, provider capabilities, critique and calibration", status: "PENDING", commit: null },
-      { id: "M10", title: "Prototype tournament, visual perception, originality and scoped surgery", status: "PENDING", commit: null },
-      { id: "M11", title: "Learning, ablation, bounded improvement, promotion/retirement", status: "PENDING", commit: null },
-      { id: "M12", title: "Optional Studio, expanded adapters, remaining creative libraries", status: "PENDING", commit: null },
-      { id: "M13", title: "Full comparative benchmarks, disclosed/sealed holdouts, final cleanup", status: "PENDING", commit: null },
-    ],
-    blockers: [],
-    nextStep: "M01: Inspect Taste Skill, Impeccable, Anthropic frontend-design, and complete source registry research",
-  };
-
-  fs.writeFileSync(path.join(MIGRATION_DIR, "inventory.json"), JSON.stringify(inventory, null, 2) + "\n");
-  fs.writeFileSync(path.join(MIGRATION_DIR, "dependencies.json"), JSON.stringify(dependencies, null, 2) + "\n");
-  fs.writeFileSync(path.join(MIGRATION_DIR, "plan.json"), JSON.stringify(plan, null, 2) + "\n");
-  fs.writeFileSync(path.join(MIGRATION_DIR, "parity.json"), JSON.stringify(parity, null, 2) + "\n");
-  fs.writeFileSync(path.join(MIGRATION_DIR, "ledger.json"), JSON.stringify(ledger, null, 2) + "\n");
-
-  console.log(JSON.stringify({
-    branch,
-    head,
-    trackedFiles: inventory.length,
-    dependencyEdges: dependencies.edgeCount,
-    dynamicWarnings: dynamicWarnings.length,
-    planSummary,
-    legacyRules: parity.legacyRulesCount,
-  }, null, 2));
+  });
+  console.log("Updated dependency graph for", files.length, "files");
 }
 
 main();

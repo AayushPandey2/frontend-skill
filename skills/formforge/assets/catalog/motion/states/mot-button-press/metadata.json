@@ -1,0 +1,90 @@
+{
+  "id": "mot-button-press",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "motion",
+  "family": "states",
+  "semanticRole": "button-press",
+  "summary": "Tactile Button Press",
+  "intentTags": [
+    "motion",
+    "button-press"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "state",
+  "motionTriggers": [
+    "active"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Instant static state via @media (prefers-reduced-motion: reduce) { animation: none; transition: none; }",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 465,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "92baf14226da7764b1d339d1ce06181ed043811e9ac1387007405da8c17fe79b",
+    "adaptedSha256": "92baf14226da7764b1d339d1ce06181ed043811e9ac1387007405da8c17fe79b"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "mot-button-press",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "mot-button-press",
+    "title": "Tactile Button Press",
+    "slug": "button-press",
+    "trigger": "active",
+    "duration": "100ms",
+    "easing": "cubic-bezier(0.2, 0, 0, 1)",
+    "properties": "translateY(0) -> translateY(1px)",
+    "reduced_motion_fallback": "Instant static state via @media (prefers-reduced-motion: reduce) { animation: none; transition: none; }",
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

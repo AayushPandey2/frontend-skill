@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field recording notes</title>
+  <style>body.lab-ui { margin: 0; }
+.lab-extra { margin-block: 3rem 0; padding: clamp(1rem, 3vi, 2rem); }
+@scope (.lab-ui) {
+  :scope {
+    color-scheme: light;
+    --page: #F4F1E8;
+    --surface: #FFFDF6;
+    --ink: #242820;
+    --muted: #50574B;
+    --rule: #858B78;
+    --accent: #304B34;
+    --on-accent: #FFFFFF;
+    --focus: #134FB0;
+    font: 100%/1.55 system-ui, sans-serif;
+    background: var(--page);
+    color: var(--ink);
+  }
+  * { box-sizing: border-box; }
+  main { inline-size: min(100% - 2rem, 68rem); margin-inline: auto; padding-block: 2rem 5rem; }
+  header { margin-block: 2.25rem; }
+  h1, h2, h3, p, figure { margin-block: 0; }
+  h1 { font: 500 clamp(2.6rem, 1.65rem + 5vi, 5.5rem)/1 Georgia, serif; letter-spacing: -.045em; }
+  .example-intro { margin-block-end: 1.15rem; }
+  h2 { font: 500 clamp(1.5rem, 3vi, 2.15rem)/1.18 Georgia, serif; }
+  h3 { font-size: 1.05rem; }
+  header p, .example-intro p { margin-block-start: .75rem; max-inline-size: 56ch; color: var(--muted); }
+  a { color: var(--accent); text-underline-offset: .19em; }
+  a:hover { text-decoration-thickness: .13em; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+  nav a, summary, button, select { min-block-size: 44px; }
+  nav a { display: inline-flex; align-items: center; }
+  button, input, select, textarea { font: inherit; }
+  button, select { padding: .45rem .8rem; }
+  button { cursor: pointer; }
+  button:disabled { opacity: .66; cursor: default; }
+  button, select, input:not([type="checkbox"], [type="radio"], [type="range"]), textarea {
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: .4rem;
+  }
+  input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--accent); }
+  input[type="checkbox"], input[type="radio"] { inline-size: 1.15rem; block-size: 1.15rem; margin: 0; }
+  button.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  button.plain { background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: .2em; }
+  button:hover:enabled, summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+  fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+  legend { font-weight: 650; padding: 0; margin-block-end: .3rem; }
+  label { display: block; }
+  summary { padding-block: .65rem; cursor: pointer; }
+  .collapsible > * { margin-block-end: .65rem; }
+  .sample {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: clamp(1rem, 3vi, 2rem);
+    min-inline-size: 0;
+  }
+  .sample + .sample { margin-block-start: 1rem; }
+  .sample > * + * { margin-block-start: .9rem; }
+  .cluster { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+  .check { display: inline-flex; align-items: center; gap: .55rem; min-block-size: 44px; cursor: pointer; }
+  .help { color: var(--muted); font-size: .925rem; }
+  [hidden] { display: none !important; }
+  @media (forced-colors: active) {
+    :focus-visible { outline-color: Highlight; }
+    button.plain { border-color: ButtonText; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  figure { margin-inline: 0; }
+}
+</style>
+  <link rel="stylesheet" href="../implementation/style.css">
+</head>
+<body>
+  <main>
+    <div class="field">
+      <article>
+      <h1>Field recording notes</h1>
+      <p>River noises occupy shifting bands. Listen for the break between the main current and the quieter water along the bank.</p>
+      </article>
+    </div>
+
+    <section class="lab-ui lab-extra" id="animated-wallpaper" aria-labelledby="animated-wallpaper-title">
+      <div class="example-intro"><h2 id="animated-wallpaper-title">Animated wallpaper</h2><p>Change the light, then pause the scene without losing the current frame.</p></div>
+      <form class="wallpaper">
+        <div class="stage">
+          <div class="scene" aria-hidden="true"><span class="ribbon"></span></div>
+          <div class="specimen">
+            <p>Field notes / 07</p>
+            <h3>Above the tree line</h3>
+            <p>Ink stays readable while the sky moves.</p>
+          </div>
+        </div>
+        <div class="controls">
+          <fieldset>
+            <legend>Wallpaper</legend>
+            <div class="cluster presets">
+              <label class="check"><input name="scene" type="radio" value="aurora" checked> Aurora</label>
+              <label class="check"><input name="scene" type="radio" value="ember"> Ember</label>
+              <label class="check"><input name="scene" type="radio" value="tide"> Tide</label>
+            </div>
+          </fieldset>
+          <label class="check pause"><input type="checkbox" name="paused"> Pause wallpaper</label>
+          <p class="help reduced">Animation is off while reduced motion is enabled.</p>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

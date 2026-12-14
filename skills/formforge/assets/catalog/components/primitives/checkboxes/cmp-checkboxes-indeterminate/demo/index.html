@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parent Tri-State Group Checkbox — cmp-checkboxes-indeterminate</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+  .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+  .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+  .preview-stage[data-theme="dark"] {
+    --stage-bg: #111317; --stage-fg: #f3f4f6;
+    --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+    --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+    --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+    --ff-danger: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
+  }
+  .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+  .ff-status-log { font-size: 13px; padding: 10px 12px; background: #e5e2d9; color: #16181a; border-radius: 6px; font-family: ui-monospace, monospace; }
+  [hidden] { display: none !important; }
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-che-indeterminate{display:grid;gap:6px}.ff-che-indeterminate__l,.ff-che-indeterminate__sub label{display:inline-flex;align-items:center;gap:8px;min-height:38px;cursor:pointer}.ff-che-indeterminate__sub{padding-left:22px;display:grid;gap:4px}.ff-che-indeterminate input{width:18px;height:18px;accent-color:var(--ff-accent)}
+.ff-che-indeterminate { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-che-indeterminate-v2 { 0% { transform: scale(0.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+.ff-che-indeterminate input, .ff-che-indeterminate label { transition: transform 212ms cubic-bezier(0.34, 1.4, 0.64, 1), border-color 212ms ease; }
+.ff-che-indeterminate input:checked { animation: ff-che-indeterminate-v2 212ms cubic-bezier(0.34, 1.4, 0.64, 1); transform: scale(1.03); }
+.ff-che-indeterminate :focus-visible, .ff-che-indeterminate:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-che-indeterminate, .ff-che-indeterminate * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-che-indeterminate, .ff-che-indeterminate * { forced-color-adjust: auto; } }
+</style>
+</head>
+<body>
+  <main class="preview-shell" data-ff-component="cmp-checkboxes-indeterminate">
+    <div class="preview-stage" data-theme="light">
+      <p class="stage-label">cmp-checkboxes-indeterminate — Light Stage</p>
+      <div id="mount-primary"><div class="ff-che-indeterminate"><label class="ff-che-indeterminate__l"><input type="checkbox" class="ff-che-indeterminate__p" data-ff-trigger><span>All nodes (<span class="ff-che-indeterminate__c">1</span>/2)</span></label><div class="ff-che-indeterminate__sub"><label><input type="checkbox" class="ff-che-indeterminate__k" checked> eu-west</label><label><input type="checkbox" class="ff-che-indeterminate__k"> us-east</label></div></div></div>
+    </div>
+    <div class="preview-stage" data-theme="dark">
+      <p class="stage-label">cmp-checkboxes-indeterminate — Dark Stage</p>
+      <div id="mount-dark"><div class="ff-che-indeterminate"><label class="ff-che-indeterminate__l"><input type="checkbox" class="ff-che-indeterminate__p" data-ff-trigger><span>All nodes (<span class="ff-che-indeterminate__c">1</span>/2)</span></label><div class="ff-che-indeterminate__sub"><label><input type="checkbox" class="ff-che-indeterminate__k" checked> eu-west</label><label><input type="checkbox" class="ff-che-indeterminate__k"> us-east</label></div></div></div>
+    </div>
+    <div class="ff-status-log" id="ff-log" aria-live="polite">State: ready</div>
+  </main>
+  <script>
+document.querySelectorAll(".ff-che-indeterminate").forEach(w=>{const p=w.querySelector(".ff-che-indeterminate__p"),kids=[...w.querySelectorAll(".ff-che-indeterminate__k")],cnt=w.querySelector(".ff-che-indeterminate__c"),l=document.getElementById("ff-log");if(p){const sync=()=>{const n=kids.filter(k=>k.checked).length;p.checked=n===kids.length;p.indeterminate=n>0&&n<kids.length;if(cnt)cnt.textContent=n;if(l)l.textContent="Tri-state "+n+"/"+kids.length;};p.addEventListener("change",()=>{kids.forEach(k=>k.checked=p.checked);sync();});kids.forEach(k=>k.addEventListener("change",sync));sync();}else{w.querySelectorAll("input").forEach(i=>i.addEventListener("change",()=>{if(l)l.textContent="Checked="+i.checked;}));}});
+  </script>
+</body>
+</html>

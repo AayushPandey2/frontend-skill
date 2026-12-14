@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-file-date-controls-file-picker",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-fil-file-picker",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

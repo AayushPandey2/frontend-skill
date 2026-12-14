@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Async (selects-comboboxes) — cmp-selects-comboboxes-async</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+  .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+  .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+  .preview-stage[data-theme="dark"] {
+    --stage-bg: #111317; --stage-fg: #f3f4f6;
+    --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+    --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+    --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+    --ff-danger: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
+  }
+  .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+  .ff-status-log { font-size: 13px; padding: 10px 12px; background: #e5e2d9; color: #16181a; border-radius: 6px; font-family: ui-monospace, monospace; }
+  [hidden] { display: none !important; }
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-sel-async{display:grid;gap:6px;max-width:320px}.ff-sel-async label{font-size:.9rem;font-weight:600}.ff-sel-async select,.ff-sel-async input{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:inherit}.ff-sel-async__opt{min-height:40px;text-align:left;padding:6px 10px;border:1px solid var(--ff-border);background:var(--ff-surface);color:var(--ff-text);border-radius:4px;cursor:pointer;font:inherit}
+.ff-sel-async--async{padding:14px}
+.ff-sel-async { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-sel-async-v2 { from { opacity: 0.7; transform: translateY(5px) scale(0.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.ff-sel-async > * { transition: transform 185ms cubic-bezier(0.16, 1, 0.3, 1), opacity 185ms ease; }
+.ff-sel-async [open], .ff-sel-async [role='listbox'], .ff-sel-async [role='menu'], .ff-sel-async [role='tooltip'] { animation: ff-sel-async-v2 185ms cubic-bezier(0.16, 1, 0.3, 1); }
+.ff-sel-async button:hover { transform: translateX(2px); }
+.ff-sel-async :focus-visible, .ff-sel-async:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-sel-async, .ff-sel-async * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-sel-async, .ff-sel-async * { forced-color-adjust: auto; } }
+</style>
+</head>
+<body>
+  <main class="preview-shell" data-ff-component="cmp-selects-comboboxes-async">
+    <div class="preview-stage" data-theme="light">
+      <p class="stage-label">cmp-selects-comboboxes-async — Light Stage</p>
+      <div id="mount-primary"><div class="ff-sel-async ff-sel-async--async"><label for="sel-async">Async (selects-comboboxes)</label><select id="sel-async" data-ff-trigger><option value="opt-1">Option 1 (async)</option><option value="opt-2">Option 2 (async)</option></select></div></div>
+    </div>
+    <div class="preview-stage" data-theme="dark">
+      <p class="stage-label">cmp-selects-comboboxes-async — Dark Stage</p>
+      <div id="mount-dark"><div class="ff-sel-async ff-sel-async--async"><label for="dk-sel-async">Async (selects-comboboxes)</label><select id="dk-sel-async" data-ff-trigger><option value="opt-1">Option 1 (async)</option><option value="opt-2">Option 2 (async)</option></select></div></div>
+    </div>
+    <div class="ff-status-log" id="ff-log" aria-live="polite">State: ready</div>
+  </main>
+  <script>
+document.querySelectorAll(".ff-sel-async").forEach(w=>{const l=document.getElementById("ff-log");w.querySelectorAll("select").forEach(s=>s.addEventListener("change",()=>{if(l)l.textContent="Select="+s.value;}));w.querySelectorAll(".ff-sel-async__opt").forEach(o=>o.addEventListener("click",()=>{o.setAttribute("aria-selected","true");if(l)l.textContent="Option="+o.textContent;}));});
+  </script>
+</body>
+</html>

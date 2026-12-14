@@ -1,0 +1,114 @@
+{
+  "id": "pal-industrial",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "foundations",
+  "family": "palettes",
+  "semanticRole": "industrial",
+  "summary": "Industrial Cast Iron",
+  "intentTags": [
+    "palettes",
+    "industrial"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 954,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "702034652df2a1ec5f31723d8ce47bf5f3fd4635a124de81f0a7473325b4c7f9",
+    "adaptedSha256": "702034652df2a1ec5f31723d8ce47bf5f3fd4635a124de81f0a7473325b4c7f9"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "pal-industrial",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "pal-industrial",
+    "title": "Industrial Cast Iron",
+    "slug": "industrial",
+    "theme": "light",
+    "tokens": {
+      "bg": "#F2F1ED",
+      "surface": "#FFFFFF",
+      "raised": "#E6E4DD",
+      "text": "#242420",
+      "muted": "#55544A",
+      "accent": "#9C4115",
+      "accent_on": "#FFFFFF",
+      "border": "#D2CFC5",
+      "focus": "#1D4ED8",
+      "success": "#047857",
+      "warning": "#92400E",
+      "error": "#B91C1C",
+      "info": "#1D4ED8"
+    },
+    "wcag_contrast_ratios": {
+      "text_on_bg": 13.78,
+      "text_on_surface": 15.58,
+      "muted_on_bg": 6.75,
+      "muted_on_surface": 7.63,
+      "accent_on_surface": 6.6,
+      "accent_on_text": 6.6
+    },
+    "observed_upstream_reference_tokens": {
+      "uiverse_switch_quiet_panther_93": [
+        "#cccccc",
+        "#4296f4"
+      ],
+      "source_url": "https://uiverse.io/namecho/quiet-panther-93"
+    },
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "status": "accepted"
+  }
+}

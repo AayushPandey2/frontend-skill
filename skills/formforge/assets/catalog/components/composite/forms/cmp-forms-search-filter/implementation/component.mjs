@@ -1,0 +1,1 @@
+document.querySelectorAll("form.ff-for-search-filter").forEach(f=>f.addEventListener("submit",(e)=>{e.preventDefault();const m=f.querySelector(".ff-for-search-filter__m"),l=document.getElementById("ff-log");if(m){m.hidden=false;m.textContent=f.checkValidity()?"Submitted cleanly":"Invalid field";if(l)l.textContent=m.textContent;}}));

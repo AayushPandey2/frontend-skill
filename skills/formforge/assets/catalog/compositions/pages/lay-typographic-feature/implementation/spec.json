@@ -1,0 +1,12 @@
+{
+  "schema_version": "2.0.0",
+  "id": "lay-typographic-feature",
+  "title": "Poster Headline + Hairline Index",
+  "slug": "typographic-feature",
+  "max_width": "1320px",
+  "gutter": "24px",
+  "desktop_config": "full-width display lead + hairline index rows",
+  "mobile_transform": "fluid clamp headline, zero horizontal clip",
+  "provenance_type": "ORIGINAL_ADAPTATION",
+  "status": "accepted"
+}

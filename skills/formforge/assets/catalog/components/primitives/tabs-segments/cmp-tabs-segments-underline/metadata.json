@@ -1,0 +1,99 @@
+{
+  "id": "cmp-tabs-segments-underline",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "components",
+  "family": "tabs-segments",
+  "semanticRole": "tabs-segments",
+  "summary": "Underline (tabs-segments)",
+  "intentTags": [
+    "tabs-segments",
+    "underline"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5,
+    "motionEnergy": 0.1
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "optionalStates": [
+    "disabled",
+    "loading"
+  ],
+  "motionClass": "static",
+  "motionTriggers": [
+    "click/keyboard-static"
+  ],
+  "motionTiming": {
+    "durationMs": 0,
+    "easing": "none",
+    "interruptionSafe": true
+  },
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "native-static-baseline",
+    "aria": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+  },
+  "resourceCost": {
+    "bytes": 2284,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/component.html",
+  "implementationEntries": [
+    "implementation/component.html",
+    "implementation/component.css",
+    "implementation/component.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": "cases.json",
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "026af91fd8f5f34e58a94fc8f0c66decd58c989e064a4f263a79375c175bddc9",
+    "adaptedSha256": "5377b4b8514d3c33b9d1ff362ee9c66cb61f3aae59c2dacb5ecc83dc1faca771"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.78
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "cmp-tabs-segments-underline",
+  "signatureSelectors": [
+    ".ff-tab-underline"
+  ]
+}

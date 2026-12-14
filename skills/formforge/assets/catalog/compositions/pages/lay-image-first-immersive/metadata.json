@@ -1,0 +1,87 @@
+{
+  "id": "lay-image-first-immersive",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "compositions",
+  "family": "pages",
+  "semanticRole": "image-first-immersive",
+  "summary": "Full-Bleed Thesis Panel",
+  "intentTags": [
+    "layouts",
+    "image-first-immersive"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 391,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "ef4a4663e66a342b6ae73e51500bb29a703e573a259a0a4ccc4912bac164b7e8",
+    "adaptedSha256": "ef4a4663e66a342b6ae73e51500bb29a703e573a259a0a4ccc4912bac164b7e8"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "lay-image-first-immersive",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "lay-image-first-immersive",
+    "title": "Full-Bleed Thesis Panel",
+    "slug": "image-first-immersive",
+    "max_width": "1440px",
+    "gutter": "24px",
+    "desktop_config": "full-bleed surface + constrained copy",
+    "mobile_transform": "re-proportioned surface with opaque contrast card",
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

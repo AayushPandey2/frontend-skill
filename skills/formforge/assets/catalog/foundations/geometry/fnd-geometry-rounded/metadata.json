@@ -1,0 +1,72 @@
+{
+  "id": "fnd-geometry-rounded",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "foundations",
+  "family": "geometry",
+  "semanticRole": "geometry",
+  "summary": "Rounded Tactile Geometry",
+  "intentTags": [
+    "geometry"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {},
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static",
+    "aria": []
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 73,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "native defaults",
+  "implementationEntries": [
+    "implementation/tokens.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "768f040aa2f157dcec9d53918d7d56e4a333cdfe94f6e98dcb5505233fb571a7",
+    "adaptedSha256": "768f040aa2f157dcec9d53918d7d56e4a333cdfe94f6e98dcb5505233fb571a7"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.8
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "spec": {
+    "radiusControlPx": 8,
+    "radiusCardPx": 12,
+    "minApplicablePx": 4
+  }
+}

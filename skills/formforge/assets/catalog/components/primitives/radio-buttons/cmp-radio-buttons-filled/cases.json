@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-radio-buttons-filled",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-rad-filled",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

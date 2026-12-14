@@ -1,0 +1,75 @@
+{
+  "id": "ff-rec-0012",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "compositions",
+  "family": "heroes",
+  "semanticRole": "diagonal-split-hero",
+  "summary": "Pair a diagonal media mask with oversized backdrop type and a clear reading order.",
+  "intentTags": [
+    "compositions",
+    "diagonal-split-hero"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.65
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "gesture",
+  "motionTriggers": [
+    "pointer"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Native Grid and clip-path on the media only.",
+    "aria": [
+      "keyboard",
+      "reduced-motion"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 2983,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "Native Grid and clip-path on the media only.",
+  "implementationEntries": [
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://www.w3.org/TR/css-masking-1/",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "34cf9a1ac997c54e2d28eb13666b7977042f776aba2e4c7e139892fa93e3496e",
+    "adaptedSha256": "34cf9a1ac997c54e2d28eb13666b7977042f776aba2e4c7e139892fa93e3496e"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.8
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-REC-0012"
+}

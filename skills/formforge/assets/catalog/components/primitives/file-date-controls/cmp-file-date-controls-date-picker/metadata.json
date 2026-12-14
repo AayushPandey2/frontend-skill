@@ -1,0 +1,99 @@
+{
+  "id": "cmp-file-date-controls-date-picker",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "components",
+  "family": "file-date-controls",
+  "semanticRole": "file-date-controls",
+  "summary": "Date Picker (file-date-controls)",
+  "intentTags": [
+    "file-date-controls",
+    "date-picker"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5,
+    "motionEnergy": 0.1
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "optionalStates": [
+    "disabled",
+    "loading"
+  ],
+  "motionClass": "static",
+  "motionTriggers": [
+    "click/keyboard-static"
+  ],
+  "motionTiming": {
+    "durationMs": 0,
+    "easing": "none",
+    "interruptionSafe": true
+  },
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "native-static-baseline",
+    "aria": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+  },
+  "resourceCost": {
+    "bytes": 2005,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/component.html",
+  "implementationEntries": [
+    "implementation/component.html",
+    "implementation/component.css",
+    "implementation/component.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": "cases.json",
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+    "sourceUrl": "https://www.saasframe.io/patterns",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "77ebb187999d8f70e6ea7c53ed62ecfd39c61c87333589f6b16ab6b27c2601d3",
+    "adaptedSha256": "b765ded035e6c3effb807787449d24354c63f156f1abb1faf01e4f6b778d4fa3"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.78
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "cmp-file-date-controls-date-picker",
+  "signatureSelectors": [
+    ".ff-fil-date-picker"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.0.0",
+  "id": "pal-rose-editorial",
+  "title": "Rose Monograph",
+  "slug": "rose-editorial",
+  "theme": "light",
+  "tokens": {
+    "bg": "#FBF2F2",
+    "surface": "#FFF9F9",
+    "raised": "#F4E5E7",
+    "text": "#3B2329",
+    "muted": "#6C4C54",
+    "accent": "#992B4B",
+    "accent_on": "#FFFFFF",
+    "border": "#E0C5CC",
+    "focus": "#1D4ED8",
+    "success": "#047857",
+    "warning": "#92400E",
+    "error": "#B91C1C",
+    "info": "#1D4ED8"
+  },
+  "wcag_contrast_ratios": {
+    "text_on_bg": 13.09,
+    "text_on_surface": 13.83,
+    "muted_on_bg": 6.82,
+    "muted_on_surface": 7.21,
+    "accent_on_surface": 7.2,
+    "accent_on_text": 7.5
+  },
+  "observed_upstream_reference_tokens": {
+    "uiverse_switch_quiet_panther_93": [
+      "#cccccc",
+      "#4296f4"
+    ],
+    "source_url": "https://uiverse.io/namecho/quiet-panther-93"
+  },
+  "provenance_type": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "status": "accepted"
+}

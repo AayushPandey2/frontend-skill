@@ -1,0 +1,12 @@
+{
+  "id": "cmp-buttons-loading",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/AKAspidey01/moody-moose-26",
+  "author": "AKAspidey01",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "29572568776d1e8790b51482ea6fdd42c2d5d3f8e81ddd5bf0d4bc3d468aab4a",
+  "adaptedSha256": "f8296261d19d2bbf024bd298b21de314e675cd5199582ab96ac657d50cbaeccd",
+  "legacyVersionHash": "f8296261d19d2bbf024bd298b21de314e675cd5199582ab96ac657d50cbaeccd"
+}

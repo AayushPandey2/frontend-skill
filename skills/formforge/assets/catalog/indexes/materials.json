@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "5.0.0",
+  "category": "materials",
+  "count": 1,
+  "items": [
+    {
+      "id": "ff-rec-0005",
+      "version": "5.0.0",
+      "category": "materials",
+      "family": "surface-studies",
+      "semanticRole": "surface-study",
+      "summary": "Compare a localized highlight with a quiet contour texture and solid caption panels.",
+      "intentTags": [
+        "materials",
+        "surface-study"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "gesture",
+      "frameworkSupport": [
+        "vanilla"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 1192,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "materials/surface-study",
+      "adaptedSha256": "ee865bc17629e6fffcb5816116d0085351d1b965a426ada05f6f9abd3d87709c"
+    }
+  ]
+}

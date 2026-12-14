@@ -1,0 +1,10 @@
+{
+  "id": "bg-topographic-lines",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License",
+  "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+  "upstreamCommit": null,
+  "rawSourceSha256": "a12173af0a7495a71a0407cfca5c99f6c1ffb07a828082f24853b5719320a59f",
+  "adaptedSha256": "e0597ca9c1bb221334241cf513fbb7c98af8c1991e89a8fb3d7e45cb03edbda8"
+}

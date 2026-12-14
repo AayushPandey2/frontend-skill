@@ -1,0 +1,12 @@
+{
+  "id": "cmp-inputs-number",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/Alien14k/honest-goat-49",
+  "author": "Alien14k",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "2fcbd94312aee6d8bbd73131df843d68f3fc82376009985c3100b7a9bab1eae0",
+  "adaptedSha256": "1c57fb3fc82efa722f9357e28e98a9318297b5eed8a081feb57796c183a9e53b",
+  "legacyVersionHash": "1c57fb3fc82efa722f9357e28e98a9318297b5eed8a081feb57796c183a9e53b"
+}

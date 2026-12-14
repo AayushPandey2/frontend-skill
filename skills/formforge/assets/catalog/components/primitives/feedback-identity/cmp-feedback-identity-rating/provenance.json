@@ -1,0 +1,12 @@
+{
+  "id": "cmp-feedback-identity-rating",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+  "sourceUrl": "https://www.saasframe.io/patterns",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "7f04dde0ef1a1fd318b9e231b119c285a31ae98e6aa0e3a97e83229cb9699d58",
+  "adaptedSha256": "bc1e0282b764d247f1bed83be7812312112e9a82cc76a62bea84cff51e0c3355",
+  "legacyVersionHash": "bc1e0282b764d247f1bed83be7812312112e9a82cc76a62bea84cff51e0c3355"
+}

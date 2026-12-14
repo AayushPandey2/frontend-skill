@@ -1,0 +1,12 @@
+{
+  "id": "cmp-accordions-compact",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+  "sourceUrl": "https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "e78c97cd5665e6f19888d589eea4911861b90144941f776f1a7f7032eea5d72c",
+  "adaptedSha256": "2581d33f428fe94fee2115fa6536742dc07d6d83a0aa4acde071bf07344c116a",
+  "legacyVersionHash": "2581d33f428fe94fee2115fa6536742dc07d6d83a0aa4acde071bf07344c116a"
+}

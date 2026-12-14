@@ -1,0 +1,12 @@
+{
+  "id": "cmp-switches-high-contrast",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/Bodyhc/loud-badger-7",
+  "author": "Bodyhc",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "3b075062e0ae90ee7cddd4094e727072f0e3c428f12adc46febf620879d80c4a",
+  "adaptedSha256": "667a4536c19bb0c724504bd94eff7791ecdcb09da5ed683c42e61b98d99a7746",
+  "legacyVersionHash": "667a4536c19bb0c724504bd94eff7791ecdcb09da5ed683c42e61b98d99a7746"
+}

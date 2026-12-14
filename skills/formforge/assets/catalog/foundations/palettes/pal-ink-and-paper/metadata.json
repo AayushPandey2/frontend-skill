@@ -1,0 +1,114 @@
+{
+  "id": "pal-ink-and-paper",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "foundations",
+  "family": "palettes",
+  "semanticRole": "ink-and-paper",
+  "summary": "Ink and Archive Paper",
+  "intentTags": [
+    "palettes",
+    "ink-and-paper"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 963,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "30c2c8d1573ccb104f178a11122da9f1a5729aa2026602bc5475bbad2a260d17",
+    "adaptedSha256": "30c2c8d1573ccb104f178a11122da9f1a5729aa2026602bc5475bbad2a260d17"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "pal-ink-and-paper",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "pal-ink-and-paper",
+    "title": "Ink and Archive Paper",
+    "slug": "ink-and-paper",
+    "theme": "light",
+    "tokens": {
+      "bg": "#FFFCF5",
+      "surface": "#FFFFFF",
+      "raised": "#F3EFE4",
+      "text": "#212126",
+      "muted": "#58565F",
+      "accent": "#4433A6",
+      "accent_on": "#FFFFFF",
+      "border": "#DCD6C9",
+      "focus": "#4433A6",
+      "success": "#047857",
+      "warning": "#92400E",
+      "error": "#B91C1C",
+      "info": "#4433A6"
+    },
+    "wcag_contrast_ratios": {
+      "text_on_bg": 15.64,
+      "text_on_surface": 16.03,
+      "muted_on_bg": 7.04,
+      "muted_on_surface": 7.21,
+      "accent_on_surface": 9.25,
+      "accent_on_text": 9.25
+    },
+    "observed_upstream_reference_tokens": {
+      "uiverse_switch_quiet_panther_93": [
+        "#cccccc",
+        "#4296f4"
+      ],
+      "source_url": "https://uiverse.io/namecho/quiet-panther-93"
+    },
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "status": "accepted"
+  }
+}

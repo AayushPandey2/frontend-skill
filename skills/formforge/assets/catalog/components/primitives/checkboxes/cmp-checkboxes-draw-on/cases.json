@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-checkboxes-draw-on",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "unchecked",
+        "checked",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-che-draw-on",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

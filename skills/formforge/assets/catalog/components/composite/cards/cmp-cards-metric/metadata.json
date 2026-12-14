@@ -1,0 +1,99 @@
+{
+  "id": "cmp-cards-metric",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "components",
+  "family": "cards",
+  "semanticRole": "cards",
+  "summary": "KPI Telemetry Metric Card",
+  "intentTags": [
+    "cards",
+    "metric"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5,
+    "motionEnergy": 0.55
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "optionalStates": [
+    "disabled",
+    "loading"
+  ],
+  "motionClass": "gesture",
+  "motionTriggers": [
+    "hover/focus/expand"
+  ],
+  "motionTiming": {
+    "durationMs": 255,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "interruptionSafe": true
+  },
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static-instant-state",
+    "aria": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+  },
+  "resourceCost": {
+    "bytes": 2899,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/component.html",
+  "implementationEntries": [
+    "implementation/component.html",
+    "implementation/component.css",
+    "implementation/component.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": "cases.json",
+  "provenance": {
+    "type": "UPSTREAM_MIT_ADAPTED",
+    "license": "MIT",
+    "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "sourceUrl": "https://uiverse.io/Admin12121/average-parrot-89",
+    "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "author": "Admin12121"
+  },
+  "contentHashes": {
+    "sourceSha256": "2cf33f807cede32ae8076b99e23305c93a84d02949b100368d875570ca253f0c",
+    "adaptedSha256": "1898454cb4c6606a7cea52cd79894d262421ec6f651c67e9cd57124e4b3c8a34"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.78
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "cmp-cards-metric",
+  "signatureSelectors": [
+    ".ff-car-metric"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "dir-technical",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "styles",
+  "family": "design-language",
+  "semanticRole": "technical",
+  "summary": "Precision Technical & Infrastructure",
+  "intentTags": [
+    "design-directions",
+    "technical"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.8
+  },
+  "density": "compact",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 678,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "cbdf32b365bc51f5afd487f86c6fc8de8e30545c4e4cd1626833b16e4db3625a",
+    "adaptedSha256": "cbdf32b365bc51f5afd487f86c6fc8de8e30545c4e4cd1626833b16e4db3625a"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "dir-technical",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "dir-technical",
+    "title": "Precision Technical & Infrastructure",
+    "slug": "technical",
+    "density": "compact",
+    "recommended_palette": "pal-technical-blue",
+    "recommended_typography": "type-monospace-accent-sans",
+    "recommended_background": "bg-fine-grid",
+    "recommended_layout": "lay-product-led-split",
+    "contrast_policy": "WCAG AA >= 4.5:1 normal text, >= 3:1 large text and focus outlines",
+    "anti_patterns": [
+      "Curvy bubbly 28px pills",
+      "Unmotivated blur cards"
+    ],
+    "reference_evidence": [
+      "Saaspo DevTools",
+      "VortexKV Docs Style"
+    ],
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "2.0.0",
+  "id": "dir-documentation",
+  "title": "Dense Readable Technical Documentation",
+  "slug": "documentation",
+  "density": "compact",
+  "recommended_palette": "pal-quiet-monochrome",
+  "recommended_typography": "type-monospace-accent-sans",
+  "recommended_background": "bg-fine-grid",
+  "recommended_layout": "lay-documentation",
+  "contrast_policy": "WCAG AA >= 4.5:1 normal text, >= 3:1 large text and focus outlines",
+  "anti_patterns": [
+    "Uncollapsible sidebar overflowing mobile widths"
+  ],
+  "reference_evidence": [
+    "Saaspo Docs & API Portals"
+  ],
+  "provenance_type": "ORIGINAL_ADAPTATION",
+  "status": "accepted"
+}

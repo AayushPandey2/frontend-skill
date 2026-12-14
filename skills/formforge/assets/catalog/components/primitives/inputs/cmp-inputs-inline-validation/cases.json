@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-inputs-inline-validation",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-inp-inline-validation",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-file-date-controls-date-range",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-fil-date-range",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

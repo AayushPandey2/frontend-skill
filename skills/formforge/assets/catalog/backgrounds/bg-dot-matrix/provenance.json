@@ -1,0 +1,10 @@
+{
+  "id": "bg-dot-matrix",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License",
+  "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "998d9fe46c3dd577752cc1eb0b8c5c0f580346e7cbdefe76ba60236023d11443",
+  "adaptedSha256": "a366fc06c85e326f6cba640f178389b0bef436f74b0e8780b4628d7e4e43a155"
+}

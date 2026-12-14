@@ -1,0 +1,12 @@
+{
+  "id": "cmp-inputs-plain",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/0xnihilism/calm-baboon-55",
+  "author": "0xnihilism",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "47628c5ff4a0c3f038bff463456933fd4fda01b6fe5dcd573d9f029ddc326bfe",
+  "adaptedSha256": "6f0ef9b1fa7c8f6174d943766bbe277edb5e13a5b7e2c262372db9cac128ed4e",
+  "legacyVersionHash": "6f0ef9b1fa7c8f6174d943766bbe277edb5e13a5b7e2c262372db9cac128ed4e"
+}

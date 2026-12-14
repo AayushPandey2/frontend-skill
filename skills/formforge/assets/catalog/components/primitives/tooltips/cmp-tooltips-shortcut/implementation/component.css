@@ -1,0 +1,26 @@
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-too-shortcut{position:relative;display:inline-flex}.ff-too-shortcut__b{min-height:44px;padding:8px 14px;border:1px solid var(--ff-border);background:var(--ff-surface);color:var(--ff-text);border-radius:6px;font:inherit;font-weight:600;cursor:pointer}.ff-too-shortcut__t{position:absolute;z-index:20;min-width:170px;padding:8px 10px;border-radius:6px;background:var(--ff-text);color:var(--ff-surface);font-size:.82rem}
+.ff-too-shortcut--shortcut{background:var(--ff-raised)}
+.ff-too-shortcut__t{font-family:ui-monospace,monospace}
+.ff-too-shortcut { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-too-shortcut-v2 { from { opacity: 0.7; transform: translateY(7px) scale(0.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.ff-too-shortcut > * { transition: transform 197ms cubic-bezier(0.16, 1, 0.3, 1), opacity 197ms ease; }
+.ff-too-shortcut [open], .ff-too-shortcut [role='listbox'], .ff-too-shortcut [role='menu'], .ff-too-shortcut [role='tooltip'] { animation: ff-too-shortcut-v2 197ms cubic-bezier(0.16, 1, 0.3, 1); }
+.ff-too-shortcut button:hover { transform: translateX(4px); }
+.ff-too-shortcut :focus-visible, .ff-too-shortcut:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-too-shortcut, .ff-too-shortcut * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-too-shortcut, .ff-too-shortcut * { forced-color-adjust: auto; } }

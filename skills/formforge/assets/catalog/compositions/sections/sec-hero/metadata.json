@@ -1,0 +1,84 @@
+{
+  "id": "sec-hero",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "compositions",
+  "family": "sections",
+  "semanticRole": "hero",
+  "summary": "Hero Section Pattern",
+  "intentTags": [
+    "sections",
+    "hero"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 209,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "3a85edfc9114f595155c833a7c689fad9d2cb8fe5bb878c8832deec7cfd78e49",
+    "adaptedSha256": "3a85edfc9114f595155c833a7c689fad9d2cb8fe5bb878c8832deec7cfd78e49"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "sec-hero",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "sec-hero",
+    "title": "Hero Section Pattern",
+    "slug": "hero",
+    "responsive_breakpoint": "768px",
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

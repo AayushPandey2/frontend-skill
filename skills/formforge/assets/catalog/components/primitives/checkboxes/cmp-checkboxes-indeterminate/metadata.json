@@ -1,0 +1,99 @@
+{
+  "id": "cmp-checkboxes-indeterminate",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "components",
+  "family": "checkboxes",
+  "semanticRole": "input[type=checkbox]",
+  "summary": "Parent Tri-State Group Checkbox",
+  "intentTags": [
+    "checkboxes",
+    "indeterminate"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5,
+    "motionEnergy": 0.55
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [
+    "unchecked",
+    "checked",
+    "focus-visible"
+  ],
+  "optionalStates": [
+    "disabled",
+    "loading"
+  ],
+  "motionClass": "state",
+  "motionTriggers": [
+    "change/checked"
+  ],
+  "motionTiming": {
+    "durationMs": 212,
+    "easing": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    "interruptionSafe": true
+  },
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static-instant-state",
+    "aria": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+  },
+  "resourceCost": {
+    "bytes": 2713,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/component.html",
+  "implementationEntries": [
+    "implementation/component.html",
+    "implementation/component.css",
+    "implementation/component.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": "cases.json",
+  "provenance": {
+    "type": "UPSTREAM_MIT_ADAPTED",
+    "license": "MIT",
+    "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "sourceUrl": "https://uiverse.io/AnthonyPreite/nasty-zebra-57",
+    "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "author": "AnthonyPreite"
+  },
+  "contentHashes": {
+    "sourceSha256": "4e83d73a5fef13048dcff69dd41c5f8af5869aadb9ce8968e9fad56a00275fad",
+    "adaptedSha256": "2cf43f2bbf8f35e7ed78957f1393b9ee42b9c8739a2dd74672829885e06e93b7"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.78
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "cmp-checkboxes-indeterminate",
+  "signatureSelectors": [
+    ".ff-che-indeterminate"
+  ]
+}

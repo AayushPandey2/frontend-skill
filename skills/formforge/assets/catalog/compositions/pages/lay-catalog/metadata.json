@@ -1,0 +1,87 @@
+{
+  "id": "lay-catalog",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "compositions",
+  "family": "pages",
+  "semanticRole": "catalog",
+  "summary": "Filter Rail + Responsive Product Grid",
+  "intentTags": [
+    "layouts",
+    "catalog"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 389,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "7fed863fd5e68746e104b5d87220911273bc0c0c736fd915d9e831918bdcc8f0",
+    "adaptedSha256": "7fed863fd5e68746e104b5d87220911273bc0c0c736fd915d9e831918bdcc8f0"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "lay-catalog",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "lay-catalog",
+    "title": "Filter Rail + Responsive Product Grid",
+    "slug": "catalog",
+    "max_width": "1320px",
+    "gutter": "24px",
+    "desktop_config": "260px filter rail + repeat(auto-fill, minmax(240px, 1fr))",
+    "mobile_transform": "collapsible filters + 1-col product cards",
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

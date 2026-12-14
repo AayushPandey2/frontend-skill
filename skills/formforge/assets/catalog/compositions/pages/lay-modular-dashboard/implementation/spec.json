@@ -1,0 +1,12 @@
+{
+  "schema_version": "2.0.0",
+  "id": "lay-modular-dashboard",
+  "title": "240px Rail + 12-Col Ops Grid",
+  "slug": "modular-dashboard",
+  "max_width": "1440px",
+  "gutter": "16px",
+  "desktop_config": "240px sidebar + fluid workspace",
+  "mobile_transform": "collapsible filter header + stacked row cards",
+  "provenance_type": "ORIGINAL_ADAPTATION",
+  "status": "accepted"
+}

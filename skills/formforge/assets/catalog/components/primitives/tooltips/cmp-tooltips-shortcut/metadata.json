@@ -1,0 +1,99 @@
+{
+  "id": "cmp-tooltips-shortcut",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "components",
+  "family": "tooltips",
+  "semanticRole": "tooltips",
+  "summary": "Keyboard Shortcut Tooltip",
+  "intentTags": [
+    "tooltips",
+    "shortcut"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5,
+    "motionEnergy": 0.55
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "optionalStates": [
+    "disabled",
+    "loading"
+  ],
+  "motionClass": "state",
+  "motionTriggers": [
+    "hover/focus-reveal"
+  ],
+  "motionTiming": {
+    "durationMs": 197,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "interruptionSafe": true
+  },
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static-instant-state",
+    "aria": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+  },
+  "resourceCost": {
+    "bytes": 2555,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/component.html",
+  "implementationEntries": [
+    "implementation/component.html",
+    "implementation/component.css",
+    "implementation/component.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": "cases.json",
+  "provenance": {
+    "type": "UPSTREAM_MIT_ADAPTED",
+    "license": "MIT",
+    "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "sourceUrl": "https://uiverse.io/Quezaquo/bitter-wolverine-27",
+    "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "author": "Quezaquo"
+  },
+  "contentHashes": {
+    "sourceSha256": "dbb80bac632ba26379e0c57d154c05e4e9c18cf698cc87ad09be723addcc746a",
+    "adaptedSha256": "fed3c6a0145ca44138db65817a29307401b268e82c82b6f2386646e468071fa6"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.78
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "cmp-tooltips-shortcut",
+  "signatureSelectors": [
+    ".ff-too-shortcut"
+  ]
+}

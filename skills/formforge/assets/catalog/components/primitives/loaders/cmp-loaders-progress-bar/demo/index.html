@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indeterminate Bar With Pause — cmp-loaders-progress-bar</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+  .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+  .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+  .preview-stage[data-theme="dark"] {
+    --stage-bg: #111317; --stage-fg: #f3f4f6;
+    --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+    --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+    --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+    --ff-danger: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
+  }
+  .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+  .ff-status-log { font-size: 13px; padding: 10px 12px; background: #e5e2d9; color: #16181a; border-radius: 6px; font-family: ui-monospace, monospace; }
+  [hidden] { display: none !important; }
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-loa-progress-bar{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}.ff-loa-progress-bar__p{min-height:40px;padding:4px 12px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:600 .85rem/1.2 inherit;cursor:pointer}.ff-loa-progress-bar[data-paused='true'] *{animation-play-state:paused !important}}100%{transform:translateX(80%)}}
+.ff-loa-progress-bar__bar { width: 120px; height: 8px; background: var(--ff-raised); border: 1px solid var(--ff-border); border-radius: 99px; overflow: hidden; }
+.ff-loa-progress-bar__bar i { display: block; width: 64%; height: 100%; background: var(--ff-accent); }
+.ff-loa-progress-bar { color: var(--ff-text); max-width: 100%; min-width: 0; }
+.ff-loa-progress-bar :focus-visible, .ff-loa-progress-bar:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-loa-progress-bar, .ff-loa-progress-bar * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-loa-progress-bar, .ff-loa-progress-bar * { forced-color-adjust: auto; } }
+</style>
+</head>
+<body>
+  <main class="preview-shell" data-ff-component="cmp-loaders-progress-bar">
+    <div class="preview-stage" data-theme="light">
+      <p class="stage-label">cmp-loaders-progress-bar — Light Stage</p>
+      <div id="mount-primary"><div class="ff-loa-progress-bar ff-loa-progress-bar--progress-bar" role="status"><div class="ff-loa-progress-bar__bar"><i aria-hidden="true"></i></div><span>Uploading</span><button type="button" class="ff-loa-progress-bar__p" aria-pressed="false" data-ff-trigger>Pause</button></div></div>
+    </div>
+    <div class="preview-stage" data-theme="dark">
+      <p class="stage-label">cmp-loaders-progress-bar — Dark Stage</p>
+      <div id="mount-dark"><div class="ff-loa-progress-bar ff-loa-progress-bar--progress-bar" role="status"><div class="ff-loa-progress-bar__bar"><i aria-hidden="true"></i></div><span>Uploading</span><button type="button" class="ff-loa-progress-bar__p" aria-pressed="false" data-ff-trigger>Pause</button></div></div>
+    </div>
+    <div class="ff-status-log" id="ff-log" aria-live="polite">State: ready</div>
+  </main>
+  <script>
+document.querySelectorAll(".ff-loa-progress-bar .ff-loa-progress-bar__p").forEach(b=>b.addEventListener("click",()=>{const w=b.closest(".ff-loa-progress-bar"),p=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(p));if(w)w.dataset.paused=String(p);const l=document.getElementById("ff-log");if(l)l.textContent="Loader control paused="+p;}));
+  </script>
+</body>
+</html>

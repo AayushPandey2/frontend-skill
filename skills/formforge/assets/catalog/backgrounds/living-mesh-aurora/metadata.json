@@ -1,0 +1,75 @@
+{
+  "id": "ff-ast-0009",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "backgrounds",
+  "family": "svg-ambient",
+  "semanticRole": "living-mesh-aurora",
+  "summary": "Overlapping radial lights drift at independent speeds behind a dark glass surface.",
+  "intentTags": [
+    "backgrounds",
+    "living-mesh-aurora"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.5
+  },
+  "density": "balanced",
+  "geometry": "organic",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "ambient",
+  "motionTriggers": [
+    "ambient"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static SVG frame under prefers-reduced-motion: reduce",
+    "aria": [
+      "aria-hidden-or-img-title"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 1516,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/aurora.svg",
+  "implementationEntries": [
+    "implementation/aurora.svg"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://www.w3.org/TR/css-animations-1/",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "7454a7f86053f7f808c6881dc694e1c634eb5b039ae662890664abe29534139b",
+    "adaptedSha256": "7454a7f86053f7f808c6881dc694e1c634eb5b039ae662890664abe29534139b"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.76
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-AST-0009"
+}

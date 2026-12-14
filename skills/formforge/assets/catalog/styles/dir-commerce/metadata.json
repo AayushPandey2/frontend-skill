@@ -1,0 +1,96 @@
+{
+  "id": "dir-commerce",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "styles",
+  "family": "design-language",
+  "semanticRole": "commerce",
+  "summary": "Tactile Single-Origin & Retail Catalog",
+  "intentTags": [
+    "design-directions",
+    "commerce"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 658,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "67792bc2f89b0c5eda92c892586120fd45ed45a042fb470acc0f022b4aa786c6",
+    "adaptedSha256": "67792bc2f89b0c5eda92c892586120fd45ed45a042fb470acc0f022b4aa786c6"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "dir-commerce",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "dir-commerce",
+    "title": "Tactile Single-Origin & Retail Catalog",
+    "slug": "commerce",
+    "density": "balanced",
+    "recommended_palette": "pal-botanical",
+    "recommended_typography": "type-geometric-sans",
+    "recommended_background": "bg-diagonal-hatching",
+    "recommended_layout": "lay-catalog",
+    "contrast_policy": "WCAG AA >= 4.5:1 normal text, >= 3:1 large text and focus outlines",
+    "anti_patterns": [
+      "Inaccessible hover-only quick-add controls"
+    ],
+    "reference_evidence": [
+      "One Page Love Commerce",
+      "SaaSFrame Retail"
+    ],
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

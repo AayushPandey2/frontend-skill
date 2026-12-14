@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-checkboxes-checklist",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "unchecked",
+        "checked",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-che-checklist",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

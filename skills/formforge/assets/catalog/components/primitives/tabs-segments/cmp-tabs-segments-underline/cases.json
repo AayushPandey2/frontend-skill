@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-tabs-segments-underline",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-tab-underline",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

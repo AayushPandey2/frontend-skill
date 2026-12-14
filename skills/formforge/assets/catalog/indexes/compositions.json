@@ -1,0 +1,741 @@
+{
+  "schemaVersion": "5.0.0",
+  "category": "compositions",
+  "count": 21,
+  "items": [
+    {
+      "id": "ff-rec-0012",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "heroes",
+      "semanticRole": "diagonal-split-hero",
+      "summary": "Pair a diagonal media mask with oversized backdrop type and a clear reading order.",
+      "intentTags": [
+        "compositions",
+        "diagonal-split-hero"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "gesture",
+      "frameworkSupport": [
+        "vanilla"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 2983,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/heroes/diagonal-split-hero",
+      "adaptedSha256": "34cf9a1ac997c54e2d28eb13666b7977042f776aba2e4c7e139892fa93e3496e"
+    },
+    {
+      "id": "lay-bento-feature",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "pages",
+      "semanticRole": "bento-feature",
+      "summary": "Asymmetric 7/5 + 4/4/4 Bento",
+      "intentTags": [
+        "layouts",
+        "bento-feature"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 359,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/pages/lay-bento-feature",
+      "adaptedSha256": "6228cfb0223b2bcb02944a843689a0dde5965a410df954374a4754de45db7aaa"
+    },
+    {
+      "id": "lay-catalog",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "pages",
+      "semanticRole": "catalog",
+      "summary": "Filter Rail + Responsive Product Grid",
+      "intentTags": [
+        "layouts",
+        "catalog"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 389,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/pages/lay-catalog",
+      "adaptedSha256": "7fed863fd5e68746e104b5d87220911273bc0c0c736fd915d9e831918bdcc8f0"
+    },
+    {
+      "id": "lay-centered-visual-below",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "pages",
+      "semanticRole": "centered-visual-below",
+      "summary": "Focused Thesis + Wide Tour Stage",
+      "intentTags": [
+        "layouts",
+        "centered-visual-below"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 382,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/pages/lay-centered-visual-below",
+      "adaptedSha256": "424bdc1e572e2daa6ea47e39671b26704828000075942ad4f67d41effd47d89e"
+    },
+    {
+      "id": "lay-documentation",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "pages",
+      "semanticRole": "documentation",
+      "summary": "Sticky 248px Docs Nav + 72ch Prose",
+      "intentTags": [
+        "layouts",
+        "documentation"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 383,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/pages/lay-documentation",
+      "adaptedSha256": "8b4892df5a07c875508c632dd652c513e76417bbe42a4bda224c2d9ee91678f7"
+    },
+    {
+      "id": "lay-editorial-asymmetric",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "pages",
+      "semanticRole": "editorial-asymmetric",
+      "summary": "Editorial 4/8 Asymmetric Grid",
+      "intentTags": [
+        "layouts",
+        "editorial-asymmetric"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 367,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/pages/lay-editorial-asymmetric",
+      "adaptedSha256": "9bd0e166d9a1bc76a41851b2d76876543da8c2acf17d61e42fb8ac9d28b208ec"
+    },
+    {
+      "id": "lay-image-first-immersive",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "pages",
+      "semanticRole": "image-first-immersive",
+      "summary": "Full-Bleed Thesis Panel",
+      "intentTags": [
+        "layouts",
+        "image-first-immersive"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 391,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/pages/lay-image-first-immersive",
+      "adaptedSha256": "ef4a4663e66a342b6ae73e51500bb29a703e573a259a0a4ccc4912bac164b7e8"
+    },
+    {
+      "id": "lay-minimal-one-page",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "pages",
+      "semanticRole": "minimal-one-page",
+      "summary": "Centered Single-Column Essay Flow",
+      "intentTags": [
+        "layouts",
+        "minimal-one-page"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 372,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/pages/lay-minimal-one-page",
+      "adaptedSha256": "846cdf99372b289955d34c4105aec7beb809d63bebd4bd5105ab025261b8d0c2"
+    },
+    {
+      "id": "lay-modular-dashboard",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "pages",
+      "semanticRole": "modular-dashboard",
+      "summary": "240px Rail + 12-Col Ops Grid",
+      "intentTags": [
+        "layouts",
+        "modular-dashboard"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 378,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/pages/lay-modular-dashboard",
+      "adaptedSha256": "5f0a890b376718c94916a1fe96526fc6c032d996254c06d8326003ce9a54c2c9"
+    },
+    {
+      "id": "lay-product-led-split",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "pages",
+      "semanticRole": "product-led-split",
+      "summary": "Product-Led 5/7 Split",
+      "intentTags": [
+        "layouts",
+        "product-led-split"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 366,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/pages/lay-product-led-split",
+      "adaptedSha256": "d168366e39f60538cd9ff2a6f059279ccd5d6aa1fa799b09b0549bca6199898b"
+    },
+    {
+      "id": "lay-typographic-feature",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "pages",
+      "semanticRole": "typographic-feature",
+      "summary": "Poster Headline + Hairline Index",
+      "intentTags": [
+        "layouts",
+        "typographic-feature"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 397,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/pages/lay-typographic-feature",
+      "adaptedSha256": "213f4d6d70a7f8b4c9cf228e2aa4f554a998a62848741884e3e534c4b31ed2a6"
+    },
+    {
+      "id": "sec-bento",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "sections",
+      "semanticRole": "bento",
+      "summary": "Bento Section Pattern",
+      "intentTags": [
+        "sections",
+        "bento"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 212,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/sections/sec-bento",
+      "adaptedSha256": "56f6a50dda1ce20adb37f9f4b5861de33ff2681f15d68569996475749c301941"
+    },
+    {
+      "id": "sec-cta",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "sections",
+      "semanticRole": "cta",
+      "summary": "Cta Section Pattern",
+      "intentTags": [
+        "sections",
+        "cta"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 206,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/sections/sec-cta",
+      "adaptedSha256": "9e812daac9775050f61c29697ef497ddd2a133eb66dde8539c1bd2f716ca5b15"
+    },
+    {
+      "id": "sec-dashboard-shell",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "sections",
+      "semanticRole": "dashboard-shell",
+      "summary": "Dashboard Shell Section Pattern",
+      "intentTags": [
+        "sections",
+        "dashboard-shell"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 242,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/sections/sec-dashboard-shell",
+      "adaptedSha256": "f18d308f655e3af0b46e543bcde8105543a03610f697ef920ade26bd5a706081"
+    },
+    {
+      "id": "sec-faq",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "sections",
+      "semanticRole": "faq",
+      "summary": "Faq Section Pattern",
+      "intentTags": [
+        "sections",
+        "faq"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 206,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/sections/sec-faq",
+      "adaptedSha256": "af64ef3aaf7a7d17113c3dc1a18c16a4b4e235c9fdd17fc1d65d855800825c86"
+    },
+    {
+      "id": "sec-features",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "sections",
+      "semanticRole": "features",
+      "summary": "Features Section Pattern",
+      "intentTags": [
+        "sections",
+        "features"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 221,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/sections/sec-features",
+      "adaptedSha256": "49c14b6a05ef98991b95085d833162931ac8e46a445b0f03708e1f5ddafb04e2"
+    },
+    {
+      "id": "sec-footer",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "sections",
+      "semanticRole": "footer",
+      "summary": "Footer Section Pattern",
+      "intentTags": [
+        "sections",
+        "footer"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 215,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/sections/sec-footer",
+      "adaptedSha256": "2ecf85294a8edb2aa99020bb208303ca0f3b4add8b963a357ccd533512281db1"
+    },
+    {
+      "id": "sec-hero",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "sections",
+      "semanticRole": "hero",
+      "summary": "Hero Section Pattern",
+      "intentTags": [
+        "sections",
+        "hero"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 209,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/sections/sec-hero",
+      "adaptedSha256": "3a85edfc9114f595155c833a7c689fad9d2cb8fe5bb878c8832deec7cfd78e49"
+    },
+    {
+      "id": "sec-navbar",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "sections",
+      "semanticRole": "navbar",
+      "summary": "Navbar Section Pattern",
+      "intentTags": [
+        "sections",
+        "navbar"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 215,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/sections/sec-navbar",
+      "adaptedSha256": "076198d4752f2c6e484e2cb7af7f1518491dff35c36e424c9cf55ea038b3b97f"
+    },
+    {
+      "id": "sec-pricing",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "sections",
+      "semanticRole": "pricing",
+      "summary": "Pricing Section Pattern",
+      "intentTags": [
+        "sections",
+        "pricing"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 218,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/sections/sec-pricing",
+      "adaptedSha256": "b797486c57e650b2c6930052b70806d790fcf60209d8ed966cb34d4884eed055"
+    },
+    {
+      "id": "sec-social-proof",
+      "version": "5.0.0",
+      "category": "compositions",
+      "family": "sections",
+      "semanticRole": "social-proof",
+      "summary": "Social Proof Section Pattern",
+      "intentTags": [
+        "sections",
+        "social-proof"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 233,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "compositions/sections/sec-social-proof",
+      "adaptedSha256": "39cd59db2f4e4921417e86cc693ae6ad9818333c5ac6d7092507cb66e87294ac"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.0.0",
+  "id": "pal-ink-and-paper",
+  "title": "Ink and Archive Paper",
+  "slug": "ink-and-paper",
+  "theme": "light",
+  "tokens": {
+    "bg": "#FFFCF5",
+    "surface": "#FFFFFF",
+    "raised": "#F3EFE4",
+    "text": "#212126",
+    "muted": "#58565F",
+    "accent": "#4433A6",
+    "accent_on": "#FFFFFF",
+    "border": "#DCD6C9",
+    "focus": "#4433A6",
+    "success": "#047857",
+    "warning": "#92400E",
+    "error": "#B91C1C",
+    "info": "#4433A6"
+  },
+  "wcag_contrast_ratios": {
+    "text_on_bg": 15.64,
+    "text_on_surface": 16.03,
+    "muted_on_bg": 7.04,
+    "muted_on_surface": 7.21,
+    "accent_on_surface": 9.25,
+    "accent_on_text": 9.25
+  },
+  "observed_upstream_reference_tokens": {
+    "uiverse_switch_quiet_panther_93": [
+      "#cccccc",
+      "#4296f4"
+    ],
+    "source_url": "https://uiverse.io/namecho/quiet-panther-93"
+  },
+  "provenance_type": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "status": "accepted"
+}

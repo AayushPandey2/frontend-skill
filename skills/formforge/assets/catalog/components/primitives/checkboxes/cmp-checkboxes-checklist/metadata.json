@@ -1,0 +1,99 @@
+{
+  "id": "cmp-checkboxes-checklist",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "components",
+  "family": "checkboxes",
+  "semanticRole": "input[type=checkbox]",
+  "summary": "Task Strike-Through Checklist Row",
+  "intentTags": [
+    "checkboxes",
+    "checklist"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5,
+    "motionEnergy": 0.55
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [
+    "unchecked",
+    "checked",
+    "focus-visible"
+  ],
+  "optionalStates": [
+    "disabled",
+    "loading"
+  ],
+  "motionClass": "state",
+  "motionTriggers": [
+    "change/checked"
+  ],
+  "motionTiming": {
+    "durationMs": 177,
+    "easing": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    "interruptionSafe": true
+  },
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static-instant-state",
+    "aria": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+  },
+  "resourceCost": {
+    "bytes": 2294,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/component.html",
+  "implementationEntries": [
+    "implementation/component.html",
+    "implementation/component.css",
+    "implementation/component.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": "cases.json",
+  "provenance": {
+    "type": "UPSTREAM_MIT_ADAPTED",
+    "license": "MIT",
+    "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "sourceUrl": "https://uiverse.io/Cornerstone-04/terrible-kangaroo-96",
+    "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "author": "Cornerstone-04"
+  },
+  "contentHashes": {
+    "sourceSha256": "74ed23a6fbabbe74bbe9cee21160bc200735f6af88fa9bb285d585456c1c22ac",
+    "adaptedSha256": "d12798ff3a708883171a9bc35657dd568d08b3b29054fff32ce3a43c0daa4f0f"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.78
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "cmp-checkboxes-checklist",
+  "signatureSelectors": [
+    ".ff-che-checklist"
+  ]
+}

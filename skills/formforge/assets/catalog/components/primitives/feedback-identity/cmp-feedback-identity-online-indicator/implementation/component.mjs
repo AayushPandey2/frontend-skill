@@ -1,0 +1,1 @@
+document.querySelectorAll(".ff-fee-online-indicator .ff-fee-online-indicator__btn").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.copy)b.textContent="Copied!";const l=document.getElementById("ff-log");if(l)l.textContent="Feedback="+b.textContent;}));

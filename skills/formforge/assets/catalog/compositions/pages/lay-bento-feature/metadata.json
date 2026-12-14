@@ -1,0 +1,87 @@
+{
+  "id": "lay-bento-feature",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "compositions",
+  "family": "pages",
+  "semanticRole": "bento-feature",
+  "summary": "Asymmetric 7/5 + 4/4/4 Bento",
+  "intentTags": [
+    "layouts",
+    "bento-feature"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 359,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "6228cfb0223b2bcb02944a843689a0dde5965a410df954374a4754de45db7aaa",
+    "adaptedSha256": "6228cfb0223b2bcb02944a843689a0dde5965a410df954374a4754de45db7aaa"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "lay-bento-feature",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "lay-bento-feature",
+    "title": "Asymmetric 7/5 + 4/4/4 Bento",
+    "slug": "bento-feature",
+    "max_width": "1240px",
+    "gutter": "20px",
+    "desktop_config": "12-column mixed span bento",
+    "mobile_transform": "1-2 columns with zero horizontal scroll",
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

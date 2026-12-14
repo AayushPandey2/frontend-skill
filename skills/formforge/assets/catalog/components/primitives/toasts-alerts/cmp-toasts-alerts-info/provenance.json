@@ -1,0 +1,12 @@
+{
+  "id": "cmp-toasts-alerts-info",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/John-CFO/quiet-puma-22",
+  "author": "John-CFO",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "35a4942d664b3f68223c8cc2d82bee019638a25fea16c6d3005a61b3fcd892ce",
+  "adaptedSha256": "8a2ff089a2e701c0541ac44c70308ae61dc666f388adde79e6467f60f090f12c",
+  "legacyVersionHash": "8a2ff089a2e701c0541ac44c70308ae61dc666f388adde79e6467f60f090f12c"
+}

@@ -1,0 +1,75 @@
+{
+  "id": "ff-ast-0014",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "backgrounds",
+  "family": "svg-ambient",
+  "semanticRole": "topographic-contour-wave",
+  "summary": "Six organic elevation lines carry staggered traveling accents across linen.",
+  "intentTags": [
+    "backgrounds",
+    "topographic-contour-wave"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.5
+  },
+  "density": "balanced",
+  "geometry": "organic",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "ambient",
+  "motionTriggers": [
+    "ambient"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static SVG frame under prefers-reduced-motion: reduce",
+    "aria": [
+      "aria-hidden-or-img-title"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 2693,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/contours.svg",
+  "implementationEntries": [
+    "implementation/contours.svg"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://www.w3.org/TR/css-animations-1/",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "93dbc60bffe5fb91795b94bbe726b208b0a0f6bde02ad85bdf1c6f3e25375989",
+    "adaptedSha256": "93dbc60bffe5fb91795b94bbe726b208b0a0f6bde02ad85bdf1c6f3e25375989"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.76
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-AST-0014"
+}

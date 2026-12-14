@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button Embedded Busy Loader — cmp-loaders-button</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+  .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+  .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+  .preview-stage[data-theme="dark"] {
+    --stage-bg: #111317; --stage-fg: #f3f4f6;
+    --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+    --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+    --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+    --ff-danger: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
+  }
+  .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+  .ff-status-log { font-size: 13px; padding: 10px 12px; background: #e5e2d9; color: #16181a; border-radius: 6px; font-family: ui-monospace, monospace; }
+  [hidden] { display: none !important; }
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-loa-button{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}.ff-loa-button__p{min-height:40px;padding:4px 12px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:600 .85rem/1.2 inherit;cursor:pointer}.ff-loa-button[data-paused='true'] *{animation-play-state:paused !important}@keyframes ff-loa-button-r{to{transform:rotate(360deg)}}@keyframes ff-loa-button-s{0%{transform:translateX(-30%)}100%{transform:translateX(80%)}}
+.ff-loa-button--button{.ff-loa-button__p{background:var(--ff-accent);color:var(--ff-accent-on);border-color:var(--ff-accent)};gap:12px}
+.ff-loa-button { color: var(--ff-text); max-width: 100%; min-width: 0; }
+.ff-loa-button :focus-visible, .ff-loa-button:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-loa-button, .ff-loa-button * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-loa-button, .ff-loa-button * { forced-color-adjust: auto; } }
+</style>
+</head>
+<body>
+  <main class="preview-shell" data-ff-component="cmp-loaders-button">
+    <div class="preview-stage" data-theme="light">
+      <p class="stage-label">cmp-loaders-button — Light Stage</p>
+      <div id="mount-primary"><div class="ff-loa-button ff-loa-button--button"><button type="button" class="ff-loa-button__p" aria-busy="true" aria-pressed="false" data-ff-trigger>Saving release…</button></div></div>
+    </div>
+    <div class="preview-stage" data-theme="dark">
+      <p class="stage-label">cmp-loaders-button — Dark Stage</p>
+      <div id="mount-dark"><div class="ff-loa-button ff-loa-button--button"><button type="button" class="ff-loa-button__p" aria-busy="true" aria-pressed="false" data-ff-trigger>Saving release…</button></div></div>
+    </div>
+    <div class="ff-status-log" id="ff-log" aria-live="polite">State: ready</div>
+  </main>
+  <script>
+document.querySelectorAll(".ff-loa-button .ff-loa-button__p").forEach(b=>b.addEventListener("click",()=>{const w=b.closest(".ff-loa-button"),p=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(p));if(w)w.dataset.paused=String(p);const l=document.getElementById("ff-log");if(l)l.textContent="Loader control paused="+p;}));
+  </script>
+</body>
+</html>

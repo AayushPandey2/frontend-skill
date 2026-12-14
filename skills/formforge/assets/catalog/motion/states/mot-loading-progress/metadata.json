@@ -1,0 +1,90 @@
+{
+  "id": "mot-loading-progress",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "motion",
+  "family": "states",
+  "semanticRole": "loading-progress",
+  "summary": "Determinate/Busy Indicator",
+  "intentTags": [
+    "motion",
+    "loading-progress"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "state",
+  "motionTriggers": [
+    "pending"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Instant static state via @media (prefers-reduced-motion: reduce) { animation: none; transition: none; }",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 477,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "b7558677d1e9cb47e785f9058fe8b4d1e23b994ba9e6544bcefe6a543e5f9406",
+    "adaptedSha256": "b7558677d1e9cb47e785f9058fe8b4d1e23b994ba9e6544bcefe6a543e5f9406"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "mot-loading-progress",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "mot-loading-progress",
+    "title": "Determinate/Busy Indicator",
+    "slug": "loading-progress",
+    "trigger": "pending",
+    "duration": "750ms",
+    "easing": "linear",
+    "properties": "rotate(0 -> 360deg) disabled under reduced-motion",
+    "reduced_motion_fallback": "Instant static state via @media (prefers-reduced-motion: reduce) { animation: none; transition: none; }",
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

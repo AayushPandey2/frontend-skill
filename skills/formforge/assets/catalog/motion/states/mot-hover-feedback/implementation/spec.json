@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.0.0",
+  "id": "mot-hover-feedback",
+  "title": "Restrained Surface Hover",
+  "slug": "hover-feedback",
+  "trigger": "hover",
+  "duration": "160ms",
+  "easing": "ease-out",
+  "properties": "translateY(0) -> translateY(-1px)",
+  "reduced_motion_fallback": "Instant static state via @media (prefers-reduced-motion: reduce) { animation: none; transition: none; }",
+  "provenance_type": "ORIGINAL_ADAPTATION",
+  "status": "accepted"
+}

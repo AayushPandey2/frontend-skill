@@ -1,0 +1,90 @@
+{
+  "id": "mot-checkbox-draw",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "motion",
+  "family": "states",
+  "semanticRole": "checkbox-draw",
+  "summary": "SVG Path Draw-On",
+  "intentTags": [
+    "motion",
+    "checkbox-draw"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "state",
+  "motionTriggers": [
+    "change"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Instant static state via @media (prefers-reduced-motion: reduce) { animation: none; transition: none; }",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 439,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "38a972d110e4103c560a1f83fdbc7edbef7e36d2d4091106fac8347568125b95",
+    "adaptedSha256": "38a972d110e4103c560a1f83fdbc7edbef7e36d2d4091106fac8347568125b95"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "mot-checkbox-draw",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "mot-checkbox-draw",
+    "title": "SVG Path Draw-On",
+    "slug": "checkbox-draw",
+    "trigger": "change",
+    "duration": "180ms",
+    "easing": "ease-out",
+    "properties": "stroke-dashoffset: 20 -> 0",
+    "reduced_motion_fallback": "Instant static state via @media (prefers-reduced-motion: reduce) { animation: none; transition: none; }",
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

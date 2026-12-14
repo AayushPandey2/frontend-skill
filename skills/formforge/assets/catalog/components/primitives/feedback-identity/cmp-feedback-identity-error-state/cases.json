@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-feedback-identity-error-state",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-fee-error-state",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

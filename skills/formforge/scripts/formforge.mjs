@@ -9,6 +9,11 @@ import { readJson } from "./lib/core/io.mjs";
 import { formatOutput, logError } from "./lib/core/logging.mjs";
 import { resolveRoute } from "./lib/routing/resolve.mjs";
 import { getRuntimeCapabilities } from "./lib/providers/capabilities.mjs";
+import { loadAllCatalogItems, getCatalogItemById } from "./lib/catalog/load.mjs";
+import { buildCatalogIndexes } from "./lib/catalog/index.mjs";
+import { validateCatalog } from "./lib/catalog/validate.mjs";
+import { exportCatalogSelection } from "./lib/catalog/export.mjs";
+import { generateCatalogPreviewHtml } from "./lib/catalog/preview.mjs";
 
 const require = createRequire(import.meta.url);
 
@@ -155,10 +160,52 @@ async function dispatch(argv) {
       data = await cmdStatus(flags);
       break;
     case "catalog": {
-      if (!["list", "get", "index", "validate", "test", "export"].includes(sub)) {
-        throw badArgs(`Unknown catalog subcommand '${sub || ""}'. Expected: list|get|index|validate|test|export`);
+      if (!["list", "get", "index", "validate", "test", "export", "preview"].includes(sub)) {
+        throw badArgs(`Unknown catalog subcommand '${sub || ""}'. Expected: list|get|index|validate|test|export|preview`);
       }
-      unimplemented(`catalog ${sub}`, "M03");
+      if (sub === "list") {
+        let items = loadAllCatalogItems({ includeAllStatuses: Boolean(flags.all) });
+        if (flags.category) items = items.filter((x) => x.category === flags.category);
+        if (flags.family) items = items.filter((x) => x.family === flags.family);
+        data = {
+          ok: true,
+          count: items.length,
+          items: items.map((x) => ({
+            id: x.id,
+            category: x.category,
+            family: x.family,
+            motionClass: x.motionClass,
+            validationStatus: x.validationStatus,
+            summary: x.summary,
+          })),
+        };
+      } else if (sub === "get") {
+        const item = getCatalogItemById(flags.id);
+        data = { ok: true, item };
+      } else if (sub === "index") {
+        const idx = buildCatalogIndexes();
+        data = { ok: true, totalItems: idx.totalItems, acceptedItems: idx.acceptedItems, countsByCategory: idx.countsByCategory };
+      } else if (sub === "validate") {
+        const res = validateCatalog({ id: flags.id });
+        if (!res.valid) {
+          return { asJson, code: EXIT_CODES.RULE_FAILURE, data: { ok: false, ...res } };
+        }
+        data = { ok: true, ...res };
+      } else if (sub === "export") {
+        if (!flags.ids || !flags.out) {
+          throw badArgs("catalog export requires --ids ID,ID and --out PATH");
+        }
+        const ids = String(flags.ids).split(",").map((s) => s.trim()).filter(Boolean);
+        data = { ok: true, ...exportCatalogSelection(ids, flags.out) };
+      } else if (sub === "preview") {
+        data = { ok: true, ...generateCatalogPreviewHtml() };
+      } else if (sub === "test") {
+        const val = validateCatalog({ id: flags.id });
+        if (!val.valid) {
+          return { asJson, code: EXIT_CODES.RULE_FAILURE, data: { ok: false, ...val } };
+        }
+        data = { ok: true, checked: val.checked, validation: "PASS" };
+      }
       break;
     }
     case "init":

@@ -1,0 +1,75 @@
+{
+  "id": "ff-ast-0007",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "effects",
+  "family": "svg-motion",
+  "semanticRole": "kinetic-stamp-seal",
+  "summary": "A circular type band rotates around an eight-point outline star.",
+  "intentTags": [
+    "effects",
+    "kinetic-stamp-seal"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.5
+  },
+  "density": "balanced",
+  "geometry": "organic",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "ambient",
+  "motionTriggers": [
+    "ambient"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static SVG frame under prefers-reduced-motion: reduce",
+    "aria": [
+      "aria-hidden-or-img-title"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 1188,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/seal.svg",
+  "implementationEntries": [
+    "implementation/seal.svg"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://www.w3.org/TR/css-animations-1/",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "00ab62c7ef248d6b20be19c00eb03909adab09512c6610f0bdc5c722de71cd17",
+    "adaptedSha256": "00ab62c7ef248d6b20be19c00eb03909adab09512c6610f0bdc5c722de71cd17"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.76
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-AST-0007"
+}

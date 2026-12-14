@@ -1,0 +1,90 @@
+{
+  "id": "mot-hover-feedback",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "motion",
+  "family": "states",
+  "semanticRole": "hover-feedback",
+  "summary": "Restrained Surface Hover",
+  "intentTags": [
+    "motion",
+    "hover-feedback"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "state",
+  "motionTriggers": [
+    "hover"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Instant static state via @media (prefers-reduced-motion: reduce) { animation: none; transition: none; }",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 455,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "f06883b68e0790965fec1a3d2c077015c024ecd6669b1b64a174853b5d13c689",
+    "adaptedSha256": "f06883b68e0790965fec1a3d2c077015c024ecd6669b1b64a174853b5d13c689"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "mot-hover-feedback",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "mot-hover-feedback",
+    "title": "Restrained Surface Hover",
+    "slug": "hover-feedback",
+    "trigger": "hover",
+    "duration": "160ms",
+    "easing": "ease-out",
+    "properties": "translateY(0) -> translateY(-1px)",
+    "reduced_motion_fallback": "Instant static state via @media (prefers-reduced-motion: reduce) { animation: none; transition: none; }",
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

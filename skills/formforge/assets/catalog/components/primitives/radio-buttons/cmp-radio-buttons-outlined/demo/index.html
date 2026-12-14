@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outlined Border Radio List — cmp-radio-buttons-outlined</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+  .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+  .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+  .preview-stage[data-theme="dark"] {
+    --stage-bg: #111317; --stage-fg: #f3f4f6;
+    --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+    --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+    --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+    --ff-danger: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
+  }
+  .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+  .ff-status-log { font-size: 13px; padding: 10px 12px; background: #e5e2d9; color: #16181a; border-radius: 6px; font-family: ui-monospace, monospace; }
+  [hidden] { display: none !important; }
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-rad-outlined{border:0;margin:0;padding:0;display:grid;gap:8px}.ff-rad-outlined legend{font-weight:700;margin-bottom:4px}.ff-rad-outlined__o{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);cursor:pointer}.ff-rad-outlined__o:has(input:checked){border-color:var(--ff-accent);background:var(--ff-raised)}.ff-rad-outlined input{width:18px;height:18px;accent-color:var(--ff-accent)}
+.ff-rad-outlined--outlined{border-radius:10px}
+.ff-rad-outlined__o{border-width:1.5px}
+.ff-rad-outlined { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-rad-outlined-v2 { 0% { transform: scale(0.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+.ff-rad-outlined input, .ff-rad-outlined label { transition: transform 207ms cubic-bezier(0.34, 1.4, 0.64, 1), border-color 207ms ease; }
+.ff-rad-outlined input:checked { animation: ff-rad-outlined-v2 207ms cubic-bezier(0.34, 1.4, 0.64, 1); transform: scale(1.03); }
+.ff-rad-outlined :focus-visible, .ff-rad-outlined:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-rad-outlined, .ff-rad-outlined * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-rad-outlined, .ff-rad-outlined * { forced-color-adjust: auto; } }
+</style>
+</head>
+<body>
+  <main class="preview-shell" data-ff-component="cmp-radio-buttons-outlined">
+    <div class="preview-stage" data-theme="light">
+      <p class="stage-label">cmp-radio-buttons-outlined — Light Stage</p>
+      <div id="mount-primary"><fieldset class="ff-rad-outlined ff-rad-outlined--outlined "><legend>Outlined Border Radio List</legend><label class="ff-rad-outlined__o"><input type="radio" name="rg-outlined" value="a" checked><span>Standard</span></label><label class="ff-rad-outlined__o"><input type="radio" name="rg-outlined" value="b" data-ff-trigger><span>Dedicated</span></label></fieldset></div>
+    </div>
+    <div class="preview-stage" data-theme="dark">
+      <p class="stage-label">cmp-radio-buttons-outlined — Dark Stage</p>
+      <div id="mount-dark"><fieldset class="ff-rad-outlined ff-rad-outlined--outlined "><legend>Outlined Border Radio List</legend><label class="ff-rad-outlined__o"><input type="radio" name="dk-rg-outlined" value="a" checked><span>Standard</span></label><label class="ff-rad-outlined__o"><input type="radio" name="dk-rg-outlined" value="b" data-ff-trigger><span>Dedicated</span></label></fieldset></div>
+    </div>
+    <div class="ff-status-log" id="ff-log" aria-live="polite">State: ready</div>
+  </main>
+  <script>
+document.querySelectorAll(".ff-rad-outlined input[type=radio]").forEach(r=>r.addEventListener("change",()=>{const l=document.getElementById("ff-log");if(l)l.textContent="Radio="+r.value;}));
+  </script>
+</body>
+</html>

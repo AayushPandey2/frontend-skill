@@ -1,0 +1,75 @@
+{
+  "id": "ff-ast-0005",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "effects",
+  "family": "svg-motion",
+  "semanticRole": "liquid-morph-blob",
+  "summary": "Three spline-interpolated silhouettes carry a soft mint highlight.",
+  "intentTags": [
+    "effects",
+    "liquid-morph-blob"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.5
+  },
+  "density": "balanced",
+  "geometry": "organic",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "ambient",
+  "motionTriggers": [
+    "ambient"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static SVG frame under prefers-reduced-motion: reduce",
+    "aria": [
+      "aria-hidden-or-img-title"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 1517,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/blob.svg",
+  "implementationEntries": [
+    "implementation/blob.svg"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/animate",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "ba7cdc683f1acd4b46251357343f64675a81c01cbcbfde829c5c41ae6999bb42",
+    "adaptedSha256": "ba7cdc683f1acd4b46251357343f64675a81c01cbcbfde829c5c41ae6999bb42"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.76
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-AST-0005"
+}

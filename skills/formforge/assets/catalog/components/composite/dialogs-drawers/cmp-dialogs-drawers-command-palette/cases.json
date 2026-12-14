@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-dialogs-drawers-command-palette",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-dia-command-palette",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

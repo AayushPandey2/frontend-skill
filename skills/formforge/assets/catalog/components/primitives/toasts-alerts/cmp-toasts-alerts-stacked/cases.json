@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-toasts-alerts-stacked",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-toa-stacked",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

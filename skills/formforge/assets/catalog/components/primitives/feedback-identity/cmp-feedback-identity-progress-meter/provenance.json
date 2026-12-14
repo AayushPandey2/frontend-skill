@@ -1,0 +1,12 @@
+{
+  "id": "cmp-feedback-identity-progress-meter",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+  "sourceUrl": "https://www.saasframe.io/patterns",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "29b554bc5bc8c34293a913616a17ed506a6b6acf349126c8bf278d49991b2445",
+  "adaptedSha256": "74f6cc9c500328fb8caaf54b5d6738fa44f86cc6219fd1a7fb2d4e77c77aa890",
+  "legacyVersionHash": "74f6cc9c500328fb8caaf54b5d6738fa44f86cc6219fd1a7fb2d4e77c77aa890"
+}

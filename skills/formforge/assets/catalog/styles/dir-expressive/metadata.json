@@ -1,0 +1,96 @@
+{
+  "id": "dir-expressive",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "styles",
+  "family": "design-language",
+  "semanticRole": "expressive",
+  "summary": "Bold Display & Kinetic Studio",
+  "intentTags": [
+    "design-directions",
+    "expressive"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "spacious",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 664,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "133c15c7561147766726643d5bb966ed952aa731530b542013bbce5d837dc903",
+    "adaptedSha256": "133c15c7561147766726643d5bb966ed952aa731530b542013bbce5d837dc903"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "dir-expressive",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "dir-expressive",
+    "title": "Bold Display & Kinetic Studio",
+    "slug": "expressive",
+    "density": "spacious",
+    "recommended_palette": "pal-ink-and-paper",
+    "recommended_typography": "type-condensed-display-neutral",
+    "recommended_background": "bg-radial-halo",
+    "recommended_layout": "lay-typographic-feature",
+    "contrast_policy": "WCAG AA >= 4.5:1 normal text, >= 3:1 large text and focus outlines",
+    "anti_patterns": [
+      "Cookie-cutter SaaS icons",
+      "Tiny unreadable hero H1"
+    ],
+    "reference_evidence": [
+      "Awwwards Studio Winners"
+    ],
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "dir-editorial",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "styles",
+  "family": "design-language",
+  "semanticRole": "editorial",
+  "summary": "Warm Editorial & Print Monograph",
+  "intentTags": [
+    "design-directions",
+    "editorial"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 680,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "3fdda52b8536ed909367160fdce8827ef7185ab31c7a7643ceafc6ce03d256f5",
+    "adaptedSha256": "3fdda52b8536ed909367160fdce8827ef7185ab31c7a7643ceafc6ce03d256f5"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "dir-editorial",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "dir-editorial",
+    "title": "Warm Editorial & Print Monograph",
+    "slug": "editorial",
+    "density": "balanced",
+    "recommended_palette": "pal-warm-editorial",
+    "recommended_typography": "type-editorial-serif-sans",
+    "recommended_background": "bg-monochrome-grain",
+    "recommended_layout": "lay-editorial-asymmetric",
+    "contrast_policy": "WCAG AA >= 4.5:1 normal text, >= 3:1 large text and focus outlines",
+    "anti_patterns": [
+      "SaaS 3-tier boxed pricing",
+      "Neon AI glow"
+    ],
+    "reference_evidence": [
+      "Awwwards Editorial",
+      "Land-book Portfolios"
+    ],
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

@@ -1,0 +1,799 @@
+{
+  "schemaVersion": "5.0.0",
+  "category": "foundations",
+  "count": 23,
+  "items": [
+    {
+      "id": "fnd-geometry-rounded",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "geometry",
+      "semanticRole": "geometry",
+      "summary": "Rounded Tactile Geometry",
+      "intentTags": [
+        "geometry"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 73,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/geometry/fnd-geometry-rounded",
+      "adaptedSha256": "768f040aa2f157dcec9d53918d7d56e4a333cdfe94f6e98dcb5505233fb571a7"
+    },
+    {
+      "id": "fnd-shadows-soft-elevation",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "shadows",
+      "semanticRole": "shadows",
+      "summary": "Soft Layered Elevation",
+      "intentTags": [
+        "shadows"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 99,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/shadows/fnd-shadows-soft-elevation",
+      "adaptedSha256": "8449cc5acd2f13e9c819ea2c3a3d326dc6b991ab7fae39b0127acd3eb58d33b4"
+    },
+    {
+      "id": "fnd-spacing-fluid",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "spacing",
+      "semanticRole": "spacing",
+      "summary": "Fluid Modular Spacing",
+      "intentTags": [
+        "spacing"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 86,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/spacing/fnd-spacing-fluid",
+      "adaptedSha256": "321c9d10c3028efb7bdb129f632193186aa94107b82fa8fcc56621afc9ee0bef"
+    },
+    {
+      "id": "pal-botanical",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "palettes",
+      "semanticRole": "botanical",
+      "summary": "Botanical Clay",
+      "intentTags": [
+        "palettes",
+        "botanical"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 947,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/palettes/pal-botanical",
+      "adaptedSha256": "30e3644a55d5baf8c710d9094c6afe1c772331220610d69b3eaa72edce8d712e"
+    },
+    {
+      "id": "pal-dark-graphite",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "palettes",
+      "semanticRole": "dark-graphite",
+      "summary": "Dark Graphite Ops",
+      "intentTags": [
+        "palettes",
+        "dark-graphite"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 958,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/palettes/pal-dark-graphite",
+      "adaptedSha256": "afad2eda484117a3dac5acce0828e734cc0db16b7cd811160b91f211b29b3634"
+    },
+    {
+      "id": "pal-deep-violet",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "palettes",
+      "semanticRole": "deep-violet",
+      "summary": "Deep Violet Studio",
+      "intentTags": [
+        "palettes",
+        "deep-violet"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 955,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/palettes/pal-deep-violet",
+      "adaptedSha256": "be73320a05e616860ba851c82cfd78e04ade0ff405a2293b4da0659fae67da56"
+    },
+    {
+      "id": "pal-industrial",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "palettes",
+      "semanticRole": "industrial",
+      "summary": "Industrial Cast Iron",
+      "intentTags": [
+        "palettes",
+        "industrial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 954,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/palettes/pal-industrial",
+      "adaptedSha256": "702034652df2a1ec5f31723d8ce47bf5f3fd4635a124de81f0a7473325b4c7f9"
+    },
+    {
+      "id": "pal-ink-and-paper",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "palettes",
+      "semanticRole": "ink-and-paper",
+      "summary": "Ink and Archive Paper",
+      "intentTags": [
+        "palettes",
+        "ink-and-paper"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 963,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/palettes/pal-ink-and-paper",
+      "adaptedSha256": "30c2c8d1573ccb104f178a11122da9f1a5729aa2026602bc5475bbad2a260d17"
+    },
+    {
+      "id": "pal-ocean",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "palettes",
+      "semanticRole": "ocean",
+      "summary": "Ocean Coastal Instrument",
+      "intentTags": [
+        "palettes",
+        "ocean"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 949,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/palettes/pal-ocean",
+      "adaptedSha256": "ba2dda0144c08ad122d9d33232e7d95db5b4edc31cc1cec85f5408e2f0e42630"
+    },
+    {
+      "id": "pal-quiet-monochrome",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "palettes",
+      "semanticRole": "quiet-monochrome",
+      "summary": "Quiet Monochrome",
+      "intentTags": [
+        "palettes",
+        "quiet-monochrome"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 963,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/palettes/pal-quiet-monochrome",
+      "adaptedSha256": "c1afe129a46cb50dbde64ac1f388e06a0e05c4de0f4675d399e66a1007db5aa1"
+    },
+    {
+      "id": "pal-rose-editorial",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "palettes",
+      "semanticRole": "rose-editorial",
+      "summary": "Rose Monograph",
+      "intentTags": [
+        "palettes",
+        "rose-editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 956,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/palettes/pal-rose-editorial",
+      "adaptedSha256": "081c11e5a2e6888c9a88301a250aeb702eef5056aa1434f8f0ed5760f434d811"
+    },
+    {
+      "id": "pal-technical-blue",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "palettes",
+      "semanticRole": "technical-blue",
+      "summary": "Technical Blue",
+      "intentTags": [
+        "palettes",
+        "technical-blue"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 956,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/palettes/pal-technical-blue",
+      "adaptedSha256": "f440c3468ea807fadcd2f68f3157e61bc160006002d7be8b8a8942223fab21cc"
+    },
+    {
+      "id": "pal-warm-editorial",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "palettes",
+      "semanticRole": "warm-editorial",
+      "summary": "Warm Editorial Paper",
+      "intentTags": [
+        "palettes",
+        "warm-editorial"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 964,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/palettes/pal-warm-editorial",
+      "adaptedSha256": "7dd38479379f7d33f7fc62acaf6440e09b5c3630a1cde572baa1d7cae7cd27f4"
+    },
+    {
+      "id": "type-condensed-display-neutral",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "typography",
+      "semanticRole": "condensed-display-neutral",
+      "summary": "Condensed Poster + Neutral Body",
+      "intentTags": [
+        "typography",
+        "condensed-display-neutral"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 755,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/typography/type-condensed-display-neutral",
+      "adaptedSha256": "cb0945a21168ad5a5e0b983974ef2f0a6e5712b34f5d7ef19a6d92f37144db90"
+    },
+    {
+      "id": "type-display-serif-text-serif",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "typography",
+      "semanticRole": "display-serif-text-serif",
+      "summary": "High-Contrast Display + Text Serif",
+      "intentTags": [
+        "typography",
+        "display-serif-text-serif"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 734,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/typography/type-display-serif-text-serif",
+      "adaptedSha256": "64520d1591330dfdd78926301d8eaa66e7de74a9067c3a6b2da613f56590b5e1"
+    },
+    {
+      "id": "type-editorial-serif-sans",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "typography",
+      "semanticRole": "editorial-serif-sans",
+      "summary": "Editorial Serif + Crisp Sans",
+      "intentTags": [
+        "typography",
+        "editorial-serif-sans"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 756,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/typography/type-editorial-serif-sans",
+      "adaptedSha256": "64781bb987a7df849b4068c7bd7673c67066f894509d9530545575a7be3f5633"
+    },
+    {
+      "id": "type-geometric-sans",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "typography",
+      "semanticRole": "geometric-sans",
+      "summary": "Geometric Architectural Sans",
+      "intentTags": [
+        "typography",
+        "geometric-sans"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 723,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/typography/type-geometric-sans",
+      "adaptedSha256": "246e1ebe942ed8c6b2b566fb1af7f16896b43d242affd7ea77d5a8daaadd1890"
+    },
+    {
+      "id": "type-humanist-sans",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "typography",
+      "semanticRole": "humanist-sans",
+      "summary": "Humanist Sans",
+      "intentTags": [
+        "typography",
+        "humanist-sans"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 707,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/typography/type-humanist-sans",
+      "adaptedSha256": "d5308676681e4d792556d5218d2e4d4039c42d01ae36450cc8ce598128ee5a34"
+    },
+    {
+      "id": "type-monospace-accent-sans",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "typography",
+      "semanticRole": "monospace-accent-sans",
+      "summary": "Technical Monospace + Clean UI Sans",
+      "intentTags": [
+        "typography",
+        "monospace-accent-sans"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 780,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/typography/type-monospace-accent-sans",
+      "adaptedSha256": "c979babfe177f17adcdf5db5c979ae73eb1e4c15a31b6dd0f872d430be68b6ca"
+    },
+    {
+      "id": "type-neo-grotesk",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "typography",
+      "semanticRole": "neo-grotesk",
+      "summary": "Neo-Grotesk Operational",
+      "intentTags": [
+        "typography",
+        "neo-grotesk"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 747,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/typography/type-neo-grotesk",
+      "adaptedSha256": "ed624268b0c1cef3b0e875b99f22a0d9490984a31d7f011caa48aeeb3b56f473"
+    },
+    {
+      "id": "type-rounded-sans",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "typography",
+      "semanticRole": "rounded-sans",
+      "summary": "Friendly Mobile UI Rounded Stack",
+      "intentTags": [
+        "typography",
+        "rounded-sans"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 740,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/typography/type-rounded-sans",
+      "adaptedSha256": "74ff3955f82a9e77511e2d04852749a1904b9d502c94c86c775cfffd5bf867ea"
+    },
+    {
+      "id": "type-slab-sans",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "typography",
+      "semanticRole": "slab-sans",
+      "summary": "Documentary Slab + Readable Sans",
+      "intentTags": [
+        "typography",
+        "slab-sans"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 710,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/typography/type-slab-sans",
+      "adaptedSha256": "a9d358a01e450249d3d83a8405766135181e7b58b5a6f94d2f49e1b50f588d81"
+    },
+    {
+      "id": "type-system-native",
+      "version": "5.0.0",
+      "category": "foundations",
+      "family": "typography",
+      "semanticRole": "system-native",
+      "summary": "Zero-Latency System Stack",
+      "intentTags": [
+        "typography",
+        "system-native"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "static",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 726,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "foundations/typography/type-system-native",
+      "adaptedSha256": "8282b753cb19d1afcc73af62ae60f8b17fcb97da76956616409dd690c96921c7"
+    }
+  ]
+}

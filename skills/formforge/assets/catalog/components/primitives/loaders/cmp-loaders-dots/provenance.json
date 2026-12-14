@@ -1,0 +1,12 @@
+{
+  "id": "cmp-loaders-dots",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/AHMED-MIT/cold-ape-73",
+  "author": "AHMED-MIT",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "c231f8d9a68d99085642e2f2c165910c563706e4744e82a0f1a6a451ebdf1403",
+  "adaptedSha256": "bfedffa0037dd01d86ff537ed7d242cf4f09bf525b3cde025fab3a8ddd5364f7",
+  "legacyVersionHash": "bfedffa0037dd01d86ff537ed7d242cf4f09bf525b3cde025fab3a8ddd5364f7"
+}

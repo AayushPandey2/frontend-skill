@@ -1,0 +1,76 @@
+{
+  "id": "ff-rec-0002",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "product-experiences",
+  "family": "interactive-views",
+  "semanticRole": "operational-queue",
+  "summary": "Review disclosures, filter a comparison table and preview a form with native validation.",
+  "intentTags": [
+    "product-experiences",
+    "operational-queue"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.65
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "gesture",
+  "motionTriggers": [
+    "pointer"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Native details and summary. No framework dependencies.",
+    "aria": [
+      "keyboard",
+      "reduced-motion"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 5468,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "Native details and summary. No framework dependencies.",
+  "implementationEntries": [
+    "implementation/controls.js",
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "cd2a8a7149b1a0efee240b3a246b29619590007b0537d471d6abfd3b6752b0d1",
+    "adaptedSha256": "cd2a8a7149b1a0efee240b3a246b29619590007b0537d471d6abfd3b6752b0d1"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.8
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-REC-0002"
+}

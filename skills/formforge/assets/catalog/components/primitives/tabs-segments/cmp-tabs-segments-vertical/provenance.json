@@ -1,0 +1,12 @@
+{
+  "id": "cmp-tabs-segments-vertical",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+  "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "05bc0ed01d5f99362b996dd673646b3cf5b8eed82afa004d0fdfef64f43ef710",
+  "adaptedSha256": "707c7725897bdd1ae7635d922debb4803740924449645e73586c5a19e36575aa",
+  "legacyVersionHash": "707c7725897bdd1ae7635d922debb4803740924449645e73586c5a19e36575aa"
+}

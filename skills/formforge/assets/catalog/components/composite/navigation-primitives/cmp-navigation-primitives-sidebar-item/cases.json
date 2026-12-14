@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-navigation-primitives-sidebar-item",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-nav-sidebar-item",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

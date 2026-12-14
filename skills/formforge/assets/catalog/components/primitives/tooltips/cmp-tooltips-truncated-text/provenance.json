@@ -1,0 +1,12 @@
+{
+  "id": "cmp-tooltips-truncated-text",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/MRez321/nice-stingray-21",
+  "author": "MRez321",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "71a81b2f562502bee703abeb26dd22194c4ea3e74803acff9a39ad49845fda12",
+  "adaptedSha256": "9c5a532afaee685a9c9306c59de5f8d1c89d0f2478b9a04c92cd7ac779ec695b",
+  "legacyVersionHash": "9c5a532afaee685a9c9306c59de5f8d1c89d0f2478b9a04c92cd7ac779ec695b"
+}

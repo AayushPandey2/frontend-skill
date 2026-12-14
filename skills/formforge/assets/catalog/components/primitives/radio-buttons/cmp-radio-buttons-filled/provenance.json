@@ -1,0 +1,12 @@
+{
+  "id": "cmp-radio-buttons-filled",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/Arqui9897/stupid-kangaroo-64",
+  "author": "Arqui9897",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "b76adc3c61f28c01400cb322e708890d333a1dabbfd5f82a472b19e7f5fe0a0c",
+  "adaptedSha256": "dd5661a45c56eee093c13469633bd3bceb7e78b9429b6e126d331cc4a65cebe6",
+  "legacyVersionHash": "dd5661a45c56eee093c13469633bd3bceb7e78b9429b6e126d331cc4a65cebe6"
+}

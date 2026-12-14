@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-loaders-spinner",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-loa-spinner",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

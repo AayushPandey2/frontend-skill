@@ -1,0 +1,1 @@
+document.querySelectorAll(".ff-bad-outlined .ff-bad-outlined__b").forEach(b=>b.addEventListener("click",()=>{const n=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(n));const l=document.getElementById("ff-log");if(l)l.textContent="Chip toggled="+n;}));

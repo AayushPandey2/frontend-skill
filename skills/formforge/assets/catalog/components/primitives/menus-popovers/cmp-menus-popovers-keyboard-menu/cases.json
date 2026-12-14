@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-menus-popovers-keyboard-menu",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-men-keyboard-menu",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

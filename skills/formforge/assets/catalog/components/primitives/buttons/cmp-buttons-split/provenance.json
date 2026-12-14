@@ -1,0 +1,12 @@
+{
+  "id": "cmp-buttons-split",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/A3zra/empty-lionfish-28",
+  "author": "A3zra",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "9c07cb7ba3ff4d9fefc6f033265d418f4f35f27d01c3f84027a0c2d5aeda29cc",
+  "adaptedSha256": "524b5d839ac61edeef3985619531ec5a11fd9a2e987cc38402e61d18f54af0dc",
+  "legacyVersionHash": "524b5d839ac61edeef3985619531ec5a11fd9a2e987cc38402e61d18f54af0dc"
+}

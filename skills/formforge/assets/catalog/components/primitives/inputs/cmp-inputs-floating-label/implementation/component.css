@@ -1,0 +1,30 @@
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-error: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-inp-floating-label { display: grid; gap: 6px; max-width: 380px; }
+.ff-inp-floating-label__box { position: relative; }
+.ff-inp-floating-label input { width: 100%; min-height: 52px; padding: 20px 12px 6px; border: 1.5px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-surface); color: var(--ff-text); font: inherit; transition: border-color 140ms ease; }
+.ff-inp-floating-label label { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ff-muted); font-size: 0.95rem; pointer-events: none; transition: top 140ms ease, transform 140ms ease, font-size 140ms ease; }
+.ff-inp-floating-label input:focus + label, .ff-inp-floating-label input:not(:placeholder-shown) + label { top: 8px; transform: none; font-size: 0.75rem; font-weight: 700; color: var(--ff-accent); }
+.ff-inp-floating-label input[aria-invalid="true"] { border-color: var(--ff-error); }
+.ff-inp-floating-label__msg { font-size: 0.84rem; color: var(--ff-muted); }
+.ff-inp-floating-label__msg[data-err="true"] { color: var(--ff-error); font-weight: 600; }
+.ff-inp-floating-label { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-inp-floating-label-v2 { from { transform: translateY(3px); } to { transform: translateY(0); } }
+.ff-inp-floating-label input, .ff-inp-floating-label button, .ff-inp-floating-label select { transition: transform 167ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 167ms ease; }
+.ff-inp-floating-label input:focus, .ff-inp-floating-label button:hover { transform: translateY(-2px); animation: ff-inp-floating-label-v2 167ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ff-inp-floating-label :focus-visible, .ff-inp-floating-label:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-inp-floating-label, .ff-inp-floating-label * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-inp-floating-label, .ff-inp-floating-label * { forced-color-adjust: auto; } }

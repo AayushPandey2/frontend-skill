@@ -1,0 +1,96 @@
+{
+  "id": "dir-mobile",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "styles",
+  "family": "design-language",
+  "semanticRole": "mobile",
+  "summary": "Touch-First Progressive Flow",
+  "intentTags": [
+    "design-directions",
+    "mobile"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 661,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "eda40d2ee75f1cc22c87b77df0c8eac15e029cc75bde78e14a174861031a047f",
+    "adaptedSha256": "eda40d2ee75f1cc22c87b77df0c8eac15e029cc75bde78e14a174861031a047f"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "dir-mobile",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "dir-mobile",
+    "title": "Touch-First Progressive Flow",
+    "slug": "mobile",
+    "density": "balanced",
+    "recommended_palette": "pal-ocean",
+    "recommended_typography": "type-rounded-sans",
+    "recommended_background": "bg-soft-corner-glow",
+    "recommended_layout": "lay-minimal-one-page",
+    "contrast_policy": "WCAG AA >= 4.5:1 normal text, >= 3:1 large text and focus outlines",
+    "anti_patterns": [
+      "Sub-44px hit targets or lost form values on step Back"
+    ],
+    "reference_evidence": [
+      "Mobbin Onboarding",
+      "ScreensDesign Flow Guides"
+    ],
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

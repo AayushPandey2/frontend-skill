@@ -1,0 +1,12 @@
+{
+  "id": "cmp-menus-popovers-nested",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+  "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "4479ad0f8b5205541ac05b06763794f5ee0efeb366844859ea7c07386281d1f1",
+  "adaptedSha256": "c65f27bf4d38d04c80b1d74774b688829015c04afddaa55495b79a28df5cd1a6",
+  "legacyVersionHash": "c65f27bf4d38d04c80b1d74774b688829015c04afddaa55495b79a28df5cd1a6"
+}

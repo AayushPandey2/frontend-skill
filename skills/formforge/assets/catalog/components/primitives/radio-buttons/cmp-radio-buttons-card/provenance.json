@@ -1,0 +1,12 @@
+{
+  "id": "cmp-radio-buttons-card",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/ChristosMourgelas/polite-rattlesnake-85",
+  "author": "ChristosMourgelas",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "91c2c68fe6daa33fe7bdad9ff402e3831aad05fe8c0372362abc7148318dd163",
+  "adaptedSha256": "c2d16c5af3bf722ac7cf5d1fd8fab439ad037a1621f4d78b7394c67f3bcba4ba",
+  "legacyVersionHash": "c2d16c5af3bf722ac7cf5d1fd8fab439ad037a1621f4d78b7394c67f3bcba4ba"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cmp-toasts-alerts-stacked",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/devsleonardo/red-goat-27",
+  "author": "devsleonardo",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "7b99592f7d96690679bd093d23ba8adabb640aeac8c25a6e80bd8a6c46ed1456",
+  "adaptedSha256": "6f712719d7415e59ce6597176f3b9e280c9effb9b6e7ed9cf6688d7f599e840a",
+  "legacyVersionHash": "6f712719d7415e59ce6597176f3b9e280c9effb9b6e7ed9cf6688d7f599e840a"
+}

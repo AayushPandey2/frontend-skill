@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.0.0",
+  "id": "mot-tab-indicator",
+  "title": "Immediate Panel Switch + Indicator",
+  "slug": "tab-indicator",
+  "trigger": "click/arrow",
+  "duration": "180ms",
+  "easing": "ease-out",
+  "properties": "transform indicator",
+  "reduced_motion_fallback": "Instant static state via @media (prefers-reduced-motion: reduce) { animation: none; transition: none; }",
+  "provenance_type": "ORIGINAL_ADAPTATION",
+  "status": "accepted"
+}

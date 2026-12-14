@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-radio-buttons-horizontal",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-rad-horizontal",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

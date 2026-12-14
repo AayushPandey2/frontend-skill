@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.0.0",
+  "id": "type-editorial-serif-sans",
+  "title": "Editorial Serif + Crisp Sans",
+  "slug": "editorial-serif-sans",
+  "heading_family": "Iowan Old Style, Georgia, 'Times New Roman', serif",
+  "body_family": "system-ui, -apple-system, sans-serif",
+  "mono_family": "ui-monospace, monospace",
+  "scale": {
+    "h1": "clamp(2.35rem, 5.2vw, 4.1rem)",
+    "h2": "clamp(1.35rem, 2.5vw, 1.95rem)",
+    "body": "1rem"
+  },
+  "h1_line_height": "0.96",
+  "h1_tracking": "-0.03em",
+  "body_line_height": "1.62",
+  "max_measure": "64ch",
+  "numeric_variant": "tabular-nums",
+  "font_license": "System-installed / OS fallback fonts only (zero unlicensed font bundling)",
+  "provenance_type": "ORIGINAL_ADAPTATION",
+  "status": "accepted"
+}

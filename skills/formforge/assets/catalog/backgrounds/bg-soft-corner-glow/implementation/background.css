@@ -1,0 +1,2 @@
+.ff-bg-soft-corner-glow { background-color: var(--ff-bg, #f6f5f0); background-image: radial-gradient(circle at 100% 0%, var(--ff-raised), transparent 55%); background-size: auto; }
+@media (prefers-reduced-motion: reduce) { .ff-bg-soft-corner-glow { background-attachment: scroll; } }

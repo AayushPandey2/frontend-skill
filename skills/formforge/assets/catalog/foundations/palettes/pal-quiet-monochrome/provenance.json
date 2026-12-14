@@ -1,0 +1,10 @@
+{
+  "id": "pal-quiet-monochrome",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License",
+  "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+  "upstreamCommit": null,
+  "rawSourceSha256": "c1afe129a46cb50dbde64ac1f388e06a0e05c4de0f4675d399e66a1007db5aa1",
+  "adaptedSha256": "c1afe129a46cb50dbde64ac1f388e06a0e05c4de0f4675d399e66a1007db5aa1"
+}

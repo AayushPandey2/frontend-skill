@@ -1,0 +1,25 @@
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-acc-borderless{display:grid;gap:8px}.ff-acc-borderless details{border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);padding:4px 12px}.ff-acc-borderless summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:600;cursor:pointer}.ff-acc-borderless__b{padding:4px 0 10px;color:var(--ff-muted)}
+.ff-acc-borderless--borderless{border-style:dashed}
+.ff-acc-borderless { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-acc-borderless-v2 { from { opacity: 0.72; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.ff-acc-borderless details summary { transition: transform 210ms cubic-bezier(0.22, 1, 0.36, 1), color 210ms ease; }
+.ff-acc-borderless details[open] summary ~ * { animation: ff-acc-borderless-v2 210ms cubic-bezier(0.22, 1, 0.36, 1); }
+.ff-acc-borderless details summary:hover { transform: translateX(2px); }
+.ff-acc-borderless :focus-visible, .ff-acc-borderless:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-acc-borderless, .ff-acc-borderless * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-acc-borderless, .ff-acc-borderless * { forced-color-adjust: auto; } }

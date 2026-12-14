@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.0.0",
+  "id": "type-slab-sans",
+  "title": "Documentary Slab + Readable Sans",
+  "slug": "slab-sans",
+  "heading_family": "Rockwell, 'Roboto Slab', Georgia, serif",
+  "body_family": "system-ui, sans-serif",
+  "mono_family": "ui-monospace, monospace",
+  "scale": {
+    "h1": "clamp(2.1rem, 4.5vw, 3.5rem)",
+    "h2": "clamp(1.35rem, 2.5vw, 1.95rem)",
+    "body": "1rem"
+  },
+  "h1_line_height": "1.02",
+  "h1_tracking": "-0.02em",
+  "body_line_height": "1.6",
+  "max_measure": "66ch",
+  "numeric_variant": "tabular-nums",
+  "font_license": "System-installed / OS fallback fonts only (zero unlicensed font bundling)",
+  "provenance_type": "ORIGINAL_ADAPTATION",
+  "status": "accepted"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cmp-selects-comboboxes-tag-picker",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+  "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "0c98c9b311a61fb489d28d30f30b73819684757441b44778f44d0179278dbc86",
+  "adaptedSha256": "3ffd51185ed5cb347d668f95f2fda91b2a28adba80b7b85c37b87f9c3076a95e",
+  "legacyVersionHash": "3ffd51185ed5cb347d668f95f2fda91b2a28adba80b7b85c37b87f9c3076a95e"
+}

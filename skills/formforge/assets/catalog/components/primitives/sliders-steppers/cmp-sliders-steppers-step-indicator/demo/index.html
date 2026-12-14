@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step Indicator (sliders-steppers) — cmp-sliders-steppers-step-indicator</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+  .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+  .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+  .preview-stage[data-theme="dark"] {
+    --stage-bg: #111317; --stage-fg: #f3f4f6;
+    --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+    --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+    --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+    --ff-danger: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
+  }
+  .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+  .ff-status-log { font-size: 13px; padding: 10px 12px; background: #e5e2d9; color: #16181a; border-radius: 6px; font-family: ui-monospace, monospace; }
+  [hidden] { display: none !important; }
+:where(:root) {
+  --ff-bg: #f6f5f0;
+  --ff-surface: #ffffff;
+  --ff-raised: #ebe8df;
+  --ff-text: #16181a;
+  --ff-muted: #525860;
+  --ff-accent: #1d4ed8;
+  --ff-accent-on: #ffffff;
+  --ff-border: #cfc9bc;
+  --ff-focus: #1d4ed8;
+  --ff-danger: #b91c1c;
+  --ff-success: #047857;
+  --ff-warning: #92400e;
+  --ff-radius: 8px;
+}
+.ff-sli-step-indicator{display:grid;gap:8px;max-width:300px}.ff-sli-step-indicator input[type=range]{width:100%;min-height:44px;accent-color:var(--ff-accent)}.ff-sli-step-indicator__row{display:flex;align-items:center;gap:10px}.ff-sli-step-indicator__btn{min-width:44px;min-height:44px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:700 1rem/1 inherit;cursor:pointer}
+.ff-sli-step-indicator--step-indicator{border-style:dashed}
+.ff-sli-step-indicator { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-sli-step-indicator-v2 { from { transform: translateY(4px); } to { transform: translateY(0); } }
+.ff-sli-step-indicator input, .ff-sli-step-indicator button, .ff-sli-step-indicator select { transition: transform 182ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 182ms ease; }
+.ff-sli-step-indicator input:focus, .ff-sli-step-indicator button:hover { transform: translateY(-3px); animation: ff-sli-step-indicator-v2 182ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ff-sli-step-indicator :focus-visible, .ff-sli-step-indicator:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-sli-step-indicator, .ff-sli-step-indicator * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-sli-step-indicator, .ff-sli-step-indicator * { forced-color-adjust: auto; } }
+</style>
+</head>
+<body>
+  <main class="preview-shell" data-ff-component="cmp-sliders-steppers-step-indicator">
+    <div class="preview-stage" data-theme="light">
+      <p class="stage-label">cmp-sliders-steppers-step-indicator — Light Stage</p>
+      <div id="mount-primary"><div class="ff-sli-step-indicator ff-sli-step-indicator--step-indicator"><div class="ff-sli-step-indicator__row"><span>Step Indicator (sliders-steppers):</span><output>1</output><button type="button" class="ff-sli-step-indicator__btn" data-ff-trigger>Step +</button></div></div></div>
+    </div>
+    <div class="preview-stage" data-theme="dark">
+      <p class="stage-label">cmp-sliders-steppers-step-indicator — Dark Stage</p>
+      <div id="mount-dark"><div class="ff-sli-step-indicator ff-sli-step-indicator--step-indicator"><div class="ff-sli-step-indicator__row"><span>Step Indicator (sliders-steppers):</span><output>1</output><button type="button" class="ff-sli-step-indicator__btn" data-ff-trigger>Step +</button></div></div></div>
+    </div>
+    <div class="ff-status-log" id="ff-log" aria-live="polite">State: ready</div>
+  </main>
+  <script>
+document.querySelectorAll(".ff-sli-step-indicator").forEach(w=>{const l=document.getElementById("ff-log"),o=w.querySelector("output"),r=w.querySelector("input[type=range]");if(r)r.addEventListener("input",()=>{if(o)o.textContent=r.value;if(l)l.textContent="Slider="+r.value;});w.querySelectorAll(".ff-sli-step-indicator__btn").forEach(b=>b.addEventListener("click",()=>{if(o)o.textContent=String(Number(o.textContent||1)+1);if(l)l.textContent="Stepper="+o?.textContent;}));});
+  </script>
+</body>
+</html>

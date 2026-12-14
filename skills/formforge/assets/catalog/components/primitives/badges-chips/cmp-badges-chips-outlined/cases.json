@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-badges-chips-outlined",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-bad-outlined",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

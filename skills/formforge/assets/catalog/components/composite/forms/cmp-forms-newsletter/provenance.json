@@ -1,0 +1,12 @@
+{
+  "id": "cmp-forms-newsletter",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/ClawHack1/fuzzy-lionfish-82",
+  "author": "ClawHack1",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "05e74202b7be5d0db03ff4e2263bc7a74b3c61e75651aa179cb14313088146b8",
+  "adaptedSha256": "642b3b2ab233e3db1aa25a37bdd938952fc5265a83f33ccabcdffb2f1ffefe98",
+  "legacyVersionHash": "642b3b2ab233e3db1aa25a37bdd938952fc5265a83f33ccabcdffb2f1ffefe98"
+}

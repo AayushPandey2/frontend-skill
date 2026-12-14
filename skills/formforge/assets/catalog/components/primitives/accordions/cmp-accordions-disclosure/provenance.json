@@ -1,0 +1,12 @@
+{
+  "id": "cmp-accordions-disclosure",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+  "sourceUrl": "https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "39538a7b00be7530622418802fb3b1b8017f7a9a49715aac887f1cf8a29ed64b",
+  "adaptedSha256": "e7f96b16df8cd0b27d854299405dde1ab7428659b0afb0292ce5381be8c7cd64",
+  "legacyVersionHash": "e7f96b16df8cd0b27d854299405dde1ab7428659b0afb0292ce5381be8c7cd64"
+}

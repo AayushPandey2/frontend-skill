@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-switches-large",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "off",
+        "on",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-swi-large",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

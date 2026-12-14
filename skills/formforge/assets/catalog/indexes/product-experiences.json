@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "5.0.0",
+  "category": "product-experiences",
+  "count": 2,
+  "items": [
+    {
+      "id": "ff-rec-0001",
+      "version": "5.0.0",
+      "category": "product-experiences",
+      "family": "interactive-views",
+      "semanticRole": "editorial-grid",
+      "summary": "Offset a figure on a 12-track composition that reads in order on mobile.",
+      "intentTags": [
+        "product-experiences",
+        "editorial-grid"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "gesture",
+      "frameworkSupport": [
+        "vanilla"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 1056,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "product-experiences/editorial-grid",
+      "adaptedSha256": "d163f85b591178c3d456c219a4eeb116b2ba42c37dd7f297bb272e7f11a4e502"
+    },
+    {
+      "id": "ff-rec-0002",
+      "version": "5.0.0",
+      "category": "product-experiences",
+      "family": "interactive-views",
+      "semanticRole": "operational-queue",
+      "summary": "Review disclosures, filter a comparison table and preview a form with native validation.",
+      "intentTags": [
+        "product-experiences",
+        "operational-queue"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "gesture",
+      "frameworkSupport": [
+        "vanilla"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 5468,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "product-experiences/operational-queue",
+      "adaptedSha256": "cd2a8a7149b1a0efee240b3a246b29619590007b0537d471d6abfd3b6752b0d1"
+    }
+  ]
+}

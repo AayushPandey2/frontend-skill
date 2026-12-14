@@ -1,0 +1,12 @@
+{
+  "id": "cmp-switches-subtle-spring",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/AnthonyPreite/neat-bat-64",
+  "author": "AnthonyPreite",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "d1a3d0c184162153b43d14c2d2f223e2ec6a9326d948982600d9f131b44d488f",
+  "adaptedSha256": "cad71bcc89e628009375f3442e7ebb9e0c7388b43d1860a13f8b8ad9142394cb",
+  "legacyVersionHash": "cad71bcc89e628009375f3442e7ebb9e0c7388b43d1860a13f8b8ad9142394cb"
+}

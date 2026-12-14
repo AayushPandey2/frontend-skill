@@ -1,0 +1,12 @@
+{
+  "id": "cmp-checkboxes-indeterminate",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/AnthonyPreite/nasty-zebra-57",
+  "author": "AnthonyPreite",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "4e83d73a5fef13048dcff69dd41c5f8af5869aadb9ce8968e9fad56a00275fad",
+  "adaptedSha256": "2cf43f2bbf8f35e7ed78957f1393b9ee42b9c8739a2dd74672829885e06e93b7",
+  "legacyVersionHash": "2cf43f2bbf8f35e7ed78957f1393b9ee42b9c8739a2dd74672829885e06e93b7"
+}

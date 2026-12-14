@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-switches-compact",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "off",
+        "on",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-swi-compact",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

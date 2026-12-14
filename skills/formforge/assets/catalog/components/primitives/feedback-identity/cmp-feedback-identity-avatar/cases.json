@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-feedback-identity-avatar",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-fee-avatar",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

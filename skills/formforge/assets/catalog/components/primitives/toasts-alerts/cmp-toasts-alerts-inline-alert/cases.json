@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-toasts-alerts-inline-alert",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-toa-inline-alert",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

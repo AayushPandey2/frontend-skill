@@ -1,0 +1,12 @@
+{
+  "id": "cmp-buttons-icon",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/2Fl00rian6/empty-dolphin-52",
+  "author": "2Fl00rian6",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "8652bf1f4527a175ae88ec8f25b8c11f900da9226d9fcb205b959c0ac87f791c",
+  "adaptedSha256": "d8e9ad73d2dc2052795f4d4c502322224a89fa20339792f0e0463b9e667dfa8c",
+  "legacyVersionHash": "d8e9ad73d2dc2052795f4d4c502322224a89fa20339792f0e0463b9e667dfa8c"
+}

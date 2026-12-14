@@ -1,0 +1,12 @@
+{
+  "id": "cmp-loaders-reduced-motion",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/Ali-Tahmazi99/nervous-firefox-94",
+  "author": "Ali-Tahmazi99",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "dfcac8856e443f957877c04ef38a6a1d2f6c645013d0b51643297362d6e9c981",
+  "adaptedSha256": "eb4b3c10661fe3f305f2b7feba6fff997655f726a2b881ecea726fb880a8f6a8",
+  "legacyVersionHash": "eb4b3c10661fe3f305f2b7feba6fff997655f726a2b881ecea726fb880a8f6a8"
+}

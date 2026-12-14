@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-feedback-identity-copy-feedback",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-fee-copy-feedback",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

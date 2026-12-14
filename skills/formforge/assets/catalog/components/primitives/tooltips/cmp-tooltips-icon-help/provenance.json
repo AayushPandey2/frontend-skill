@@ -1,0 +1,12 @@
+{
+  "id": "cmp-tooltips-icon-help",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/JhaveLang/strange-wasp-98",
+  "author": "JhaveLang",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "1fd47d914dbd9538a1174e50359a3906bc5d99356a967fbe8f16f95ad73f1df4",
+  "adaptedSha256": "fb5ef2b1ce3423a1f7e83fab3a88326168126bc349dfaa231db1ed004eea13b5",
+  "legacyVersionHash": "fb5ef2b1ce3423a1f7e83fab3a88326168126bc349dfaa231db1ed004eea13b5"
+}

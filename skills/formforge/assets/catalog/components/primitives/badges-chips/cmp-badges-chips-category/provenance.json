@@ -1,0 +1,12 @@
+{
+  "id": "cmp-badges-chips-category",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+  "sourceUrl": "https://www.saasframe.io/patterns",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "17aedc48c49a426db41c576f665c7f54f870e44600b9cadd59357b257705100b",
+  "adaptedSha256": "bbd78360083fbbb7f0c1c2dfbffd71ad997eded755c4b22262a490da50a31845",
+  "legacyVersionHash": "bbd78360083fbbb7f0c1c2dfbffd71ad997eded755c4b22262a490da50a31845"
+}

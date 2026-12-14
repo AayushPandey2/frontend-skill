@@ -1,0 +1,87 @@
+{
+  "id": "lay-typographic-feature",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "compositions",
+  "family": "pages",
+  "semanticRole": "typographic-feature",
+  "summary": "Poster Headline + Hairline Index",
+  "intentTags": [
+    "layouts",
+    "typographic-feature"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 397,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "213f4d6d70a7f8b4c9cf228e2aa4f554a998a62848741884e3e534c4b31ed2a6",
+    "adaptedSha256": "213f4d6d70a7f8b4c9cf228e2aa4f554a998a62848741884e3e534c4b31ed2a6"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "lay-typographic-feature",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "lay-typographic-feature",
+    "title": "Poster Headline + Hairline Index",
+    "slug": "typographic-feature",
+    "max_width": "1320px",
+    "gutter": "24px",
+    "desktop_config": "full-width display lead + hairline index rows",
+    "mobile_transform": "fluid clamp headline, zero horizontal clip",
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

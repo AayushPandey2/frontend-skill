@@ -1,0 +1,12 @@
+{
+  "id": "cmp-toasts-alerts-warning",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/MazontheMoon/curvy-mole-83",
+  "author": "MazontheMoon",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "63c7e29b5e54dec2b1f71a571ab16756b08f4b76ba5d99e2042692a801f4836c",
+  "adaptedSha256": "f5cc6a4d6cd37bbcbb1835757c3e1978bd284c4f04f1790cf0c9c2271019240a",
+  "legacyVersionHash": "f5cc6a4d6cd37bbcbb1835757c3e1978bd284c4f04f1790cf0c9c2271019240a"
+}

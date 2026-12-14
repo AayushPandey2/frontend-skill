@@ -1,0 +1,99 @@
+{
+  "id": "bg-fine-grid",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "backgrounds",
+  "family": "surface-textures",
+  "semanticRole": "fine-grid",
+  "summary": "Architectural 1px Drafting Grid",
+  "intentTags": [
+    "backgrounds",
+    "fine-grid"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 411,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "var(--ff-bg)",
+  "implementationEntries": [
+    "implementation/background.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "eaf724237b2bedbcfd45a3969f5350c871aed44c539f7c7a8b8a169fe2d7ce4f",
+    "adaptedSha256": "7e8c8a1659089cfae3d88a0c9441b0055936ba910c8f98b3a534fe216c8c3205"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "bg-fine-grid",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "bg-fine-grid",
+    "title": "Architectural 1px Drafting Grid",
+    "slug": "fine-grid",
+    "css": ".ff-bg-fine-grid { background-color: var(--ff-bg, #f6f5f0); background-image: linear-gradient(to right, color-mix(in srgb, var(--ff-border) 32%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--ff-border) 32%, transparent) 1px, transparent 1px); background-size: 28px 28px; }\n@media (prefers-reduced-motion: reduce) { .ff-bg-fine-grid { background-attachment: scroll; } }",
+    "fallback": "var(--ff-bg)",
+    "mobile_safe": true,
+    "reduced_motion": "static",
+    "provenance": {
+      "provenance_type": "UPSTREAM_MIT_ADAPTED",
+      "upstream_galaxy_sample": "Patterns/16alves02_curly-robin-90.html",
+      "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+      "license": "MIT",
+      "sha256": "eaf724237b2bedbcfd45a3969f5350c871aed44c539f7c7a8b8a169fe2d7ce4f"
+    },
+    "status": "accepted",
+    "verification": {
+      "status": "PASS",
+      "overflow_1280": 0,
+      "overflow_360": 0,
+      "axe_critical_serious": 0
+    }
+  }
+}

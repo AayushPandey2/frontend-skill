@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.0.0",
+  "id": "pal-technical-blue",
+  "title": "Technical Blue",
+  "slug": "technical-blue",
+  "theme": "light",
+  "tokens": {
+    "bg": "#F4F7FB",
+    "surface": "#FFFFFF",
+    "raised": "#E9EFF7",
+    "text": "#142033",
+    "muted": "#495B73",
+    "accent": "#1D4ED8",
+    "accent_on": "#FFFFFF",
+    "border": "#C9D5E3",
+    "focus": "#1D4ED8",
+    "success": "#047857",
+    "warning": "#92400E",
+    "error": "#B91C1C",
+    "info": "#1D4ED8"
+  },
+  "wcag_contrast_ratios": {
+    "text_on_bg": 15.22,
+    "text_on_surface": 16.35,
+    "muted_on_bg": 6.46,
+    "muted_on_surface": 6.94,
+    "accent_on_surface": 6.7,
+    "accent_on_text": 6.7
+  },
+  "observed_upstream_reference_tokens": {
+    "uiverse_switch_quiet_panther_93": [
+      "#cccccc",
+      "#4296f4"
+    ],
+    "source_url": "https://uiverse.io/namecho/quiet-panther-93"
+  },
+  "provenance_type": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "status": "accepted"
+}

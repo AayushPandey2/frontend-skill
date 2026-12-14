@@ -1,0 +1,71 @@
+{
+  "id": "fnd-shadows-soft-elevation",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "foundations",
+  "family": "shadows",
+  "semanticRole": "shadows",
+  "summary": "Soft Layered Elevation",
+  "intentTags": [
+    "shadows"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {},
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static",
+    "aria": []
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 99,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "native defaults",
+  "implementationEntries": [
+    "implementation/tokens.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "8449cc5acd2f13e9c819ea2c3a3d326dc6b991ab7fae39b0127acd3eb58d33b4",
+    "adaptedSha256": "8449cc5acd2f13e9c819ea2c3a3d326dc6b991ab7fae39b0127acd3eb58d33b4"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.8
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "spec": {
+    "shadowSm": "0 2px 6px rgba(16,24,40,0.06)",
+    "shadowMd": "0 10px 28px rgba(16,24,40,0.10)"
+  }
+}

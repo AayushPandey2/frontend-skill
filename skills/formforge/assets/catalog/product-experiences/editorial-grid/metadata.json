@@ -1,0 +1,75 @@
+{
+  "id": "ff-rec-0001",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "product-experiences",
+  "family": "interactive-views",
+  "semanticRole": "editorial-grid",
+  "summary": "Offset a figure on a 12-track composition that reads in order on mobile.",
+  "intentTags": [
+    "product-experiences",
+    "editorial-grid"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.65
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "gesture",
+  "motionTriggers": [
+    "pointer"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Native grid with a CSS print proof and a document-flow baseline.",
+    "aria": [
+      "keyboard",
+      "reduced-motion"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 1056,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "Native grid with a CSS print proof and a document-flow baseline.",
+  "implementationEntries": [
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://www.w3.org/TR/css-grid-2/",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "d163f85b591178c3d456c219a4eeb116b2ba42c37dd7f297bb272e7f11a4e502",
+    "adaptedSha256": "d163f85b591178c3d456c219a4eeb116b2ba42c37dd7f297bb272e7f11a4e502"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.8
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-REC-0001"
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-tooltips-icon-help",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-too-icon-help",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

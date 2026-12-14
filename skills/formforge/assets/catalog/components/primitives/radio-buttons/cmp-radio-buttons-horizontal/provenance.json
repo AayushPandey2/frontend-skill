@@ -1,0 +1,12 @@
+{
+  "id": "cmp-radio-buttons-horizontal",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/JaydipPrajapati1910/foolish-donkey-86",
+  "author": "JaydipPrajapati1910",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "3e2cd7b4539a14641b7a989982d5b5dbdcaaedc72e5bb46150d0a900949bc360",
+  "adaptedSha256": "c5bd6b2d191ea8c9699e7e2f5237725f6391d8d5a238613bace98ab31c2bffb7",
+  "legacyVersionHash": "c5bd6b2d191ea8c9699e7e2f5237725f6391d8d5a238613bace98ab31c2bffb7"
+}

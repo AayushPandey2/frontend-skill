@@ -1,0 +1,75 @@
+{
+  "id": "ff-rec-0003",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "effects",
+  "family": "interactive-surfaces",
+  "semanticRole": "line-field",
+  "summary": "Compare static contours with three pausable animated wallpaper scenes.",
+  "intentTags": [
+    "effects",
+    "line-field"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.65
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "gesture",
+  "motionTriggers": [
+    "pointer"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Native CSS gradient over a solid ground.",
+    "aria": [
+      "keyboard",
+      "reduced-motion"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 4494,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "Native CSS gradient over a solid ground.",
+  "implementationEntries": [
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://www.w3.org/TR/css-images-3/#gradients",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "ff9d543784c4defbe39d1f3708437db8623621cb4f41ea81ce1405a4a9f7c2a6",
+    "adaptedSha256": "ff9d543784c4defbe39d1f3708437db8623621cb4f41ea81ce1405a4a9f7c2a6"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.8
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-REC-0003"
+}

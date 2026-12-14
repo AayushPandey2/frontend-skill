@@ -1,0 +1,12 @@
+{
+  "id": "cmp-cards-feature",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/AbanoubMagdy1/hard-zebra-100",
+  "author": "AbanoubMagdy1",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "8cbc6fb1a58730a6d2419cc5c19894d2839b3012614e8e48f33342400ef96859",
+  "adaptedSha256": "f797d43a982bc46aa49840d6296f791138493579246402c08e0044d6d301e2be",
+  "legacyVersionHash": "f797d43a982bc46aa49840d6296f791138493579246402c08e0044d6d301e2be"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cmp-tooltips-shortcut",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/Quezaquo/bitter-wolverine-27",
+  "author": "Quezaquo",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "dbb80bac632ba26379e0c57d154c05e4e9c18cf698cc87ad09be723addcc746a",
+  "adaptedSha256": "fed3c6a0145ca44138db65817a29307401b268e82c82b6f2386646e468071fa6",
+  "legacyVersionHash": "fed3c6a0145ca44138db65817a29307401b268e82c82b6f2386646e468071fa6"
+}

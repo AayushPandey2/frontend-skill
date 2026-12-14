@@ -1,0 +1,12 @@
+{
+  "id": "cmp-loaders-ring",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/AbanoubMagdy1/evil-bullfrog-30",
+  "author": "AbanoubMagdy1",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "4eb5c9a60625dfc45afc3b1b5d43aad380a28895ce25c6820d3ea2c78c5c2ff0",
+  "adaptedSha256": "c90335e073480a9c0399f8cb40c52f03dce68cc6a7fe17177cd6ec9a1bbe21de",
+  "legacyVersionHash": "c90335e073480a9c0399f8cb40c52f03dce68cc6a7fe17177cd6ec9a1bbe21de"
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-switches-pending",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "off",
+        "on",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-swi-pending",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}
