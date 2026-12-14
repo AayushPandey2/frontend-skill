@@ -108,7 +108,7 @@ test("templates validate cleanly against JSON schemas", () => {
   }
 });
 
-test("SKILL.md is <= 60 lines and CLI unimplemented commands fail closed with exit 3", () => {
+test("SKILL.md is <= 60 lines and CLI typed exit contracts enforce BAD_ARGS and BLOCKED", () => {
   const lines = fs.readFileSync(path.join(SKILL_ROOT, "SKILL.md"), "utf8").trimEnd().split("\n").length;
   assert.ok(lines <= 60, `SKILL.md has ${lines} lines (max 60)`);
 
@@ -117,6 +117,14 @@ test("SKILL.md is <= 60 lines and CLI unimplemented commands fail closed with ex
   const doc = JSON.parse(r.stdout);
   assert.equal(doc.ok, true);
 
-  const blocked = spawnSync(process.execPath, [path.join(SKILL_ROOT, "scripts/formforge.mjs"), "prototype", "--json"], { encoding: "utf8" });
-  assert.equal(blocked.status, EXIT_CODES.BLOCKED);
+  const missingProject = spawnSync(process.execPath, [path.join(SKILL_ROOT, "scripts/formforge.mjs"), "prototype", "--json"], { encoding: "utf8" });
+  assert.equal(missingProject.status, EXIT_CODES.BAD_ARGS);
+
+  const emptyProj = mkdtempSync(path.join(tmpdir(), "ff-m02-empty-"));
+  try {
+    const blockedGate = spawnSync(process.execPath, [path.join(SKILL_ROOT, "scripts/formforge.mjs"), "gate", "--project", emptyProj, "--run", "nonexistent-run", "--json"], { encoding: "utf8" });
+    assert.equal(blockedGate.status, EXIT_CODES.BLOCKED);
+  } finally {
+    rmSync(emptyProj, { recursive: true, force: true });
+  }
 });

@@ -63,13 +63,13 @@
       "id": "M09",
       "title": "Gate, provider capabilities, critique and calibration",
       "status": "COMPLETED",
-      "commit": "pending"
+      "commit": "c9fdd53"
     },
     {
       "id": "M10",
       "title": "Prototype tournament, visual perception, originality and scoped surgery",
-      "status": "PENDING",
-      "commit": null
+      "status": "COMPLETED",
+      "commit": "pending"
     },
     {
       "id": "M11",
@@ -91,5 +91,5 @@
     }
   ],
   "blockers": [],
-  "nextStep": "M10: Prototype tournaments, perception overlays, originality fingerprinting, and scoped surgery"
+  "nextStep": "M11: Learning loop, project/skill memory isolation, root-cause classifier, and promotion/retirement gates"
 }

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { SKILL_ROOT, projectWorkspaceDir, runDir } from "./lib/core/paths.mjs";
-import { EXIT_CODES, FormforgeError, badArgs, blockedError } from "./lib/core/errors.mjs";
+import { EXIT_CODES, FormforgeError, badArgs } from "./lib/core/errors.mjs";
 import { getThresholds, getCapabilities, getPolicyBundleDigest } from "./lib/core/config.mjs";
 import { readJson, writeJsonAtomic, ensureDir } from "./lib/core/io.mjs";
 import { sha256 } from "./lib/core/hash.mjs";
@@ -23,6 +23,9 @@ import { runAudit } from "./lib/audit/runner.mjs";
 import { createReviewRequest } from "./lib/review/request.mjs";
 import { ingestReviewReport } from "./lib/review/validate.mjs";
 import { evaluateGate } from "./lib/lifecycle/gate.mjs";
+import { renderConceptPrototype } from "./lib/experimentation/prototype.mjs";
+import { runAblation } from "./lib/experimentation/ablation.mjs";
+import { compareRuns } from "./lib/experimentation/counterfactual.mjs";
 import { formatOutput, logError } from "./lib/core/logging.mjs";
 import { resolveRoute } from "./lib/routing/resolve.mjs";
 import { getRuntimeCapabilities } from "./lib/providers/capabilities.mjs";
@@ -283,12 +286,6 @@ async function cmdExportTokens(flags) {
   }
   return { ok: true, runId, outPath, contrastPass: tokens.contrastChecks?.aaPass };
 }
-function unimplemented(cmdName, milestone) {
-  throw blockedError(
-    `Subcommand '${cmdName}' requires ${milestone} module integration (not yet wired).`,
-    { command: cmdName, targetMilestone: milestone },
-  );
-}
 
 async function dispatch(argv) {
   const { positionals, flags } = parseCliArgs(argv);
@@ -467,13 +464,29 @@ async function dispatch(argv) {
       });
       return { asJson, code: res.exitCode, data: res };
     }
-    case "prototype":
-      unimplemented("prototype", "M10");
+    case "prototype": {
+      const projectRoot = requireProject(flags);
+      const runId = resolveActiveRunId(projectRoot, flags);
+      const conceptId = typeof flags.concept === "string" ? flags.concept : "all";
+      const browser = typeof flags.browser === "string" ? flags.browser : "chromium";
+      data = await renderConceptPrototype({ projectRoot, runId, conceptId, browser });
       break;
-    case "experiment":
+    }
+    case "experiment": {
       if (!["compare", "ablate"].includes(sub)) throw badArgs(`Unknown experiment subcommand '${sub || ""}'`);
-      unimplemented(`experiment ${sub}`, "M10");
+      const projectRoot = requireProject(flags);
+      if (sub === "ablate") {
+        const runId = resolveActiveRunId(projectRoot, flags);
+        data = runAblation({ projectRoot, runId, mechanism: flags.mechanism });
+      } else {
+        data = compareRuns({
+          projectRoot,
+          baselineRunId: flags.baseline,
+          candidateRunId: flags.candidate,
+        });
+      }
       break;
+    }
     default:
       throw badArgs(`Unknown formforge command '${cmd}'. Run 'formforge help'.`);
   }
