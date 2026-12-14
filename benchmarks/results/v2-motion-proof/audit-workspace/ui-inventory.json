@@ -1,0 +1,12 @@
+{
+  "controls": [
+    {"instance": "nav.jump-rail", "family": "navigation-primitives", "semantic_role": "chapter-navigation", "required_states": ["default", "hover", "focus"], "motion_suitability": "gesture", "applicable": true},
+    {"instance": "hero.cta-dossier", "family": "buttons", "semantic_role": "primary-cta", "required_states": ["default", "hover", "active", "focus"], "motion_suitability": "gesture", "applicable": true},
+    {"instance": "hero.acoustic-slider", "family": "sliders-steppers", "semantic_role": "frequency-scrubber", "required_states": ["input", "focus"], "motion_suitability": "gesture", "applicable": true},
+    {"instance": "work.discipline-tabs", "family": "tabs-segments", "semantic_role": "archive-filter", "required_states": ["selected", "unselected", "focus"], "motion_suitability": "state", "applicable": true},
+    {"instance": "work.case-card-01", "family": "cards", "semantic_role": "expandable-monograph-card", "required_states": ["collapsed", "expanded", "hover"], "motion_suitability": "gesture", "applicable": true},
+    {"instance": "dossier.dialog", "family": "dialogs-drawers", "semantic_role": "blueprint-modal", "required_states": ["closed", "open", "escape-close"], "motion_suitability": "state", "applicable": true},
+    {"instance": "commission.form", "family": "forms", "semantic_role": "inquiry-form", "required_states": ["valid", "invalid", "submit"], "motion_suitability": "static", "applicable": true},
+    {"instance": "commission.toast", "family": "toasts-alerts", "semantic_role": "status-receipt", "required_states": ["hidden", "visible", "dismiss"], "motion_suitability": "state", "applicable": true}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "brief_summary": "Kobo Acoustics architectural timber chamber and spatial impulse monograph",
+  "domain": "architecture-acoustics-portfolio",
+  "audience": "Cultural venue architects, philharmonic directors, and studio acousticians",
+  "motion_profile": "expressive",
+  "roadmap": "editorial-portfolio",
+  "stack": ["html", "css", "vanilla-js"],
+  "constraints": [
+    "No fabricated client quotes or fake live metrics",
+    "Must support keyboard navigation and prefers-reduced-motion: reduce",
+    "Zero horizontal overflow across 360px, 768px, 1280px, 1440px"
+  ]
+}

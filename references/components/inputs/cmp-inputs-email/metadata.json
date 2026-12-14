@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Inputs/Allyhere_slippery-fly-8.html",
     "raw_source_sha256": "623950d87f3c578c78bc0233b7aac173250cc58316192fc34f9b626b9c6c84f7",
-    "adapted_sha256": "21301206a8400d107597f97c27b864e5f565e2a4833268154f62ef30bf52ced6"
+    "adapted_sha256": "b63ceb6489fb8cd87dfe208d0b7c1819bae95a8df47facf6fb4864249675a44e"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "H1-booking-workbench"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "focus/input-validity",
+  "duration_ms": 160,
+  "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "b63ceb6489fb8cd87dfe208d0b7c1819bae95a8df47facf6fb4864249675a44e"
 }

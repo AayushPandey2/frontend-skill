@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "3d96810be23ae1c9a7847a0f644f5c532e15724b940a01902fec67549c4cc73a",
-    "adapted_sha256": "f3f1ac20ac045274b90f8d5905c3141e6004d0c46b17f4c7ffcf59db022dd320"
+    "adapted_sha256": "52b8911c40894ca8d17a8888eaebaa354ecb37a11cfcae10a2ad4585856d02b8"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T4-editorial-portfolio"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "52b8911c40894ca8d17a8888eaebaa354ecb37a11cfcae10a2ad4585856d02b8"
 }

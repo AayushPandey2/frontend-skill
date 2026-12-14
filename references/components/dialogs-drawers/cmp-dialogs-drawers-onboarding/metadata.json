@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "52fc250f4da6ac6e699dafa4191d4a1eeea3c94cf986807f8b633b2cb3f6435e",
-    "adapted_sha256": "a42c8be2743ec032f0947543d5fbc10c95065e9bad3cc2b979414db0d71abb5a"
+    "adapted_sha256": "23f3e775f7e6a17e69edd7307d32bc26081636c281607357c376294078b0a7e7"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/dialogs-drawers/cmp-dialogs-drawers-onboarding/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "open/showModal",
+  "duration_ms": 296,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "23f3e775f7e6a17e69edd7307d32bc26081636c281607357c376294078b0a7e7"
 }

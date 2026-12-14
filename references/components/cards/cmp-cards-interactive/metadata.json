@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Cards/Bastiennnn_wicked-dog-68.html",
     "raw_source_sha256": "c836d8fc9b669594aa5a00751aefcc483488ccdefbcd413371702ff26d6eaf6b",
-    "adapted_sha256": "549c6fb160357401e446320a06fec93a5402d275d752dc7e4f200c593a2ce096"
+    "adapted_sha256": "0532f139c6c273ab719b7a6cd54511b1f5efc25622108fde29c0872e849e6170"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/cards/cmp-cards-interactive/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "gesture",
+  "motion_intensity": "moderate",
+  "event_trigger": "hover/focus/expand",
+  "duration_ms": 234,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "0532f139c6c273ab719b7a6cd54511b1f5efc25622108fde29c0872e849e6170"
 }

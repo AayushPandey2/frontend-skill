@@ -16,6 +16,9 @@
 .ff-bad-selectable{display:inline-flex;align-items:center;gap:8px}.ff-bad-selectable__b{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--ff-border);background:var(--ff-raised);color:var(--ff-text);font:600 .85rem/1.2 inherit;cursor:pointer}.ff-bad-selectable__b[aria-pressed='true']{background:var(--ff-accent);color:var(--ff-accent-on);border-color:var(--ff-accent)}
 .ff-bad-selectable--selectable{border-style:dashed}
 .ff-bad-selectable { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-bad-selectable-v2 { from { opacity: 0.78; transform: translateY(7px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.ff-bad-selectable { transition: transform 209ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 209ms ease; animation: ff-bad-selectable-v2 209ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ff-bad-selectable button:hover { transform: translateX(5px); }
 .ff-bad-selectable :focus-visible, .ff-bad-selectable:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-bad-selectable, .ff-bad-selectable * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .ff-bad-selectable, .ff-bad-selectable * { forced-color-adjust: auto; } }

@@ -1,44 +1,38 @@
 # Agent 1 — The Builder (`runtime/agent-builder.md`)
 
-**DIRECT CODE GENERATION IS FORBIDDEN.** You MUST NOT write HTML, CSS, or JSX for the target site until Steps 1–3 below are completed on disk.
+**DIRECT CODE GENERATION IS FORBIDDEN.** Follow the V2 runtime sequence (`DESIGN -> SELECT -> LOAD -> IMPLEMENT -> PROVE`, defined in `runtime/v2-contract.md`) without skipping any artifact or verification step.
 
 ## Locked Execution Sequence
 
-### Step 1: Route & Read the Site Roadmap
-1. Classify the user's request into exactly one site type in `guides/roadmaps/`:
-   - `saas-landing` -> `guides/roadmaps/saas-landing.md`
-   - `dashboard-app` -> `guides/roadmaps/dashboard-app.md`
-   - `ecommerce-store` -> `guides/roadmaps/ecommerce-store.md`
-   - `editorial-portfolio` -> `guides/roadmaps/editorial-portfolio.md`
-   - `developer-docs` -> `guides/roadmaps/developer-docs.md`
-   - `mobile-settings-flows` -> `guides/roadmaps/mobile-settings-flows.md`
-2. Read the entire matched roadmap file before touching tokens or markup. Record its `min_components` quota and `required_families`.
+### Step 1 (DESIGN): Brief, Roadmap & 3 Competing Concepts
+1. Classify the request into one roadmap in `guides/roadmaps/` (`saas-landing`, `dashboard-app`, `ecommerce-store`, `editorial-portfolio`, `developer-docs`, `mobile-settings-flows`) and read it in full.
+2. Emit `<output_dir>/audit-workspace/brief.json`.
+3. Emit `<output_dir>/audit-workspace/design-concepts.json` with **3 structurally distinct art directions** (layout skeleton, typography pair, palette family, signature interaction, tradeoffs) tailored to this domain, plus `winner_id`.
+4. Emit `<output_dir>/audit-workspace/ui-inventory.json` enumerating all planned interactive instances, semantic roles, required states, and motion suitability.
 
-### Step 2: Lock Aesthetic, Surface & Typography FIRST (`design-tokens.css`)
-1. Select a coherent non-generic palette and textured background from `references/visual/palettes/` and `references/visual/backgrounds/` (never raw `#FFFFFF`/`#000000`, never a plain solid canvas).
-2. Select an explicit Display + Body (+ Mono) pairing required by the roadmap's **Typography Pairing Mandate**.
-3. Write `design-tokens.css` (and import it in the page) BEFORE authoring markup:
-   - Include a real `@import url('https://fonts.googleapis.com/...')` (or local `@font-face`) loading the expressive Display, Body, and Mono webfonts.
-   - Define `--ff-disp`, `--ff-body`, `--ff-mono`, fluid `clamp()` heading scale, palette tokens (`--ff-bg`, `--ff-surface`, `--ff-raised`, `--ff-text`, `--ff-muted`, `--ff-accent`, `--ff-accent-on`, `--ff-border`, `--ff-focus`, `--ff-error`, `--ff-success`), and the background texture rule.
-   - Generic unconfigured `Inter`, `Roboto`, `Arial`, or `system-ui` alone is an automatic rejection.
+### Step 2 (DESIGN): Lock Palette, Surface & Non-Default Webfonts (`design-tokens.css`)
+1. Write `<output_dir>/design-tokens.css` BEFORE authoring HTML/JSX:
+   - Load real Display + Body (+ Mono) webfonts via `@import url('https://fonts.googleapis.com/...')` or local `@font-face`. Unconfigured `Inter`/`Roboto`/`Arial`/`system-ui` alone is an automatic rejection.
+   - Lock tinted neutrals, 60-30-10 accent tokens, textured surface background (`bg-*`), and motion timing/reduced-motion tokens.
+2. Verify cross-brief novelty against prior approved builds (`scripts/compare-benchmarks.py`) so unrelated briefs do not clone silhouettes/palettes/fonts.
 
-### Step 3: Mandatory Component Retrieval (Open Before Coding)
-1. Query `references/manifest.json` (or run `python3 scripts/retrieve-references.py`) for every required family in the selected roadmap, meeting or exceeding `min_components` (minimum `>= 5`).
-2. For each selected component ID (`references/components/<family>/<id>/`), open and read its `README.md` and `adapted/component.*` files BEFORE writing application markup.
-3. Preserve upstream MIT notices (`/* Uiverse MIT adapted ... */`) for all adapted `UPSTREAM_MIT_ADAPTED` components.
+### Step 3 (SELECT + LOAD): Deterministic Reference Resolution & Local Read
+1. Query the V2 catalog via:
+   ```bash
+   python3 scripts/resolve-references --brief "<brief>" --families <comma_list> --motion-profile <profile> --top 3
+   ```
+   Escalate via `references/v2-research/01-motion-first-research.md` ONLY when `<3` local candidates remain, `fit_score < 80`, or a bespoke technique is absent.
+2. Write `<output_dir>/audit-workspace/reference-plan.json` pinning exact `id`, `version`, `sourcePath`, `sourceHash`, `motionTrigger`, and `expectedEvidence`.
+3. **Open and read** each selected component's `README.md` and `adapted/component.*` BEFORE writing markup.
 
-### Step 4: Assemble & Adapt Cohesively
-1. Integrate the retrieved `adapted/` HTML/CSS/JS structures and signature `.ff-*` classes into the build, styling every control with `design-tokens.css` variables.
-2. Wire all interactive states (validation, empty/loading/error recovery, keyboard navigation, `Escape` dismissal, focus return, and `@media (prefers-reduced-motion: reduce)`). Zero dead buttons or placeholder alerts.
-3. Enforce asymmetric/intentional layout rhythm from the roadmap at `360px`, `768px`, `1280px`, and `1440px`.
-
-### Step 5: Emit Traceability Proof (`design-use-manifest.json`)
-Write `design-use-manifest.json` in the output directory with:
-- `roadmap`: matched roadmap slug (e.g. `"saas-landing"`)
-- `roadmap_path`: `"guides/roadmaps/<type>.md"`
-- `design_tokens_path`: `"design-tokens.css"`
-- `fonts`: `{ "display": "...", "body": "...", "mono": "...", "source": "google-fonts|local" }`
-- `visual_system`: `{ "direction", "palette", "typography", "background", "layout", "motion" }`
-- `components_used`: list of all integrated components, each with `requirement`, `reference_id`, `source_path` (`"references/components/<family>/<id>"`), `opened_before_coding: true`, `implementation_path`, `adaptation_notes`, `license_notice_preserved: true`, and `verification_status`.
-
-Hand off the output directory to `scripts/audit-generation` and then **Agent 2 (`runtime/agent-checker.md`)**.
+### Step 4 (IMPLEMENT + PROVE): Cohesive Assembly, Motion & Manifests
+1. Integrate the adapted `.ff-*` mechanisms cleanly into `<output_dir>/index.html` (and modules), preserving MIT notices, real interactive states, keyboard semantics, reduced-motion fallbacks, and bespoke domain-coupled signature interaction (`transform`/`clip-path`/`stroke`/`keyframes` measurable motion).
+2. Emit:
+   - `<output_dir>/design-use-manifest.json` (for `scripts/audit-generation`)
+   - `<output_dir>/audit-workspace/reference-usage.json` (planned vs actual instance, destination symbol/selector, exact `sourceHash`, `trigger_selector`/`target_selector`, and coverage `>= 90%`).
+3. Run:
+   - `python3 scripts/audit-generation <output_dir>`
+   - `python3 scripts/verify-usage <output_dir>`
+   - `node scripts/audit-motion.mjs <output_dir>`
+   - `node scripts/verify-site.mjs <output_dir>`
+4. Hand off `<output_dir>` to Agent 2 (`runtime/agent-checker.md`) for blind/independent adversarial sign-off.

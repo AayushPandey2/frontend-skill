@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "loaders/Ali-Tahmazi99_breezy-squid-90.html",
     "raw_source_sha256": "85f7b7eee9513e6a9c604db99789903c42264cc4e50334577b3198b73718f6e2",
-    "adapted_sha256": "ded62b26f4033960ffb3286f7d45d51a76a1f7408f0267021ef9d1ef119da151"
+    "adapted_sha256": "5c5a24de3fdd92ed1bb4bbb66d8fe0103882751595fecba680b65004c1011b8e"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/loaders/cmp-loaders-determinate/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "ambient",
+  "motion_intensity": "moderate",
+  "event_trigger": "loading-active",
+  "duration_ms": 650,
+  "easing": "linear",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "5c5a24de3fdd92ed1bb4bbb66d8fe0103882751595fecba680b65004c1011b8e"
 }

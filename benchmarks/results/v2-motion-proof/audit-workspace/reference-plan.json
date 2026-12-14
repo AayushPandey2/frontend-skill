@@ -1,0 +1,92 @@
+{
+  "plans": [
+    {
+      "instance": "nav.jump-rail",
+      "family": "navigation-primitives",
+      "candidates_considered": ["cmp-navigation-primitives-jump-link", "cmp-navigation-primitives-back-link", "cmp-navigation-primitives-bottom-nav"],
+      "selected_id": "cmp-navigation-primitives-jump-link",
+      "version": "2.0.0",
+      "sourcePath": "references/components/navigation-primitives/cmp-navigation-primitives-jump-link",
+      "sourceHash": "171141376567201d92bc3d2295a6c38cca8729c67c8c94c911f785ae4a47b245",
+      "motionTrigger": "hover/aria-current",
+      "expectedEvidence": ["hover translateX shift", "reduced-motion instant underline"]
+    },
+    {
+      "instance": "hero.cta-dossier",
+      "family": "buttons",
+      "candidates_considered": ["cmp-buttons-animated-cta", "cmp-buttons-destructive", "cmp-buttons-floating-action"],
+      "selected_id": "cmp-buttons-animated-cta",
+      "version": "2.0.0",
+      "sourcePath": "references/components/buttons/cmp-buttons-animated-cta",
+      "sourceHash": "20db814f54d5f8b660730489155da9156ba29fd1b941afa97e3eef10a8097c24",
+      "motionTrigger": "hover/active/click",
+      "expectedEvidence": ["arrow span translateX", "modal trigger opens"]
+    },
+    {
+      "instance": "hero.acoustic-slider",
+      "family": "sliders-steppers",
+      "candidates_considered": ["cmp-sliders-steppers-labeled-scale", "cmp-sliders-steppers-dual-range", "cmp-sliders-steppers-quantity"],
+      "selected_id": "cmp-sliders-steppers-labeled-scale",
+      "version": "2.0.0",
+      "sourcePath": "references/components/sliders-steppers/cmp-sliders-steppers-labeled-scale",
+      "sourceHash": "70b44563cc5ac7f6df9ca1307c3706b2aba7292672669624210c91ac666929e3",
+      "motionTrigger": "input/step-change",
+      "expectedEvidence": ["SVG wave path d morph", "RT60 output updates"]
+    },
+    {
+      "instance": "work.discipline-tabs",
+      "family": "tabs-segments",
+      "candidates_considered": ["cmp-tabs-segments-count", "cmp-tabs-segments-icon", "cmp-tabs-segments-overflow"],
+      "selected_id": "cmp-tabs-segments-count",
+      "version": "2.0.0",
+      "sourcePath": "references/components/tabs-segments/cmp-tabs-segments-count",
+      "sourceHash": "48d1d1c407dbfa2d1611f17d417de7c78c6ae6dc570eecf2a1e812a73e89ba21",
+      "motionTrigger": "click/aria-selected",
+      "expectedEvidence": ["tab active transform shift", "grid filter updates count"]
+    },
+    {
+      "instance": "work.case-card-01",
+      "family": "cards",
+      "candidates_considered": ["cmp-cards-interactive", "cmp-cards-feature", "cmp-cards-list-item"],
+      "selected_id": "cmp-cards-interactive",
+      "version": "2.0.0",
+      "sourcePath": "references/components/cards/cmp-cards-interactive",
+      "sourceHash": "0532f139c6c273ab719b7a6cd54511b1f5efc25622108fde29c0872e849e6170",
+      "motionTrigger": "click/aria-expanded",
+      "expectedEvidence": ["expandable spec drawer keyframe", "aria-expanded sync"]
+    },
+    {
+      "instance": "dossier.dialog",
+      "family": "dialogs-drawers",
+      "candidates_considered": ["cmp-dialogs-drawers-form", "cmp-dialogs-drawers-command-palette", "cmp-dialogs-drawers-bottom-sheet"],
+      "selected_id": "cmp-dialogs-drawers-form",
+      "version": "2.0.0",
+      "sourcePath": "references/components/dialogs-drawers/cmp-dialogs-drawers-form",
+      "sourceHash": "bdf36dc85880271cccccbaeb70cf6597e950743f6e39c7d69e48b5d19cb694e6",
+      "motionTrigger": "open/showModal",
+      "expectedEvidence": ["dialog scale/slide reveal", "Escape restores focus"]
+    },
+    {
+      "instance": "commission.form",
+      "family": "forms",
+      "candidates_considered": ["cmp-forms-contact", "cmp-forms-feedback", "cmp-forms-multi-step"],
+      "selected_id": "cmp-forms-contact",
+      "version": "2.0.0",
+      "sourcePath": "references/components/forms/cmp-forms-contact",
+      "sourceHash": "8ec65cd3e91f2368f07b2e765c02e02e9fd670e7dcee6bdac7902f10086f0361",
+      "motionTrigger": "click/keyboard-static",
+      "expectedEvidence": ["invalid aria-invalid validation", "valid submit triggers toast"]
+    },
+    {
+      "instance": "commission.toast",
+      "family": "toasts-alerts",
+      "candidates_considered": ["cmp-toasts-alerts-info", "cmp-toasts-alerts-error", "cmp-toasts-alerts-offline"],
+      "selected_id": "cmp-toasts-alerts-info",
+      "version": "2.0.0",
+      "sourcePath": "references/components/toasts-alerts/cmp-toasts-alerts-info",
+      "sourceHash": "8a2ff089a2e701c0541ac44c70308ae61dc666f388adde79e6467f60f090f12c",
+      "motionTrigger": "alert/status-enter",
+      "expectedEvidence": ["toast slide-in keyframe", "dismiss button restores focus"]
+    }
+  ]
+}

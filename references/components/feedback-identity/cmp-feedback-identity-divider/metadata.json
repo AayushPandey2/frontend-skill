@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "9c3e7a5a490f2771dbb4b10a9b02057b47e1a031f3572502f5f0850502b3bd43",
-    "adapted_sha256": "1adc806a142d6f4c4452b7494eb61c0269d0ffe3cf9249359ff939a90684deb5"
+    "adapted_sha256": "74ea67c64f859cb3b35ac3a3a07e76a3694bf352e0defa7de0060f36e6fc82a5"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/feedback-identity/cmp-feedback-identity-divider/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "data",
+  "motion_intensity": "subtle",
+  "event_trigger": "status-update",
+  "duration_ms": 221,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "74ea67c64f859cb3b35ac3a3a07e76a3694bf352e0defa7de0060f36e6fc82a5"
 }

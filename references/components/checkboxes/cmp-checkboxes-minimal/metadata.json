@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Checkboxes/AIVIIID_hungry-robin-21.html",
     "raw_source_sha256": "a9eb76bf094753145b8c519ac536755e4a862696d2059947c2a99412584c8571",
-    "adapted_sha256": "8a84947a21ca86700035b723994a4d374ecb69a0e7d124cf5f41a4c98763f3a8"
+    "adapted_sha256": "1c11d478bd7ee409e04cea2a608e7206815e7f685859678661174f1fce00fd72"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T6-mobile-onboarding"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "change/checked",
+  "duration_ms": 219,
+  "easing": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "1c11d478bd7ee409e04cea2a608e7206815e7f685859678661174f1fce00fd72"
 }

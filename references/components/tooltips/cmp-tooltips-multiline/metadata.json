@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Tooltips/MohamedAboSeada_bitter-skunk-14.html",
     "raw_source_sha256": "5a9ebcc3ab82abf4922dd28eb320661be2184139f4d6c08f3055a74049fa64b7",
-    "adapted_sha256": "9967e40af24add753f27b47ae9cad367daa3cac857c4421a4f0c2b56bf8744ec"
+    "adapted_sha256": "f40f9683c649bd813060f716bb92b0280aa0383505b1469f460b506b99905733"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/tooltips/cmp-tooltips-multiline/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "hover/focus-reveal",
+  "duration_ms": 183,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "f40f9683c649bd813060f716bb92b0280aa0383505b1469f460b506b99905733"
 }

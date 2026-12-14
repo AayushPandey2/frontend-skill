@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "be59e493493236ee9b48d6ea5f78738f224f4a76fc96d60b4b4cc8b3d35abe5f",
-    "adapted_sha256": "9498854394d1bbc074ac794017858e2377c919b11e462af081f6a8afe06f8d98"
+    "adapted_sha256": "b36e6a08d2a881ef4fa340721f1cea4fcad1fc9c996066fe1cd8a2c4331ca58b"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T2-ops-dashboard"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "b36e6a08d2a881ef4fa340721f1cea4fcad1fc9c996066fe1cd8a2c4331ca58b"
 }

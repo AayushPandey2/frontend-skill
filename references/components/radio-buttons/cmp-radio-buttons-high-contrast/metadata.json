@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Radio-buttons/Navarog21_good-newt-78.html",
     "raw_source_sha256": "a4404c8363cfb7ebff83ab7fac5d7987bd3c0fe808796dc1abd81f1ae0109d84",
-    "adapted_sha256": "6e23d0abca3c6affeb99c1f383c5f0744b9e36b800423654eaf35557a5081a3a"
+    "adapted_sha256": "3dc700cfd68243fe99b473e67ac9e5d324481131e64aa789bac5e6fda4127057"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/radio-buttons/cmp-radio-buttons-high-contrast/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "change/arrow-select",
+  "duration_ms": 179,
+  "easing": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "3dc700cfd68243fe99b473e67ac9e5d324481131e64aa789bac5e6fda4127057"
 }

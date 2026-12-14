@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Radio-buttons/Na3ar-17_fast-turtle-85.html",
     "raw_source_sha256": "b3929f3dbbafe478f6305123bbfd5e9f9ace1899e7afad722d0aed87732a38c3",
-    "adapted_sha256": "119fe77504ac65b1567f0049aa3a6189154b2db7cb756591bd428f7c4c8cc8d6"
+    "adapted_sha256": "7012e72a697672ce4a8c47a0373c39fdb68cdfb1d1c3ae188d46fef2876dba10"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/radio-buttons/cmp-radio-buttons-segmented/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "change/arrow-select",
+  "duration_ms": 221,
+  "easing": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "7012e72a697672ce4a8c47a0373c39fdb68cdfb1d1c3ae188d46fef2876dba10"
 }

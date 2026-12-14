@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Tooltips/Dyls00_afraid-newt-19.html",
     "raw_source_sha256": "2c32da07b4f18efb406493fd68f90800465662a71191b5af245991b5ccc099bb",
-    "adapted_sha256": "d3454b6814671d2e147ab2c4bbde1417694bfc5f40066f4f6d5cf69d6270dda3"
+    "adapted_sha256": "528ba0079437da73b1809bab4aeb6d6cef746cf00bf2dea05116ef5b05e124f1"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/tooltips/cmp-tooltips-bottom/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "hover/focus-reveal",
+  "duration_ms": 162,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "528ba0079437da73b1809bab4aeb6d6cef746cf00bf2dea05116ef5b05e124f1"
 }

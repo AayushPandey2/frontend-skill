@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Notifications/Gianluks90_funny-impala-78.html",
     "raw_source_sha256": "dbf1ece2c484cebaba48c1a83c4c8961d8242e078c369fbc5aeb5fa4885ae30f",
-    "adapted_sha256": "9a664efd878ab05b0beba56ff69b924210d2cf2341c76098010a62cc7a8c341d"
+    "adapted_sha256": "a36c8c954acab951e3dad365f5e5ef6f9a4ef1e25cea4c42d19ba93d9a929959"
   },
   "tokens": [
     "--ff-bg",
@@ -98,5 +98,15 @@
     "live_preview": "references/components/toasts-alerts/cmp-toasts-alerts-error/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "alert/status-enter",
+  "duration_ms": 230,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "a36c8c954acab951e3dad365f5e5ef6f9a4ef1e25cea4c42d19ba93d9a929959"
 }

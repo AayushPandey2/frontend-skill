@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "88fde3f63e8bc220a2437bfd0436bd91c742c392800a8b4852f786175dcb7d41",
-    "adapted_sha256": "38a023b17f8935477a983986caaf0c547213df3bdde8ec3e15cc10269db77551"
+    "adapted_sha256": "273cd11996073166595d7141649707717b19900ef01b7af680ed8989d663009c"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T6-mobile-onboarding"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "gesture",
+  "motion_intensity": "subtle",
+  "event_trigger": "input/step-change",
+  "duration_ms": 182,
+  "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "273cd11996073166595d7141649707717b19900ef01b7af680ed8989d663009c"
 }

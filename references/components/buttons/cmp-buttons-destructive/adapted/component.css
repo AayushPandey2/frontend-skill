@@ -18,6 +18,10 @@
 .ff-but-destructive__b[data-armed="true"] { background: var(--ff-error); color: #111317; font-weight: 700; }
 .ff-but-destructive__rst { min-height: 44px; padding: 0 12px; border: 1px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-surface); color: var(--ff-text); font: inherit; cursor: pointer; }
 .ff-but-destructive { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-but-destructive-v2 { from { transform: scale(0.985); } to { transform: scale(1); } }
+.ff-but-destructive button, .ff-but-destructive a { transition: transform 157ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 157ms cubic-bezier(0.22, 1, 0.36, 1), background-color 157ms ease; }
+.ff-but-destructive button:hover, .ff-but-destructive a:hover { transform: translateY(-3px); }
+.ff-but-destructive button:active, .ff-but-destructive a:active { transform: translateY(1px) scale(0.985); animation: ff-but-destructive-v2 157ms cubic-bezier(0.22, 1, 0.36, 1); }
 .ff-but-destructive :focus-visible, .ff-but-destructive:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-but-destructive, .ff-but-destructive * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .ff-but-destructive, .ff-but-destructive * { forced-color-adjust: auto; } }

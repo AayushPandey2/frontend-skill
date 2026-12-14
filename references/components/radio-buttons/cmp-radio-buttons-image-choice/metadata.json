@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Radio-buttons/MijailVillegas_friendly-panther-39.html",
     "raw_source_sha256": "9c71cd07ba2af15f238849a66dea7f807bdf1fdd866290c6d63c48d647ffbc39",
-    "adapted_sha256": "dedef312a5083996ab91d5a13ba2456a591aa3807d08d92c854029855962282d"
+    "adapted_sha256": "ff0eef453d0834d157528df802bd59c00a069b0cfccd0b86e0ae59110e2a37c6"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/radio-buttons/cmp-radio-buttons-image-choice/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "change/arrow-select",
+  "duration_ms": 193,
+  "easing": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "ff0eef453d0834d157528df802bd59c00a069b0cfccd0b86e0ae59110e2a37c6"
 }

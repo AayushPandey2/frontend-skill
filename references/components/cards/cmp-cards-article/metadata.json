@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Cards/Adrwaan_dry-bullfrog-78.html",
     "raw_source_sha256": "b9eb15468ef25a87f38aea5fa024eb2f31ceae9cd2761843630db55a3d2440f7",
-    "adapted_sha256": "2c830fc0ac1efe94ebe103f6b276e5f7575b5fa1e102ee40eb1c8f3a7572be0d"
+    "adapted_sha256": "fc64020670562624be4044ed8284f029b20dc1520aa66290fb04c06baed188c1"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T4-editorial-portfolio"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "fc64020670562624be4044ed8284f029b20dc1520aa66290fb04c06baed188c1"
 }

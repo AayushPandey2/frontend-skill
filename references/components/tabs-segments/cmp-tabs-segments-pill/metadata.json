@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "0d94d0ee41689f22072e2c4679cb5ddecad928c8e5c5c98ad7874a2a217f4757",
-    "adapted_sha256": "9abb0aa859e04b77c25256882e147fcdd8d10a4c7b52965e6abfd26e0afaa501"
+    "adapted_sha256": "a69061f1bedf285140b59df5d1ffa6b706193400913205d232c8613940bcf331"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/tabs-segments/cmp-tabs-segments-pill/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "click/aria-selected",
+  "duration_ms": 218,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "a69061f1bedf285140b59df5d1ffa6b706193400913205d232c8613940bcf331"
 }

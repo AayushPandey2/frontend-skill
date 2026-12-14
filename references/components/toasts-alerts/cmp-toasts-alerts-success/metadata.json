@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Notifications/ActiveIceDigital_fuzzy-fly-47.html",
     "raw_source_sha256": "ecf271e07fdaedf8b98a78b5543268f9e4d0c4b5a0fc7a34332ce26dcc7420e7",
-    "adapted_sha256": "b5c8e248e907b4c3cd5cebb6d113333fa77fc306b34e78d51743d737346f6e21"
+    "adapted_sha256": "de8c0dc60ae25b9b7f7ae1df13eb66c946ba6cf5eeafac5d597245ac14378e64"
   },
   "tokens": [
     "--ff-bg",
@@ -101,5 +101,15 @@
   "applied_in": [
     "H1-booking-workbench",
     "T1-saas-landing"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "alert/status-enter",
+  "duration_ms": 279,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "de8c0dc60ae25b9b7f7ae1df13eb66c946ba6cf5eeafac5d597245ac14378e64"
 }

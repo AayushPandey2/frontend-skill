@@ -16,6 +16,9 @@
 .ff-nav-mobile-hamburger{display:flex;flex-wrap:wrap;gap:8px}.ff-nav-mobile-hamburger a,.ff-nav-mobile-hamburger button{min-height:44px;padding:6px 12px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);text-decoration:none;font:600 .9rem/1.2 inherit;display:inline-flex;align-items:center;cursor:pointer}.ff-nav-mobile-hamburger [aria-current=page]{background:var(--ff-accent);color:var(--ff-accent-on);border-color:var(--ff-accent)}
 .ff-nav-mobile-hamburger--mobile-hamburger{gap:12px}
 .ff-nav-mobile-hamburger { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-nav-mobile-hamburger-v2 { from { opacity: 0.8; transform: translateX(-3px); } to { opacity: 1; transform: translateX(0); } }
+.ff-nav-mobile-hamburger button, .ff-nav-mobile-hamburger a { transition: transform 198ms cubic-bezier(0.22, 1, 0.36, 1), background-color 198ms ease; }
+.ff-nav-mobile-hamburger [aria-selected='true'], .ff-nav-mobile-hamburger [aria-current='page'] { transform: translateY(-2px); animation: ff-nav-mobile-hamburger-v2 198ms cubic-bezier(0.22, 1, 0.36, 1); }
 .ff-nav-mobile-hamburger :focus-visible, .ff-nav-mobile-hamburger:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-nav-mobile-hamburger, .ff-nav-mobile-hamburger * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .ff-nav-mobile-hamburger, .ff-nav-mobile-hamburger * { forced-color-adjust: auto; } }

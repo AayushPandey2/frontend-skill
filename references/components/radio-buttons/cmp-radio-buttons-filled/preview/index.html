@@ -38,10 +38,12 @@
 .ff-rad-filled--filled{border-left-width:3px}
 .ff-rad-filled__o{background:var(--ff-raised)}
 .ff-rad-filled { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-rad-filled-v2 { 0% { transform: scale(0.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+.ff-rad-filled input, .ff-rad-filled label { transition: transform 172ms cubic-bezier(0.34, 1.4, 0.64, 1), border-color 172ms ease; }
+.ff-rad-filled input:checked { animation: ff-rad-filled-v2 172ms cubic-bezier(0.34, 1.4, 0.64, 1); transform: scale(1.03); }
 .ff-rad-filled :focus-visible, .ff-rad-filled:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-rad-filled, .ff-rad-filled * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .ff-rad-filled, .ff-rad-filled * { forced-color-adjust: auto; } }
-
 </style>
 </head>
 <body>

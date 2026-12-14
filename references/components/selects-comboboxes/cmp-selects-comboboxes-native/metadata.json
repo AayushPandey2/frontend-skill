@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "bf13abda809c88fe754cda6f5c3c7071a30e7e19e399436ef7d5a632537c017c",
-    "adapted_sha256": "a7edceacb8943287c5bbdd25beb9eb14219b0caadb4c1b55518f6dfa2dbe9be8"
+    "adapted_sha256": "b6c1f8a92abd35a56fdab785e062ff78220efcb7842104a6ca073ac4b28be98d"
   },
   "tokens": [
     "--ff-bg",
@@ -100,5 +100,15 @@
   "applied_in": [
     "H1-booking-workbench",
     "T3-commerce-catalog"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "b6c1f8a92abd35a56fdab785e062ff78220efcb7842104a6ca073ac4b28be98d"
 }

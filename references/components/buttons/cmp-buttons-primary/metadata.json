@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Buttons/0x-Sarthak_hungry-penguin-30.html",
     "raw_source_sha256": "9701ef0e2c77ec4e6053e5be27f2906d27a2ac1a4444fa3478369c56d01385e7",
-    "adapted_sha256": "b9d399b5e8bf9a52e8a4609a0acf75b6711cbefd64eda8213eca0a6eb215f4b7"
+    "adapted_sha256": "c615f0451bbd2138d87193d097ed895a21f8cc284a4e6b51f105f722360be633"
   },
   "tokens": [
     "--ff-bg",
@@ -101,5 +101,15 @@
   "applied_in": [
     "T3-commerce-catalog",
     "T6-mobile-onboarding"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "c615f0451bbd2138d87193d097ed895a21f8cc284a4e6b51f105f722360be633"
 }

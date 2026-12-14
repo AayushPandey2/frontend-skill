@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "loaders/Akshdeep74644_friendly-turtle-73.html",
     "raw_source_sha256": "37f9a7a818957140e48b6a2fda5b7d336f0f7e6e91fc4bc732609ddad893e110",
-    "adapted_sha256": "b90efed68e7632342c39982159e9673f8f6a5963c6923dfa56ac3269df708691"
+    "adapted_sha256": "ad4ed3066c103cd978c122dcc6849347f120cd7a1dd2f8692a1237924e4fc254"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/loaders/cmp-loaders-inline/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "ambient",
+  "motion_intensity": "moderate",
+  "event_trigger": "loading-active",
+  "duration_ms": 650,
+  "easing": "linear",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "ad4ed3066c103cd978c122dcc6849347f120cd7a1dd2f8692a1237924e4fc254"
 }

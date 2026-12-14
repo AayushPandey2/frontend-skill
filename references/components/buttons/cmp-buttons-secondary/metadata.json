@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Buttons/0xnihilism_fast-cat-82.html",
     "raw_source_sha256": "c8dc2c9cafacde5d1046996f537d272a821740fc56dfacac977e180ac5fdd3b1",
-    "adapted_sha256": "37477b2e10b6b8dfe822b18b51801696ba5b8c99420444623974ba957b5d2913"
+    "adapted_sha256": "3edf33e21435c9b192f638060b9e22fc71a08ed42aa806d8b44b61b9af3fbb49"
   },
   "tokens": [
     "--ff-bg",
@@ -98,5 +98,15 @@
     "live_preview": "references/components/buttons/cmp-buttons-secondary/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "gesture",
+  "motion_intensity": "moderate",
+  "event_trigger": "hover/active/click",
+  "duration_ms": 206,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "3edf33e21435c9b192f638060b9e22fc71a08ed42aa806d8b44b61b9af3fbb49"
 }

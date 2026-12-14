@@ -16,6 +16,9 @@
 .ff-sli-step-indicator{display:grid;gap:8px;max-width:300px}.ff-sli-step-indicator input[type=range]{width:100%;min-height:44px;accent-color:var(--ff-accent)}.ff-sli-step-indicator__row{display:flex;align-items:center;gap:10px}.ff-sli-step-indicator__btn{min-width:44px;min-height:44px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:700 1rem/1 inherit;cursor:pointer}
 .ff-sli-step-indicator--step-indicator{border-style:dashed}
 .ff-sli-step-indicator { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-sli-step-indicator-v2 { from { transform: translateY(4px); } to { transform: translateY(0); } }
+.ff-sli-step-indicator input, .ff-sli-step-indicator button, .ff-sli-step-indicator select { transition: transform 182ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 182ms ease; }
+.ff-sli-step-indicator input:focus, .ff-sli-step-indicator button:hover { transform: translateY(-3px); animation: ff-sli-step-indicator-v2 182ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 .ff-sli-step-indicator :focus-visible, .ff-sli-step-indicator:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-sli-step-indicator, .ff-sli-step-indicator * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .ff-sli-step-indicator, .ff-sli-step-indicator * { forced-color-adjust: auto; } }

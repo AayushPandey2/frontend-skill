@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Checkboxes/Alaner-xs_white-parrot-57.html",
     "raw_source_sha256": "3fbeb4afd14bb0833d5da7017b38ac9cbc4810c0cc0c603121999ee35d7b3b41",
-    "adapted_sha256": "a74f56bb044701317af2b002191673aea2f0aeeb415bccd0014397cdf8dba22e"
+    "adapted_sha256": "1847c42c2be09f6bd66b1837fa369ee17026b40218fed6679ea3011c91582a76"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/checkboxes/cmp-checkboxes-outline/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "1847c42c2be09f6bd66b1837fa369ee17026b40218fed6679ea3011c91582a76"
 }

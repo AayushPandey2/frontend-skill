@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Toggle-switches/Ali-Tahmazi99_fresh-moth-58.html",
     "raw_source_sha256": "6418233e692087e290f33031680a9c863d9d3e7d4d35d829c32b87504020d3c5",
-    "adapted_sha256": "b034d1e2945f5a6ade29a9bbe356dc0aa37ad3ce4b309e89e4ca65fe89b285ee"
+    "adapted_sha256": "813feabc55ef6d6a524688af95497d681fe01a3a0d2df94a3202fa9f1883de7d"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/switches/cmp-switches-compact/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "click/aria-checked",
+  "duration_ms": 180,
+  "easing": "cubic-bezier(0.34, 1.35, 0.64, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "813feabc55ef6d6a524688af95497d681fe01a3a0d2df94a3202fa9f1883de7d"
 }

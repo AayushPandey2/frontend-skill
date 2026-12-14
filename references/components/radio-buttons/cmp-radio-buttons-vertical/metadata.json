@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Radio-buttons/JkHuger_dull-lizard-58.html",
     "raw_source_sha256": "1a8e855df74fafe1309ee00cfc39a4ed7c4b882234cc9e487a18a6f2aa537ffd",
-    "adapted_sha256": "75f13cbf9055ee35b6678227a1a07f90485ef3aff9d93d79dc9242a59a59a066"
+    "adapted_sha256": "f55da7465d412294d3a38f7641ea7af656bf4b526fbbf3bd6670365ce694259a"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/radio-buttons/cmp-radio-buttons-vertical/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "f55da7465d412294d3a38f7641ea7af656bf4b526fbbf3bd6670365ce694259a"
 }

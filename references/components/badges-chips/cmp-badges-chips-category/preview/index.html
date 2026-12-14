@@ -37,10 +37,12 @@
 .ff-bad-category{display:inline-flex;align-items:center;gap:8px}.ff-bad-category__b{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--ff-border);background:var(--ff-raised);color:var(--ff-text);font:600 .85rem/1.2 inherit;cursor:pointer}.ff-bad-category__b[aria-pressed='true']{background:var(--ff-accent);color:var(--ff-accent-on);border-color:var(--ff-accent)}
 .ff-bad-category--category{border-left-width:3px}
 .ff-bad-category { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-bad-category-v2 { from { opacity: 0.78; transform: translateY(5px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.ff-bad-category { transition: transform 167ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 167ms ease; animation: ff-bad-category-v2 167ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ff-bad-category button:hover { transform: translateX(3px); }
 .ff-bad-category :focus-visible, .ff-bad-category:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-bad-category, .ff-bad-category * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .ff-bad-category, .ff-bad-category * { forced-color-adjust: auto; } }
-
 </style>
 </head>
 <body>

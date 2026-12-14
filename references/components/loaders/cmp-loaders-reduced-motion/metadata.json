@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "loaders/Ali-Tahmazi99_nervous-firefox-94.html",
     "raw_source_sha256": "dfcac8856e443f957877c04ef38a6a1d2f6c645013d0b51643297362d6e9c981",
-    "adapted_sha256": "29e9f82b660c5701c8eb11f076257d102f747356a0f899ef2ccdf9534ba318c4"
+    "adapted_sha256": "eb4b3c10661fe3f305f2b7feba6fff997655f726a2b881ecea726fb880a8f6a8"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/loaders/cmp-loaders-reduced-motion/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "eb4b3c10661fe3f305f2b7feba6fff997655f726a2b881ecea726fb880a8f6a8"
 }

@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Notifications/John-CFO_quiet-puma-22.html",
     "raw_source_sha256": "35a4942d664b3f68223c8cc2d82bee019638a25fea16c6d3005a61b3fcd892ce",
-    "adapted_sha256": "81f75357695bb605c2e33539bda96a7a3f8dfb78e6ee272f3ab62c17f1650293"
+    "adapted_sha256": "8a2ff089a2e701c0541ac44c70308ae61dc666f388adde79e6467f60f090f12c"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T3-commerce-catalog"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "alert/status-enter",
+  "duration_ms": 237,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "8a2ff089a2e701c0541ac44c70308ae61dc666f388adde79e6467f60f090f12c"
 }

@@ -34,13 +34,13 @@
   --ff-warning: #92400e;
   --ff-radius: 8px;
 }
-.ff-loa-progress-bar{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}.ff-loa-progress-bar__p{min-height:40px;padding:4px 12px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:600 .85rem/1.2 inherit;cursor:pointer}.ff-loa-progress-bar[data-paused='true'] *{animation-play-state:paused !important}@keyframes ff-loa-progress-bar-r{to{transform:rotate(360deg)}}@keyframes ff-loa-progress-bar-s{0%{transform:translateX(-30%)}100%{transform:translateX(80%)}}
-.ff-loa-progress-bar--progress-bar{.ff-loa-progress-bar__bar{width:120px;height:6px;background:var(--ff-raised);border-radius:99px;overflow:hidden}.ff-loa-progress-bar__bar i{display:block;width:40%;height:100%;background:var(--ff-accent);animation:ff-loa-progress-bar-s 1s ease infinite};border-top-width:3px}
+.ff-loa-progress-bar{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}.ff-loa-progress-bar__p{min-height:40px;padding:4px 12px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:600 .85rem/1.2 inherit;cursor:pointer}.ff-loa-progress-bar[data-paused='true'] *{animation-play-state:paused !important}}100%{transform:translateX(80%)}}
+.ff-loa-progress-bar__bar { width: 120px; height: 8px; background: var(--ff-raised); border: 1px solid var(--ff-border); border-radius: 99px; overflow: hidden; }
+.ff-loa-progress-bar__bar i { display: block; width: 64%; height: 100%; background: var(--ff-accent); }
 .ff-loa-progress-bar { color: var(--ff-text); max-width: 100%; min-width: 0; }
 .ff-loa-progress-bar :focus-visible, .ff-loa-progress-bar:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-loa-progress-bar, .ff-loa-progress-bar * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .ff-loa-progress-bar, .ff-loa-progress-bar * { forced-color-adjust: auto; } }
-
 </style>
 </head>
 <body>

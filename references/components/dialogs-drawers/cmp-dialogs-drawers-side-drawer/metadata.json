@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "99f75813c42332413be210add4bb3e8d5b2346c25423a2d347c9239333fecd87",
-    "adapted_sha256": "6abffdafbf6137b0d2a8c72ebdb804dfc7df421bf1aed423adc782c9f90d44a7"
+    "adapted_sha256": "d9964b80e6d24933e33064d5bb26241e511223bb608f6aadcecb991da5356f7f"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T3-commerce-catalog"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "open/showModal",
+  "duration_ms": 303,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "d9964b80e6d24933e33064d5bb26241e511223bb608f6aadcecb991da5356f7f"
 }

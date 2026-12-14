@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Toggle-switches/Admin12121_massive-dodo-67.html",
     "raw_source_sha256": "12daae60c6f3f479f83b8eabbc8ca73dfce47ba90a0a0c69c49feb2407d44cc4",
-    "adapted_sha256": "f352677549fb8e973044ac0383e7269d912624939f23d194d7e6826d78050b63"
+    "adapted_sha256": "fe3b217ca520fd038fee1c7256f80781a64e03e409b5b437fa545c2980ab5413"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T6-mobile-onboarding"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "click/aria-checked",
+  "duration_ms": 229,
+  "easing": "cubic-bezier(0.34, 1.35, 0.64, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "fe3b217ca520fd038fee1c7256f80781a64e03e409b5b437fa545c2980ab5413"
 }

@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "31fd98d884770eb449c821c30e001c37e222c82034f729d9efa734e5d6689ca4",
-    "adapted_sha256": "e90064e5924d46de24460b45c705f07e9638cca73318c855939b1511dd13fd54"
+    "adapted_sha256": "bdf36dc85880271cccccbaeb70cf6597e950743f6e39c7d69e48b5d19cb694e6"
   },
   "tokens": [
     "--ff-bg",
@@ -100,5 +100,15 @@
   "applied_in": [
     "H1-booking-workbench",
     "T4-editorial-portfolio"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "open/showModal",
+  "duration_ms": 275,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "bdf36dc85880271cccccbaeb70cf6597e950743f6e39c7d69e48b5d19cb694e6"
 }

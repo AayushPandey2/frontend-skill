@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Tooltips/Quezaquo_bitter-wolverine-27.html",
     "raw_source_sha256": "dbb80bac632ba26379e0c57d154c05e4e9c18cf698cc87ad09be723addcc746a",
-    "adapted_sha256": "c7d3fae8a93fa5b8d948e6dba9dccb60123230410cf97bc5fe78eba35ac47635"
+    "adapted_sha256": "fed3c6a0145ca44138db65817a29307401b268e82c82b6f2386646e468071fa6"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T4-editorial-portfolio"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "hover/focus-reveal",
+  "duration_ms": 197,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "fed3c6a0145ca44138db65817a29307401b268e82c82b6f2386646e468071fa6"
 }

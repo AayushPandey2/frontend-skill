@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Inputs/Alien14k_honest-goat-49.html",
     "raw_source_sha256": "2fcbd94312aee6d8bbd73131df843d68f3fc82376009985c3100b7a9bab1eae0",
-    "adapted_sha256": "a0401bf8cf7827ebdeb20ad4878f008273d2478ed4a6c79ef970eb0a25e825b8"
+    "adapted_sha256": "1c57fb3fc82efa722f9357e28e98a9318297b5eed8a081feb57796c183a9e53b"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/inputs/cmp-inputs-number/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "focus/input-validity",
+  "duration_ms": 188,
+  "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "1c57fb3fc82efa722f9357e28e98a9318297b5eed8a081feb57796c183a9e53b"
 }

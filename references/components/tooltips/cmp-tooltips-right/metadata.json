@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Tooltips/Javierrocadev_rude-seahorse-6.html",
     "raw_source_sha256": "60a837d31d5ffa9ec755febcbf4fbf5934aec776b4d3a5a2f35e9d165b54b35c",
-    "adapted_sha256": "4a96dc2189136655f09b06e78ad352ecd6d0354f84ed14b293ca2c933afdff7d"
+    "adapted_sha256": "03d43029e2c046fa94c28ec41656e253fb208c4aef2eb0beec08f17bdd71a4d5"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/tooltips/cmp-tooltips-right/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "hover/focus-reveal",
+  "duration_ms": 190,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "03d43029e2c046fa94c28ec41656e253fb208c4aef2eb0beec08f17bdd71a4d5"
 }

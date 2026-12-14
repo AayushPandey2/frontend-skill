@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "0104c623d1f1254efc0c58eb095f0be0301271d73c92a50c1254b792e235378e",
-    "adapted_sha256": "6b5118f5f93297d507a2b08d6201e5e7c0973ed629a660e1173cad1ec9f32ccb"
+    "adapted_sha256": "1b68b97c85efbb1b846bc305c1584ab1a51e856dc618bc5ae763f40f9bff8672"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/navigation-primitives/cmp-navigation-primitives-pagination/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "gesture",
+  "motion_intensity": "subtle",
+  "event_trigger": "hover/aria-current",
+  "duration_ms": 219,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "1b68b97c85efbb1b846bc305c1584ab1a51e856dc618bc5ae763f40f9bff8672"
 }

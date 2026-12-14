@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Cards/Alaner-xs_sweet-seahorse-62.html",
     "raw_source_sha256": "a2880ba0ffef1b1d588d28bd3aefc89699fd8263058c55e0d95331163549f079",
-    "adapted_sha256": "2c9eae2a41e60c4a85a815792537289a3794f7f756ceabc8a65a2e5c71a3c921"
+    "adapted_sha256": "daf23fa2476a298dc612fde208246fc32666227297336d6ea43896df93e27649"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T1-saas-landing"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "gesture",
+  "motion_intensity": "moderate",
+  "event_trigger": "hover/focus/expand",
+  "duration_ms": 262,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "daf23fa2476a298dc612fde208246fc32666227297336d6ea43896df93e27649"
 }

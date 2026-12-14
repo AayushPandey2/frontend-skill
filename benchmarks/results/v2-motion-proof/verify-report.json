@@ -1,0 +1,51 @@
+{
+  "siteDir": "benchmarks/results/v2-motion-proof",
+  "verifiedAt": "2026-12-14T04:20:12.706Z",
+  "viewports": {
+    "360": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 138
+    },
+    "768": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 138
+    },
+    "1280": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 138
+    },
+    "1440": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 138
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "keyboard": {
+    "tabStopsTested": 10,
+    "focusVisibleFound": true,
+    "trapDetected": false
+  },
+  "reducedMotion": {
+    "pass": true,
+    "runningAnimations": 0
+  },
+  "interactions": [],
+  "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "violations": []
+  },
+  "pass": true,
+  "undefinedTokens": []
+}

@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Toggle-switches/Bodyhc_loud-badger-7.html",
     "raw_source_sha256": "3b075062e0ae90ee7cddd4094e727072f0e3c428f12adc46febf620879d80c4a",
-    "adapted_sha256": "f358dea18741330ce2e475a5f64b98b9d3bb44c518513c190f2cecf627c22cc1"
+    "adapted_sha256": "667a4536c19bb0c724504bd94eff7791ecdcb09da5ed683c42e61b98d99a7746"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/switches/cmp-switches-high-contrast/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "667a4536c19bb0c724504bd94eff7791ecdcb09da5ed683c42e61b98d99a7746"
 }

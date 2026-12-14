@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Checkboxes/AyuuLima_helpless-vampirebat-96.html",
     "raw_source_sha256": "97bedcc781385afe2dbc0d74da9b663b1a997fefb0b132ca115534922761840e",
-    "adapted_sha256": "8fdd6d4ea95b0f9370161876eb1cc33aa975095b5f06988bfd5cb1424cb17e8b"
+    "adapted_sha256": "36117b653722707eb36f56b3bf247743d5634019e7c41386ed2fcb98e6595d8c"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/checkboxes/cmp-checkboxes-card-selection/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "change/checked",
+  "duration_ms": 170,
+  "easing": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "36117b653722707eb36f56b3bf247743d5634019e7c41386ed2fcb98e6595d8c"
 }

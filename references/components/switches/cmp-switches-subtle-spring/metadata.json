@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Toggle-switches/AnthonyPreite_neat-bat-64.html",
     "raw_source_sha256": "d1a3d0c184162153b43d14c2d2f223e2ec6a9326d948982600d9f131b44d488f",
-    "adapted_sha256": "d1ca9bcb9e23b6dbe283b271b888e3fb10727e0c537385f5114d084ac93d9b13"
+    "adapted_sha256": "cad71bcc89e628009375f3442e7ebb9e0c7388b43d1860a13f8b8ad9142394cb"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/switches/cmp-switches-subtle-spring/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "click/aria-checked",
+  "duration_ms": 236,
+  "easing": "cubic-bezier(0.34, 1.35, 0.64, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "cad71bcc89e628009375f3442e7ebb9e0c7388b43d1860a13f8b8ad9142394cb"
 }

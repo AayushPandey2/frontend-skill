@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Inputs/Amine-maker_ordinary-wombat-53.html",
     "raw_source_sha256": "23c8e7d6183df76647af81193cf414d85c3223f458017c7ce0fa0595ea7c4172",
-    "adapted_sha256": "bae42fbcbbc379afd0ab7d89a79cfd9320774015a8fdb56f2062eb7ca6128e24"
+    "adapted_sha256": "3c655095a685d48c724cd433f6466ecd0c642d12f23304ac6822ef14ecf3b923"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T6-mobile-onboarding"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "focus/input-validity",
+  "duration_ms": 181,
+  "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "3c655095a685d48c724cd433f6466ecd0c642d12f23304ac6822ef14ecf3b923"
 }

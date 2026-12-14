@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "e7971c139b1fc51b004b1666ec3abc85c4a6d975268083bfb1517ca32f5c89cb",
-    "adapted_sha256": "363261a3a7ef19ccf3691cf056e55692c4a70fb57c0d89a0c832cb83b2e5cd59"
+    "adapted_sha256": "41b8450cf6b92d1ed488cc892407f678fdcfd87e12930b4971efa0e51c80751b"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/tabs-segments/cmp-tabs-segments-scrollable/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "click/aria-selected",
+  "duration_ms": 232,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "41b8450cf6b92d1ed488cc892407f678fdcfd87e12930b4971efa0e51c80751b"
 }

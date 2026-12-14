@@ -17,6 +17,9 @@
 .ff-rad-high-contrast--high-contrast{border-width:2px}
 .ff-rad-high-contrast__o{border:2px solid var(--ff-text);font-weight:700}
 .ff-rad-high-contrast { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-rad-high-contrast-v2 { 0% { transform: scale(0.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+.ff-rad-high-contrast input, .ff-rad-high-contrast label { transition: transform 179ms cubic-bezier(0.34, 1.4, 0.64, 1), border-color 179ms ease; }
+.ff-rad-high-contrast input:checked { animation: ff-rad-high-contrast-v2 179ms cubic-bezier(0.34, 1.4, 0.64, 1); transform: scale(1.03); }
 .ff-rad-high-contrast :focus-visible, .ff-rad-high-contrast:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-rad-high-contrast, .ff-rad-high-contrast * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .ff-rad-high-contrast, .ff-rad-high-contrast * { forced-color-adjust: auto; } }

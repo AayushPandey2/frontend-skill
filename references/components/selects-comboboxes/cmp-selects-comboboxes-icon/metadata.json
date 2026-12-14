@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "ed43a814805751d8e99ce74f1f3534b3fab1a2de68b4a97390ce225733c6aed1",
-    "adapted_sha256": "23016edbe9770536b3373283732da6cd69acdef40dbbba691746bf3b8ae449d5"
+    "adapted_sha256": "a10d38be8da38c021b26a43a42a2aa8d12b433da23b0c35ab8166eae83312b65"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/selects-comboboxes/cmp-selects-comboboxes-icon/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "listbox-open/option",
+  "duration_ms": 220,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "a10d38be8da38c021b26a43a42a2aa8d12b433da23b0c35ab8166eae83312b65"
 }

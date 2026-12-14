@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Inputs/0xnihilism_calm-baboon-55.html",
     "raw_source_sha256": "47628c5ff4a0c3f038bff463456933fd4fda01b6fe5dcd573d9f029ddc326bfe",
-    "adapted_sha256": "4cbd3698539e84a0a52e5d62146e02a28df1e59d6d549ee0f441826af02829e4"
+    "adapted_sha256": "6f0ef9b1fa7c8f6174d943766bbe277edb5e13a5b7e2c262372db9cac128ed4e"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/inputs/cmp-inputs-plain/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "6f0ef9b1fa7c8f6174d943766bbe277edb5e13a5b7e2c262372db9cac128ed4e"
 }

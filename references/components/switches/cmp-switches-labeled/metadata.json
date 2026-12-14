@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Toggle-switches/AbanoubMagdy1_fluffy-octopus-90.html",
     "raw_source_sha256": "9b6f5481f69b6e1cf4c771abe5ee9c9475a93ec8a34a1783008e1f8fb2b3c1c1",
-    "adapted_sha256": "11f7059112b4afb58bc051a02061713ca7a05ae8dc04ca0f9bbe2b21a9569c99"
+    "adapted_sha256": "65b497b1c6164f06302f8808ce646fe0e497c557cb63c6fe8885e62c56a41a1a"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/switches/cmp-switches-labeled/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "click/aria-checked",
+  "duration_ms": 201,
+  "easing": "cubic-bezier(0.34, 1.35, 0.64, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "65b497b1c6164f06302f8808ce646fe0e497c557cb63c6fe8885e62c56a41a1a"
 }

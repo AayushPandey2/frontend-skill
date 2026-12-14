@@ -1,0 +1,102 @@
+{
+  "brief_summary": "Kobo Acoustics architectural timber chamber and spatial impulse monograph",
+  "roadmap": "editorial-portfolio",
+  "roadmap_path": "guides/roadmaps/editorial-portfolio.md",
+  "design_tokens_path": "design-tokens.css",
+  "fonts": {
+    "display": "Fraunces",
+    "body": "DM Sans",
+    "mono": "IBM Plex Mono",
+    "source": "google-fonts"
+  },
+  "visual_system": {
+    "direction": "dir-editorial",
+    "palette": "pal-warm-editorial",
+    "typography": "type-display-serif-text-serif",
+    "background": "bg-monochrome-grain",
+    "layout": "lay-editorial-asymmetric",
+    "motion": "mot-dialog-enter"
+  },
+  "components_used": [
+    {
+      "requirement": "Sticky folio jump rail",
+      "reference_id": "cmp-navigation-primitives-jump-link",
+      "source_path": "references/components/navigation-primitives/cmp-navigation-primitives-jump-link",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Adapted .ff-nav-jump-link into sticky architectural section links with translateX indicator motion",
+      "license_notice_preserved": true,
+      "verification_status": "PASS"
+    },
+    {
+      "requirement": "Crosshair architectural blueprint CTA",
+      "reference_id": "cmp-buttons-animated-cta",
+      "source_path": "references/components/buttons/cmp-buttons-animated-cta",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Adapted .ff-but-animated-cta__b with arrow handoff transform",
+      "license_notice_preserved": true,
+      "verification_status": "PASS"
+    },
+    {
+      "requirement": "Chamber acoustic baffle frequency slider",
+      "reference_id": "cmp-sliders-steppers-labeled-scale",
+      "source_path": "references/components/sliders-steppers/cmp-sliders-steppers-labeled-scale",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Adapted .ff-sli-labeled-scale coupled to live SVG standing-wave path and louver angles",
+      "license_notice_preserved": true,
+      "verification_status": "PASS"
+    },
+    {
+      "requirement": "Counted discipline filter tabs",
+      "reference_id": "cmp-tabs-segments-count",
+      "source_path": "references/components/tabs-segments/cmp-tabs-segments-count",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Adapted .ff-tab-count filtering monograph cards live",
+      "license_notice_preserved": true,
+      "verification_status": "PASS"
+    },
+    {
+      "requirement": "Expandable monograph case study cards",
+      "reference_id": "cmp-cards-interactive",
+      "source_path": "references/components/cards/cmp-cards-interactive",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Adapted .ff-car-interactive numbered acoustic dossiers",
+      "license_notice_preserved": true,
+      "verification_status": "PASS"
+    },
+    {
+      "requirement": "Blueprint CAD plate modal",
+      "reference_id": "cmp-dialogs-drawers-form",
+      "source_path": "references/components/dialogs-drawers/cmp-dialogs-drawers-form",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Adapted .ff-dia-form native top-layer dialog with open transition",
+      "license_notice_preserved": true,
+      "verification_status": "PASS"
+    },
+    {
+      "requirement": "Studio commission contact form",
+      "reference_id": "cmp-forms-contact",
+      "source_path": "references/components/forms/cmp-forms-contact",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Adapted .ff-for-contact static anchor with aria-invalid validation",
+      "license_notice_preserved": true,
+      "verification_status": "PASS"
+    },
+    {
+      "requirement": "Commission receipt info toast",
+      "reference_id": "cmp-toasts-alerts-info",
+      "source_path": "references/components/toasts-alerts/cmp-toasts-alerts-info",
+      "opened_before_coding": true,
+      "implementation_path": "index.html",
+      "adaptation_notes": "Adapted .ff-toa-info role=status toast with animated entrance and focus restore",
+      "license_notice_preserved": true,
+      "verification_status": "PASS"
+    }
+  ]
+}

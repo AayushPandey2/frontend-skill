@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Cards/Admin12121_average-parrot-89.html",
     "raw_source_sha256": "2cf33f807cede32ae8076b99e23305c93a84d02949b100368d875570ca253f0c",
-    "adapted_sha256": "3f64813553c6123bd963b1bd923fcd6863d53cb28e2507249d11190f5f884696"
+    "adapted_sha256": "1898454cb4c6606a7cea52cd79894d262421ec6f651c67e9cd57124e4b3c8a34"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/cards/cmp-cards-metric/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "gesture",
+  "motion_intensity": "moderate",
+  "event_trigger": "hover/focus/expand",
+  "duration_ms": 255,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "1898454cb4c6606a7cea52cd79894d262421ec6f651c67e9cd57124e4b3c8a34"
 }

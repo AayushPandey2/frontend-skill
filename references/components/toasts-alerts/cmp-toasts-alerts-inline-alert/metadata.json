@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Notifications/ahmed150up_terrible-shrimp-45.html",
     "raw_source_sha256": "21cce9810f4297622e40d3c833d5b0d88fcbc434c786877f1b6a63b56bfe248c",
-    "adapted_sha256": "4fb73b0f8689cb0ce371f7ec51aacb4c31547017d930656c6f78ffb217a13371"
+    "adapted_sha256": "a8a4d7982d74b029998e0bc68742aa27403f30e0c29d5e438ae3d49b7f2a3350"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/toasts-alerts/cmp-toasts-alerts-inline-alert/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "a8a4d7982d74b029998e0bc68742aa27403f30e0c29d5e438ae3d49b7f2a3350"
 }

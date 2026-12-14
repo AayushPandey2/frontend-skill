@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "e4b39903916d876d81a7e2e90a3f0af3b86b1cfcbc609364fc4e9f23633a6599",
-    "adapted_sha256": "223845275384401455b996ca3ae8d8b7a9af638e358e21220a0a603a70a8aedf"
+    "adapted_sha256": "dd5fc8aa82be602b80f876fe05e58d1c64c22665d22f5ffab19f2eadba3cc722"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/accordions/cmp-accordions-mobile/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "click/details-toggle",
+  "duration_ms": 245,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "dd5fc8aa82be602b80f876fe05e58d1c64c22665d22f5ffab19f2eadba3cc722"
 }

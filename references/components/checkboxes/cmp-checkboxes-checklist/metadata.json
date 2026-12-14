@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Checkboxes/Cornerstone-04_terrible-kangaroo-96.html",
     "raw_source_sha256": "74ed23a6fbabbe74bbe9cee21160bc200735f6af88fa9bb285d585456c1c22ac",
-    "adapted_sha256": "933e2a9bb71f91c8882996266a3e393d690fdc14872631df8400d5b6713f261d"
+    "adapted_sha256": "d12798ff3a708883171a9bc35657dd568d08b3b29054fff32ce3a43c0daa4f0f"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/checkboxes/cmp-checkboxes-checklist/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "change/checked",
+  "duration_ms": 177,
+  "easing": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "d12798ff3a708883171a9bc35657dd568d08b3b29054fff32ce3a43c0daa4f0f"
 }

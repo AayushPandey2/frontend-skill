@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Cards/Aryan-81_rare-rattlesnake-22.html",
     "raw_source_sha256": "7c54351f5316c61c68e8ce20e2296bf49c4b514778dd44c3f9beb064f7d02c5a",
-    "adapted_sha256": "38d7c73e58ecdbb0c92db43a43dd5c0a23db168a89934c4181b5cc759e83eb04"
+    "adapted_sha256": "f3ca355ff0a91f2d8da581b81b366c81f70788b546b99d15ae647a3dcc6dd7c5"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/cards/cmp-cards-list-item/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "gesture",
+  "motion_intensity": "moderate",
+  "event_trigger": "hover/focus/expand",
+  "duration_ms": 241,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "f3ca355ff0a91f2d8da581b81b366c81f70788b546b99d15ae647a3dcc6dd7c5"
 }

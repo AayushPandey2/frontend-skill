@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "524d7022b862a138f68aa8b1e86d50d806c8da35de08a12912e6d72d34d2e923",
-    "adapted_sha256": "8809a3d4f024a85008a5b4edb2e22a31b0b1cb6da343deef827a37d6fe222fe8"
+    "adapted_sha256": "a345147466eb37ce4384bb0bb1f373fec29d10260aec40272e8b5366f157fe5b"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/menus-popovers/cmp-menus-popovers-context-menu/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "open/popover-toggle",
+  "duration_ms": 187,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "a345147466eb37ce4384bb0bb1f373fec29d10260aec40272e8b5366f157fe5b"
 }

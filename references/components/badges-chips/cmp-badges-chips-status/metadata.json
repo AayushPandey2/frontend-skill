@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "961714c75ee2e28c412dc7c963643bc06773c9f92d87a0e958587c8f870f6b09",
-    "adapted_sha256": "ec8a01b26cd8de306965a3772fe8210d2ef8e7bfee56195005825ac8fc64140d"
+    "adapted_sha256": "9923d6ace773ac4cb883262e71fa8d5fd7a05ac3ff6baf4c7cc2f4e8c749870b"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T5-dev-docs"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "9923d6ace773ac4cb883262e71fa8d5fd7a05ac3ff6baf4c7cc2f4e8c749870b"
 }

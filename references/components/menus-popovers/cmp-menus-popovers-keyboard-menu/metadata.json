@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "626950dc02fab979e1a080c9512414e0cf660275aa137782caa6e944456dfc7d",
-    "adapted_sha256": "cae628c7f3a24cab42ee2c06f1773d037b06ea0c13bd3aeb5fafd7eaddb12829"
+    "adapted_sha256": "64e6e0ec5eef5bcebcb2f8f83ca6f9c7d2424331975effa69b4ae9f3e9c33b3f"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/menus-popovers/cmp-menus-popovers-keyboard-menu/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "64e6e0ec5eef5bcebcb2f8f83ca6f9c7d2424331975effa69b4ae9f3e9c33b3f"
 }

@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Forms/3bdel3ziz-T_helpless-wasp-32.html",
     "raw_source_sha256": "c572d2364b11e911a7c729c84bd14d359f12e45d1fc408f2a1fc218e5b132e83",
-    "adapted_sha256": "2b2373ede9a9f7aff3f1556506e1c932811f7289ff2c11c48e29e03b7bef011c"
+    "adapted_sha256": "9c5663bb1500ae167ede5cbdee62fba0cda02eb7788e6446f982ccacf5f8c4f9"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/forms/cmp-forms-sign-in/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "9c5663bb1500ae167ede5cbdee62fba0cda02eb7788e6446f982ccacf5f8c4f9"
 }

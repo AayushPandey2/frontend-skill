@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Notifications/devsleonardo_red-goat-27.html",
     "raw_source_sha256": "7b99592f7d96690679bd093d23ba8adabb640aeac8c25a6e80bd8a6c46ed1456",
-    "adapted_sha256": "95521697e88642af855ddf458564eac68f54ad03627d16140140924526912b69"
+    "adapted_sha256": "6f712719d7415e59ce6597176f3b9e280c9effb9b6e7ed9cf6688d7f599e840a"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T6-mobile-onboarding"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "alert/status-enter",
+  "duration_ms": 272,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "6f712719d7415e59ce6597176f3b9e280c9effb9b6e7ed9cf6688d7f599e840a"
 }

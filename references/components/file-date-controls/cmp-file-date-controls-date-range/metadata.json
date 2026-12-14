@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "f2ab8b5555f9e4b42b07f785b28ebff6eb5161094ad9dd681a141c95dbd371dd",
-    "adapted_sha256": "4aa90bce829ade547c6d4c25703e526dd6ebea6b07fbb72d7d767b30beea348f"
+    "adapted_sha256": "a8fa068840b2289ece233c108d9871f7a9cbac0242c7f1d57413edd6ebe7863b"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/file-date-controls/cmp-file-date-controls-date-range/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "drag/select-change",
+  "duration_ms": 218,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "a8fa068840b2289ece233c108d9871f7a9cbac0242c7f1d57413edd6ebe7863b"
 }

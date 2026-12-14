@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Buttons/A3zra_empty-lionfish-28.html",
     "raw_source_sha256": "9c07cb7ba3ff4d9fefc6f033265d418f4f35f27d01c3f84027a0c2d5aeda29cc",
-    "adapted_sha256": "d6d4240b47c1b6cdc8611aa0204acb827c55600150c628113f15f60dc99abe39"
+    "adapted_sha256": "524b5d839ac61edeef3985619531ec5a11fd9a2e987cc38402e61d18f54af0dc"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
     "live_preview": "references/components/buttons/cmp-buttons-split/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "gesture",
+  "motion_intensity": "moderate",
+  "event_trigger": "hover/active/click",
+  "duration_ms": 213,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "524b5d839ac61edeef3985619531ec5a11fd9a2e987cc38402e61d18f54af0dc"
 }

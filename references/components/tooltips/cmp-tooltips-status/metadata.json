@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Tooltips/Sacha-PDV_angry-cat-58.html",
     "raw_source_sha256": "735c60429e30bff3d58941a78beac39f6e510ea3a15559ecd995c8b90672a660",
-    "adapted_sha256": "7a0c5eb39855a994652f90b0c8ab6b2c9a413b6750c3643771015e66754e572b"
+    "adapted_sha256": "49fe98c2cc2414cb5916a53df56a9672210fc062ff8031a9bf097731b430a251"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/tooltips/cmp-tooltips-status/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "hover/focus-reveal",
+  "duration_ms": 204,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "49fe98c2cc2414cb5916a53df56a9672210fc062ff8031a9bf097731b430a251"
 }

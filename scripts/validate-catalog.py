@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 """Validate integrity, non-duplication, licenses, contrast, and verification state of references/manifest.json."""
-import json, sys
+import hashlib, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / "references"
+
+REQUIRED_V2_FIELDS = (
+    "version", "motion_class", "motion_intensity", "event_trigger",
+    "duration_ms", "easing", "interruption_safe", "reduced_motion_path",
+    "fallback_path", "version_hash",
+)
+ALLOWED_MOTION_CLASSES = {"static", "state", "gesture", "scroll", "data", "ambient"}
 
 def validate():
     errors = []
@@ -18,6 +25,7 @@ def validate():
     seen_ids = set()
     by_fam_css = {}
     by_fam_html = {}
+    fam_motion_counts = {}
     for bucket in ("accepted", "candidate", "rejected"):
         for item in m.get("components", {}).get(bucket, []):
             cid = item["id"]
@@ -33,6 +41,34 @@ def validate():
             for frel in item["adapted_files"] + [item["preview_path"], item["readme_path"]]:
                 if not (ROOT / frel).is_file():
                     errors.append(f"{cid}: missing file {frel}")
+            for vf in REQUIRED_V2_FIELDS:
+                if vf not in meta:
+                    errors.append(f"{cid}: missing V2 metadata field '{vf}'")
+            mclass = meta.get("motion_class")
+            if mclass not in ALLOWED_MOTION_CLASSES:
+                errors.append(f"{cid}: invalid motion_class '{mclass}'")
+
+            # Verify exact version_hash against adapted files
+            h = hashlib.sha256()
+            for fname in ("adapted/component.html", "adapted/component.css", "adapted/component.js"):
+                fp = cdir / fname
+                if fp.is_file():
+                    h.update(fp.read_bytes())
+            actual_hash = h.hexdigest()
+            if meta.get("version_hash") != actual_hash:
+                errors.append(f"{cid}: version_hash mismatch (expected {actual_hash}, got {meta.get('version_hash')})")
+
+            raw_css = (cdir / "adapted/component.css").read_text(encoding="utf-8")
+            stripped_css = re.sub(r"@media\s*\(prefers-reduced-motion:[^\n]+", "", raw_css)
+            has_motion_css = bool(re.search(r"@keyframes|transform\s*:|clip-path\s*:|stroke-dashoffset|transition\s*:(?!\s*none)", stripped_css))
+            if bucket == "accepted":
+                fc = fam_motion_counts.setdefault(item["family"], {"static": 0, "animated": 0})
+                if mclass == "static":
+                    fc["static"] += 1
+                else:
+                    fc["animated"] += 1
+                    if not has_motion_css:
+                        errors.append(f"{cid}: motion_class='{mclass}' lacks real CSS motion outside reduced-motion rule")
             prov = meta.get("provenance", {})
             if not prov.get("license") or not prov.get("license_notice") or not prov.get("raw_source_sha256"):
                 errors.append(f"{cid}: incomplete provenance/license")
@@ -62,6 +98,11 @@ def validate():
                 ver = meta.get("verification", {})
                 if ver.get("status") != "PASS" or (meta.get("score") or 0) < 85:
                     errors.append(f"{cid}: accepted entry lacks PASS >=85 verification")
+
+    # Enforce per-family V2 motion composition (1-3 static, 7-9 animated)
+    for fam, fc in sorted(fam_motion_counts.items()):
+        if not (1 <= fc["static"] <= 3 and 7 <= fc["animated"] <= 9):
+            errors.append(f"family {fam} static/animated split {fc} violates V2 rule (1-3 static, 7-9 animated)")
 
     # Orphan component directory check
     for cdir in sorted((REF / "components").glob("*/*")):

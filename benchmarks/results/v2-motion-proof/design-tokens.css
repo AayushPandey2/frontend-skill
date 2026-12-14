@@ -1,0 +1,40 @@
+/* FormForge V2 Locked Design Tokens — Roadmap: editorial-portfolio */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --ff-bg: #F4F0E8;
+  --ff-surface: #FAF8F4;
+  --ff-raised: #EAE3D5;
+  --ff-text: #171614;
+  --ff-muted: #585249;
+  --ff-accent: #B4432C;
+  --ff-accent-on: #FAF8F4;
+  --ff-border: #CCC4B4;
+  --ff-focus: #B4432C;
+  --ff-error: #991B1B;
+  --ff-success: #166534;
+  --ff-disp: 'Fraunces', Georgia, serif;
+  --ff-body: 'DM Sans', sans-serif;
+  --ff-mono: 'IBM Plex Mono', monospace;
+  --ff-h1: clamp(2.85rem, 6.4vw, 5.4rem);
+  --ff-h2: clamp(1.55rem, 3vw, 2.35rem);
+  --ff-radius: 2px;
+  --ff-ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ff-bg-monochrome-grain {
+  background-color: var(--ff-bg);
+  background-image:
+    radial-gradient(720px 380px at 14% 0%, color-mix(in srgb, var(--ff-accent) 7%, transparent), transparent 68%),
+    repeating-linear-gradient(0deg, rgba(128, 128, 128, 0.03) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(128, 128, 128, 0.03) 0 1px, transparent 1px 3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

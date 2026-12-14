@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Inputs/Alaner-xs_chatty-snake-44.html",
     "raw_source_sha256": "2130d7a0b3c53f03eeb505e132f31c05f7c5e690593f4474483d50a26e39a3cb",
-    "adapted_sha256": "a1a81a7eaf1c66d64ba48fe9c608d4360256c259aeea63bc3ebd67567ba98363"
+    "adapted_sha256": "2a2e6e71bfd4f613e2bb70f7366b3616920f39c3728189e0d8364ef3ecc29cc6"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/inputs/cmp-inputs-password/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "focus/input-validity",
+  "duration_ms": 202,
+  "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "2a2e6e71bfd4f613e2bb70f7366b3616920f39c3728189e0d8364ef3ecc29cc6"
 }

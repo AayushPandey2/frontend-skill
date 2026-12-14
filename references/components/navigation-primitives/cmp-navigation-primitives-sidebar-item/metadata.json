@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "70b3ef4480ea0a436c29f35dac0901161389393857bec5eaded686418adfbf4b",
-    "adapted_sha256": "c92fe75aac7c7016222f38f3f93503649bd542a7738f9e3f39ae1302cb81cf35"
+    "adapted_sha256": "665a3f0797ae2e9a61086d3e6a8bd036f6e78a42dc090d965e514e3db0fc9a92"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T2-ops-dashboard"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "gesture",
+  "motion_intensity": "subtle",
+  "event_trigger": "hover/aria-current",
+  "duration_ms": 226,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "665a3f0797ae2e9a61086d3e6a8bd036f6e78a42dc090d965e514e3db0fc9a92"
 }

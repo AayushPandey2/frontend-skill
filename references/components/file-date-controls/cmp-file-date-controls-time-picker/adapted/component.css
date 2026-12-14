@@ -16,6 +16,9 @@
 .ff-fil-time-picker{display:grid;gap:6px;max-width:100%;min-width:0}.ff-fil-time-picker label{font-size:.9rem;font-weight:600}.ff-fil-time-picker input{width:100%;max-width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1.5px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:inherit;overflow:hidden}.ff-fil-time-picker__btn{min-height:44px;padding:8px 14px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:inherit;cursor:pointer;text-align:left}
 .ff-fil-time-picker--time-picker{border-radius:2px}
 .ff-fil-time-picker { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-fil-time-picker-v2 { from { transform: translateY(2px); } to { transform: translateY(0); } }
+.ff-fil-time-picker input, .ff-fil-time-picker button, .ff-fil-time-picker select { transition: transform 246ms cubic-bezier(0.22, 1, 0.36, 1), border-color 246ms ease; }
+.ff-fil-time-picker input:focus, .ff-fil-time-picker button:hover { transform: translateY(-1px); animation: ff-fil-time-picker-v2 246ms cubic-bezier(0.22, 1, 0.36, 1); }
 .ff-fil-time-picker :focus-visible, .ff-fil-time-picker:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-fil-time-picker, .ff-fil-time-picker * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .ff-fil-time-picker, .ff-fil-time-picker * { forced-color-adjust: auto; } }

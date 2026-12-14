@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Tooltips/G4b413l_dry-turtle-84.html",
     "raw_source_sha256": "00209774ef2fb1566c2b32269b7efc65d1ccfcb54c97929265a2cea3fd8c107d",
-    "adapted_sha256": "81d6baf55b2eb3529674bd152da612abb2113e3c32c9c7afbe19850d2770cb5b"
+    "adapted_sha256": "bcdccd50bc2d2e000591f3a483edb92386e8c1dfee541fc3ae5f739f974e5fdd"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/tooltips/cmp-tooltips-left/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "hover/focus-reveal",
+  "duration_ms": 176,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "bcdccd50bc2d2e000591f3a483edb92386e8c1dfee541fc3ae5f739f974e5fdd"
 }

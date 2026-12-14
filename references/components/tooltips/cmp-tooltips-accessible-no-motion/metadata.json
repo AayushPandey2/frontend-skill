@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Tooltips/Siyu1017_giant-catfish-51.html",
     "raw_source_sha256": "225e7d8c975354da5001efe358b5b3c87fd55c62a31fc66e97103319069465ad",
-    "adapted_sha256": "cfc9874c818aad5910cb159054b7a149799cf36933850b8315a42a78e8d5f246"
+    "adapted_sha256": "b23ddf02d788154aab282a0615343e5678e2a94ba2444eb7b5544e0e9e0335df"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T5-dev-docs"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "b23ddf02d788154aab282a0615343e5678e2a94ba2444eb7b5544e0e9e0335df"
 }

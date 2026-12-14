@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Radio-buttons/ChristosMourgelas_polite-rattlesnake-85.html",
     "raw_source_sha256": "91c2c68fe6daa33fe7bdad9ff402e3831aad05fe8c0372362abc7148318dd163",
-    "adapted_sha256": "51cc1ff182d28d75ec4cbf2bfe17bfe145bbd0ced5132e10cd7b23044be7b115"
+    "adapted_sha256": "c2d16c5af3bf722ac7cf5d1fd8fab439ad037a1621f4d78b7394c67f3bcba4ba"
   },
   "tokens": [
     "--ff-bg",
@@ -100,5 +100,15 @@
   "applied_in": [
     "H1-booking-workbench",
     "T6-mobile-onboarding"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "c2d16c5af3bf722ac7cf5d1fd8fab439ad037a1621f4d78b7394c67f3bcba4ba"
 }

@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Inputs/AbanoubMagdy1_afraid-yak-99.html",
     "raw_source_sha256": "c6d57ff2af73d470d743f01c041c0d3145424f3acae0b48a937904fb22d954c3",
-    "adapted_sha256": "f577837017e99f2f0d6b5dc7c6db6269bf7dd2b18fa272870fc58d5ec24f3502"
+    "adapted_sha256": "33763119187b2acb3abbea36494490157d5a03f278323532df9a278fe3551803"
   },
   "tokens": [
     "--ff-bg",
@@ -98,5 +98,15 @@
     "live_preview": "references/components/inputs/cmp-inputs-floating-label/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "focus/input-validity",
+  "duration_ms": 167,
+  "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "33763119187b2acb3abbea36494490157d5a03f278323532df9a278fe3551803"
 }

@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "2ad16ace56f25f0e6a6b9b657dbcff632daec80ea8626c5095a887260bd75e63",
-    "adapted_sha256": "f6a11aa7b0904561da6a654df401c80dc880d1a8a4da5a75498683c6dbde8250"
+    "adapted_sha256": "8156d7085328dcba3a55301a9d9ce9c25e7b2139de7a40f2a1bda94e3412a59d"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/navigation-primitives/cmp-navigation-primitives-mobile-hamburger/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "gesture",
+  "motion_intensity": "subtle",
+  "event_trigger": "hover/aria-current",
+  "duration_ms": 198,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "8156d7085328dcba3a55301a9d9ce9c25e7b2139de7a40f2a1bda94e3412a59d"
 }

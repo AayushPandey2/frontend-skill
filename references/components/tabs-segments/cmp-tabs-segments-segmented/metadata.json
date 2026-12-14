@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "a2140040ac5befbd29470b96aa571b8cf27598c2c789e881b41bf2c0140ccb98",
-    "adapted_sha256": "6d8c02d2f868ae0869cd553b37ec4a4935e33f454759ab97ba24280e6e3e1de1"
+    "adapted_sha256": "431882ef3ab1de20d39cd4227b92f3e03765c57d509c221d1e97bfdba5880a1c"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T1-saas-landing"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "click/aria-selected",
+  "duration_ms": 239,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "431882ef3ab1de20d39cd4227b92f3e03765c57d509c221d1e97bfdba5880a1c"
 }

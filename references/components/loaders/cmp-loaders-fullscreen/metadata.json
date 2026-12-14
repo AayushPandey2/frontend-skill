@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "loaders/Ali-Tahmazi99_bad-wasp-77.html",
     "raw_source_sha256": "2c605d834cfb0c60513365f2c07df2eaebfc0a55fd2d9e96423e813bb0288bf2",
-    "adapted_sha256": "72c351537eeae7145fd871f684fb034c627d757d7529bb9c188d278fd1a7e592"
+    "adapted_sha256": "ad1c9663f07497c396a2eae490a7ce12be4542cbcd30a9fee8bb26cf7221718c"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/loaders/cmp-loaders-fullscreen/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "ambient",
+  "motion_intensity": "moderate",
+  "event_trigger": "loading-active",
+  "duration_ms": 650,
+  "easing": "linear",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "ad1c9663f07497c396a2eae490a7ce12be4542cbcd30a9fee8bb26cf7221718c"
 }

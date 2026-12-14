@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Toggle-switches/AIVIIID_spicy-horse-27.html",
     "raw_source_sha256": "f55255beb954f24e4de9fad31c653f47b60e79bbd9577a8b90d366f9c1c400a7",
-    "adapted_sha256": "786c882282c9b4ef478d7f59f533042bfe69b2c6efb2301d980f6dd23228c583"
+    "adapted_sha256": "4d5e091d2e2e44e1a3c4290a611ba6a96ef0cd109c01102d26b08bae59bf25d0"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/switches/cmp-switches-minimal/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "4d5e091d2e2e44e1a3c4290a611ba6a96ef0cd109c01102d26b08bae59bf25d0"
 }

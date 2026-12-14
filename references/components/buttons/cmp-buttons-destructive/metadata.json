@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Buttons/3bdel3ziz-T_brown-earwig-37.html",
     "raw_source_sha256": "a97690d9b1531c14dc289ca01eac9288efa96376d22d78647c8f527708e767e1",
-    "adapted_sha256": "ac579012080dfc90bac03e838a246f79efdd3e6cc08603ae85456f5e8883af3a"
+    "adapted_sha256": "31157db8458d6e052498ab820fe1894e393563bae0ab5f668c377cbbcfc5f6bb"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
     "live_preview": "references/components/buttons/cmp-buttons-destructive/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "gesture",
+  "motion_intensity": "moderate",
+  "event_trigger": "hover/active/click",
+  "duration_ms": 157,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "31157db8458d6e052498ab820fe1894e393563bae0ab5f668c377cbbcfc5f6bb"
 }

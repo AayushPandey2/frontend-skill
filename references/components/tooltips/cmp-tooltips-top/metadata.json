@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Tooltips/Cksunandh_afraid-snail-51.html",
     "raw_source_sha256": "b81bd78d8fef29f9625a354862971e0853905d348f41a9e36d5722e050ed6668",
-    "adapted_sha256": "df261c4259e0fe6b74d353ae7b1e382872f9545df11133ba13c0c4eb6af28e27"
+    "adapted_sha256": "08e8a3d3b2fe608404b4af38f16c3cea30268b1d844ba582e63314325bddbffa"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/tooltips/cmp-tooltips-top/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "hover/focus-reveal",
+  "duration_ms": 211,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "08e8a3d3b2fe608404b4af38f16c3cea30268b1d844ba582e63314325bddbffa"
 }

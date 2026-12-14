@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Forms/AnthonyPreite_cowardly-cougar-44.html",
     "raw_source_sha256": "5eb38946089599df7035be9b14fcef6ca76f0efdeb8f0a970a32bdf8ebae1561",
-    "adapted_sha256": "5740024e65166398845eab42e8ae1a10b59b2d0a97b29c430a515d39bde4d8d3"
+    "adapted_sha256": "8ec65cd3e91f2368f07b2e765c02e02e9fd670e7dcee6bdac7902f10086f0361"
   },
   "tokens": [
     "--ff-bg",
@@ -100,5 +100,15 @@
   "applied_in": [
     "T1-saas-landing",
     "T4-editorial-portfolio"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "8ec65cd3e91f2368f07b2e765c02e02e9fd670e7dcee6bdac7902f10086f0361"
 }

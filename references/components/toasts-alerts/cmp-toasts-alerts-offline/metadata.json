@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Notifications/guilhermeyohan_white-cat-52.html",
     "raw_source_sha256": "85269d6cf5874858958502fb01a6a2e6a1055d11c77f331631f04d1767197d59",
-    "adapted_sha256": "07c8bf933f5c6af72ccea287ffc2b37f08e1060a840fd123132255d5bdb6a36b"
+    "adapted_sha256": "20bf5309c3e097f92e925606f78119dfab2621b2061718ffd52a5a217fc57c06"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/toasts-alerts/cmp-toasts-alerts-offline/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "alert/status-enter",
+  "duration_ms": 251,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "20bf5309c3e097f92e925606f78119dfab2621b2061718ffd52a5a217fc57c06"
 }

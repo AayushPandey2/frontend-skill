@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "9bf75c75cd8cace9b52f15418c7519c6a0b8cf3d55f9b286f14c35296b199f91",
-    "adapted_sha256": "e0396530142d55118ab5093f4299ad748cceee6ac1d043cf2c36c97cd0281fdd"
+    "adapted_sha256": "e029bacb8edea7fc82df227d17f64d7354988efaa3fe2d94836e9e16cd99221a"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/badges-chips/cmp-badges-chips-avatar-chip/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "data",
+  "motion_intensity": "subtle",
+  "event_trigger": "state-change/hover",
+  "duration_ms": 160,
+  "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "e029bacb8edea7fc82df227d17f64d7354988efaa3fe2d94836e9e16cd99221a"
 }

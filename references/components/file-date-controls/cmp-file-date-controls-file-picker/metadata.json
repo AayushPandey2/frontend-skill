@@ -100,5 +100,15 @@
   "applied_in": [
     "H1-booking-workbench",
     "T6-mobile-onboarding"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "06fb6d52d52a22d38b6dbdd20af08b5785273feb8c7362f73fe611160d69dbb3"
 }

@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Checkboxes/DaniloMGutavo_stupid-mouse-85.html",
     "raw_source_sha256": "7ac717f14df009d5e0f56e9fdfae4b05da043b9a7e9e93177e81a98d5b2c6817",
-    "adapted_sha256": "7d740a12049bd84d0669926d6a9e4154de40ad36b19977fdf287a0c31c8094c0"
+    "adapted_sha256": "6463c5d4d042c4119b0b3e7acaa6adc521c45e668846f2fcb9c65b24817ac080"
   },
   "tokens": [
     "--ff-bg",
@@ -99,5 +99,15 @@
   },
   "applied_in": [
     "T3-commerce-catalog"
-  ]
+  ],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "change/checked",
+  "duration_ms": 233,
+  "easing": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "6463c5d4d042c4119b0b3e7acaa6adc521c45e668846f2fcb9c65b24817ac080"
 }

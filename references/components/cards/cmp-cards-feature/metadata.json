@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Cards/AbanoubMagdy1_hard-zebra-100.html",
     "raw_source_sha256": "8cbc6fb1a58730a6d2419cc5c19894d2839b3012614e8e48f33342400ef96859",
-    "adapted_sha256": "99e975f5f1bf6a43d731b83dc1c40ba810d82f065a00cc343cb9fb2ed3d524b2"
+    "adapted_sha256": "f797d43a982bc46aa49840d6296f791138493579246402c08e0044d6d301e2be"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/cards/cmp-cards-feature/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "gesture",
+  "motion_intensity": "moderate",
+  "event_trigger": "hover/focus/expand",
+  "duration_ms": 227,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "f797d43a982bc46aa49840d6296f791138493579246402c08e0044d6d301e2be"
 }

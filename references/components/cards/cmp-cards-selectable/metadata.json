@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Cards/AnthonyPreite_tiny-shrimp-10.html",
     "raw_source_sha256": "d041027db5e47b91337a697832149c7ceabb8d3a55059fd0b0592fbbb96132d5",
-    "adapted_sha256": "071808fa6edbcf37ec1c13fbcb19e722a378b1f859e9e784503f972f2e18def4"
+    "adapted_sha256": "0bd9118e71bcd3aa8f49d3171f5369ecd52009bf147001ad6e08ab25170cec6b"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/cards/cmp-cards-selectable/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "gesture",
+  "motion_intensity": "moderate",
+  "event_trigger": "hover/focus/expand",
+  "duration_ms": 283,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "0bd9118e71bcd3aa8f49d3171f5369ecd52009bf147001ad6e08ab25170cec6b"
 }

@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Tooltips/MRez321_nice-stingray-21.html",
     "raw_source_sha256": "71a81b2f562502bee703abeb26dd22194c4ea3e74803acff9a39ad49845fda12",
-    "adapted_sha256": "0248a80f0bff168c18d325641640f359b50db6cef5372f0b57e4aed49ced8d45"
+    "adapted_sha256": "9c5a532afaee685a9c9306c59de5f8d1c89d0f2478b9a04c92cd7ac779ec695b"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/tooltips/cmp-tooltips-truncated-text/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "subtle",
+  "event_trigger": "hover/focus-reveal",
+  "duration_ms": 218,
+  "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "9c5a532afaee685a9c9306c59de5f8d1c89d0f2478b9a04c92cd7ac779ec695b"
 }

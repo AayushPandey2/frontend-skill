@@ -37,10 +37,13 @@
 .ff-dia-command-palette__btn,.ff-dia-command-palette__c{min-height:44px;padding:8px 14px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:600 .9rem/1.2 inherit;cursor:pointer}.ff-dia-command-palette__dlg{border:1px solid var(--ff-border);border-radius:10px;background:var(--ff-surface);color:var(--ff-text);padding:20px;max-width:min(440px,calc(100vw - 24px))}.ff-dia-command-palette__dlg:modal{overscroll-behavior:contain}.ff-dia-command-palette__dlg::backdrop{background:rgba(0,0,0,.55);overflow:hidden;overscroll-behavior:contain}
 .ff-dia-command-palette--command-palette{gap:12px}
 .ff-dia-command-palette { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-dia-command-palette-v2 { from { opacity: 0.7; transform: translateY(7px) scale(0.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.ff-dia-command-palette > * { transition: transform 254ms cubic-bezier(0.16, 1, 0.3, 1), opacity 254ms ease; }
+.ff-dia-command-palette [open], .ff-dia-command-palette [role='listbox'], .ff-dia-command-palette [role='menu'], .ff-dia-command-palette [role='tooltip'] { animation: ff-dia-command-palette-v2 254ms cubic-bezier(0.16, 1, 0.3, 1); }
+.ff-dia-command-palette button:hover { transform: translateX(4px); }
 .ff-dia-command-palette :focus-visible, .ff-dia-command-palette:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-dia-command-palette, .ff-dia-command-palette * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .ff-dia-command-palette, .ff-dia-command-palette * { forced-color-adjust: auto; } }
-
 </style>
 </head>
 <body>

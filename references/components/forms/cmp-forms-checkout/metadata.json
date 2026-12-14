@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Forms/Cksunandh_purple-zebra-43.html",
     "raw_source_sha256": "87fc22dae59802393f478bdfae4766b05d62baf09b15e39e3b44696befa2a7a8",
-    "adapted_sha256": "56245a07f72b45159a362f0a1f4d335047f78730277634429032203e94f2b09a"
+    "adapted_sha256": "fddd3031b20ba5f19e0782c34ba87817f5277f601114de4545a5a7077883c88d"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/forms/cmp-forms-checkout/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "state",
+  "motion_intensity": "moderate",
+  "event_trigger": "step/submit-state",
+  "duration_ms": 220,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "fddd3031b20ba5f19e0782c34ba87817f5277f601114de4545a5a7077883c88d"
 }

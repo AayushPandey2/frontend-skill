@@ -43,10 +43,12 @@
 .ff-for-settings__d { font-size: 0.85rem; color: var(--ff-muted); }
 .ff-for-settings__s { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 6px; background: var(--ff-accent); color: var(--ff-accent-on); font: 600 0.92rem/1.2 inherit; cursor: pointer; }
 .ff-for-settings { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-for-settings-v2 { from { transform: translateY(5px); } to { transform: translateY(0); } }
+.ff-for-settings input, .ff-for-settings button, .ff-for-settings select { transition: transform 269ms cubic-bezier(0.22, 1, 0.36, 1), border-color 269ms ease; }
+.ff-for-settings input:focus, .ff-for-settings button:hover { transform: translateY(-4px); animation: ff-for-settings-v2 269ms cubic-bezier(0.22, 1, 0.36, 1); }
 .ff-for-settings :focus-visible, .ff-for-settings:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-for-settings, .ff-for-settings * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .ff-for-settings, .ff-for-settings * { forced-color-adjust: auto; } }
-
 </style>
 </head>
 <body>

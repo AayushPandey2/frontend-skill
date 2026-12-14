@@ -46,7 +46,7 @@
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "loaders/Abrar-Hussain1_lovely-rabbit-61.html",
     "raw_source_sha256": "865ffccda69022edccdf494301587ac2adca5fce433a21b22fd7fd729d81bd27",
-    "adapted_sha256": "e50f400b88a196c5117acec73bf0fa922220fafdc66a573d1451417d8c4ef59d"
+    "adapted_sha256": "fd46fb8c3cbbb3d6aa8642f5cffa9d34bed680ac72bc7b6c5d5349c6d291a20b"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/loaders/cmp-loaders-progress-bar/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "static",
+  "motion_intensity": "none",
+  "event_trigger": "click/keyboard-static",
+  "duration_ms": 0,
+  "easing": "none",
+  "interruption_safe": true,
+  "reduced_motion_path": "native-static-baseline",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "fd46fb8c3cbbb3d6aa8642f5cffa9d34bed680ac72bc7b6c5d5349c6d291a20b"
 }

@@ -17,6 +17,10 @@
 .ff-too-right--right{border-top-width:3px}
 .ff-too-right__t{top:0;left:calc(100% + 6px)}
 .ff-too-right { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-too-right-v2 { from { opacity: 0.7; transform: translateY(6px) scale(0.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.ff-too-right > * { transition: transform 190ms cubic-bezier(0.16, 1, 0.3, 1), opacity 190ms ease; }
+.ff-too-right [open], .ff-too-right [role='listbox'], .ff-too-right [role='menu'], .ff-too-right [role='tooltip'] { animation: ff-too-right-v2 190ms cubic-bezier(0.16, 1, 0.3, 1); }
+.ff-too-right button:hover { transform: translateX(3px); }
 .ff-too-right :focus-visible, .ff-too-right:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-too-right, .ff-too-right * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .ff-too-right, .ff-too-right * { forced-color-adjust: auto; } }

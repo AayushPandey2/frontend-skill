@@ -46,7 +46,7 @@
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "a8b03228825cab7948172f6eb4383500d40fac71ae7bcf36fd7ff0316c52055f",
-    "adapted_sha256": "c29ecb87d8aa6b4656d11d27b2ac695717b8be1289f80195abaab448fb1474ed"
+    "adapted_sha256": "70b44563cc5ac7f6df9ca1307c3706b2aba7292672669624210c91ac666929e3"
   },
   "tokens": [
     "--ff-bg",
@@ -97,5 +97,15 @@
     "live_preview": "references/components/sliders-steppers/cmp-sliders-steppers-labeled-scale/preview/index.html",
     "verified_at": "2026-12-13"
   },
-  "applied_in": []
+  "applied_in": [],
+  "version": "2.0.0",
+  "motion_class": "gesture",
+  "motion_intensity": "subtle",
+  "event_trigger": "input/step-change",
+  "duration_ms": 154,
+  "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+  "interruption_safe": true,
+  "reduced_motion_path": "static-instant-state",
+  "fallback_path": "adapted/component.html",
+  "version_hash": "70b44563cc5ac7f6df9ca1307c3706b2aba7292672669624210c91ac666929e3"
 }

@@ -22,6 +22,9 @@
 .ff-inp-floating-label__msg { font-size: 0.84rem; color: var(--ff-muted); }
 .ff-inp-floating-label__msg[data-err="true"] { color: var(--ff-error); font-weight: 600; }
 .ff-inp-floating-label { color: var(--ff-text); max-width: 100%; min-width: 0; }
+@keyframes ff-inp-floating-label-v2 { from { transform: translateY(3px); } to { transform: translateY(0); } }
+.ff-inp-floating-label input, .ff-inp-floating-label button, .ff-inp-floating-label select { transition: transform 167ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 167ms ease; }
+.ff-inp-floating-label input:focus, .ff-inp-floating-label button:hover { transform: translateY(-2px); animation: ff-inp-floating-label-v2 167ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 .ff-inp-floating-label :focus-visible, .ff-inp-floating-label:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-inp-floating-label, .ff-inp-floating-label * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .ff-inp-floating-label, .ff-inp-floating-label * { forced-color-adjust: auto; } }

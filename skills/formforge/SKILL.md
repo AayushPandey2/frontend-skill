@@ -1,48 +1,44 @@
 ---
 name: formforge
-description: Enforce zero-slop frontend design, site-type roadmaps, mandatory local component integration, deliberate webfont pairings, and two-agent Builder/Checker verification. Use for /formforge commands, UI generation, UI critique, and frontend implementation. Skip unrelated work.
+description: Enforce motion-first, evidence-verified frontend design using site-type roadmaps, V2 component resolution, measurable motion traces, and two-agent verification. Use for /formforge commands, UI generation, UI critique, and frontend implementation. Skip unrelated work.
 license: MIT
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
-# Formforge — Hard Design & Build Router
+# Formforge — V2 Motion-First & Evidence-Enforced Router
 
-**DIRECT CODE GENERATION IS FORBIDDEN.** You MUST NOT write HTML, CSS, or JSX directly from a user prompt. Every UI build MUST execute the 4-stage pipeline below in strict order and pass both `scripts/audit-generation` and Agent 2's adversarial sign-off before delivery.
+**DIRECT CODE GENERATION IS FORBIDDEN.** Execute `DESIGN -> SELECT -> LOAD -> IMPLEMENT -> PROVE` (`runtime/v2-contract.md`) through the matching roadmap and two-agent pipeline before delivering any website or UI build.
 
 For `/formforge <verb> [target]`, match the verb exactly in the [command index](commands/INDEX.md). Read that playbook and its required context before acting. Never turn arbitrary input into a path.
 
-## Mandatory Execution Flow (No Exceptions)
+## Mandatory V2 Execution Pipeline
 
-1. **Stage 1 — Classify & Lock Roadmap:**
-   Route the request to the matching specification in `guides/roadmaps/` and read it in full:
-   - `guides/roadmaps/saas-landing.md`
-   - `guides/roadmaps/dashboard-app.md`
-   - `guides/roadmaps/ecommerce-store.md`
-   - `guides/roadmaps/editorial-portfolio.md`
-   - `guides/roadmaps/developer-docs.md`
-   - `guides/roadmaps/mobile-settings-flows.md`
+1. **Stage 1 — Classify & Design (`guides/roadmaps/<type>.md` + `DESIGN`):**
+   - Route the brief to the exact roadmap in `guides/roadmaps/` (`saas-landing`, `dashboard-app`, `ecommerce-store`, `editorial-portfolio`, `developer-docs`, `mobile-settings-flows`).
+   - Emit `audit-workspace/brief.json`, `design-concepts.json` (`>= 3` structurally distinct concepts for creative briefs), and `ui-inventory.json`.
+   - Lock non-default Display + Body (+ Mono) `@import`/`@font-face` typography and palette/surface tokens in `design-tokens.css` FIRST.
 
-2. **Stage 2 — Execute Agent 1 (The Builder):**
-   Follow `runtime/agent-builder.md` strictly:
-   - Lock palette, surface atmosphere, and an explicit non-default Display + Body (+ Mono) `@import` / `@font-face` pairing into `design-tokens.css` FIRST.
-   - Retrieve and open local `adapted/` source + `README.md` from `references/manifest.json` / `references/components/` meeting every roadmap-required family and `min_components` quota.
-   - Assemble cohesive interactive code (zero dead controls, `360px`/`768px`/`1280px`/`1440px` responsive, `prefers-reduced-motion`).
-   - Emit `design-use-manifest.json` recording `roadmap`, `design_tokens_path`, `fonts`, and every component `source_path`.
+2. **Stage 2 — Resolve & Load (`SELECT` + `LOAD`):**
+   - Query local components via `python3 scripts/resolve-references --brief ... --families ... --top 3` (or [catalog index](references/catalog-index.md) in portable standalone installs where repo scripts are unavailable—label offline/manual fallback honestly).
+   - Emit `audit-workspace/reference-plan.json` and read each selected component's `README.md` + `adapted/` files BEFORE authoring UI code.
 
-3. **Stage 3 — Execute Automated Gate (`scripts/audit-generation` + Playwright):**
-   ```bash
-   python3 scripts/audit-generation <output_dir>
-   node scripts/verify-site.mjs <output_dir>
-   ```
-   A non-zero exit code blocks handoff immediately. Fix all failures before Stage 4.
+3. **Stage 3 — Implement & Prove (`IMPLEMENT` + `PROVE`):**
+   - Build cohesive, interactive, accessible code following `runtime/agent-builder.md`, emitting `design-use-manifest.json` and `audit-workspace/reference-usage.json` (`>= 90%` verified eligible coverage).
+   - Run automated checkout enforcement:
+     ```bash
+     python3 scripts/audit-generation <output_dir>
+     python3 scripts/verify-usage <output_dir>
+     node scripts/audit-motion.mjs <output_dir>
+     node scripts/verify-site.mjs <output_dir>
+     python3 scripts/compare-benchmarks.py --fail-on-clone <prior_dirs...> <output_dir>
+     ```
 
-4. **Stage 4 — Execute Agent 2 (The Checker / Adversarial Critic):**
-   Run `runtime/agent-checker.md` as an independent adversarial audit across all 5 gates (Component Usage, Typography, Anti-AI-Slop Visuals, Roadmap Compliance, Real Functionality & A11y).
-   - If `VERDICT: REJECT`, write line-numbered defects to `reports/checker-verdict.md` and return to Stage 2.
-   - Repeat up to 3 Builder -> Checker cycles until `VERDICT: PASS`. Never deliver an unapproved build.
+4. **Stage 4 — Independent Checker Sign-Off (`runtime/agent-checker.md`):**
+   - Run Agent 2's 6-gate audit and Master Prompt B 100-point rubric (`>= 90/100`, `>= 17/20` distinctiveness, `>= 12/15` interaction craft).
+   - Loop rejections cleanly up to the bounded round cap until `VERDICT: PASS` / `ACCEPTED`. Never deliver an unverified or blocked build as passed.
 
-## Reference Catalog & Supporting Domains
+## Local Skill Domain References
 
 - Portable catalog index: [catalog index](references/catalog-index.md)
 - Reference pipeline details: [reference pipeline](references/reference-pipeline.md)
