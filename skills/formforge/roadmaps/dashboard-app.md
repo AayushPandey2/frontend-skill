@@ -9,7 +9,7 @@
 - **Anti-Card-in-Card Rule:** Never nest rounded boxes inside rounded boxes unnecessarily. Use clean hairline dividers inside panels, `1px` crisp borders, and `8px–10px` structural radii.
 
 ## 2. Mandatory Component Quota
-Pull and adapt at least **6 components** from `references/components/`:
+Pull and adapt at least **6 components** from `catalog/components/`:
 1. `navigation-primitives` (app rail / workspace header with breadcrumbs or section tabs)
 2. `cards` (KPI / telemetry summary cards with `tabular-nums`)
 3. `inputs` (clearable filter search input with `Escape` reset)

@@ -65,6 +65,6 @@ Use native disclosure and popover semantics where they fit. For custom composite
 
 ## Catalog retrieval & usage traceability
 
-Before building any required button, form control, tab bar, dialog, drawer, tooltip, menu or navigation primitive, retrieve top-3 eligible references from [the portable catalog index](catalog-index.md) (or `scripts/retrieve-references.py` in checkout), open the chosen `adapted/component.*` files, bind tokens, and record usage in `design-use-manifest.json` per [the reference pipeline](reference-pipeline.md). Keep one state owner and derive checked, selected, expanded and busy states cleanly.
+Before building any required button, form control, tab bar, dialog, drawer, tooltip, menu or navigation primitive, retrieve top-3 eligible references from [the portable catalog index](catalog-index.md) (or `scripts/resolve-references` in checkout), open the chosen `adapted/component.*` files, bind tokens, and record usage in `design-use-manifest.json` per [the reference pipeline](reference-pipeline.md). Keep one state owner and derive checked, selected, expanded and busy states cleanly.
 
 [Base UI](https://base-ui.com/) · [Radix Primitives](https://www.radix-ui.com/primitives) · [shadcn/ui](https://ui.shadcn.com/) · [Origin UI](https://originui.com/) · [Uiverse](https://uiverse.io/) · [Magic UI](https://magicui.design/)

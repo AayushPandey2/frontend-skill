@@ -11,10 +11,10 @@ Read the brief, shared components, data contract and project test scripts.
 
 ## Execution Steps
 
-1. Parse the brief, determine required UI primitive families, and run `scripts/retrieve-references.py` (or inspect [catalog-index](../references/catalog-index.md) offline) to select coherent visual tokens and top-3 component candidates.
-2. Open the selected local `adapted/` component files and `README.md` BEFORE writing code; adapt into one cohesive token system without global CSS leaks, and emit `design-use-manifest.json` with preserved license notices.
+1. Parse the brief, classify into a roadmap under `roadmaps/`, and run `scripts/resolve-references` (or inspect [catalog-index](../references/catalog-index.md) offline) to select coherent visual tokens and top-3 component candidates.
+2. Lock `design-tokens.css`, open the selected local `adapted/` component files and `README.md` BEFORE writing code, adapt into one cohesive token system without global CSS leaks, and emit `design-use-manifest.json` + `audit-workspace/` with preserved license notices.
 3. Implement semantic HTML, working interactive states, empty/error recovery, keyboard contracts, and `prefers-reduced-motion` fallbacks across `360`, `768`, `1280`, and `1440` CSS px.
-4. Run `scripts/check-reference-usage.py`, `scripts/verify-site.mjs`, and G01–G08; fix all P0/P1 defects and re-verify.
+4. Run `scripts/audit-generation`, `scripts/verify-usage`, `scripts/audit-motion.mjs`, `scripts/verify-site.mjs`, and G01–G08; fix all P0/P1 defects and re-verify.
 
 ## Hard Guardrails
 

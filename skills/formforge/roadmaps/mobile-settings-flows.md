@@ -10,7 +10,7 @@
 - **Focus Craft:** Clear step progression, inline feedback, and unambiguous primary vs. destructive actions.
 
 ## 2. Mandatory Component Quota
-Pull and adapt at least **5 components** from `references/components/`:
+Pull and adapt at least **5 components** from `catalog/components/`:
 1. `forms` (multi-step wizard or structured settings flow retaining state across Back/Next)
 2. `inputs` (floating-label or masked OTP/formatted input with inline validation + `aria-describedby`)
 3. `switches` or `checkboxes` / `radio-buttons` (accessible preference toggles or plan choices)

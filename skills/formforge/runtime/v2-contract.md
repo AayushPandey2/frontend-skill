@@ -1,6 +1,6 @@
 # FormForge V2 Runtime Contract (`DESIGN -> SELECT -> LOAD -> IMPLEMENT -> PROVE`)
 
-**Enforcement Policy:** Host Markdown instructions alone are advisory unless backed by executable validation. Inside the repository checkout, V2 gates are enforced programmatically by `scripts/resolve-references`, `scripts/audit-generation`, `scripts/verify-usage`, `scripts/audit-motion.mjs`, `scripts/verify-site.mjs`, and `scripts/compare-benchmarks.py`. In standalone portable installs without checkout tooling, reviewers MUST apply the same checks manually and label automated checks `UNAVAILABLE / MANUAL_FALLBACK`.
+**Enforcement Policy:** Host Markdown instructions alone are advisory unless backed by executable validation. Inside the repository checkout, V2 gates are enforced programmatically by `scripts/resolve-references`, `scripts/audit-generation`, `scripts/verify-usage`, `scripts/audit-motion.mjs`, and `scripts/verify-site.mjs`. In standalone portable installs without checkout tooling, reviewers MUST apply the same checks manually and label automated checks `UNAVAILABLE / MANUAL_FALLBACK`.
 
 ---
 

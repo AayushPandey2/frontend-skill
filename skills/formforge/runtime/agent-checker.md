@@ -16,8 +16,8 @@ If ANY command exits non-zero, issue `VERDICT: REJECT` immediately.
 1. **Component Usage & Traceability (`verify-usage`):** `>= 90%` verified coverage on eligible instances, exact `sourcePath` + `sourceHash` match, zero comment-only/dead-import claims, MIT attribution preserved.
 2. **Motion Evidence (`audit-motion.mjs`):** Every animated instance (`motion_class != "static"`) shows real measurable before/mid/settled geometric/transform/clip/stroke delta, survives rapid interruption, and completes functionally with `0` running animations under `prefers-reduced-motion: reduce`.
 3. **Typography & Scale:** Real `@import`/`@font-face` Display + Body (+ Mono) webfonts applied cleanly (`h1/body >= 2.0`, `tabular-nums` on data/counters, zero fallback-only default stacks).
-4. **Anti-AI-Slop & Novelty (`compare-benchmarks.py`):** Visually inspect `desktop-1440.png` and `mobile-360.png`. Reject flat `#FFF`/`#000` canvases, cookie-cutter SaaS skeletons, unmotivated glowing blobs, card-in-card slop, or cloned visual signatures across unrelated briefs.
-5. **Roadmap & Brief Accuracy:** All `guides/roadmaps/<type>.md` sections, signature interaction, empty/error/loading states, and authentic copy present (no fake metrics/testimonials).
+4. **Anti-AI-Slop & Visual Novelty:** Visually inspect `desktop-1440.png` and `mobile-360.png`. Reject flat `#FFF`/`#000` canvases, cookie-cutter SaaS skeletons, unmotivated glowing blobs, card-in-card slop, or cloned visual signatures across unrelated briefs.
+5. **Roadmap & Brief Accuracy:** All `skills/formforge/roadmaps/<type>.md` sections, signature interaction, empty/error/loading states, and authentic copy present (no fake metrics/testimonials).
 6. **Accessibility & Multi-Width Hygiene (`verify-site.mjs`):** `0` console/page errors, `0` undefined `--ff-*` tokens, `0` overflow across `360/768/1280/1440`, `0` critical/serious `axe` violations, visible focus, no traps.
 
 ## Master Prompt B 100-Point Scoring & Rejection Loop

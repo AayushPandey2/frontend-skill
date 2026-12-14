@@ -6,11 +6,11 @@
 - **Recommended Supporting Families:** `toasts-alerts`, `badges-chips`
 
 ## 1. Visual Direction & Atmosphere
-- **Canvas & Surface:** Tinted neutral paper or obsidian ground (`#F4F7FB` or `#0D1117` — never raw `#FFFFFF` or `#000000`). Layer a subtle CSS texture from `references/visual/backgrounds/` (`dot-matrix`, `fine-grid`, `radial-halo`) plus hairline `1px` borders separating planes.
+- **Canvas & Surface:** Tinted neutral paper or obsidian ground (`#F4F7FB` or `#0D1117` — never raw `#FFFFFF` or `#000000`). Layer a subtle CSS texture from `catalog/visual/backgrounds/` (`dot-matrix`, `fine-grid`, `radial-halo`) plus hairline `1px` borders separating planes.
 - **Depth & Restraint:** Avoid heavy drop shadows on every block and ban neon purple/indigo radial blobs floating behind centered text. Use specular top highlights (`inset 0 1px 0 rgba(255,255,255,0.16)`) and crisp tonal steps.
 
 ## 2. Mandatory Component Quota
-Pull and adapt at least **5 components** from `references/components/`:
+Pull and adapt at least **5 components** from `catalog/components/`:
 1. `navigation-primitives` (sticky or hairline top bar / responsive drawer)
 2. `buttons` (tactile primary CTA + secondary/split action — never plain hover-darken boxes)
 3. `tabs-segments` (interactive workflow/architecture mode switcher)
@@ -30,6 +30,6 @@ Must load and apply explicit non-default webfonts via `<link>` or `@import`:
 ## 5. Step-by-Step Build Sequence
 1. Classify request as `saas-landing`.
 2. Write `design-tokens.css` locking palette tokens, background pattern CSS, and `@import` Display + Body + Mono fonts.
-3. Open `references/manifest.json` -> read `adapted/` + `README.md` of >= 5 components across the required families.
+3. Open `catalog/manifest.json` -> read `adapted/` + `README.md` of >= 5 components across the required families.
 4. Build layout with real interactive tabs, validated signup/demo form, and tactile CTAs.
 5. Emit `design-use-manifest.json` listing `roadmap: "saas-landing"`, loaded `fonts`, and all component source paths.

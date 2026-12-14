@@ -67,12 +67,12 @@ class RepositoryIntegrity(unittest.TestCase):
         self.assertIn("Validation passed", proc.stdout)
 
     def test_laboratory_ui_lint_clean(self):
-        errors, count = v.lint_ui(v.ROOT / "references/laboratory")
+        errors, count = v.lint_ui(v.ROOT / "catalog/laboratory")
         self.assertEqual(errors, [])
         self.assertGreaterEqual(count, 24)
 
     def test_animated_svg_assets_complete(self):
-        svgs = list((v.ROOT / "references/assets").glob("*/*.svg"))
+        svgs = list((v.ROOT / "catalog/assets").glob("*/*.svg"))
         self.assertEqual(len(svgs), 15)
         for svg in svgs:
             self.assertEqual(list(v.svg_errors(svg.read_text(encoding="utf-8"), artwork=True)), [], msg=str(svg))

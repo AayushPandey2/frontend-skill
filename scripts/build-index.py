@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REF = ROOT / "references"
+REF = ROOT / "catalog"
 SKILL_REF = ROOT / "skills/formforge/references"
 
 def build():
@@ -91,14 +91,14 @@ def build():
         "# Portable Reference Catalog Index",
         "",
         "Compact offline/standalone index of Formforge visual systems and UI primitive families.",
-        "When executing inside the source repository, query live local implementations via `scripts/retrieve-references.py` and verify integration with `scripts/check-reference-usage.py`.",
+        "When executing inside the source repository, query live local implementations via `scripts/resolve-references` and verify integration with `scripts/audit-generation` and `scripts/verify-usage`.",
         "",
         f"Source MIT Archive: [Uiverse Galaxy](https://github.com/uiverse-io/galaxy) · Accessibility Contract: [W3C WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/)",
         "",
         "## Mandatory Runtime Retrieval Command",
         "",
         "```sh",
-        "python3 scripts/retrieve-references.py --brief \"SaaS billing landing\" --direction product-led --families buttons,tabs-segments,cards,forms,accordions --top 3",
+        "python3 scripts/resolve-references --brief \"SaaS billing landing\" --families buttons,tabs-segments,cards,forms,accordions --top 3",
         "```",
         "",
         f"## Component Families ({len(by_fam)} active families, {len(components['accepted'])} accepted primitives)",

@@ -9,7 +9,7 @@
 - **Framing:** Architectural `2px–6px` image/card corners with hairline frames instead of bubbly generic SaaS shadows.
 
 ## 2. Mandatory Component Quota
-Pull and adapt at least **5 components** from `references/components/`:
+Pull and adapt at least **5 components** from `catalog/components/`:
 1. `navigation-primitives` (store header with live cart count badge + category filter bar)
 2. `cards` (product cards with quick-variant / hover-swap state and price alignment)
 3. `badges-chips` (collection/material tags & stock indicator chips)

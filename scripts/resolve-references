@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST_PATH = ROOT / "references" / "manifest.json"
+MANIFEST_PATH = ROOT / "catalog" / "manifest.json"
 
 
 def _score_candidate(comp, brief_words, motion_class, motion_profile):

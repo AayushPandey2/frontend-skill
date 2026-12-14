@@ -9,7 +9,7 @@
 - **Readability First:** Prioritize crisp code-block contrast, `1px` hairline borders, `6px` structural radius, and zero decorative visual noise over prose.
 
 ## 2. Mandatory Component Quota
-Pull and adapt at least **5 components** from `references/components/`:
+Pull and adapt at least **5 components** from `catalog/components/`:
 1. `navigation-primitives` (collapsible/responsive left doc tree + sticky page outline)
 2. `inputs` (instant search/command filter filtering endpoints/sections live)
 3. `tabs-segments` (language/package-manager switcher: `cURL` / `TypeScript` / `Python`)

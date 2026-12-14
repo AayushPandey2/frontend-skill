@@ -4,7 +4,7 @@ import hashlib, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REF = ROOT / "references"
+REF = ROOT / "catalog"
 
 REQUIRED_V2_FIELDS = (
     "version", "motion_class", "motion_intensity", "event_trigger",

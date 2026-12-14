@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = json.loads((ROOT / "references" / "manifest.json").read_text(encoding="utf-8"))
+MANIFEST = json.loads((ROOT / "catalog" / "manifest.json").read_text(encoding="utf-8"))
 VALID_ANIM_COMP = next(c for c in MANIFEST["components"]["accepted"] if c["id"] == "cmp-buttons-animated-cta")
 
 
@@ -64,7 +64,7 @@ class V2NegativeEnforcementTests(unittest.TestCase):
                 instances=[{
                     "instance": "hero.cta",
                     "reference_id": "cmp-does-not-exist",
-                    "sourcePath": "references/components/buttons/cmp-does-not-exist",
+                    "sourcePath": "catalog/components/buttons/cmp-does-not-exist",
                     "sourceHash": "0" * 64,
                     "destination_file": "index.html",
                     "destination_symbol": "ff-fake-btn",
@@ -144,24 +144,6 @@ class V2NegativeEnforcementTests(unittest.TestCase):
             proc = subprocess.run(["node", str(ROOT / "scripts/audit-motion.mjs"), str(p)], capture_output=True, text=True)
             self.assertNotEqual(proc.returncode, 0)
             self.assertIn("REJECTED", proc.stdout + proc.stderr)
-
-    def test_6_rejects_cloned_signature_across_unrelated_briefs(self):
-        with tempfile.TemporaryDirectory() as td:
-            d1 = Path(td) / "brief-a"
-            d2 = Path(td) / "brief-b"
-            d1.mkdir()
-            d2.mkdir()
-            du = {
-                "roadmap": "saas-landing",
-                "visual_system": {"palette": "pal-technical-blue", "background": "bg-dot-matrix", "typography": "type-neo-grotesk", "layout": "lay-product-led-split"},
-                "components_used": [{"reference_id": "cmp-buttons-animated-cta"}],
-            }
-            for d in (d1, d2):
-                (d / "index.html").write_text("<style>:root{--ff-bg:#F4F7FB;--ff-accent:#1D4ED8;}</style>", encoding="utf-8")
-                (d / "design-use-manifest.json").write_text(json.dumps(du), encoding="utf-8")
-            proc = subprocess.run([sys.executable, str(ROOT / "scripts/compare-benchmarks.py"), "--fail-on-clone", str(d1), str(d2)], capture_output=True, text=True)
-            self.assertNotEqual(proc.returncode, 0)
-            self.assertIn("CLONE DETECTED", proc.stderr)
 
 
 if __name__ == "__main__":
