@@ -1,0 +1,2 @@
+.ff-bg-layered-mesh { background-color: var(--ff-bg, #f6f5f0); background-image: radial-gradient(circle at 18% 20%, var(--ff-raised), transparent 48%), radial-gradient(circle at 85% 78%, var(--ff-border), transparent 42%); background-size: auto; }
+@media (prefers-reduced-motion: reduce) { .ff-bg-layered-mesh { background-attachment: scroll; } }

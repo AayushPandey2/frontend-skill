@@ -1,0 +1,12 @@
+{
+  "id": "cmp-tooltips-left",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/G4b413l/dry-turtle-84",
+  "author": "G4b413l",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "00209774ef2fb1566c2b32269b7efc65d1ccfcb54c97929265a2cea3fd8c107d",
+  "adaptedSha256": "bcdccd50bc2d2e000591f3a483edb92386e8c1dfee541fc3ae5f739f974e5fdd",
+  "legacyVersionHash": "bcdccd50bc2d2e000591f3a483edb92386e8c1dfee541fc3ae5f739f974e5fdd"
+}

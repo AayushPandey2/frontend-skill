@@ -1,0 +1,75 @@
+{
+  "id": "ff-ast-0013",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "motifs",
+  "family": "technical-svg",
+  "semanticRole": "pixel-pulse-grid",
+  "summary": "A five-by-five matrix pulses from center to edge in discrete phosphor steps.",
+  "intentTags": [
+    "motifs",
+    "pixel-pulse-grid"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.5
+  },
+  "density": "balanced",
+  "geometry": "organic",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "ambient",
+  "motionTriggers": [
+    "ambient"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static SVG frame under prefers-reduced-motion: reduce",
+    "aria": [
+      "aria-hidden-or-img-title"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 1273,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/pixel-grid.svg",
+  "implementationEntries": [
+    "implementation/pixel-grid.svg"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://www.w3.org/TR/css-animations-1/",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "e3d6e54c404a69926d1bbb95c8e5c8bf1d56582b9e2b886965f78483eb53e286",
+    "adaptedSha256": "e3d6e54c404a69926d1bbb95c8e5c8bf1d56582b9e2b886965f78483eb53e286"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.76
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-AST-0013"
+}

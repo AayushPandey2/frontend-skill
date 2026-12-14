@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "not-applicable",
+    "aria": []
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 257,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/anti-pattern.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "bb077f398d8ae79a7c974ae917412223db7ddeec8cdf34df19fa1cf2c881d5bd",
+    "adaptedSha256": "bb077f398d8ae79a7c974ae917412223db7ddeec8cdf34df19fa1cf2c881d5bd"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.82
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "id": "ant-generic-bento-slop",
+  "category": "anti-patterns",
+  "family": "composition-anti-pattern",
+  "semanticRole": "anti-pattern",
+  "summary": "Unmotivated identical rounded card grids with generic eyebrow tags and placeholder metrics",
+  "intentTags": [
+    "anti-pattern",
+    "originality",
+    "copy"
+  ]
+}

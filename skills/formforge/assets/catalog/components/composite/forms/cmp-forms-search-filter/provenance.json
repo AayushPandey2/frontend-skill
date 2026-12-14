@@ -1,0 +1,12 @@
+{
+  "id": "cmp-forms-search-filter",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/JkHuger/sharp-panda-27",
+  "author": "JkHuger",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "7932726b79ff080a44c3f33d9ef22fd9fd89430efb27e11b79f0632918426ebd",
+  "adaptedSha256": "176054c87d13427dc4f03404798be302fdf4675c6e37bc0ffc33b85d0c2357e6",
+  "legacyVersionHash": "176054c87d13427dc4f03404798be302fdf4675c6e37bc0ffc33b85d0c2357e6"
+}

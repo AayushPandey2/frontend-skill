@@ -1,0 +1,12 @@
+{
+  "id": "cmp-navigation-primitives-bottom-nav",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+  "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "09b55720038e8a0668c551d14c3a2b0a1382fc8ebe76f9513b834110e1adf914",
+  "adaptedSha256": "293f985c88e46b11f6482de9ef8a3285fc6ce3fbb849d0e11b20bf1e69162b11",
+  "legacyVersionHash": "293f985c88e46b11f6482de9ef8a3285fc6ce3fbb849d0e11b20bf1e69162b11"
+}

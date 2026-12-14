@@ -1,0 +1,97 @@
+{
+  "id": "dir-minimal",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "styles",
+  "family": "design-language",
+  "semanticRole": "minimal",
+  "summary": "Minimal High-Clarity Utilitarian",
+  "intentTags": [
+    "design-directions",
+    "minimal"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "spacious",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 662,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "6f66739af5c61930e75322088f11401f9bdbd35dd4a61cb39a1f4e247522bed0",
+    "adaptedSha256": "6f66739af5c61930e75322088f11401f9bdbd35dd4a61cb39a1f4e247522bed0"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "dir-minimal",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "dir-minimal",
+    "title": "Minimal High-Clarity Utilitarian",
+    "slug": "minimal",
+    "density": "spacious",
+    "recommended_palette": "pal-quiet-monochrome",
+    "recommended_typography": "type-humanist-sans",
+    "recommended_background": "bg-subtle-checker",
+    "recommended_layout": "lay-minimal-one-page",
+    "contrast_policy": "WCAG AA >= 4.5:1 normal text, >= 3:1 large text and focus outlines",
+    "anti_patterns": [
+      "Decorative floating blobs",
+      "Heavy box-shadows"
+    ],
+    "reference_evidence": [
+      "Land-book Minimal",
+      "One Page Love"
+    ],
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

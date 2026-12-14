@@ -1,0 +1,99 @@
+{
+  "id": "cmp-toasts-alerts-offline",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "components",
+  "family": "toasts-alerts",
+  "semanticRole": "toasts-alerts",
+  "summary": "Offline Queueing Alert",
+  "intentTags": [
+    "toasts-alerts",
+    "offline"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5,
+    "motionEnergy": 0.55
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "optionalStates": [
+    "disabled",
+    "loading"
+  ],
+  "motionClass": "state",
+  "motionTriggers": [
+    "alert/status-enter"
+  ],
+  "motionTiming": {
+    "durationMs": 251,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "interruptionSafe": true
+  },
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static-instant-state",
+    "aria": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+  },
+  "resourceCost": {
+    "bytes": 2093,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/component.html",
+  "implementationEntries": [
+    "implementation/component.html",
+    "implementation/component.css",
+    "implementation/component.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": "cases.json",
+  "provenance": {
+    "type": "UPSTREAM_MIT_ADAPTED",
+    "license": "MIT",
+    "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "sourceUrl": "https://uiverse.io/guilhermeyohan/white-cat-52",
+    "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "author": "guilhermeyohan"
+  },
+  "contentHashes": {
+    "sourceSha256": "85269d6cf5874858958502fb01a6a2e6a1055d11c77f331631f04d1767197d59",
+    "adaptedSha256": "20bf5309c3e097f92e925606f78119dfab2621b2061718ffd52a5a217fc57c06"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.78
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "cmp-toasts-alerts-offline",
+  "signatureSelectors": [
+    ".ff-toa-offline"
+  ]
+}

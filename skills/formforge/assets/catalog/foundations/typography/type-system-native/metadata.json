@@ -1,0 +1,97 @@
+{
+  "id": "type-system-native",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "foundations",
+  "family": "typography",
+  "semanticRole": "system-native",
+  "summary": "Zero-Latency System Stack",
+  "intentTags": [
+    "typography",
+    "system-native"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 726,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "8282b753cb19d1afcc73af62ae60f8b17fcb97da76956616409dd690c96921c7",
+    "adaptedSha256": "8282b753cb19d1afcc73af62ae60f8b17fcb97da76956616409dd690c96921c7"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "type-system-native",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "type-system-native",
+    "title": "Zero-Latency System Stack",
+    "slug": "system-native",
+    "heading_family": "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+    "body_family": "system-ui, sans-serif",
+    "mono_family": "ui-monospace, monospace",
+    "scale": {
+      "h1": "clamp(1.85rem, 4vw, 3rem)",
+      "h2": "clamp(1.35rem, 2.5vw, 1.95rem)",
+      "body": "1rem"
+    },
+    "h1_line_height": "1.06",
+    "h1_tracking": "-0.02em",
+    "body_line_height": "1.58",
+    "max_measure": "70ch",
+    "numeric_variant": "tabular-nums",
+    "font_license": "System-installed / OS fallback fonts only (zero unlicensed font bundling)",
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

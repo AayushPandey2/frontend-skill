@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "organic",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static fallback under prefers-reduced-motion: reduce",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 382,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json",
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "14b5b40dc1d02abaf3200569a5b77456e62a3c1e2e0d30757a6c6e5a306e8b75",
+    "adaptedSha256": "14b5b40dc1d02abaf3200569a5b77456e62a3c1e2e0d30757a6c6e5a306e8b75"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.82
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "id": "sty-generative-art",
+  "category": "styles",
+  "family": "design-language",
+  "semanticRole": "generative-art",
+  "summary": "Seeded procedural contours and network motifs harmonized with clean task-focused UI surfaces.",
+  "intentTags": [
+    "style",
+    "generative-art",
+    "immersive"
+  ],
+  "spec": {
+    "id": "sty-generative-art",
+    "title": "Generative Algorithmic",
+    "slug": "generative-art",
+    "archetype": "immersive",
+    "density": "balanced",
+    "geometry": "organic",
+    "principles": [
+      "Seeded procedural contours and network motifs harmonized with clean task-focused UI surfaces."
+    ],
+    "recommended_palette": "pal-warm-editorial",
+    "recommended_typography": "type-neo-grotesk",
+    "recommended_background": "bg-fine-grid",
+    "recommended_layout": "lay-product-led-split"
+  }
+}

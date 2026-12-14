@@ -1,0 +1,10 @@
+{
+  "id": "bg-fine-grid",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License",
+  "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "eaf724237b2bedbcfd45a3969f5350c871aed44c539f7c7a8b8a169fe2d7ce4f",
+  "adaptedSha256": "7e8c8a1659089cfae3d88a0c9441b0055936ba910c8f98b3a534fe216c8c3205"
+}

@@ -1,0 +1,87 @@
+{
+  "id": "lay-centered-visual-below",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "compositions",
+  "family": "pages",
+  "semanticRole": "centered-visual-below",
+  "summary": "Focused Thesis + Wide Tour Stage",
+  "intentTags": [
+    "layouts",
+    "centered-visual-below"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 382,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "424bdc1e572e2daa6ea47e39671b26704828000075942ad4f67d41effd47d89e",
+    "adaptedSha256": "424bdc1e572e2daa6ea47e39671b26704828000075942ad4f67d41effd47d89e"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "lay-centered-visual-below",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "lay-centered-visual-below",
+    "title": "Focused Thesis + Wide Tour Stage",
+    "slug": "centered-visual-below",
+    "max_width": "1120px",
+    "gutter": "20px",
+    "desktop_config": "760px centered header + 1120px product stage",
+    "mobile_transform": "full-width padded column",
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

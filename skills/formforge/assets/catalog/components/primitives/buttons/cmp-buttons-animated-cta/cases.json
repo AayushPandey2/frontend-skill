@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-buttons-animated-cta",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-but-animated-cta",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

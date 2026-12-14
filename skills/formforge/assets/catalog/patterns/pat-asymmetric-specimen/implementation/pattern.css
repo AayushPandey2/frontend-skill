@@ -1,0 +1,1 @@
+.ff-pat-split{display:grid;grid-template-columns:5fr 7fr;gap:clamp(1rem,3vw,2.5rem);align-items:center}@media(max-width:760px){.ff-pat-split{grid-template-columns:1fr}}

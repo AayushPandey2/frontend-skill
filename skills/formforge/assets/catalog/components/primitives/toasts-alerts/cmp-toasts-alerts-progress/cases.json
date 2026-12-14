@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-toasts-alerts-progress",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-toa-progress",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

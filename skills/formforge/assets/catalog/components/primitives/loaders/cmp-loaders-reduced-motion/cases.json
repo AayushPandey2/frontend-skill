@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-loaders-reduced-motion",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-loa-reduced-motion",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

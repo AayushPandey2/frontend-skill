@@ -1,0 +1,99 @@
+{
+  "id": "cmp-toasts-alerts-progress",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "components",
+  "family": "toasts-alerts",
+  "semanticRole": "toasts-alerts",
+  "summary": "Background Sync Toast",
+  "intentTags": [
+    "toasts-alerts",
+    "progress"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5,
+    "motionEnergy": 0.55
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "optionalStates": [
+    "disabled",
+    "loading"
+  ],
+  "motionClass": "state",
+  "motionTriggers": [
+    "alert/status-enter"
+  ],
+  "motionTiming": {
+    "durationMs": 265,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "interruptionSafe": true
+  },
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static-instant-state",
+    "aria": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+  },
+  "resourceCost": {
+    "bytes": 2101,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/component.html",
+  "implementationEntries": [
+    "implementation/component.html",
+    "implementation/component.css",
+    "implementation/component.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": "cases.json",
+  "provenance": {
+    "type": "UPSTREAM_MIT_ADAPTED",
+    "license": "MIT",
+    "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "sourceUrl": "https://uiverse.io/WittyHydra/nervous-zebra-0",
+    "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "author": "WittyHydra"
+  },
+  "contentHashes": {
+    "sourceSha256": "b191f98492c55772088d96fa155dee30f18a0fe3a94e06a5a410cfde08c61162",
+    "adaptedSha256": "b69caf57e388b4504bd28436401d14838b599afb77a7451cda179a8849a71107"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.78
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "cmp-toasts-alerts-progress",
+  "signatureSelectors": [
+    ".ff-toa-progress"
+  ]
+}

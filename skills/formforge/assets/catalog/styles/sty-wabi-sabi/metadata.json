@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.25
+  },
+  "density": "spacious",
+  "geometry": "organic",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static fallback under prefers-reduced-motion: reduce",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 364,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json",
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "42be0d839818456e65be55d0eeda488eb579fc5901cc200a080c110da2175008",
+    "adaptedSha256": "42be0d839818456e65be55d0eeda488eb579fc5901cc200a080c110da2175008"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.82
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "id": "sty-wabi-sabi",
+  "category": "styles",
+  "family": "design-language",
+  "semanticRole": "wabi-sabi",
+  "summary": "Warm mineral paper tones, subtle surface grain, unhurried editorial pacing, and organic curves.",
+  "intentTags": [
+    "style",
+    "wabi-sabi",
+    "editorial"
+  ],
+  "spec": {
+    "id": "sty-wabi-sabi",
+    "title": "Wabi-Sabi Tactile",
+    "slug": "wabi-sabi",
+    "archetype": "editorial",
+    "density": "spacious",
+    "geometry": "organic",
+    "principles": [
+      "Warm mineral paper tones, subtle surface grain, unhurried editorial pacing, and organic curves."
+    ],
+    "recommended_palette": "pal-warm-editorial",
+    "recommended_typography": "type-editorial-serif-sans",
+    "recommended_background": "bg-fine-grid",
+    "recommended_layout": "lay-editorial-asymmetric"
+  }
+}

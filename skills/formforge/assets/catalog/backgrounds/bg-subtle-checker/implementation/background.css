@@ -1,0 +1,2 @@
+.ff-bg-subtle-checker { background-color: var(--ff-bg, #f6f5f0); background-image: conic-gradient(var(--ff-raised) 90deg, transparent 90deg 180deg, var(--ff-raised) 180deg 270deg, transparent 270deg); background-size: 32px 32px; }
+@media (prefers-reduced-motion: reduce) { .ff-bg-subtle-checker { background-attachment: scroll; } }

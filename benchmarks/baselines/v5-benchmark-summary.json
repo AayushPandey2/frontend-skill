@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "5.0.0",
+  "createdAt": "2026-12-14T12:25:40.677Z",
+  "mode": "quick",
+  "cohortHoldoutLabel": "DISCLOSED_EVALUATION (H01..H04 authored in prior repo commit and relocated from holdout/ to disclosed/; unseen generalization requires external sealed holdouts outside this repo)",
+  "counts": {
+    "totalBuilds": 8,
+    "developmentBuilds": 6,
+    "disclosedEvaluationBuilds": 2,
+    "acceptedWithLimitations": 8,
+    "acceptedExternal": 0,
+    "deterministicFailures": 0,
+    "overflowViolations": 0,
+    "geometryViolations": 0,
+    "axeSevereViolations": 0
+  },
+  "usageCoverageAllOne": true,
+  "medianTransferBytes": 14284,
+  "cohortDiversity": {
+    "cohortSize": 8,
+    "maxSimilarity": 0,
+    "meanSimilarity": 0,
+    "collapsedPairs": [],
+    "diverse": true
+  },
+  "comparators": {
+    "formforgeV4Baseline": {
+      "source": "benchmarks/v4/summary.json",
+      "builds": 24,
+      "v4MedianBytes": 4996.5,
+      "deltasFromV4": "V5 adds 28 modular audit inspectors, full-pool joint beam selection, DTCG token resolver, >=4px applicable geometry AST check, 100% usage coverage enforcement, Ed25519 review verification, and cryptographic gate seals."
+    },
+    "tasteSkillPinned": {
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "source": "research/competitor-analysis.md",
+      "blindHumanPreferenceRate": "PENDING_EXTERNAL_BLIND_EVALUATION",
+      "note": "Deterministic pipeline parity and structural diversity measured directly; human/external blind win-rate vs Taste Skill requires external human/model evaluators scoring blinded screenshot pairs."
+    }
+  },
+  "builds": [
+    {
+      "id": "D01",
+      "split": "development",
+      "holdoutStatus": "DEVELOPMENT",
+      "briefSha256": "7ad723046e19d6a6a55e3422c5a27b6ec8ddd8e98833aef5e82bf082c7975f51",
+      "buildDigest": "566e51816d4d8cc6d2f9c9344e20ae099e378742b88ac9f264eb5dffd7eb8779",
+      "decision": "ACCEPTED_WITH_LIMITATIONS",
+      "pipelineOk": true,
+      "deterministicFails": 0,
+      "usageCoverage": 1,
+      "avgTransferBytes": 15215,
+      "overflowViolations": 0,
+      "geometryViolations": 0,
+      "axeSevereViolations": 0
+    },
+    {
+      "id": "D02",
+      "split": "development",
+      "holdoutStatus": "DEVELOPMENT",
+      "briefSha256": "bda5da7aea84f2d4949b903d4169f6fb1439445a8877d3f45485e35de1904e37",
+      "buildDigest": "63100930c603a1f202e4561729566e7e1a605055b2b48611bf69652fc636c906",
+      "decision": "ACCEPTED_WITH_LIMITATIONS",
+      "pipelineOk": true,
+      "deterministicFails": 0,
+      "usageCoverage": 1,
+      "avgTransferBytes": 13217,
+      "overflowViolations": 0,
+      "geometryViolations": 0,
+      "axeSevereViolations": 0
+    },
+    {
+      "id": "D04",
+      "split": "development",
+      "holdoutStatus": "DEVELOPMENT",
+      "briefSha256": "4de9da4b66e3a8a66a42d943c190eb74f19a4945d65d46189b147df21ddfe571",
+      "buildDigest": "2040bb15808933e25d762ebdf1efb9e0d6dc08c8bda60a811c4821ecb6bb57dc",
+      "decision": "ACCEPTED_WITH_LIMITATIONS",
+      "pipelineOk": true,
+      "deterministicFails": 0,
+      "usageCoverage": 1,
+      "avgTransferBytes": 16662,
+      "overflowViolations": 0,
+      "geometryViolations": 0,
+      "axeSevereViolations": 0
+    },
+    {
+      "id": "D05",
+      "split": "development",
+      "holdoutStatus": "DEVELOPMENT",
+      "briefSha256": "68c3ffa68c70f09e8f778d8f5562fc4df08d8aa4cd4f5c4291d2399f56cd2496",
+      "buildDigest": "64807cb2e5c3c7149289512b89355bf5afb6f3b5807f8d8b65b642375323f435",
+      "decision": "ACCEPTED_WITH_LIMITATIONS",
+      "pipelineOk": true,
+      "deterministicFails": 0,
+      "usageCoverage": 1,
+      "avgTransferBytes": 14284,
+      "overflowViolations": 0,
+      "geometryViolations": 0,
+      "axeSevereViolations": 0
+    },
+    {
+      "id": "D09",
+      "split": "development",
+      "holdoutStatus": "DEVELOPMENT",
+      "briefSha256": "49ca271629ae0b25b5ec8de5b97c6a10e00f7549a7d50e1e2b3b40c9d5f1407b",
+      "buildDigest": "c2f44b5099358a90a6022eca362d62a4a4c8b92d05f37afb46faa67185c77030",
+      "decision": "ACCEPTED_WITH_LIMITATIONS",
+      "pipelineOk": true,
+      "deterministicFails": 0,
+      "usageCoverage": 1,
+      "avgTransferBytes": 9829,
+      "overflowViolations": 0,
+      "geometryViolations": 0,
+      "axeSevereViolations": 0
+    },
+    {
+      "id": "D10",
+      "split": "development",
+      "holdoutStatus": "DEVELOPMENT",
+      "briefSha256": "3d79d1a535aac4a1d43dc9dde6258daddb034efad3397b27e21f6303ccab002a",
+      "buildDigest": "7abecfa0fe5e8a044d983df3bdcc7cf1717d306402b86da179259b2a4c2bfcb6",
+      "decision": "ACCEPTED_WITH_LIMITATIONS",
+      "pipelineOk": true,
+      "deterministicFails": 0,
+      "usageCoverage": 1,
+      "avgTransferBytes": 10999,
+      "overflowViolations": 0,
+      "geometryViolations": 0,
+      "axeSevereViolations": 0
+    },
+    {
+      "id": "H01",
+      "split": "disclosed",
+      "holdoutStatus": "DISCLOSED_EVALUATION",
+      "briefSha256": "dae2332b689e6c6ee5291d8143a5bb488f75e7b0edbf493005764384fb068f4f",
+      "buildDigest": "9253a0d7b46e7c0bf5ff2ec99e152c9a4cfa9d4eb48779799c4933366d4424f0",
+      "decision": "ACCEPTED_WITH_LIMITATIONS",
+      "pipelineOk": true,
+      "deterministicFails": 0,
+      "usageCoverage": 1,
+      "avgTransferBytes": 14847,
+      "overflowViolations": 0,
+      "geometryViolations": 0,
+      "axeSevereViolations": 0
+    },
+    {
+      "id": "H03",
+      "split": "disclosed",
+      "holdoutStatus": "DISCLOSED_EVALUATION",
+      "briefSha256": "67a97b16fa19585c150eb18df641d403f9f32115ebaceca12c9c7f761c02f6dd",
+      "buildDigest": "d43104d9c7dbf94c1f76997e3d4cc6cfd9431683b7c930f7e9d6b32177d5f74d",
+      "decision": "ACCEPTED_WITH_LIMITATIONS",
+      "pipelineOk": true,
+      "deterministicFails": 0,
+      "usageCoverage": 1,
+      "avgTransferBytes": 12177,
+      "overflowViolations": 0,
+      "geometryViolations": 0,
+      "axeSevereViolations": 0
+    }
+  ]
+}

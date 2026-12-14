@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-tooltips-accessible-no-motion",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-too-accessible-no-motion",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

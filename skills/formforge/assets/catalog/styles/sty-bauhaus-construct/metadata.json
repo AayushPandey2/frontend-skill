@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static fallback under prefers-reduced-motion: reduce",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 400,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json",
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "1347e1b5beb0beaabd7aeb51605c57ab6d238e497e37c97337899cb2203c1a37",
+    "adaptedSha256": "1347e1b5beb0beaabd7aeb51605c57ab6d238e497e37c97337899cb2203c1a37"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.82
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "id": "sty-bauhaus-construct",
+  "category": "styles",
+  "family": "design-language",
+  "semanticRole": "bauhaus-construct",
+  "summary": "Primary geometric forms, strong asymmetric tension, functional hierarchy, and rounded tactile buttons.",
+  "intentTags": [
+    "style",
+    "bauhaus-construct",
+    "editorial"
+  ],
+  "spec": {
+    "id": "sty-bauhaus-construct",
+    "title": "Bauhaus Constructivist",
+    "slug": "bauhaus-construct",
+    "archetype": "editorial",
+    "density": "balanced",
+    "geometry": "rounded",
+    "principles": [
+      "Primary geometric forms, strong asymmetric tension, functional hierarchy, and rounded tactile buttons."
+    ],
+    "recommended_palette": "pal-warm-editorial",
+    "recommended_typography": "type-editorial-serif-sans",
+    "recommended_background": "bg-fine-grid",
+    "recommended_layout": "lay-editorial-asymmetric"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "cmp-tooltips-status",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "components",
+  "family": "tooltips",
+  "semanticRole": "tooltips",
+  "summary": "System Health Tooltip",
+  "intentTags": [
+    "tooltips",
+    "status"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5,
+    "motionEnergy": 0.55
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "optionalStates": [
+    "disabled",
+    "loading"
+  ],
+  "motionClass": "state",
+  "motionTriggers": [
+    "hover/focus-reveal"
+  ],
+  "motionTiming": {
+    "durationMs": 204,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "interruptionSafe": true
+  },
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static-instant-state",
+    "aria": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+  },
+  "resourceCost": {
+    "bytes": 2479,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/component.html",
+  "implementationEntries": [
+    "implementation/component.html",
+    "implementation/component.css",
+    "implementation/component.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": "cases.json",
+  "provenance": {
+    "type": "UPSTREAM_MIT_ADAPTED",
+    "license": "MIT",
+    "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "sourceUrl": "https://uiverse.io/Sacha-PDV/angry-cat-58",
+    "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "author": "Sacha-PDV"
+  },
+  "contentHashes": {
+    "sourceSha256": "735c60429e30bff3d58941a78beac39f6e510ea3a15559ecd995c8b90672a660",
+    "adaptedSha256": "49fe98c2cc2414cb5916a53df56a9672210fc062ff8031a9bf097731b430a251"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.78
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "cmp-tooltips-status",
+  "signatureSelectors": [
+    ".ff-too-status"
+  ]
+}

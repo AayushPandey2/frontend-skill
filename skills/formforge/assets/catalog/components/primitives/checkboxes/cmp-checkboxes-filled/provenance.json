@@ -1,0 +1,12 @@
+{
+  "id": "cmp-checkboxes-filled",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/AbanoubMagdy1/ugly-dog-26",
+  "author": "AbanoubMagdy1",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "56fc7a51758ec63c2a992a0b0de80958e254211963b87d302d03ce1290497317",
+  "adaptedSha256": "d6d738472f07f967c4fb658a8432ec330b0785b51c57c4bf7b33a6adb2ea72fa",
+  "legacyVersionHash": "d6d738472f07f967c4fb658a8432ec330b0785b51c57c4bf7b33a6adb2ea72fa"
+}

@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "5.0.0",
+  "createdAt": "2026-12-14T12:25:40.679Z",
+  "ablationCount": 16,
+  "results": [
+    {
+      "briefId": "D01",
+      "mechanism": "dna",
+      "outcome": "REGRESSED",
+      "delta": -0.0833
+    },
+    {
+      "briefId": "D01",
+      "mechanism": "selection",
+      "outcome": "IMPROVED",
+      "delta": 1.971
+    },
+    {
+      "briefId": "D01",
+      "mechanism": "procedural",
+      "outcome": "IMPROVED",
+      "delta": 589
+    },
+    {
+      "briefId": "D01",
+      "mechanism": "motion",
+      "outcome": "IMPROVED",
+      "delta": 1
+    },
+    {
+      "briefId": "D02",
+      "mechanism": "dna",
+      "outcome": "NEUTRAL",
+      "delta": 0
+    },
+    {
+      "briefId": "D02",
+      "mechanism": "selection",
+      "outcome": "IMPROVED",
+      "delta": 2.2353
+    },
+    {
+      "briefId": "D02",
+      "mechanism": "procedural",
+      "outcome": "IMPROVED",
+      "delta": 593
+    },
+    {
+      "briefId": "D02",
+      "mechanism": "motion",
+      "outcome": "IMPROVED",
+      "delta": 1
+    },
+    {
+      "briefId": "D04",
+      "mechanism": "dna",
+      "outcome": "REGRESSED",
+      "delta": -0.0001
+    },
+    {
+      "briefId": "D04",
+      "mechanism": "selection",
+      "outcome": "IMPROVED",
+      "delta": 2.2293
+    },
+    {
+      "briefId": "D04",
+      "mechanism": "procedural",
+      "outcome": "IMPROVED",
+      "delta": 593
+    },
+    {
+      "briefId": "D04",
+      "mechanism": "motion",
+      "outcome": "IMPROVED",
+      "delta": 1
+    },
+    {
+      "briefId": "D05",
+      "mechanism": "dna",
+      "outcome": "REGRESSED",
+      "delta": -0.1032
+    },
+    {
+      "briefId": "D05",
+      "mechanism": "selection",
+      "outcome": "IMPROVED",
+      "delta": 1.93
+    },
+    {
+      "briefId": "D05",
+      "mechanism": "procedural",
+      "outcome": "IMPROVED",
+      "delta": 589
+    },
+    {
+      "briefId": "D05",
+      "mechanism": "motion",
+      "outcome": "IMPROVED",
+      "delta": 1
+    }
+  ]
+}

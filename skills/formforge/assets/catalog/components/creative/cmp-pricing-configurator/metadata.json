@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [
+    "default",
+    "updated",
+    "focus-visible"
+  ],
+  "optionalStates": [],
+  "motionClass": "data",
+  "motionTriggers": [
+    "input",
+    "change"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static fallback under prefers-reduced-motion: reduce",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 1132,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/component.html",
+    "implementation/component.css",
+    "implementation/component.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": "cases.json",
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "2592be9038a5844f020c5d72634375d46137e7e65cc064267e2ecf618236965a",
+    "adaptedSha256": "2592be9038a5844f020c5d72634375d46137e7e65cc064267e2ecf618236965a"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.82
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "id": "cmp-pricing-configurator",
+  "category": "components",
+  "family": "pricing-configurator",
+  "semanticRole": "pricing-configurator",
+  "summary": "Interactive seat and billing cadence pricing configurator with live subtotal",
+  "intentTags": [
+    "pricing",
+    "commerce",
+    "configurator",
+    "calculator"
+  ],
+  "signatureSelectors": [
+    ".ff-pricing-cfg"
+  ]
+}

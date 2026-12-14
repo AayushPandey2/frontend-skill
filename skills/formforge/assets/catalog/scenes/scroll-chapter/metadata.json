@@ -1,0 +1,75 @@
+{
+  "id": "ff-rec-0007",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "scenes",
+  "family": "scroll",
+  "semanticRole": "scroll-chapter",
+  "summary": "Use a static explanatory figure with a reversible scroll drawing on suitable layouts.",
+  "intentTags": [
+    "scenes",
+    "scroll-chapter"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.65
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "scroll",
+  "motionTriggers": [
+    "scroll"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Self-contained HTML and CSS with a static baseline.",
+    "aria": [
+      "keyboard",
+      "reduced-motion"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 1960,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "Self-contained HTML and CSS with a static baseline.",
+  "implementationEntries": [
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://www.w3.org/TR/scroll-animations-1/",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "13c7cab6d5f222972fa895d43d09d501355b30062f1e091a276083285167a885",
+    "adaptedSha256": "13c7cab6d5f222972fa895d43d09d501355b30062f1e091a276083285167a885"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.8
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-REC-0007"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "lay-catalog",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License",
+  "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+  "upstreamCommit": null,
+  "rawSourceSha256": "7fed863fd5e68746e104b5d87220911273bc0c0c736fd915d9e831918bdcc8f0",
+  "adaptedSha256": "7fed863fd5e68746e104b5d87220911273bc0c0c736fd915d9e831918bdcc8f0"
+}

@@ -1,0 +1,75 @@
+{
+  "id": "ff-rec-0011",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "moments",
+  "family": "interactive",
+  "semanticRole": "cursor-media-link",
+  "summary": "Preview two linked field plates on hover or focus within viewport bounds.",
+  "intentTags": [
+    "moments",
+    "cursor-media-link"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.65
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "gesture",
+  "motionTriggers": [
+    "pointer"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Inline JavaScript positions an illustrated preview; ordinary links point to in-flow figures.",
+    "aria": [
+      "keyboard",
+      "reduced-motion"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 2506,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "Inline JavaScript positions an illustrated preview; ordinary links point to in-flow figures.",
+  "implementationEntries": [
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://html.spec.whatwg.org/multipage/links.html#links",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "21915403027eafb68e543af6c66863d8a7428231c234147e519afd93c93ff03c",
+    "adaptedSha256": "21915403027eafb68e543af6c66863d8a7428231c234147e519afd93c93ff03c"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.8
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-REC-0011"
+}

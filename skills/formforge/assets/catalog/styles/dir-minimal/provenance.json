@@ -1,0 +1,10 @@
+{
+  "id": "dir-minimal",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License",
+  "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+  "upstreamCommit": null,
+  "rawSourceSha256": "6f66739af5c61930e75322088f11401f9bdbd35dd4a61cb39a1f4e247522bed0",
+  "adaptedSha256": "6f66739af5c61930e75322088f11401f9bdbd35dd4a61cb39a1f4e247522bed0"
+}

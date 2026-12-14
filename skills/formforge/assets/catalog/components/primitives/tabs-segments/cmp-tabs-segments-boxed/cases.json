@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-tabs-segments-boxed",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-tab-boxed",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

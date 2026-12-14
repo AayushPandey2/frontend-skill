@@ -1,0 +1,96 @@
+{
+  "id": "dir-dashboard",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "styles",
+  "family": "design-language",
+  "semanticRole": "dashboard",
+  "summary": "Dark-Surface Operational Console",
+  "intentTags": [
+    "design-directions",
+    "dashboard"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.8
+  },
+  "density": "compact",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 666,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "d23a940f1e807d7d388db37669b0620abe58cbc9fcf999439f45b0a36cb10a0e",
+    "adaptedSha256": "d23a940f1e807d7d388db37669b0620abe58cbc9fcf999439f45b0a36cb10a0e"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "dir-dashboard",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "dir-dashboard",
+    "title": "Dark-Surface Operational Console",
+    "slug": "dashboard",
+    "density": "compact",
+    "recommended_palette": "pal-dark-graphite",
+    "recommended_typography": "type-neo-grotesk",
+    "recommended_background": "bg-dot-matrix",
+    "recommended_layout": "lay-modular-dashboard",
+    "contrast_policy": "WCAG AA >= 4.5:1 normal text, >= 3:1 large text and focus outlines",
+    "anti_patterns": [
+      "Hidden hover-only status values or shifting numbers"
+    ],
+    "reference_evidence": [
+      "SaaSFrame Ops Patterns",
+      "Saaspo Dark Mode"
+    ],
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

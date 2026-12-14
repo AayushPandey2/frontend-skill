@@ -1,0 +1,12 @@
+{
+  "id": "cmp-loaders-spinner",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/A-nshuman/fluffy-fox-90",
+  "author": "A-nshuman",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "d107d72f81f6d18d584e989dd6dff5cdad5318fae67c732601fef732e4e1eb00",
+  "adaptedSha256": "e78317f5b564ba359cc324fc828eceeab6343f20bd2a059a4593cfa6f73da97b",
+  "legacyVersionHash": "e78317f5b564ba359cc324fc828eceeab6343f20bd2a059a4593cfa6f73da97b"
+}

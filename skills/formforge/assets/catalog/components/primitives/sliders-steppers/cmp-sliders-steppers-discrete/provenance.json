@@ -1,0 +1,12 @@
+{
+  "id": "cmp-sliders-steppers-discrete",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+  "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "bfddae7c9f6d03fc517f03bd1dcc42acef4420a780718bac62603b24ec2124bf",
+  "adaptedSha256": "6b6e1142bb853ac14739bea6abcbc56fad421b969d2b8c2b1d45d78488409994",
+  "legacyVersionHash": "6b6e1142bb853ac14739bea6abcbc56fad421b969d2b8c2b1d45d78488409994"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cmp-switches-icon",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/Alaner-xs/terrible-snail-51",
+  "author": "Alaner-xs",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "0d3b9218b8f2a5d6ff3b3d16a194ad38b1d00ebb4988c3fa8e79e6622f7fd592",
+  "adaptedSha256": "1b428ab9bab7099cfdbe5bf77f894110532ce1ab6753ef82b7f8eecf61b06ccb",
+  "legacyVersionHash": "1b428ab9bab7099cfdbe5bf77f894110532ce1ab6753ef82b7f8eecf61b06ccb"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cmp-accordions-borderless",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+  "sourceUrl": "https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "cb15cea533927bb28faf7483f166eac312f178d197aac1f9a4baec05367d10d0",
+  "adaptedSha256": "9a77b7314937d59b310567bdc2a7fd107ccc5953c3d6b184fbb9e09e2761efa5",
+  "legacyVersionHash": "9a77b7314937d59b310567bdc2a7fd107ccc5953c3d6b184fbb9e09e2761efa5"
+}

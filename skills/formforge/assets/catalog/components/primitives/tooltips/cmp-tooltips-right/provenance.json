@@ -1,0 +1,12 @@
+{
+  "id": "cmp-tooltips-right",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/Javierrocadev/rude-seahorse-6",
+  "author": "Javierrocadev",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "60a837d31d5ffa9ec755febcbf4fbf5934aec776b4d3a5a2f35e9d165b54b35c",
+  "adaptedSha256": "03d43029e2c046fa94c28ec41656e253fb208c4aef2eb0beec08f17bdd71a4d5",
+  "legacyVersionHash": "03d43029e2c046fa94c28ec41656e253fb208c4aef2eb0beec08f17bdd71a4d5"
+}

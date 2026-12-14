@@ -1,0 +1,87 @@
+{
+  "id": "lay-product-led-split",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "compositions",
+  "family": "pages",
+  "semanticRole": "product-led-split",
+  "summary": "Product-Led 5/7 Split",
+  "intentTags": [
+    "layouts",
+    "product-led-split"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 366,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "d168366e39f60538cd9ff2a6f059279ccd5d6aa1fa799b09b0549bca6199898b",
+    "adaptedSha256": "d168366e39f60538cd9ff2a6f059279ccd5d6aa1fa799b09b0549bca6199898b"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "lay-product-led-split",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "lay-product-led-split",
+    "title": "Product-Led 5/7 Split",
+    "slug": "product-led-split",
+    "max_width": "1200px",
+    "gutter": "24px",
+    "desktop_config": "grid-template-columns: 5fr 7fr",
+    "mobile_transform": "1fr stacked text then interactive console",
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

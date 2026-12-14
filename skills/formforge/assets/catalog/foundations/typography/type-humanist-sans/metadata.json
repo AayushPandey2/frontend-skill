@@ -1,0 +1,97 @@
+{
+  "id": "type-humanist-sans",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "foundations",
+  "family": "typography",
+  "semanticRole": "humanist-sans",
+  "summary": "Humanist Sans",
+  "intentTags": [
+    "typography",
+    "humanist-sans"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 707,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "d5308676681e4d792556d5218d2e4d4039c42d01ae36450cc8ce598128ee5a34",
+    "adaptedSha256": "d5308676681e4d792556d5218d2e4d4039c42d01ae36450cc8ce598128ee5a34"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "type-humanist-sans",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "type-humanist-sans",
+    "title": "Humanist Sans",
+    "slug": "humanist-sans",
+    "heading_family": "system-ui, -apple-system, 'Segoe UI', sans-serif",
+    "body_family": "system-ui, sans-serif",
+    "mono_family": "ui-monospace, monospace",
+    "scale": {
+      "h1": "clamp(2rem, 4.2vw, 3.3rem)",
+      "h2": "clamp(1.35rem, 2.5vw, 1.95rem)",
+      "body": "1rem"
+    },
+    "h1_line_height": "1.05",
+    "h1_tracking": "-0.025em",
+    "body_line_height": "1.6",
+    "max_measure": "66ch",
+    "numeric_variant": "tabular-nums",
+    "font_license": "System-installed / OS fallback fonts only (zero unlicensed font bundling)",
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

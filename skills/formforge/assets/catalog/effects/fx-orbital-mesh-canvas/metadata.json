@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "ambient",
+  "motionTriggers": [
+    "mount",
+    "resize"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static fallback under prefers-reduced-motion: reduce",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 1717,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "CSS radial orbital gradient fallback when canvas/reduced-motion active",
+  "implementationEntries": [
+    "implementation/effect.css",
+    "implementation/effect.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "5a7bc79fe2720ad3c68869bc7e296fe056467727dd9b008e2646a0bea240651f",
+    "adaptedSha256": "5a7bc79fe2720ad3c68869bc7e296fe056467727dd9b008e2646a0bea240651f"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.82
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "id": "fx-orbital-mesh-canvas",
+  "category": "effects",
+  "family": "canvas-atmosphere",
+  "semanticRole": "canvas-effect",
+  "summary": "Lifecycle-managed orbital field canvas with reduced-motion and no-GPU CSS fallback",
+  "intentTags": [
+    "effect",
+    "canvas",
+    "ai",
+    "immersive",
+    "orbital"
+  ]
+}

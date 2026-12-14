@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "5.0.0",
+  "edgeTypes": [
+    "compatible-with",
+    "conflicts-with",
+    "requires",
+    "derived-from",
+    "suits",
+    "fallback-for",
+    "verified-with"
+  ],
+  "symmetricEdges": ["compatible-with", "conflicts-with"],
+  "acyclicEdges": ["requires"],
+  "geometryCompatibility": {
+    "rounded": ["rounded", "pill", "soft-rect", "flat-text"],
+    "pill": ["pill", "rounded", "flat-text"],
+    "soft-rect": ["soft-rect", "rounded", "flat-text"],
+    "flat-text": ["flat-text", "rounded", "soft-rect", "pill"],
+    "organic": ["organic", "rounded", "pill"]
+  },
+  "styleFusionMaxInfluences": 3,
+  "requireDominantStyle": true
+}

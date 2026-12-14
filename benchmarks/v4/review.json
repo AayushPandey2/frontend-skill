@@ -1,0 +1,482 @@
+[
+  {
+    "pair": "1-relay",
+    "ranking": [
+      [
+        2
+      ],
+      [
+        1
+      ],
+      [
+        3
+      ]
+    ],
+    "criticism": {
+      "1": "The mint control and numbered JavaScript make the example feel like a working playground. The compact mobile layout keeps the whole three-step trace visible. The light-weight heading and muted code colors give the initial screen little emphasis. The result appears above the code while the explanation sits at its foot.",
+      "2": "The navy panel against the pale dot grid anchors the desktop split. Cyan strings distinguish the inputs, and the numbered status rows put the label and the matched word together in the same place as the waiting state. The two-line phone title and generously spaced code push the payoff to the bottom of the page.",
+      "3": "The slash wordmark, mint field names and compact title feel purposeful. The bordered mobile result explains the token match clearly, but the lower sample still points to “trace output” even with the trace already shown above. The version footer adds height without explaining the example."
+    },
+    "critic": 1
+  },
+  {
+    "pair": "2-relay",
+    "ranking": [
+      [
+        3
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "criticism": {
+      "1": "A strong blue action and the navy sample make the main path easy to scan. The message, fixed labels and resulting travel rule are explicit. The dotted backdrop and heavy headline feel familiar, and the phone repeats the result above the example and inside it. The file is titled classify.json although the display uses plain headings and unquoted labels.",
+      "2": "The broad phone button, evident outline and complete sentence about the matched word work well. The initial sage text and green values look subdued against charcoal. The small local trace panel and thin generic heading leave a large, relatively quiet desktop canvas. The output row repeats the answer above the panel.",
+      "3": "The ruled frame, restrained mint palette and single-line desktop title give the demo a distinctive technical voice. The numbered fields separate message from labels and the short match-to-route trace is easy to follow on mobile. The footer makes the local setup explicit. Having the result above the inputs makes the reasoning read in reverse down the phone."
+    },
+    "critic": 1
+  },
+  {
+    "pair": "1-ledger",
+    "ranking": [
+      [
+        3
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "criticism": {
+      "1": "The graph-paper background and aligned figures give the register character, and the two travel entries are explicitly marked. The colored spending bar has no legend. On desktop one filter occupies an entire side column. In the filtered phone view Monthly spend sits above a solid bar with the $320 figure isolated higher up by the filter.",
+      "2": "The blue button, dark register and strong figures give the report clean contrast. The filtered breakdown names both charges and their sum. The header still says four transactions next to a revised $320 total and only two rows, making the scope ambiguous. The solitary Travel arrow reads more like navigation than a category control.",
+      "3": "The quiet green palette suits a ledger. Category sublabels and aligned amounts connect the three filters to the rows. The dark selected pill, two-charge subtotal and separate four-charge monthly figure clearly distinguish filtered and overall spending. The initial pale text and widely separated desktop columns weaken that relationship visually."
+    },
+    "critic": 1
+  },
+  {
+    "pair": "2-ledger",
+    "ranking": [
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "criticism": {
+      "1": "The white register has clear dates, currency, aligned amounts and a useful total row. The thin gray-green heading and two identical green controls give little initial indication of the active scope. The phone shows a conspicuous gap between the travel subtotal and its two entries. The total loses emphasis by sitting at the end of the initial list.",
+      "2": "The prominent monthly figure and fine rules give this the feel of a financial statement. Category, item and amount occupy consistent columns. The phone keeps the monthly total in view and separately describes the two filtered charges. Tiny uppercase categories are less easy to scan than the item names, and Travel is the only visible filter.",
+      "3": "The dark panels and bold figures give a strong dashboard hierarchy. The mobile result clearly identifies two matching charges. The headline changes to $320 while the nearby description still describes four charges across three categories. Without labels or a key, the three colors in the bar are hard to associate with the transactions."
+    },
+    "critic": 1
+  },
+  {
+    "pair": "1-opal",
+    "ranking": [
+      [
+        3
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "criticism": {
+      "1": "The thin serif title and unframed silver ribbon feel restrained. Three ordered US sizes and a filled selection make the sizing state especially clear. The white highlights almost erase the right edge of the ring against the ivory page. No price is visible, and the confirmation gives finish information without a size measurement.",
+      "2": "The numbered catalogue heading, strong serif and centered object study feel cohesive. The phone confirmation gives the inside diameter, though its outlined box competes with the product. The broad diagonal stripes make the ring look flat. The price sits alone at the foot of the page and only size 7 is shown.",
+      "3": "The warm image field, softly cast shadow and rust accent make a memorable product presentation. The phone leads with the ring and groups the specific finish, taper, price and sizing action. The right face of the ring reads as a flat gray patch. Only size 7 is visible and its confirmation lacks a measurement."
+    },
+    "critic": 1
+  },
+  {
+    "pair": "2-opal",
+    "ranking": [
+      [
+        1
+      ],
+      [
+        3
+      ],
+      [
+        2
+      ]
+    ],
+    "criticism": {
+      "1": "The bright inner rim and undulating reflections distinguish the profile against a warm square backdrop. The spare serif headline, numbered caption and ruled price and sizing row feel like a single catalogue entry. The mobile confirmation gives the inside diameter close to the control. Only one size is visible, and the image follows all of the details on mobile.",
+      "2": "The asymmetric crest is distinctive, though pale highlights fade into the unframed page. The three broad phone buttons make sizing prominent but appear in the order 6, 8, 7. The selected outline is subtle and the confirmation repeats the material instead of giving a measurement. No price is visible.",
+      "3": "Warm brown controls and precise material and band-width copy support the understated typography. The phone gives the selected diameter and shipping status. The parallel bands of reflection and flat gray side make the silver feel diagrammatic. Price and sizing units sit in the small footer, distant from the sole size control."
+    },
+    "critic": 1
+  },
+  {
+    "pair": "1-court",
+    "ranking": [
+      [
+        3
+      ],
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "criticism": {
+      "1": "The clay floor, olive tree and converging shadows make the illustration feel specific to the site. The serif headline and small area and year credit have good editorial rhythm. The phone result gives courtyard dimensions and room relationships in a framed paragraph, but only the perspective illustration is visible. There is no plan drawing in that view.",
+      "2": "The axonometric roof opening makes the atrium easy to understand, and the result shows a large diagram with room labels that correspond to the text. The plain sans heading and gray palette feel less individual. The phone masthead splits the studio name and strands 01 on a second line. The plan labels look very small.",
+      "3": "The italic second line and rust button echo the cedar perspective, giving the house a strong identity. Maple, cedar and limestone are connected to visible elements. A large plan follows the north and room orientation note. The rooms lack labels on the drawing, and the vertical screen lines extending across sky and paving distract from the perspective."
+    },
+    "critic": 1
+  },
+  {
+    "pair": "2-court",
+    "ranking": [
+      [
+        3
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "criticism": {
+      "1": "The quiet serif, pale brick tones and oak slats frame the planted court coherently. The mobile action is prominent and the result retains the view alongside a plan. The unlabeled plan occupies only about half the content width. The large initial gap below the phone button makes the image feel detached.",
+      "2": "The strong asymmetrical framing, reflecting pool and cedar rhythm give the project a distinctive sense of place. Fine rules and the year and area line reinforce the portfolio format. The phone result describes an entry and galleries above the same perspective. No plan drawing is visible to locate those spaces.",
+      "3": "The archive typography and subtle grid give the project a considered identity. The cedar screen and limestone palette connect image to description. The phone result uses the illustration area for a generously scaled plan with a central garden. Only the garden is labeled, leaving the kitchen, dining and bedroom locations to the prose."
+    },
+    "critic": 1
+  },
+  {
+    "pair": "1-rye",
+    "ranking": [
+      [
+        3
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "criticism": {
+      "1": "The practical menu leads with hours, a specific corner and two priced items already visible. Green type and thin rules make the ingredients easy to scan. The white rounded card and blocky bread symbol feel less like a neighborhood shop. In the expanded mobile card the new price sits beside the title while the other two prices line up at the right.",
+      "2": "The serif headline, golden crust and speckles carry the bakery theme well, though the initial lettering looks pale. Breakfast is easy to find on mobile. The expanded menu runs three prices directly after different lengths of text, with only the first dish clearly separated from its ingredients. The generic neighborhood headline offers no street or local detail.",
+      "3": "The scored loaf doubles as a sunrise. Its rays, the narrow hours lettering and the Union Lane footer give the page the character of a shop sign. The greeting and farm detail support that identity. Breakfast has a distinct expanded panel with two specific dishes. On mobile the $9 price drops to its own line after a stray separator on the previous line."
+    },
+    "critic": 2
+  },
+  {
+    "pair": "2-rye",
+    "ranking": [
+      [
+        2
+      ],
+      [
+        1
+      ],
+      [
+        3
+      ]
+    ],
+    "criticism": {
+      "1": "The prominent menu title and two right-aligned prices answer the brief immediately. The expanded toast line gives both ingredients and price, although the wide Breakfast button separates it from the other dishes. The serif, warm paper color and loaf suit a bakery. The generic masthead and sparse lower half give little sense of place.",
+      "2": "The italic Early risers title, diagonal paper pattern and flecked crust feel like a bakery wrapper. The pale unpatterned area keeps the centered copy and green button clear. The expanded list includes two dishes with specific ingredients, though the isolated centered $6 and right-aligned $8 make comparing prices awkward. A street detail would give the neighborhood claim more weight.",
+      "3": "The slanted greeting, red loaf with clock-like ticks and ruled opening hours form a particularly coherent storefront identity. South Street supplies local context. The expanded mobile section describes the toppings and price clearly, but shows only one dish. That makes it a thin morning menu for the space given to the emblem."
+    },
+    "critic": 2
+  },
+  {
+    "pair": "1-pipe",
+    "ranking": [
+      [
+        3
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "criticism": {
+      "1": "The quickstart index, numbered section headings and dark monospace blocks feel like a reference manual. The two input rows correspond directly to the validation count. On mobile the duplicated outline and Example button precede the actual page heading, and the revealed command sits below both setup blocks, well away from the control. The run section lacks the numbered heading used for steps one and two.",
+      "2": "A single terminal shows installation, file creation and usage together, with clear prompts. The lightweight headline and broad empty margins make the desktop page feel more like an introduction than a tutorial. On mobile the file name wraps below the redirection symbol. The revealed command has a prose description but no concrete result to check against the sample.",
+      "3": "The blue action and mint shell and CSV labels separate the task from its inputs. The small Ada row maps directly to the visible JSON in the bordered reveal, making this the clearest demonstration. On mobile the example precedes the prerequisites, and its command is less visually distinct than the large dark setup blocks. The footer version helps anchor an otherwise sparse page."
+    },
+    "critic": 2
+  },
+  {
+    "pair": "2-pipe",
+    "ranking": [
+      [
+        2
+      ],
+      [
+        1
+      ],
+      [
+        3
+      ]
+    ],
+    "criticism": {
+      "1": "Strong step headings, crisp green code and the runtime and platform footer give the guide a useful technical hierarchy. The two-city CSV is easy to read at both widths. The reveal says what the JSON should contain but shows no converted row, and the run command is styled more like a subheading than the installation command.",
+      "2": "The graph paper border and compact green-on-black blocks give the example a distinctive workbook feel. The prepared Jo record has a matching JSON result under Read output. The black button and nearby command also mark the expanded state. Setup assumes the binary is already available. The initial instruction to open Example looks like code because it shares the output block styling.",
+      "3": "The terminal title and project path make the numbered commands feel grounded in a shell session. The lighter headline and blue button are clear, though on mobile a broad blank band separates the button from the setup. The filename wraps below the redirect. The reveal describes streaming in general terms and provides no sample output for Ash."
+    },
+    "critic": 2
+  },
+  {
+    "pair": "1-dusk",
+    "ranking": [
+      [
+        1
+      ],
+      [
+        3
+      ],
+      [
+        2
+      ]
+    ],
+    "criticism": {
+      "1": "The centered moon, pines and outlined door form a strong visual puzzle above the serif title. The glowing doorway in the second mobile view directly rewards the discovery, and the lantern line suggests a next step. The chapter label wraps awkwardly, and the muted Moon garden text is easy to overlook below the much brighter button. The reflection in the clue is hard to locate.",
+      "2": "The striped reflection points straight to the waterline in the clue. The sunset colors, ivory serif and gold button make a coherent chapter opener. The after-action panel gives the location a clear heading but uses a generic rectangular frame. The same lake scene fills both mobile views, with no visible lily or gate to distinguish the new location.",
+      "3": "The gold path leads the eye through the pines, and the green and violet second view makes discovery obvious. The sundial clue gives the passage a useful next move. The full-width button and small left-aligned title feel more conventional than the art. The new palette exposes a hard rectangle around the forest, and the path remains the same shape with no sundial shown."
+    },
+    "critic": 2
+  },
+  {
+    "pair": "2-dusk",
+    "ranking": [
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "criticism": {
+      "1": "The lake and three lights tie the clue to a specific landscape. Muted gold type and a wide rectangular Explore button feel subdued for the main action. An especially large gap separates the button from the lake on mobile. The discovery copy introduces a moth and lilies, but the image still shows the same lake with just one prominent reflection beneath the center light.",
+      "2": "The black arch cutting across a glowing moon gives the clue a concrete destination. The centered title, chapter lettering and nested arches carry the composition across widths. The down arrow and rule frame the Moon garden clue cleanly. The second view keeps the dark doorway, with no visual sign of the iris or its direction, so the new discovery relies on relatively small text.",
+      "3": "The enlarged middle lamp repeats the moon and gives the viewer something to solve. Cream serif type, cyan Explore button and chapter rules establish a readable hierarchy on mobile. The angular valley looks austere, and its three lamps are simple dots. The expanded discovery has a clear separator, though the gate and water lilies appear only in the copy."
+    },
+    "critic": 2
+  },
+  {
+    "pair": "1-ice",
+    "ranking": [
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "criticism": {
+      "1": "The station label, coordinates, clear headings and dated stake report make this feel like a field log. The geometric snow peaks and striped layers read more like a poster than an observation figure. The intro asks for a year selection, yet 2024 is the only year displayed in either mobile view. The boxed entry keeps the date and observation together, though it pushes most of the illustration down the page.",
+      "2": "Three adjacent years make browsing self-explanatory, with a solid 2024 selection and the matching July entry immediately below. Fine blue ridgelines evoke repeated surveys and integrate into the page. The light initial type feels subdued. Both brand and breadcrumb wrap on mobile, and the note lacks a day or station reference for more precise comparison.",
+      "3": "The five red markers across blue contours correspond to the five stakes in the July note. Heavy type, elevation and a ruled figure caption give the archive a distinctive scientific voice. The single 2024 control competes with a 2025 caption in the initial view. In the expanded view the result is below the entire figure and the caption no longer carries a year. The figure has no scale or key."
+    },
+    "critic": 2
+  },
+  {
+    "pair": "2-ice",
+    "ranking": [
+      [
+        3
+      ],
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "criticism": {
+      "1": "The serif title, latitude, elevation and fine lines beneath the peaks suggest a field journal. The dated E4 note provides unusually specific observations, with a rule neatly separating it from the control. The image dominates desktop, leaving the archive itself sparse. Despite the invitation to choose a season, the only visible option is 2024.",
+      "2": "The paired year buttons make browsing immediately understandable and the 2024 outline is visible above the July note. The layered ice and mountain graphic reads clearly across screen sizes, though the broad headline, blue buttons and decorative landscape feel generic. The note gives no site identifier or exact day. The buttons retain the same fill after selection, leaving the outline as the main cue.",
+      "3": "The grid, striking blue linework and dashed orange transect set a distinctive research context. A named ridge and heavy type give the archive a clear subject. The spring 2025 note and expanded summer 2024 note are both visible, with explicit dates and different observations. Only 2024 appears as a control. The large figure has no legend indicating how its lines relate to stake six."
+    },
+    "critic": 2
+  },
+  {
+    "pair": "1-fold",
+    "ranking": [
+      [
+        3
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "criticism": {
+      "1": "The restrained serif headline and ink-colored fan on taupe make a convincing winter editorial. The mobile lead gives the title and Details precedence over the coat. The inset note gives specific information on tacks and lining, though the many shaded ridges in the unchanged illustration make it hard to locate the two folds described.",
+      "2": "The whole hem and opposing brown wedges make the cut easy to inspect. The initial desktop title and button look unusually faint, and the literal title and flat drawing have less editorial character. The full-width mobile control sits directly above the revealed note, which explains where the stitching ends.",
+      "3": "The red plate, black silhouette and bold italic headline give the issue a distinctive cover. The image stays first on mobile. Dotted seam lines in the second view locate the two pleats precisely and the note explains their release. The dark yoke is hard to distinguish and the image crop omits the hem."
+    },
+    "critic": 3
+  },
+  {
+    "pair": "2-fold",
+    "ranking": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "criticism": {
+      "1": "The cloth-like page texture, italic headline and fine lines running from yoke to hem give the story an identifiable point of view. The mobile Details note explains the join clearly and sits close to the drawing. The metallic gradients suggest a shinier fabric than the wool described.",
+      "2": "A strong serif masthead, ruled material credit and spare two-tone plate hold together across widths. The high collar and dark triangular opening are legible, though the drawing gives little sense of how the fabric falls. The note beneath Details restates the benefit of movement and gives less stitching detail than the other two.",
+      "3": "The rust palette and shaded folds suggest volume, and the mobile note explains pressing and stitching particularly well. The initial muted title and button and large gap between the mobile button and image weaken their visual relationship. The desktop image and text are separated by another broad gap. The revealed control has a clear outline."
+    },
+    "critic": 3
+  },
+  {
+    "pair": "1-fern",
+    "ranking": [
+      [
+        3
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "criticism": {
+      "1": "The large green plan and strong sans title give this guide a confident identity. The opening copy names the street and bus stop. The outlined note supplies trees, ramp and automatic doors, yet the plan leaves the dot and ramp unlabelled and the hours sit below the entire illustration.",
+      "2": "The botanical illustration and fine serif title feel welcoming. Directions spans the mobile column and the note gives an unambiguous turn inside the building. The leaf occupies most of the illustration area without helping to locate the entrance. Neither an address nor hours are visible.",
+      "3": "The compact central panel is conventional, but it groups the address, wing, hours and action in reading order on both screens. The blue dotted path in the second view complements the door description. The bus stop is unmarked and the small centered text makes the desktop layout feel underused."
+    },
+    "critic": 3
+  },
+  {
+    "pair": "2-fern",
+    "ranking": [
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "criticism": {
+      "1": "The clinic cross, trees and dashed path make a useful, coherent diagram. The mobile button is conspicuous and the note names the doors and floor. The subdued lead type, sizable gap below the initial button and generic title give little emphasis to the arrival point. The drop-off and street have no visible labels.",
+      "2": "Bold type and a large, labelled plan make reception and Fern Lane easy to identify. The second mobile view separates the route with a rule and a darkened button. The checkerboard backdrop looks like an unfinished image preview to me. The diagram omits the bay and canopy mentioned in the directions.",
+      "3": "A friendly flower and serif headline give the guide character. The initial text supplies a street number, landmark and separate level approach, and the note specifies which side to follow. The huge decorative flower separates hours from arrival information and leaves the garden path entirely to the text."
+    },
+    "critic": 3
+  },
+  {
+    "pair": "1-loop",
+    "ranking": [
+      [
+        3
+      ],
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "criticism": {
+      "1": "The copper spiral and tactile instrument description suit the release, but the quiet headline and muted pill give it less punch. The mobile list places Copper pulse on its own line above its number and time. The remaining times follow variable-length titles, making comparisons harder. No artist credit is visible.",
+      "2": "Amber rings on near-black, compact display type and the catalogue and speed markings give the release a convincing record sleeve. The orange action stands out and the introduction names the artist and recording space. The boxed track list separates the first title from its number and time, and the other timings run directly after the titles.",
+      "3": "The mesh with a hollow center, heavy two-line title and spare purple accent make a distinctive cover. The artwork leads on mobile and the copy identifies artist and instruments. The open list gives rows two and three generous separation and aligned durations. The first time sits beside the title with no visible 01, breaking the scanning pattern."
+    },
+    "critic": 3
+  },
+  {
+    "pair": "2-loop",
+    "ranking": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "criticism": {
+      "1": "The tightly set Alloy title and bold orange disc balance each other on desktop. The artist, sound sources and Tracks button stay grouped on mobile. The open list is the easiest to scan here, with clear rules and right-aligned times for the last two rows. The first number and time sit awkwardly together under Copper pulse.",
+      "2": "The offset rings, stacked title and orange field make a memorable poster tied to the release name. The mobile headline fits neatly on one line and the copy evokes distinct sounds. The track section compresses the numbers, names and durations into running text under a detached first title. The last duration wraps alone, a serious reading disadvantage for this brief.",
+      "3": "The off-center groove art and warm palette carry the instrumental theme. The initial heading and control look subdued, and the wide gap above the art separates it from the introduction. The open state has a clear outline and useful ruled rows. The first track has no visible number and its time sits under its name, unlike the remaining times."
+    },
+    "critic": 3
+  },
+  {
+    "pair": "1-flux",
+    "ranking": [
+      [
+        2
+      ],
+      [
+        1
+      ],
+      [
+        3
+      ]
+    ],
+    "criticism": {
+      "1": "The lime-on-violet taper under Oscillator makes width differences unmistakable. The first desktop row almost touches the upper edge of the panel. On mobile the caption and Process arrow both wrap onto second lines. The process note gives a specific 300 ms offset, though its imperative wording reads like instructions.",
+      "2": "The acid field, black FLEX stack and restrained artist credit make a coherent poster. Process has a clear place in the mobile reading order and the bordered first-person note explains interpolation through two drawn extremes. The differences between the four widths look subtle in the initial specimen, especially on mobile.",
+      "3": "Alternating orange and dark rows clearly separate the three widths and the full-width mobile control is easy to find. The generic headline and instruction to press Process occupy space that could establish the artist. The revealed note describes a sequence and says little about how the letterforms were made."
+    },
+    "critic": 3
+  },
+  {
+    "pair": "2-flux",
+    "ranking": [
+      [
+        1
+      ],
+      [
+        3
+      ],
+      [
+        2
+      ]
+    ],
+    "criticism": {
+      "1": "The stepped ELASTIC silhouette, neon page and ruled study credits give the work a strong poster identity at both sizes. The artist and a concise explanation of horizontal stretching and offsets sit close to Process. The tight tracking makes the L and A look joined in several rows, a tradeoff for the compact silhouette.",
+      "2": "Separating FL and UX gives the specimen an unusual premise and the note explains the pairing. The gap makes the word difficult to read as one unit. The X visibly extends past the coral field at both widths, while remaining on screen. On mobile, a large blank area separates the control from the specimen.",
+      "3": "The bright taper inside a violet square creates a strong focal point. The mobile header leaves TYPE alone on the second line. The note offers a concrete account of scaling, though the description of anchored outer letters is hard to reconcile visually with the centered rows of different lengths. The neutral heading and pill feel more conventional than the artwork."
+    },
+    "critic": 3
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "id": "ff-ast-0010",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "backgrounds",
+  "family": "svg-ambient",
+  "semanticRole": "anodized-shimmer-grain",
+  "summary": "A faint stepped sheen crosses a stitched monochrome turbulence texture.",
+  "intentTags": [
+    "backgrounds",
+    "anodized-shimmer-grain"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.5
+  },
+  "density": "balanced",
+  "geometry": "organic",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "ambient",
+  "motionTriggers": [
+    "ambient"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static SVG frame under prefers-reduced-motion: reduce",
+    "aria": [
+      "aria-hidden-or-img-title"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 1323,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/grain.svg",
+  "implementationEntries": [
+    "implementation/grain.svg"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://www.w3.org/TR/filter-effects-1/",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "7a13d323113c1f2e45f5909d001ac017f6bb4062a6f18c5ee880712be8d20b3b",
+    "adaptedSha256": "7a13d323113c1f2e45f5909d001ac017f6bb4062a6f18c5ee880712be8d20b3b"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.76
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-AST-0010"
+}

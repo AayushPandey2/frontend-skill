@@ -1,0 +1,12 @@
+{
+  "id": "cmp-inputs-inline-validation",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/Amine-maker/ordinary-wombat-53",
+  "author": "Amine-maker",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "23c8e7d6183df76647af81193cf414d85c3223f458017c7ce0fa0595ea7c4172",
+  "adaptedSha256": "3c655095a685d48c724cd433f6466ecd0c642d12f23304ac6822ef14ecf3b923",
+  "legacyVersionHash": "3c655095a685d48c724cd433f6466ecd0c642d12f23304ac6822ef14ecf3b923"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cmp-tooltips-multiline",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/MohamedAboSeada/bitter-skunk-14",
+  "author": "MohamedAboSeada",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "5a9ebcc3ab82abf4922dd28eb320661be2184139f4d6c08f3055a74049fa64b7",
+  "adaptedSha256": "f40f9683c649bd813060f716bb92b0280aa0383505b1469f460b506b99905733",
+  "legacyVersionHash": "f40f9683c649bd813060f716bb92b0280aa0383505b1469f460b506b99905733"
+}

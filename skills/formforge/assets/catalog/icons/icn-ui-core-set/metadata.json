@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static fallback under prefers-reduced-motion: reduce",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 764,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/icons.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "ISC",
+    "notice": "Copyright (c) 2026 Formforge (inspired by Lucide ISC geometry) — ISC License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "b7bdd336fffc9c7621f6bbc4550d775ad5158cf287a94bbd256c7cd0ba2cd583",
+    "adaptedSha256": "b7bdd336fffc9c7621f6bbc4550d775ad5158cf287a94bbd256c7cd0ba2cd583"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.82
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "id": "icn-ui-core-set",
+  "category": "icons",
+  "family": "ui-glyphs",
+  "semanticRole": "icons",
+  "summary": "Consistent 24x24 2px-stroke local SVG interface icons (ISC-compatible original set)",
+  "intentTags": [
+    "icons",
+    "ui"
+  ]
+}

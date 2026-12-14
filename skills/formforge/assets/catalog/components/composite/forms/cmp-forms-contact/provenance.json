@@ -1,0 +1,12 @@
+{
+  "id": "cmp-forms-contact",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/AnthonyPreite/cowardly-cougar-44",
+  "author": "AnthonyPreite",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "5eb38946089599df7035be9b14fcef6ca76f0efdeb8f0a970a32bdf8ebae1561",
+  "adaptedSha256": "8ec65cd3e91f2368f07b2e765c02e02e9fd670e7dcee6bdac7902f10086f0361",
+  "legacyVersionHash": "8ec65cd3e91f2368f07b2e765c02e02e9fd670e7dcee6bdac7902f10086f0361"
+}

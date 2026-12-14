@@ -1,0 +1,12 @@
+{
+  "id": "cmp-inputs-password",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/Alaner-xs/chatty-snake-44",
+  "author": "Alaner-xs",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "2130d7a0b3c53f03eeb505e132f31c05f7c5e690593f4474483d50a26e39a3cb",
+  "adaptedSha256": "2a2e6e71bfd4f613e2bb70f7366b3616920f39c3728189e0d8364ef3ecc29cc6",
+  "legacyVersionHash": "2a2e6e71bfd4f613e2bb70f7366b3616920f39c3728189e0d8364ef3ecc29cc6"
+}

@@ -1,0 +1,99 @@
+{
+  "id": "bg-diagonal-hatching",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "backgrounds",
+  "family": "surface-textures",
+  "semanticRole": "diagonal-hatching",
+  "summary": "45-Degree Micro Hatching",
+  "intentTags": [
+    "backgrounds",
+    "diagonal-hatching"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 326,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "var(--ff-bg)",
+  "implementationEntries": [
+    "implementation/background.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "6a3ef8c243a8bc6de054420a91235fb9112200f6dfdeabf90838e6fdc4470e7e",
+    "adaptedSha256": "d7b14f25fbad0bc5892e975d98465661050dd83b68219e6fcda9fe0814cb6e86"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "bg-diagonal-hatching",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "bg-diagonal-hatching",
+    "title": "45-Degree Micro Hatching",
+    "slug": "diagonal-hatching",
+    "css": ".ff-bg-diagonal-hatching { background-color: var(--ff-bg, #f6f5f0); background-image: repeating-linear-gradient(45deg, transparent, transparent 14px, var(--ff-border) 14px, var(--ff-border) 15px); background-size: auto; }\n@media (prefers-reduced-motion: reduce) { .ff-bg-diagonal-hatching { background-attachment: scroll; } }",
+    "fallback": "var(--ff-bg)",
+    "mobile_safe": true,
+    "reduced_motion": "static",
+    "provenance": {
+      "provenance_type": "UPSTREAM_MIT_ADAPTED",
+      "upstream_galaxy_sample": "Patterns/AmruthGowda91200_rotten-catfish-64.html",
+      "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+      "license": "MIT",
+      "sha256": "6a3ef8c243a8bc6de054420a91235fb9112200f6dfdeabf90838e6fdc4470e7e"
+    },
+    "status": "accepted",
+    "verification": {
+      "status": "PASS",
+      "overflow_1280": 0,
+      "overflow_360": 0,
+      "axe_critical_serious": 0
+    }
+  }
+}

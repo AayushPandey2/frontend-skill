@@ -1,0 +1,587 @@
+{
+  "environment": {
+    "browser": "160.0.8195.19",
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "protocolHash": "801d392df7e48a6670593d4994d46ba3ec7bff6b99e9905b79ce64f27689878b",
+  "results": {
+    "a": {
+      "builds": 24,
+      "failed": 0,
+      "viewports": 120,
+      "overflow": 0,
+      "errors": 0,
+      "actions": 48,
+      "axeRuns": 48,
+      "serious": 0,
+      "medianBytes": 3613,
+      "structures": 8
+    },
+    "b": {
+      "builds": 24,
+      "failed": 0,
+      "viewports": 120,
+      "overflow": 0,
+      "errors": 0,
+      "actions": 48,
+      "axeRuns": 48,
+      "serious": 0,
+      "medianBytes": 4646.5,
+      "structures": 9
+    },
+    "c": {
+      "builds": 24,
+      "failed": 0,
+      "viewports": 120,
+      "overflow": 0,
+      "errors": 0,
+      "actions": 48,
+      "axeRuns": 48,
+      "serious": 0,
+      "medianBytes": 4996.5,
+      "structures": 14
+    },
+    "c_vs_a": {
+      "n": 24,
+      "wins": 18,
+      "ties": 0,
+      "losses": 6,
+      "rate": 0.75,
+      "wilson": [
+        0.5510017468789357,
+        0.8800079652065768
+      ],
+      "leaveOneBriefOut": [
+        0.7272727272727273,
+        0.8181818181818182
+      ],
+      "target": 0.7,
+      "met": true
+    },
+    "c_vs_b": {
+      "n": 24,
+      "wins": 22,
+      "ties": 0,
+      "losses": 2,
+      "rate": 0.9166666666666666,
+      "wilson": [
+        0.741507847985494,
+        0.9768416721570264
+      ],
+      "leaveOneBriefOut": [
+        0.9090909090909091,
+        0.9545454545454546
+      ],
+      "target": 0.7,
+      "met": true
+    }
+  },
+  "builds": [
+    {
+      "key": "b1",
+      "id": "relay",
+      "blind": "1-relay-1",
+      "rank": 1,
+      "hash": "f40e930c15abaeed0bb8972b31af5a48deb5556b9a4c865d4d68f803fb9975f0"
+    },
+    {
+      "key": "c1",
+      "id": "relay",
+      "blind": "1-relay-2",
+      "rank": 0,
+      "hash": "98440ec9b770b9af88d965e7075c1afdf9f595ffd12fb3eec9b6a26ec38d2097"
+    },
+    {
+      "key": "a1",
+      "id": "relay",
+      "blind": "1-relay-3",
+      "rank": 2,
+      "hash": "b0e8e64b7ab60d1675d43f26b29faf2b0967d91c0bc632567675ad64bf9236b0"
+    },
+    {
+      "key": "c1",
+      "id": "ledger",
+      "blind": "1-ledger-1",
+      "rank": 1,
+      "hash": "b3f84d77ed624ffcd7b20a730d1b4949cd2d6c25d31ae043378cf668e9187ecf"
+    },
+    {
+      "key": "a1",
+      "id": "ledger",
+      "blind": "1-ledger-2",
+      "rank": 2,
+      "hash": "278177f0739a337672071e98677b4c9a6fda24aadd5ff5ae67408cc8d24139da"
+    },
+    {
+      "key": "b1",
+      "id": "ledger",
+      "blind": "1-ledger-3",
+      "rank": 0,
+      "hash": "626594ea1458a20e6f830acc8ee722a2d826ae662276fd68d558f46cdbcae332"
+    },
+    {
+      "key": "b1",
+      "id": "opal",
+      "blind": "1-opal-1",
+      "rank": 1,
+      "hash": "5a0b94712d65041c279867c770a18fd22f77085c42e49dd9adc2c4ec0228bbb4"
+    },
+    {
+      "key": "a1",
+      "id": "opal",
+      "blind": "1-opal-2",
+      "rank": 2,
+      "hash": "c2fdea63d2d0ed8f4317e346db7b6b459148d4af806786f62e0d895e6dfb5381"
+    },
+    {
+      "key": "c1",
+      "id": "opal",
+      "blind": "1-opal-3",
+      "rank": 0,
+      "hash": "eb6e7703327ea4834aff101de72c903ff185c86991b8216080626325f9921502"
+    },
+    {
+      "key": "a1",
+      "id": "court",
+      "blind": "1-court-1",
+      "rank": 2,
+      "hash": "258decf885f187ef5b7d3c3d24798182463909c787d854d1f3a19c231f7e5d06"
+    },
+    {
+      "key": "b1",
+      "id": "court",
+      "blind": "1-court-2",
+      "rank": 1,
+      "hash": "9eb9a3ce1b7447cb4eddeda970ba67b32df11e6144d9ccacfbfcf80cf5bb527a"
+    },
+    {
+      "key": "c1",
+      "id": "court",
+      "blind": "1-court-3",
+      "rank": 0,
+      "hash": "a2140f2acdfa0669af6874dc3555b99dd2a5c7ba07aa0f806ef03120ae18f8e2"
+    },
+    {
+      "key": "c1",
+      "id": "rye",
+      "blind": "1-rye-1",
+      "rank": 1,
+      "hash": "673659a59dfa7dc34422f5eb2e8791467f184af450dd88d386167ec2a43f45ad"
+    },
+    {
+      "key": "b1",
+      "id": "rye",
+      "blind": "1-rye-2",
+      "rank": 2,
+      "hash": "4c7e8b9837f491ef5176b1ff1f3310dadcf6fe01e21d3a7e978eefc0b2c31ba1"
+    },
+    {
+      "key": "a1",
+      "id": "rye",
+      "blind": "1-rye-3",
+      "rank": 0,
+      "hash": "621e35f3755ad1bc12c533203f84c861aa1e5ef2652aeb90415293ad54ae409c"
+    },
+    {
+      "key": "c1",
+      "id": "pipe",
+      "blind": "1-pipe-1",
+      "rank": 1,
+      "hash": "bc108d522bdc9bc632d03649c0d3b68c37e1f1e16263f569b43e6747358496b3"
+    },
+    {
+      "key": "b1",
+      "id": "pipe",
+      "blind": "1-pipe-2",
+      "rank": 2,
+      "hash": "c2bb16524c73574ff8a4a34eedd8a9378433735e99a3a72a9af036860f07f04d"
+    },
+    {
+      "key": "a1",
+      "id": "pipe",
+      "blind": "1-pipe-3",
+      "rank": 0,
+      "hash": "817a0591859fcf429607bc84227e5ff5380b438c5e9fc703017dc68b979501f2"
+    },
+    {
+      "key": "c1",
+      "id": "dusk",
+      "blind": "1-dusk-1",
+      "rank": 0,
+      "hash": "58698e3823722867f20048d6dba45a36f0ee28417fe652f60f1638ea66f96a08"
+    },
+    {
+      "key": "a1",
+      "id": "dusk",
+      "blind": "1-dusk-2",
+      "rank": 2,
+      "hash": "12f15a9737a7ec86bd1c008dd205efe54e646f73e698d85b415291ea3536262a"
+    },
+    {
+      "key": "b1",
+      "id": "dusk",
+      "blind": "1-dusk-3",
+      "rank": 1,
+      "hash": "d5e21094277f038da290398477d5305ee0bdb79e835d26e72175fcf31f0b9ec6"
+    },
+    {
+      "key": "a1",
+      "id": "ice",
+      "blind": "1-ice-1",
+      "rank": 2,
+      "hash": "2e0953ad41ede7e339f36d8544555b978698f98b903e40526bceab1c0457f65f"
+    },
+    {
+      "key": "b1",
+      "id": "ice",
+      "blind": "1-ice-2",
+      "rank": 0,
+      "hash": "c2ce746236a570b2ddc7b2c86daa3fab2b0710afec493eef41fdc5bcdfc76c1b"
+    },
+    {
+      "key": "c1",
+      "id": "ice",
+      "blind": "1-ice-3",
+      "rank": 1,
+      "hash": "8df77a33d343c43fbaf5b64cb5d63c9ae16126f74b4d1e61f62272fb451bb574"
+    },
+    {
+      "key": "a1",
+      "id": "fold",
+      "blind": "1-fold-1",
+      "rank": 1,
+      "hash": "f32ee625ff6d2fde1dadb525ccbe5b02dc2246f2b62d460380f40ca596553f7f"
+    },
+    {
+      "key": "b1",
+      "id": "fold",
+      "blind": "1-fold-2",
+      "rank": 2,
+      "hash": "521c10bdf5447f478ddd42c539f9f2517f2f7860a991c3281bc943656a300b34"
+    },
+    {
+      "key": "c1",
+      "id": "fold",
+      "blind": "1-fold-3",
+      "rank": 0,
+      "hash": "da196c74ec099aa9103a98edfd1fcdcefe9737e8f7823747eb326fd4f58a9c4f"
+    },
+    {
+      "key": "a1",
+      "id": "fern",
+      "blind": "1-fern-1",
+      "rank": 1,
+      "hash": "0f93c40410a0a9d52ecab59ac96ea49fb29dd5f87f348489bc51db1a32f88095"
+    },
+    {
+      "key": "b1",
+      "id": "fern",
+      "blind": "1-fern-2",
+      "rank": 2,
+      "hash": "4cfc65aed294e29b8239e8b88e0dd04bfc0fd8c3ff22d4fbc575bd2a3ecf3ef3"
+    },
+    {
+      "key": "c1",
+      "id": "fern",
+      "blind": "1-fern-3",
+      "rank": 0,
+      "hash": "13799fbe3987c320a9911984d44246ecd5ce2133a1c1ebb9ef76ff4011bbb023"
+    },
+    {
+      "key": "b1",
+      "id": "loop",
+      "blind": "1-loop-1",
+      "rank": 2,
+      "hash": "76b0ee83bedeed02f637c9c1b9a759f6a4019880ea97711a48406ee624675dd6"
+    },
+    {
+      "key": "a1",
+      "id": "loop",
+      "blind": "1-loop-2",
+      "rank": 1,
+      "hash": "556b54fa7f24fbe20495ec7f65d31d2cdb610550dc1b95351fef8d0e07145fc2"
+    },
+    {
+      "key": "c1",
+      "id": "loop",
+      "blind": "1-loop-3",
+      "rank": 0,
+      "hash": "73e3898f45bebcecd1cb103265101cb25f160fc751c761b9529b245d90d75a02"
+    },
+    {
+      "key": "c1",
+      "id": "flux",
+      "blind": "1-flux-1",
+      "rank": 1,
+      "hash": "392921fcf8ad08e5da7e70b2acf290667c1b0cb43b23976c72453b2156b65def"
+    },
+    {
+      "key": "a1",
+      "id": "flux",
+      "blind": "1-flux-2",
+      "rank": 0,
+      "hash": "2abc23a1a130ce2cae85f9aa22a3354fd1fb2ca630ea06c37b835b84bb541a45"
+    },
+    {
+      "key": "b1",
+      "id": "flux",
+      "blind": "1-flux-3",
+      "rank": 2,
+      "hash": "56b7f2f0978f4fc401bf5b5d3392d68d97d9571d7e9247053a9dfc45fc49aad8"
+    },
+    {
+      "key": "c2",
+      "id": "relay",
+      "blind": "2-relay-1",
+      "rank": 1,
+      "hash": "26857138304b830baf69b72f89070109fa0b69685cf7a3379e5de9523487ccd5"
+    },
+    {
+      "key": "b2",
+      "id": "relay",
+      "blind": "2-relay-2",
+      "rank": 2,
+      "hash": "54ede1df548924c0233db99d944a25c76056e2ec58973bc62a9cae70f7391301"
+    },
+    {
+      "key": "a2",
+      "id": "relay",
+      "blind": "2-relay-3",
+      "rank": 0,
+      "hash": "57dc84348da98caef3b038f776c09cfd3ff628124b68b012f20d4793c62b579f"
+    },
+    {
+      "key": "b2",
+      "id": "ledger",
+      "blind": "2-ledger-1",
+      "rank": 2,
+      "hash": "5e391cd6a9091312ac94d056d95ac7d8abf74a8fb99e26173e2619a06ff0e95f"
+    },
+    {
+      "key": "a2",
+      "id": "ledger",
+      "blind": "2-ledger-2",
+      "rank": 0,
+      "hash": "4880d8a3392fde1dc4effd51e046201dd81157809d0c236ec9933f348fc0fba1"
+    },
+    {
+      "key": "c2",
+      "id": "ledger",
+      "blind": "2-ledger-3",
+      "rank": 1,
+      "hash": "9e755f3790988f3b956c1c02f4193ea4e72fa089067a480bc0765a2a89c49bc0"
+    },
+    {
+      "key": "c2",
+      "id": "opal",
+      "blind": "2-opal-1",
+      "rank": 0,
+      "hash": "88bac591b75ef8458329969814ae571daf341bff449f115c28be321b000a2684"
+    },
+    {
+      "key": "b2",
+      "id": "opal",
+      "blind": "2-opal-2",
+      "rank": 2,
+      "hash": "ba5496b2069f24a22f9fa0bb2e2e643831e0442803b7baef2424123ca9b6ba39"
+    },
+    {
+      "key": "a2",
+      "id": "opal",
+      "blind": "2-opal-3",
+      "rank": 1,
+      "hash": "e145e8b5a2ab054b6ce377db4dd2b62afda40165a175e49df368ade7b3ca7209"
+    },
+    {
+      "key": "b2",
+      "id": "court",
+      "blind": "2-court-1",
+      "rank": 1,
+      "hash": "1fcdecde49e3235ee3006ba4471e220c66bf66dbd7bad21deff44ef393243a5f"
+    },
+    {
+      "key": "a2",
+      "id": "court",
+      "blind": "2-court-2",
+      "rank": 2,
+      "hash": "219741fd1367966facd3fd38d50924889713fd0a1e431809fdb2a97e2d47c3aa"
+    },
+    {
+      "key": "c2",
+      "id": "court",
+      "blind": "2-court-3",
+      "rank": 0,
+      "hash": "a4870c50ec3f511a9d771a6df12045be8b9ceb67447e6a74f7b6863babfafe6e"
+    },
+    {
+      "key": "b2",
+      "id": "rye",
+      "blind": "2-rye-1",
+      "rank": 1,
+      "hash": "1fbebe102033690aac7807289e74e3db305b48d472ad3844f8fb60c75b5ecfee"
+    },
+    {
+      "key": "c2",
+      "id": "rye",
+      "blind": "2-rye-2",
+      "rank": 0,
+      "hash": "c3d324d40ba0c274aaea71db09611fc512bbac02d40fe7334e780c233eed5b63"
+    },
+    {
+      "key": "a2",
+      "id": "rye",
+      "blind": "2-rye-3",
+      "rank": 2,
+      "hash": "0bc254a980ae18ae43888fc71a9ea191a9e40d3a6c83a29b9f1163e28fc8588a"
+    },
+    {
+      "key": "a2",
+      "id": "pipe",
+      "blind": "2-pipe-1",
+      "rank": 1,
+      "hash": "371d885c74f9a3ff5929e42e300f3f77a7f887d6ee8ce0ccdcb2e2fd5396ad72"
+    },
+    {
+      "key": "c2",
+      "id": "pipe",
+      "blind": "2-pipe-2",
+      "rank": 0,
+      "hash": "91fd9381a76f1bb060c0011d5d3015a7791035029354970abfcda9b61a0675ba"
+    },
+    {
+      "key": "b2",
+      "id": "pipe",
+      "blind": "2-pipe-3",
+      "rank": 2,
+      "hash": "d222ca13477efd9563ae2bbf538f6de3b65d599366afe2f380b50ff3ad3fd1ba"
+    },
+    {
+      "key": "b2",
+      "id": "dusk",
+      "blind": "2-dusk-1",
+      "rank": 2,
+      "hash": "68de2825c6b292c65f4961de5548ea9d1af9597b93595b5c4e26c65ff66a8254"
+    },
+    {
+      "key": "c2",
+      "id": "dusk",
+      "blind": "2-dusk-2",
+      "rank": 0,
+      "hash": "51780e75c018732d17a72967f23cafc9f3062335e721f781063147035c818986"
+    },
+    {
+      "key": "a2",
+      "id": "dusk",
+      "blind": "2-dusk-3",
+      "rank": 1,
+      "hash": "862f6c4bc78e06682767fde5919b48aafda5cf5ebf41bbbbfd3ffb2d7c995106"
+    },
+    {
+      "key": "a2",
+      "id": "ice",
+      "blind": "2-ice-1",
+      "rank": 2,
+      "hash": "42bff4178aa43e6515baf060a5596b513b3f2829a1eca198a3dc694abbd93812"
+    },
+    {
+      "key": "b2",
+      "id": "ice",
+      "blind": "2-ice-2",
+      "rank": 1,
+      "hash": "7f1fb87e8e86fa8659d1ab832f5d6baa99411e7524a4bc866d116dac79d78634"
+    },
+    {
+      "key": "c2",
+      "id": "ice",
+      "blind": "2-ice-3",
+      "rank": 0,
+      "hash": "b7e8db684e180dd4d1f7683c9a30603faf11e958ebade6327bdeaf6f33c34862"
+    },
+    {
+      "key": "c2",
+      "id": "fold",
+      "blind": "2-fold-1",
+      "rank": 0,
+      "hash": "40da78f6327d74dbe499cda4844b38e45b9ab5a87bb2e0cc594f14452a16b833"
+    },
+    {
+      "key": "a2",
+      "id": "fold",
+      "blind": "2-fold-2",
+      "rank": 1,
+      "hash": "f01407be2c71317cd162be113041566d7213aa4b05b0bb3a0f47c27e6d17f4b4"
+    },
+    {
+      "key": "b2",
+      "id": "fold",
+      "blind": "2-fold-3",
+      "rank": 2,
+      "hash": "56432ae6d3d25eca471a3ea7d0b0ff163e70c46e4b7abe19e8ea6ce1aad420c9"
+    },
+    {
+      "key": "b2",
+      "id": "fern",
+      "blind": "2-fern-1",
+      "rank": 2,
+      "hash": "30d1f93c5f6d0876f37325a5245254ca422dd41c1a14058a1a60ecd8aa9fa192"
+    },
+    {
+      "key": "c2",
+      "id": "fern",
+      "blind": "2-fern-2",
+      "rank": 0,
+      "hash": "f6e7ba5741eb9b399b82a51cc5aa98f9def1a12a448368b0df49ecb2a1e4f48a"
+    },
+    {
+      "key": "a2",
+      "id": "fern",
+      "blind": "2-fern-3",
+      "rank": 1,
+      "hash": "e7925e0d8ebd80252190fefdba306b0e3eaa842f54794cb43c6eaf1cdf779a78"
+    },
+    {
+      "key": "c2",
+      "id": "loop",
+      "blind": "2-loop-1",
+      "rank": 0,
+      "hash": "630434fb63bf2468d39b27433d64f33bc413d445e04790cdd7647ec5874d9a79"
+    },
+    {
+      "key": "a2",
+      "id": "loop",
+      "blind": "2-loop-2",
+      "rank": 1,
+      "hash": "f86e12c8844adefc753af1ff84f3de6b796ba18c44bafe832a2361b5aea3f742"
+    },
+    {
+      "key": "b2",
+      "id": "loop",
+      "blind": "2-loop-3",
+      "rank": 2,
+      "hash": "11884d2855f5658d2283b116062151cf70638715a0da7f4e519aca2ce07f1f12"
+    },
+    {
+      "key": "a2",
+      "id": "flux",
+      "blind": "2-flux-1",
+      "rank": 0,
+      "hash": "27d48947de2579f48b9a43dd94af6bca31cd77dcd4ee2c22b26b7abfaa8ebf71"
+    },
+    {
+      "key": "b2",
+      "id": "flux",
+      "blind": "2-flux-2",
+      "rank": 2,
+      "hash": "acf0f008b32f86393c2ddac37e0820b19a0e5068fdbfc3e108011a77971c8de3"
+    },
+    {
+      "key": "c2",
+      "id": "flux",
+      "blind": "2-flux-3",
+      "rank": 1,
+      "hash": "0d0a5a5faa2c1c91aadf661bca8ed212daab202d530f95dcf36f2047175c792c"
+    }
+  ]
+}

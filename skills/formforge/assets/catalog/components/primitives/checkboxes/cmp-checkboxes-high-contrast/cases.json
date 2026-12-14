@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-checkboxes-high-contrast",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "unchecked",
+        "checked",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-che-high-contrast",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

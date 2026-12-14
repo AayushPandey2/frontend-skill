@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "5.0.0",
+  "runId": "run-001",
+  "adapter": "vanilla",
+  "routes": [
+    { "id": "home", "path": "/" }
+  ],
+  "tokensRef": "plan/tokens.json",
+  "nodes": [
+    {
+      "id": "root-main",
+      "parentId": null,
+      "role": "main",
+      "tag": "main",
+      "region": "primary",
+      "assetRef": null,
+      "contentRef": "brief.primaryUserTask",
+      "states": ["initial"],
+      "actions": [],
+      "accessibleName": "Main content"
+    }
+  ],
+  "stateGraph": {},
+  "motionGraph": {},
+  "accessibilityMap": {}
+}

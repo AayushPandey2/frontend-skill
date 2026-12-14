@@ -1,0 +1,12 @@
+{
+  "id": "cmp-checkboxes-draw-on",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/AKAspidey01/itchy-wombat-76",
+  "author": "AKAspidey01",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "e95e50ec96306163335320a442b487cc3b8846d23f14bddc28daf6a39b393636",
+  "adaptedSha256": "9cea5d24901033c373e61ff91f6269ccd5076185f99b1ee8c82a36ef2c09eae2",
+  "legacyVersionHash": "9cea5d24901033c373e61ff91f6269ccd5076185f99b1ee8c82a36ef2c09eae2"
+}

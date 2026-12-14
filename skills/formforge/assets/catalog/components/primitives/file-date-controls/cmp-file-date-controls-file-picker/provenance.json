@@ -1,0 +1,12 @@
+{
+  "id": "cmp-file-date-controls-file-picker",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+  "sourceUrl": "https://www.saasframe.io/patterns",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "392315ff5ce023840161a6a008c9f789029df16ed8dfa53f1e55832c0a7b9078",
+  "adaptedSha256": "06fb6d52d52a22d38b6dbdd20af08b5785273feb8c7362f73fe611160d69dbb3",
+  "legacyVersionHash": "06fb6d52d52a22d38b6dbdd20af08b5785273feb8c7362f73fe611160d69dbb3"
+}

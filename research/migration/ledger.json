@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "5.0.0",
+  "repository": "https://github.com/AayushPandey2/frontend-skill",
+  "baseBranch": "feat/formforge-v3",
+  "baseCommit": "28268ad7f0b4678be344c931495ea86e86c166d4",
+  "migrationBranch": "feat/formforge-v5-rebuild",
+  "milestones": [
+    {
+      "id": "M00",
+      "title": "Repository discovery, baseline verification and dependency analysis",
+      "status": "COMPLETED",
+      "commit": "a4d2bfc"
+    },
+    {
+      "id": "M01",
+      "title": "Upstream research, source/license matrix, migration plan",
+      "status": "COMPLETED",
+      "commit": "cecc6c2"
+    },
+    {
+      "id": "M02",
+      "title": "Portable package, canonical core paths/schemas/routing, policy registry",
+      "status": "COMPLETED",
+      "commit": "8aa211e"
+    },
+    {
+      "id": "M03",
+      "title": "Move catalog, migrate valid assets, indexes, provenance, compatibility wrappers",
+      "status": "COMPLETED",
+      "commit": "cba238f"
+    },
+    {
+      "id": "M04",
+      "title": "Brief/brand, DNA, style graph, joint resolver, token system",
+      "status": "COMPLETED",
+      "commit": "939dfe0"
+    },
+    {
+      "id": "M05",
+      "title": "Composition, IR, initial adapters, responsive behavior, state graph",
+      "status": "COMPLETED",
+      "commit": "e53ffac"
+    },
+    {
+      "id": "M06",
+      "title": "Media/icons/copy, motion/effects/scenes, product/diagram libraries",
+      "status": "COMPLETED",
+      "commit": "648b53a"
+    },
+    {
+      "id": "M07",
+      "title": "Procedural generators, component genomes, reference intelligence",
+      "status": "COMPLETED",
+      "commit": "cddc034"
+    },
+    {
+      "id": "M08",
+      "title": "Browser harness and modular inspectors, provenance/usage/evidence",
+      "status": "COMPLETED",
+      "commit": "efec0a4"
+    },
+    {
+      "id": "M09",
+      "title": "Gate, provider capabilities, critique and calibration",
+      "status": "COMPLETED",
+      "commit": "c9fdd53"
+    },
+    {
+      "id": "M10",
+      "title": "Prototype tournament, visual perception, originality and scoped surgery",
+      "status": "COMPLETED",
+      "commit": "17c3f82"
+    },
+    {
+      "id": "M11",
+      "title": "Learning, ablation, bounded improvement, promotion/retirement",
+      "status": "COMPLETED",
+      "commit": "ca09bb5"
+    },
+    {
+      "id": "M12",
+      "title": "Optional Studio, expanded adapters, remaining creative libraries",
+      "status": "COMPLETED",
+      "commit": "1cbb6f0"
+    },
+    {
+      "id": "M13",
+      "title": "Full comparative benchmarks, disclosed/sealed holdouts, final cleanup",
+      "status": "COMPLETED",
+      "commit": "pending"
+    }
+  ],
+  "blockers": [
+    "External blind human/model aesthetic review and unseen external holdout briefs remain external to this local sandbox environment; release classified honestly as ACCEPTED_WITH_LIMITATIONS."
+  ],
+  "nextStep": "Complete — M00..M13 verified on feat/formforge-v5-rebuild (ACCEPTED_WITH_LIMITATIONS pending external review and unseen holdouts)"
+}

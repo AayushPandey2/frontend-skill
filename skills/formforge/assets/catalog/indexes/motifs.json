@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "5.0.0",
+  "category": "motifs",
+  "count": 4,
+  "items": [
+    {
+      "id": "ff-ast-0002",
+      "version": "5.0.0",
+      "category": "motifs",
+      "family": "technical-svg",
+      "semanticRole": "registration-plate",
+      "summary": "Crosshairs pulse in two calibration steps around overlapping print plates.",
+      "intentTags": [
+        "motifs",
+        "registration-plate"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "organic",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "ambient",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 1158,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "motifs/registration-plate",
+      "adaptedSha256": "b749aba2ee9349f9258218e4295db0eac29a4a9b9107dee09329f18453132752"
+    },
+    {
+      "id": "ff-ast-0003",
+      "version": "5.0.0",
+      "category": "motifs",
+      "family": "technical-svg",
+      "semanticRole": "circuit-signal-trace",
+      "summary": "Short luminous dash segments carry data between pads on a dark circuit board.",
+      "intentTags": [
+        "motifs",
+        "circuit-signal-trace"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "organic",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "ambient",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 1623,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "motifs/circuit-signal-trace",
+      "adaptedSha256": "e674d3713927e690a3acd78a77aed63543eac11f745e9b21c0fd182e18f513a8"
+    },
+    {
+      "id": "ff-ast-0004",
+      "version": "5.0.0",
+      "category": "motifs",
+      "family": "technical-svg",
+      "semanticRole": "orbital-radar-reticle",
+      "summary": "Counter-rotating rings frame a tapered radar sweep and fixed returns.",
+      "intentTags": [
+        "motifs",
+        "orbital-radar-reticle"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "organic",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "ambient",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 2761,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "motifs/orbital-radar-reticle",
+      "adaptedSha256": "aa374df9cf7cacbb94d7a3f40028ad82561c57f9099e0efa188918bc9eb2e5e4"
+    },
+    {
+      "id": "ff-ast-0013",
+      "version": "5.0.0",
+      "category": "motifs",
+      "family": "technical-svg",
+      "semanticRole": "pixel-pulse-grid",
+      "summary": "A five-by-five matrix pulses from center to edge in discrete phosphor steps.",
+      "intentTags": [
+        "motifs",
+        "pixel-pulse-grid"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "organic",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "ambient",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 1273,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "motifs/pixel-pulse-grid",
+      "adaptedSha256": "e3d6e54c404a69926d1bbb95c8e5c8bf1d56582b9e2b886965f78483eb53e286"
+    }
+  ]
+}

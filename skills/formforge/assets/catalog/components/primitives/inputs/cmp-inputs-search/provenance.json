@@ -1,0 +1,12 @@
+{
+  "id": "cmp-inputs-search",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/Alanav29/tough-ape-65",
+  "author": "Alanav29",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "d685d38cb9fd0cf5de1db351fb77eab87fc7f6ff1e50dfcf99c09d19e02c9ea5",
+  "adaptedSha256": "e9762d770bd35a7c1f026b3cb6404fc1f92fc35517dd3a7ad702418c9890d344",
+  "legacyVersionHash": "e9762d770bd35a7c1f026b3cb6404fc1f92fc35517dd3a7ad702418c9890d344"
+}

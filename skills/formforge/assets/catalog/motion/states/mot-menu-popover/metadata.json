@@ -1,0 +1,90 @@
+{
+  "id": "mot-menu-popover",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "motion",
+  "family": "states",
+  "semanticRole": "menu-popover",
+  "summary": "Anchored Menu Drop",
+  "intentTags": [
+    "motion",
+    "menu-popover"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "state",
+  "motionTriggers": [
+    "open"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Instant static state via @media (prefers-reduced-motion: reduce) { animation: none; transition: none; }",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 446,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "9a8e43b2e9645c7ed516c604c84d8c9011fe232afd1b0bcfd2cbca74a27fc4b2",
+    "adaptedSha256": "9a8e43b2e9645c7ed516c604c84d8c9011fe232afd1b0bcfd2cbca74a27fc4b2"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "mot-menu-popover",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "mot-menu-popover",
+    "title": "Anchored Menu Drop",
+    "slug": "menu-popover",
+    "trigger": "open",
+    "duration": "160ms",
+    "easing": "ease-out",
+    "properties": "opacity: 0 translateY(-4px) -> 1, 0",
+    "reduced_motion_fallback": "Instant static state via @media (prefers-reduced-motion: reduce) { animation: none; transition: none; }",
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

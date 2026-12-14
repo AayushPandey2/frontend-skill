@@ -1,0 +1,10 @@
+{
+  "id": "pal-ocean",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License",
+  "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+  "upstreamCommit": null,
+  "rawSourceSha256": "ba2dda0144c08ad122d9d33232e7d95db5b4edc31cc1cec85f5408e2f0e42630",
+  "adaptedSha256": "ba2dda0144c08ad122d9d33232e7d95db5b4edc31cc1cec85f5408e2f0e42630"
+}

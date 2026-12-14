@@ -1,0 +1,12 @@
+{
+  "id": "cmp-checkboxes-card-selection",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/AyuuLima/helpless-vampirebat-96",
+  "author": "AyuuLima",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "97bedcc781385afe2dbc0d74da9b663b1a997fefb0b132ca115534922761840e",
+  "adaptedSha256": "36117b653722707eb36f56b3bf247743d5634019e7c41386ed2fcb98e6595d8c",
+  "legacyVersionHash": "36117b653722707eb36f56b3bf247743d5634019e7c41386ed2fcb98e6595d8c"
+}

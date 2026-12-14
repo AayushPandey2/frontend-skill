@@ -1,0 +1,2 @@
+.ff-bg-dot-matrix { background-color: var(--ff-bg, #f6f5f0); background-image: radial-gradient(circle, var(--ff-border) 1.2px, transparent 1.2px); background-size: 20px 20px; }
+@media (prefers-reduced-motion: reduce) { .ff-bg-dot-matrix { background-attachment: scroll; } }

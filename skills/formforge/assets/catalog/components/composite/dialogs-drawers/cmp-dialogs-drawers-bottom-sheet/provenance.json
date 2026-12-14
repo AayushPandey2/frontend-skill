@@ -1,0 +1,12 @@
+{
+  "id": "cmp-dialogs-drawers-bottom-sheet",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+  "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "771421df834f98b4e886fae70584b6c40b3242247a3af4bfbf7e3f771528d530",
+  "adaptedSha256": "66247e649a5027d44947bf982e0214e9502d6ddfa998a95ac56b1fd8aad301f3",
+  "legacyVersionHash": "66247e649a5027d44947bf982e0214e9502d6ddfa998a95ac56b1fd8aad301f3"
+}

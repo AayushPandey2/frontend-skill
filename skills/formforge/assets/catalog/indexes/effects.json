@@ -1,0 +1,322 @@
+{
+  "schemaVersion": "5.0.0",
+  "category": "effects",
+  "count": 9,
+  "items": [
+    {
+      "id": "ff-ast-0005",
+      "version": "5.0.0",
+      "category": "effects",
+      "family": "svg-motion",
+      "semanticRole": "liquid-morph-blob",
+      "summary": "Three spline-interpolated silhouettes carry a soft mint highlight.",
+      "intentTags": [
+        "effects",
+        "liquid-morph-blob"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "organic",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "ambient",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 1517,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "effects/liquid-morph-blob",
+      "adaptedSha256": "ba7cdc683f1acd4b46251357343f64675a81c01cbcbfde829c5c41ae6999bb42"
+    },
+    {
+      "id": "ff-ast-0006",
+      "version": "5.0.0",
+      "category": "effects",
+      "family": "svg-motion",
+      "semanticRole": "gooey-metaball-loader",
+      "summary": "An alpha threshold joins three orbiting dots as their blurred edges meet.",
+      "intentTags": [
+        "effects",
+        "gooey-metaball-loader"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "organic",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "ambient",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 1067,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "effects/gooey-metaball-loader",
+      "adaptedSha256": "afc5838231aac8d4a5bc9553068492f311bbc4d42d22120eccabb34de16b691a"
+    },
+    {
+      "id": "ff-ast-0007",
+      "version": "5.0.0",
+      "category": "effects",
+      "family": "svg-motion",
+      "semanticRole": "kinetic-stamp-seal",
+      "summary": "A circular type band rotates around an eight-point outline star.",
+      "intentTags": [
+        "effects",
+        "kinetic-stamp-seal"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "organic",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "ambient",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 1188,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "effects/kinetic-stamp-seal",
+      "adaptedSha256": "00ab62c7ef248d6b20be19c00eb03909adab09512c6610f0bdc5c722de71cd17"
+    },
+    {
+      "id": "ff-ast-0008",
+      "version": "5.0.0",
+      "category": "effects",
+      "family": "svg-motion",
+      "semanticRole": "self-drawing-signature",
+      "summary": "A single normalized stroke draws a botanical chapter divider once.",
+      "intentTags": [
+        "effects",
+        "self-drawing-signature"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "organic",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "ambient",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 1006,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "effects/self-drawing-signature",
+      "adaptedSha256": "decce3f27b2991e2bdf9fd698216c3d356a4393a82e9c3ff9a5318dbbe8dd11b"
+    },
+    {
+      "id": "ff-ast-0015",
+      "version": "5.0.0",
+      "category": "effects",
+      "family": "svg-motion",
+      "semanticRole": "magnetic-spark-burst",
+      "summary": "Eight tapered rays and a halo spring outward on activation.",
+      "intentTags": [
+        "effects",
+        "magnetic-spark-burst"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "organic",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "ambient",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 1272,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "effects/magnetic-spark-burst",
+      "adaptedSha256": "30f44e9e23e3189fa4ee45872a22c4e83e057fde9fc84bf1126dd53f15cc7d1c"
+    },
+    {
+      "id": "ff-rec-0003",
+      "version": "5.0.0",
+      "category": "effects",
+      "family": "interactive-surfaces",
+      "semanticRole": "line-field",
+      "summary": "Compare static contours with three pausable animated wallpaper scenes.",
+      "intentTags": [
+        "effects",
+        "line-field"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "gesture",
+      "frameworkSupport": [
+        "vanilla"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 4494,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "effects/line-field",
+      "adaptedSha256": "ff9d543784c4defbe39d1f3708437db8623621cb4f41ea81ce1405a4a9f7c2a6"
+    },
+    {
+      "id": "ff-rec-0008",
+      "version": "5.0.0",
+      "category": "effects",
+      "family": "interactive-surfaces",
+      "semanticRole": "progressive-blur-rail",
+      "summary": "Apply localized layered backdrop blur at both rail edges and behind readable artwork captions.",
+      "intentTags": [
+        "effects",
+        "progressive-blur-rail"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "gesture",
+      "frameworkSupport": [
+        "vanilla"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 3433,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "effects/progressive-blur-rail",
+      "adaptedSha256": "5c04a649a94b90062d4786d6cc6e40ef37bab70cfae8a864fcb008b4df15a72b"
+    },
+    {
+      "id": "ff-rec-0009",
+      "version": "5.0.0",
+      "category": "effects",
+      "family": "interactive-surfaces",
+      "semanticRole": "spotlight-bento",
+      "summary": "Combine pointer-lit disclosures with keyboard tabs, a popover and a confirmation dialog.",
+      "intentTags": [
+        "effects",
+        "spotlight-bento"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "gesture",
+      "frameworkSupport": [
+        "vanilla"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 5743,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "effects/spotlight-bento",
+      "adaptedSha256": "53965cb3242a0dbeac43528df2ee0f35fa630ecbb14b214a1185f1f084aeccc8"
+    },
+    {
+      "id": "fx-orbital-mesh-canvas",
+      "version": "5.0.0",
+      "category": "effects",
+      "family": "canvas-atmosphere",
+      "semanticRole": "canvas-effect",
+      "summary": "Lifecycle-managed orbital field canvas with reduced-motion and no-GPU CSS fallback",
+      "intentTags": [
+        "effect",
+        "canvas",
+        "ai",
+        "immersive",
+        "orbital"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "ambient",
+      "frameworkSupport": [
+        "vanilla",
+        "react"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 1717,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "effects/fx-orbital-mesh-canvas",
+      "adaptedSha256": "5a7bc79fe2720ad3c68869bc7e296fe056467727dd9b008e2646a0bea240651f"
+    }
+  ]
+}

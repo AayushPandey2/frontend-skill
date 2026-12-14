@@ -1,0 +1,287 @@
+{
+  "schemaVersion": "5.0.0",
+  "defaultContextBudgetTokens": 8000,
+  "roadmaps": {
+    "marketing": {
+      "id": "marketing",
+      "ref": "references/roadmaps/marketing.md",
+      "keywords": ["landing", "saas", "marketing", "product launch", "company", "platform", "waitlist", "clinic", "hospitality", "restaurant"],
+      "defaultMotionProfile": "expressive"
+    },
+    "application": {
+      "id": "application",
+      "ref": "references/roadmaps/application.md",
+      "keywords": ["dashboard", "app", "console", "workbench", "operations", "telemetry", "admin", "analytics", "ledger", "finance"],
+      "defaultMotionProfile": "quiet"
+    },
+    "commerce": {
+      "id": "commerce",
+      "ref": "references/roadmaps/commerce.md",
+      "keywords": ["shop", "store", "ecommerce", "checkout", "cart", "catalog", "merchandise", "luxury", "atelier"],
+      "defaultMotionProfile": "product"
+    },
+    "editorial": {
+      "id": "editorial",
+      "ref": "references/roadmaps/editorial.md",
+      "keywords": ["portfolio", "editorial", "magazine", "monograph", "architecture", "fashion", "culture", "exhibition", "journal"],
+      "defaultMotionProfile": "expressive"
+    },
+    "documentation": {
+      "id": "documentation",
+      "ref": "references/roadmaps/documentation.md",
+      "keywords": ["docs", "documentation", "manual", "api reference", "guide", "handbook", "sdk", "cli", "education"],
+      "defaultMotionProfile": "quiet"
+    },
+    "mobile": {
+      "id": "mobile",
+      "ref": "references/roadmaps/mobile.md",
+      "keywords": ["mobile", "settings", "onboarding", "ios", "android", "preferences", "sheet", "tab bar"],
+      "defaultMotionProfile": "product"
+    },
+    "immersive": {
+      "id": "immersive",
+      "ref": "references/roadmaps/immersive.md",
+      "keywords": ["immersive", "3d", "webgl", "shader", "game", "gaming", "music", "festival", "interactive story", "experimental"],
+      "defaultMotionProfile": "immersive"
+    }
+  },
+  "commands": [
+    {
+      "id": "build",
+      "aliases": ["build", "craft", "init", "onboard"],
+      "intent": "Plan, select, compile, and verify a new website or initial project foundation",
+      "workflow": "build",
+      "allowed_modes": ["fast", "standard", "deep", "init-only", "onboard"],
+      "required_inputs": ["brief", "projectRoot"],
+      "roadmap_strategy": "classify-from-brief-and-profile",
+      "required_capabilities": ["filesystem-write", "browser-chromium"],
+      "allowed_writes": ["target-project", "project-formforge-workspace"],
+      "read_refs": [
+        "references/commands/build.md",
+        "references/roles/director.md",
+        "references/roles/builder.md",
+        "references/runtime/contract.md"
+      ],
+      "optional_refs": [
+        "references/craft/art-direction.md",
+        "references/craft/composition.md",
+        "references/craft/typography.md",
+        "references/craft/color-and-materials.md",
+        "references/craft/components-and-states.md",
+        "references/craft/motion-and-scenes.md",
+        "references/craft/media-and-icons.md",
+        "references/craft/copy-and-content.md",
+        "references/craft/responsive-and-i18n.md",
+        "references/craft/accessibility.md",
+        "references/craft/performance.md",
+        "references/craft/originality.md"
+      ],
+      "required_artifacts": [
+        "plan/brief.json",
+        "plan/design-dna.json",
+        "plan/concepts.json",
+        "plan/inventory.json",
+        "selection/scores.json",
+        "plan/design-ir.json",
+        "build/manifest.json",
+        "gate.json"
+      ],
+      "gate_profile": "full-build",
+      "context_budget_tokens": 8000
+    },
+    {
+      "id": "redesign",
+      "aliases": ["redesign", "reskin"],
+      "intent": "Replace visual system of an existing project while protecting functionality and brand pins",
+      "workflow": "redesign",
+      "allowed_modes": ["standard", "deep", "reskin"],
+      "required_inputs": ["projectRoot", "targetRoutes"],
+      "roadmap_strategy": "detect-from-existing-project",
+      "required_capabilities": ["filesystem-write", "browser-chromium"],
+      "allowed_writes": ["target-project-scoped", "project-formforge-workspace"],
+      "read_refs": [
+        "references/commands/redesign.md",
+        "references/roles/director.md",
+        "references/roles/builder.md",
+        "references/runtime/contract.md"
+      ],
+      "optional_refs": [
+        "references/craft/art-direction.md",
+        "references/craft/color-and-materials.md",
+        "references/craft/typography.md",
+        "references/craft/components-and-states.md"
+      ],
+      "required_artifacts": [
+        "plan/brief.json",
+        "plan/design-dna.json",
+        "build/manifest.json",
+        "reports/findings.json",
+        "gate.json"
+      ],
+      "gate_profile": "scoped-surgery",
+      "context_budget_tokens": 6500
+    },
+    {
+      "id": "audit",
+      "aliases": ["audit", "verify", "critique", "diagnose"],
+      "intent": "Inspect rendered site, artifacts, coverage, accessibility, and review readiness without modifying site code",
+      "workflow": "audit",
+      "allowed_modes": ["verify", "critique", "diagnose", "full"],
+      "required_inputs": ["projectRoot"],
+      "roadmap_strategy": "optional-context-only",
+      "required_capabilities": ["browser-chromium"],
+      "allowed_writes": ["project-formforge-workspace"],
+      "read_refs": [
+        "references/commands/audit.md",
+        "references/roles/critic.md",
+        "references/runtime/evidence.md",
+        "references/runtime/release-gates.md"
+      ],
+      "optional_refs": [
+        "references/roles/arbiter.md",
+        "references/craft/accessibility.md",
+        "references/craft/performance.md"
+      ],
+      "required_artifacts": [
+        "reports/findings.json",
+        "reports/coverage.json",
+        "gate.json"
+      ],
+      "gate_profile": "audit-only",
+      "context_budget_tokens": 4500
+    },
+    {
+      "id": "refine",
+      "aliases": [
+        "refine", "polish", "elevate", "bolder", "quieter", "colorize",
+        "typeset", "shape", "harden", "animate", "choreograph", "distill",
+        "harmonize", "differentiate", "reconstruct", "recompose", "transplant", "optimize"
+      ],
+      "intent": "Apply a scoped craft improvement to an existing surface while preserving working behavior",
+      "workflow": "refine",
+      "allowed_modes": [
+        "polish", "elevate", "bolder", "quieter", "colorize", "typeset",
+        "shape", "harden", "animate", "choreograph", "distill", "harmonize",
+        "differentiate", "reconstruct", "recompose", "transplant", "optimize"
+      ],
+      "required_inputs": ["projectRoot", "targetScope"],
+      "roadmap_strategy": "preserve-existing-roadmap",
+      "required_capabilities": ["filesystem-write", "browser-chromium"],
+      "allowed_writes": ["target-project-scoped", "project-formforge-workspace"],
+      "read_refs": [
+        "references/commands/refine.md",
+        "references/roles/builder.md",
+        "references/runtime/contract.md"
+      ],
+      "optional_refs": [
+        "references/craft/typography.md",
+        "references/craft/color-and-materials.md",
+        "references/craft/motion-and-scenes.md",
+        "references/craft/composition.md",
+        "references/craft/accessibility.md",
+        "references/craft/performance.md",
+        "references/craft/originality.md"
+      ],
+      "required_artifacts": [
+        "build/manifest.json",
+        "reports/findings.json",
+        "gate.json"
+      ],
+      "gate_profile": "scoped-surgery",
+      "context_budget_tokens": 5500
+    },
+    {
+      "id": "research",
+      "aliases": ["research"],
+      "intent": "Acquire external references, decompose visual mechanisms, and verify source licenses",
+      "workflow": "research",
+      "allowed_modes": ["plan", "decompose", "ingest"],
+      "required_inputs": ["briefOrSourceUrl"],
+      "roadmap_strategy": "optional-context-only",
+      "required_capabilities": ["network-optional"],
+      "allowed_writes": ["project-formforge-workspace"],
+      "read_refs": [
+        "references/commands/research.md",
+        "references/roles/researcher.md",
+        "references/runtime/evidence.md"
+      ],
+      "optional_refs": [
+        "references/craft/originality.md",
+        "references/craft/media-and-icons.md"
+      ],
+      "required_artifacts": [
+        "plan/reference-plan.json"
+      ],
+      "gate_profile": "research-only",
+      "context_budget_tokens": 4000
+    },
+    {
+      "id": "system",
+      "aliases": ["system", "extract"],
+      "intent": "Extract, inspect, or export DTCG tokens, brand rules, and reusable component contracts",
+      "workflow": "system",
+      "allowed_modes": ["extract", "export", "inspect"],
+      "required_inputs": ["projectRoot"],
+      "roadmap_strategy": "preserve-existing-roadmap",
+      "required_capabilities": [],
+      "allowed_writes": ["project-formforge-workspace", "explicit-export-out"],
+      "read_refs": [
+        "references/commands/system.md",
+        "references/craft/color-and-materials.md",
+        "references/craft/typography.md"
+      ],
+      "optional_refs": [
+        "references/craft/components-and-states.md"
+      ],
+      "required_artifacts": [
+        "plan/tokens.json"
+      ],
+      "gate_profile": "token-system",
+      "context_budget_tokens": 4000
+    },
+    {
+      "id": "improve",
+      "aliases": ["improve", "evolve"],
+      "intent": "Run bounded Formforge skill-development experiments, ablations, and catalog promotion",
+      "workflow": "improve",
+      "allowed_modes": ["ablate", "compare", "promote", "retire"],
+      "required_inputs": ["skillRepoRoot"],
+      "roadmap_strategy": "skill-development-only",
+      "required_capabilities": ["skill-repo-write", "browser-chromium"],
+      "allowed_writes": ["skill-repo-authorized"],
+      "read_refs": [
+        "references/commands/improve.md",
+        "references/roles/arbiter.md",
+        "references/runtime/release-gates.md"
+      ],
+      "optional_refs": [
+        "references/runtime/portability.md"
+      ],
+      "required_artifacts": [
+        "experiments/ledger.jsonl"
+      ],
+      "gate_profile": "skill-release",
+      "context_budget_tokens": 5000
+    },
+    {
+      "id": "studio",
+      "aliases": ["studio", "catalog"],
+      "intent": "Browse, list, validate, or preview catalog items without implicitly building a target site",
+      "workflow": "studio",
+      "allowed_modes": ["list", "get", "validate", "preview"],
+      "required_inputs": [],
+      "roadmap_strategy": "none",
+      "required_capabilities": [],
+      "allowed_writes": [],
+      "read_refs": [
+        "references/INDEX.md"
+      ],
+      "optional_refs": [
+        "references/runtime/portability.md"
+      ],
+      "required_artifacts": [],
+      "gate_profile": "read-only",
+      "context_budget_tokens": 2500
+    }
+  ]
+}

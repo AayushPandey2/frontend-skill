@@ -1,0 +1,9 @@
+{
+  "id": "met-orbital-routing",
+  "domains": [
+    "ai",
+    "devtools",
+    "research"
+  ],
+  "fallback": "Static architecture diagram"
+}

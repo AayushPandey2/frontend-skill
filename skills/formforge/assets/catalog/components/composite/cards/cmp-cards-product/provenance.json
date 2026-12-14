@@ -1,0 +1,12 @@
+{
+  "id": "cmp-cards-product",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/0xnihilism/average-mole-62",
+  "author": "0xnihilism",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "5043e8e3b44bd1e0945285eee7d7216d86b04ff1c73b5268dd26d07c2d0ca929",
+  "adaptedSha256": "3d299aca8b5dfd501d99f82c1b71e87117afa4a30474eb97e0560753beb6583c",
+  "legacyVersionHash": "3d299aca8b5dfd501d99f82c1b71e87117afa4a30474eb97e0560753beb6583c"
+}

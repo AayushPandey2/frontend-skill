@@ -1,0 +1,10 @@
+{
+  "id": "sec-hero",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License",
+  "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+  "upstreamCommit": null,
+  "rawSourceSha256": "3a85edfc9114f595155c833a7c689fad9d2cb8fe5bb878c8832deec7cfd78e49",
+  "adaptedSha256": "3a85edfc9114f595155c833a7c689fad9d2cb8fe5bb878c8832deec7cfd78e49"
+}

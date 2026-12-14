@@ -1,0 +1,12 @@
+{
+  "id": "cmp-toasts-alerts-undo",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/MijailVillegas/swift-fireant-79",
+  "author": "MijailVillegas",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "89e8a02a3900886070795d8d62070d5d0216560354d899fa36640fab223bd75a",
+  "adaptedSha256": "543d3df0a056d932aa150357d97e91c854617533f971fc70ddb6f275a943c24f",
+  "legacyVersionHash": "543d3df0a056d932aa150357d97e91c854617533f971fc70ddb6f275a943c24f"
+}

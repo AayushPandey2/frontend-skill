@@ -1,0 +1,10 @@
+{
+  "id": "dir-mobile",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License",
+  "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+  "upstreamCommit": null,
+  "rawSourceSha256": "eda40d2ee75f1cc22c87b77df0c8eac15e029cc75bde78e14a174861031a047f",
+  "adaptedSha256": "eda40d2ee75f1cc22c87b77df0c8eac15e029cc75bde78e14a174861031a047f"
+}

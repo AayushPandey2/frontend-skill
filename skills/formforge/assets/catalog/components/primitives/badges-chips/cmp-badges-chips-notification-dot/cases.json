@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-badges-chips-notification-dot",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-bad-notification-dot",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cmp-switches-large",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/AmIt-DasIT/average-robin-42",
+  "author": "AmIt-DasIT",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "ec284e189e2c8e1a73286459435af4e84c3c4cc6bd75b197bc437317fb323721",
+  "adaptedSha256": "4871a5f2e7a9738dc615c79092cecdbcb34f5aa967351db7104ddf9eb589b3ea",
+  "legacyVersionHash": "4871a5f2e7a9738dc615c79092cecdbcb34f5aa967351db7104ddf9eb589b3ea"
+}

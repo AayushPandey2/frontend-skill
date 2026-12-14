@@ -1,0 +1,2 @@
+.ff-bg-fine-grid { background-color: var(--ff-bg, #f6f5f0); background-image: linear-gradient(to right, color-mix(in srgb, var(--ff-border) 32%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--ff-border) 32%, transparent) 1px, transparent 1px); background-size: 28px 28px; }
+@media (prefers-reduced-motion: reduce) { .ff-bg-fine-grid { background-attachment: scroll; } }

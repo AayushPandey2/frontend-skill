@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-pricing-configurator",
+  "cases": [
+    {
+      "name": "seat-and-cadence-update",
+      "keyboard": true
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "bg-subtle-checker",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "backgrounds",
+  "family": "surface-textures",
+  "semanticRole": "subtle-checker",
+  "summary": "Low-Contrast Structural Checker",
+  "intentTags": [
+    "backgrounds",
+    "subtle-checker"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 332,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "var(--ff-bg)",
+  "implementationEntries": [
+    "implementation/background.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "7a6336cf2296993f772a65a406486ce10c7d206fe2e3ef3d9947903a110def9d",
+    "adaptedSha256": "4b76b0b7f7f263f9ddb81ab41208799dd830c59540c9b791e0ed0be85b53f27a"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "bg-subtle-checker",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "bg-subtle-checker",
+    "title": "Low-Contrast Structural Checker",
+    "slug": "subtle-checker",
+    "css": ".ff-bg-subtle-checker { background-color: var(--ff-bg, #f6f5f0); background-image: conic-gradient(var(--ff-raised) 90deg, transparent 90deg 180deg, var(--ff-raised) 180deg 270deg, transparent 270deg); background-size: 32px 32px; }\n@media (prefers-reduced-motion: reduce) { .ff-bg-subtle-checker { background-attachment: scroll; } }",
+    "fallback": "var(--ff-bg)",
+    "mobile_safe": true,
+    "reduced_motion": "static",
+    "provenance": {
+      "provenance_type": "ORIGINAL_ADAPTATION",
+      "upstream_galaxy_sample": null,
+      "github_commit": null,
+      "license": "MIT",
+      "sha256": "7a6336cf2296993f772a65a406486ce10c7d206fe2e3ef3d9947903a110def9d"
+    },
+    "status": "accepted",
+    "verification": {
+      "status": "PASS",
+      "overflow_1280": 0,
+      "overflow_360": 0,
+      "axe_critical_serious": 0
+    }
+  }
+}

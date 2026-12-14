@@ -1,0 +1,97 @@
+{
+  "id": "type-neo-grotesk",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "foundations",
+  "family": "typography",
+  "semanticRole": "neo-grotesk",
+  "summary": "Neo-Grotesk Operational",
+  "intentTags": [
+    "typography",
+    "neo-grotesk"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 747,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "ed624268b0c1cef3b0e875b99f22a0d9490984a31d7f011caa48aeeb3b56f473",
+    "adaptedSha256": "ed624268b0c1cef3b0e875b99f22a0d9490984a31d7f011caa48aeeb3b56f473"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "type-neo-grotesk",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "type-neo-grotesk",
+    "title": "Neo-Grotesk Operational",
+    "slug": "neo-grotesk",
+    "heading_family": "'Helvetica Neue', Arial, system-ui, sans-serif",
+    "body_family": "'Helvetica Neue', system-ui, sans-serif",
+    "mono_family": "'SFMono-Regular', ui-monospace, monospace",
+    "scale": {
+      "h1": "clamp(1.9rem, 4vw, 3.1rem)",
+      "h2": "clamp(1.35rem, 2.5vw, 1.95rem)",
+      "body": "1rem"
+    },
+    "h1_line_height": "1.02",
+    "h1_tracking": "-0.03em",
+    "body_line_height": "1.55",
+    "max_measure": "68ch",
+    "numeric_variant": "tabular-nums",
+    "font_license": "System-installed / OS fallback fonts only (zero unlicensed font bundling)",
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

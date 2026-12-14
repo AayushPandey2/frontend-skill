@@ -1,0 +1,2 @@
+.ff-bg-concentric-rings { background-color: var(--ff-bg, #f6f5f0); background-image: repeating-radial-gradient(circle at 80% 20%, transparent 0 22px, var(--ff-border) 22px 23px); background-size: auto; }
+@media (prefers-reduced-motion: reduce) { .ff-bg-concentric-rings { background-attachment: scroll; } }

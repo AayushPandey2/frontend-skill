@@ -1,0 +1,12 @@
+{
+  "id": "cmp-toasts-alerts-offline",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/guilhermeyohan/white-cat-52",
+  "author": "guilhermeyohan",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "85269d6cf5874858958502fb01a6a2e6a1055d11c77f331631f04d1767197d59",
+  "adaptedSha256": "20bf5309c3e097f92e925606f78119dfab2621b2061718ffd52a5a217fc57c06",
+  "legacyVersionHash": "20bf5309c3e097f92e925606f78119dfab2621b2061718ffd52a5a217fc57c06"
+}

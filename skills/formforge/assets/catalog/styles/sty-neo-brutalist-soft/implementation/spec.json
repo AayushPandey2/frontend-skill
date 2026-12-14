@@ -1,0 +1,9 @@
+{
+  "id": "sty-neo-brutalist-soft",
+  "title": "Soft Neo-Brutalist",
+  "slug": "neo-brutalist-soft",
+  "archetype": "marketing",
+  "density": "balanced",
+  "geometry": "soft-rect",
+  "summary": "High-contrast ink borders and offset elevation paired with compliant >=4px rounded interactive surfaces."
+}

@@ -1,0 +1,75 @@
+{
+  "id": "ff-ast-0002",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "motifs",
+  "family": "technical-svg",
+  "semanticRole": "registration-plate",
+  "summary": "Crosshairs pulse in two calibration steps around overlapping print plates.",
+  "intentTags": [
+    "motifs",
+    "registration-plate"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.5
+  },
+  "density": "balanced",
+  "geometry": "organic",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "ambient",
+  "motionTriggers": [
+    "ambient"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Static SVG frame under prefers-reduced-motion: reduce",
+    "aria": [
+      "aria-hidden-or-img-title"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 1158,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/plate.svg",
+  "implementationEntries": [
+    "implementation/plate.svg"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://www.w3.org/TR/css-animations-1/",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "b749aba2ee9349f9258218e4295db0eac29a4a9b9107dee09329f18453132752",
+    "adaptedSha256": "b749aba2ee9349f9258218e4295db0eac29a4a9b9107dee09329f18453132752"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.76
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-AST-0002"
+}

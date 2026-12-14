@@ -1,0 +1,12 @@
+{
+  "id": "cmp-tooltips-bottom",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/Dyls00/afraid-newt-19",
+  "author": "Dyls00",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "2c32da07b4f18efb406493fd68f90800465662a71191b5af245991b5ccc099bb",
+  "adaptedSha256": "528ba0079437da73b1809bab4aeb6d6cef746cf00bf2dea05116ef5b05e124f1",
+  "legacyVersionHash": "528ba0079437da73b1809bab4aeb6d6cef746cf00bf2dea05116ef5b05e124f1"
+}

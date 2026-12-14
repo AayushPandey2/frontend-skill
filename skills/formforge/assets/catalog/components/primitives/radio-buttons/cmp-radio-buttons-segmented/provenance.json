@@ -1,0 +1,12 @@
+{
+  "id": "cmp-radio-buttons-segmented",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/Na3ar-17/fast-turtle-85",
+  "author": "Na3ar-17",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "b3929f3dbbafe478f6305123bbfd5e9f9ace1899e7afad722d0aed87732a38c3",
+  "adaptedSha256": "7012e72a697672ce4a8c47a0373c39fdb68cdfb1d1c3ae188d46fef2876dba10",
+  "legacyVersionHash": "7012e72a697672ce4a8c47a0373c39fdb68cdfb1d1c3ae188d46fef2876dba10"
+}

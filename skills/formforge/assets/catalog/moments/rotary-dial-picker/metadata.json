@@ -1,0 +1,75 @@
+{
+  "id": "ff-rec-0010",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "moments",
+  "family": "interactive",
+  "semanticRole": "rotary-dial-picker",
+  "summary": "Pick one frame rate on a scroll-snap dial with selected and neighboring tick states.",
+  "intentTags": [
+    "moments",
+    "rotary-dial-picker"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.65
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "gesture",
+  "motionTriggers": [
+    "pointer"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "CSS scroll snap and inline JavaScript, with a native select baseline.",
+    "aria": [
+      "keyboard",
+      "reduced-motion"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 3138,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "CSS scroll snap and inline JavaScript, with a native select baseline.",
+  "implementationEntries": [
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://www.w3.org/TR/css-scroll-snap-1/",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "f1be82c69ee45fb3c5bc1d1f3a4abc12ba4b129315ef721263a18ee876e7c1da",
+    "adaptedSha256": "f1be82c69ee45fb3c5bc1d1f3a4abc12ba4b129315ef721263a18ee876e7c1da"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.8
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-REC-0010"
+}

@@ -1,0 +1,1 @@
+.ff-fx-orbital{position:relative;min-height:220px;border-radius:var(--ff-card,12px);overflow:hidden;background:radial-gradient(circle at 70% 30%,rgba(23,71,214,0.18),transparent 60%),var(--ff-surface,#fff);border:1px solid var(--ff-border,#d5dbe3)}.ff-fx-orbital canvas{display:block;width:100%;height:100%}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "data",
+  "motionTriggers": [
+    "load"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Instant bar widths",
+    "aria": [
+      "figure-table-pair"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 1013,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/chart.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "22f49c4a44656ce60a5aa75514032a3c94e5bc6faf8dc5ab33d6dd1f2200c6f7",
+    "adaptedSha256": "22f49c4a44656ce60a5aa75514032a3c94e5bc6faf8dc5ab33d6dd1f2200c6f7"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.82
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "id": "dv-accessible-bar-metric",
+  "category": "data-visualization",
+  "family": "bar-chart",
+  "semanticRole": "chart",
+  "summary": "Honest SVG bar encoding paired with a screen-reader accessible data table",
+  "intentTags": [
+    "chart",
+    "data",
+    "analytics",
+    "finance",
+    "dashboard"
+  ]
+}

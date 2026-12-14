@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-sliders-steppers-vertical",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-sli-vertical",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

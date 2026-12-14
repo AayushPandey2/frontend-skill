@@ -1,0 +1,99 @@
+{
+  "id": "cmp-inputs-inline-validation",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "components",
+  "family": "inputs",
+  "semanticRole": "inputs",
+  "summary": "Live Validation Text Input",
+  "intentTags": [
+    "inputs",
+    "inline-validation"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.8,
+    "motionEnergy": 0.55
+  },
+  "density": "compact",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [
+    "default",
+    "active",
+    "focus-visible"
+  ],
+  "optionalStates": [
+    "disabled",
+    "loading"
+  ],
+  "motionClass": "state",
+  "motionTriggers": [
+    "focus/input-validity"
+  ],
+  "motionTiming": {
+    "durationMs": 181,
+    "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "interruptionSafe": true
+  },
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static-instant-state",
+    "aria": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+  },
+  "resourceCost": {
+    "bytes": 2594,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/component.html",
+  "implementationEntries": [
+    "implementation/component.html",
+    "implementation/component.css",
+    "implementation/component.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": "cases.json",
+  "provenance": {
+    "type": "UPSTREAM_MIT_ADAPTED",
+    "license": "MIT",
+    "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+    "sourceUrl": "https://uiverse.io/Amine-maker/ordinary-wombat-53",
+    "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "author": "Amine-maker"
+  },
+  "contentHashes": {
+    "sourceSha256": "23c8e7d6183df76647af81193cf414d85c3223f458017c7ce0fa0595ea7c4172",
+    "adaptedSha256": "3c655095a685d48c724cd433f6466ecd0c642d12f23304ac6822ef14ecf3b923"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.78
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "cmp-inputs-inline-validation",
+  "signatureSelectors": [
+    ".ff-inp-inline-validation"
+  ]
+}

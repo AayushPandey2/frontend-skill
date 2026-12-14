@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-sliders-steppers-discrete",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-sli-discrete",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cmp-cards-interactive",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/Bastiennnn/wicked-dog-68",
+  "author": "Bastiennnn",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "c836d8fc9b669594aa5a00751aefcc483488ccdefbcd413371702ff26d6eaf6b",
+  "adaptedSha256": "0532f139c6c273ab719b7a6cd54511b1f5efc25622108fde29c0872e849e6170",
+  "legacyVersionHash": "0532f139c6c273ab719b7a6cd54511b1f5efc25622108fde29c0872e849e6170"
+}

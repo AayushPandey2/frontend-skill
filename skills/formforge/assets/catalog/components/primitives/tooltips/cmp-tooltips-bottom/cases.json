@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-tooltips-bottom",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-too-bottom",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

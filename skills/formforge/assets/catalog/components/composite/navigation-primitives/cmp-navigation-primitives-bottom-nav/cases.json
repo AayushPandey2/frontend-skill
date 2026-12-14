@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-navigation-primitives-bottom-nav",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-nav-bottom-nav",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

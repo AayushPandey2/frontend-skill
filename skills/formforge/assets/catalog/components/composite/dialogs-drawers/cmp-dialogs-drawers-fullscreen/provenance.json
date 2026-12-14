@@ -1,0 +1,12 @@
+{
+  "id": "cmp-dialogs-drawers-fullscreen",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+  "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "9dedf1f1d0e4e92ab863a74f97e138136a7926a05b339f6fe59bcf36cda3c3d5",
+  "adaptedSha256": "5363b1973a0cfc24267fa0bfb4a4a30300b89972075513402751a01fa21079f9",
+  "legacyVersionHash": "5363b1973a0cfc24267fa0bfb4a4a30300b89972075513402751a01fa21079f9"
+}

@@ -1,0 +1,96 @@
+{
+  "id": "dir-immersive",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "styles",
+  "family": "design-language",
+  "semanticRole": "immersive",
+  "summary": "Atmospheric Image-First Showcase",
+  "intentTags": [
+    "design-directions",
+    "immersive"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "spacious",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 678,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "96aca2538baf2b82c749bdd8d5d9532ce973c983d05cf15056d8261e995822be",
+    "adaptedSha256": "96aca2538baf2b82c749bdd8d5d9532ce973c983d05cf15056d8261e995822be"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "dir-immersive",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "dir-immersive",
+    "title": "Atmospheric Image-First Showcase",
+    "slug": "immersive",
+    "density": "spacious",
+    "recommended_palette": "pal-dark-graphite",
+    "recommended_typography": "type-display-serif-text-serif",
+    "recommended_background": "bg-layered-mesh",
+    "recommended_layout": "lay-image-first-immersive",
+    "contrast_policy": "WCAG AA >= 4.5:1 normal text, >= 3:1 large text and focus outlines",
+    "anti_patterns": [
+      "Text placed directly over unmasked noisy imagery"
+    ],
+    "reference_evidence": [
+      "Awwwards Immersive",
+      "Behance Spatial"
+    ],
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

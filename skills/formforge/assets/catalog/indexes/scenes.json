@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "5.0.0",
+  "category": "scenes",
+  "count": 2,
+  "items": [
+    {
+      "id": "ff-rec-0004",
+      "version": "5.0.0",
+      "category": "scenes",
+      "family": "scroll",
+      "semanticRole": "scroll-reveal",
+      "summary": "Combine a print reveal, reading progress, parallax and a keyboard-scrollable snap rail.",
+      "intentTags": [
+        "scenes",
+        "scroll-reveal"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "scroll",
+      "frameworkSupport": [
+        "vanilla"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 4200,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "scenes/scroll-reveal",
+      "adaptedSha256": "b18b33ccda37e555c5620c368f856a2118a878b0b2650cba79c3591e4b4cf73f"
+    },
+    {
+      "id": "ff-rec-0007",
+      "version": "5.0.0",
+      "category": "scenes",
+      "family": "scroll",
+      "semanticRole": "scroll-chapter",
+      "summary": "Use a static explanatory figure with a reversible scroll drawing on suitable layouts.",
+      "intentTags": [
+        "scenes",
+        "scroll-chapter"
+      ],
+      "domainTags": [
+        "*"
+      ],
+      "density": "balanced",
+      "geometry": "rounded",
+      "paletteSupport": [
+        "light",
+        "dark"
+      ],
+      "motionClass": "scroll",
+      "frameworkSupport": [
+        "vanilla"
+      ],
+      "requiredStates": [],
+      "resourceCost": {
+        "bytes": 1960,
+        "webglContexts": 0,
+        "tier": "low"
+      },
+      "validationStatus": "accepted",
+      "dir": "scenes/scroll-chapter",
+      "adaptedSha256": "13c7cab6d5f222972fa895d43d09d501355b30062f1e091a276083285167a885"
+    }
+  ]
+}

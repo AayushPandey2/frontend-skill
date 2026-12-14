@@ -1,0 +1,12 @@
+{
+  "id": "cmp-checkboxes-dense-table",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/Custyyyy/slimy-impala-48",
+  "author": "Custyyyy",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "1784ab24d777c64d62c5559949f303d5a09d669c0fc0f04d3383da7be796dc19",
+  "adaptedSha256": "1215bbe31d9c60a8ebef966f582260e6e51a9008d1efeb508904eeecf3356e37",
+  "legacyVersionHash": "1215bbe31d9c60a8ebef966f582260e6e51a9008d1efeb508904eeecf3356e37"
+}

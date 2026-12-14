@@ -1,0 +1,12 @@
+{
+  "id": "cmp-file-date-controls-drop-zone",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+  "sourceUrl": "https://www.saasframe.io/patterns",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "5a8a88f66780752be6cbaee002e266a5872eebdf72f1bb29224438fabc299623",
+  "adaptedSha256": "f13dccc40b1d45516c39c52a0d6039e6ff57fe510111f03694862fe267866e70",
+  "legacyVersionHash": "f13dccc40b1d45516c39c52a0d6039e6ff57fe510111f03694862fe267866e70"
+}

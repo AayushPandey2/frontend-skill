@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-accordions-compact",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-acc-compact",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

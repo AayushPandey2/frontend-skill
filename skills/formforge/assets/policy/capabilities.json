@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "5.0.0",
+  "nodeMinimumVersion": "22.0.0",
+  "adapters": {
+    "vanilla": { "status": "supported", "build": false, "serve": true, "notes": "Static HTML/CSS/ESM output" },
+    "react": { "status": "supported", "build": true, "serve": true, "notes": "ESM React component tree with Vite/esbuild or static ESM mount" },
+    "next": { "status": "unavailable", "build": false, "serve": false, "notes": "Not yet implemented with verified browser fixture" },
+    "vue": { "status": "unavailable", "build": false, "serve": false, "notes": "Not yet implemented with verified browser fixture" },
+    "svelte": { "status": "unavailable", "build": false, "serve": false, "notes": "Not yet implemented with verified browser fixture" },
+    "astro": { "status": "unavailable", "build": false, "serve": false, "notes": "Not yet implemented with verified browser fixture" }
+  },
+  "browsers": {
+    "chromium": { "required": true, "status": "supported" },
+    "firefox": { "required": false, "status": "optional" },
+    "webkit": { "required": false, "status": "optional" }
+  },
+  "providers": {
+    "codex": { "event": "Stop", "hookSupport": "supported", "subagentContextIsolation": "supported", "source": "https://developers.openai.com/codex/hooks/" },
+    "claude": { "event": "Stop", "hookSupport": "supported", "subagentContextIsolation": "supported", "source": "https://code.claude.com/docs/en/hooks" },
+    "gemini": { "event": null, "hookSupport": "manual", "subagentContextIsolation": "supported", "source": "https://geminicli.com/docs/hooks/reference/" },
+    "copilot": { "event": null, "hookSupport": "manual", "subagentContextIsolation": "unavailable", "source": "https://docs.github.com/en/copilot/reference/hooks-reference" },
+    "generic": { "event": null, "hookSupport": "manual", "subagentContextIsolation": "unavailable", "source": "https://agentskills.io/specification" }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cmp-checkboxes-minimal",
+  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "license": "MIT",
+  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
+  "sourceUrl": "https://uiverse.io/AIVIIID/hungry-robin-21",
+  "author": "AIVIIID",
+  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+  "rawSourceSha256": "a9eb76bf094753145b8c519ac536755e4a862696d2059947c2a99412584c8571",
+  "adaptedSha256": "1c11d478bd7ee409e04cea2a608e7206815e7f685859678661174f1fce00fd72",
+  "legacyVersionHash": "1c11d478bd7ee409e04cea2a608e7206815e7f685859678661174f1fce00fd72"
+}

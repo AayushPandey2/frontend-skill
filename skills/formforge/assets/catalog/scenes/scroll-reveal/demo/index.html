@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading a registration plate</title>
+  <style>.print-proof {
+  --paper: #EFE5D1;
+  --ink: #312620;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 32 / 21;
+  background:
+    radial-gradient(circle at center, var(--paper) 0 4px, var(--ink) 5px 6px, transparent 7px),
+    var(--paper);
+}
+.print-proof i {
+  position: absolute;
+  z-index: -1;
+  inset: 15% 14%;
+  border: 1px dashed #74614D;
+  background: linear-gradient(90deg, var(--ink), var(--ink)) 0 0 / 10px 2px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0 0 / 2px 10px no-repeat,
+    linear-gradient(90deg, var(--ink), var(--ink)) 100% 0 / 10px 2px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 100% 0 / 2px 10px no-repeat,
+    linear-gradient(90deg, var(--ink), var(--ink)) 0 100% / 10px 2px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0 100% / 2px 10px no-repeat,
+    linear-gradient(90deg, var(--ink), var(--ink)) 100% 100% / 10px 2px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 100% 100% / 2px 10px no-repeat;
+}
+.print-proof::before, .print-proof::after {
+  content: "";
+  position: absolute;
+  inset: 23% 23% 22%;
+  opacity: .9;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.print-proof::before { background: #B45636; clip-path: polygon(4% 78%, 54% 3%, 91% 61%, 33% 96%); }
+.print-proof::after { background: #42818A; clip-path: polygon(26% 83%, 70% 9%, 99% 58%, 63% 99%); }
+@media (forced-colors: active) {
+  .print-proof::before, .print-proof::after { background: CanvasText; forced-color-adjust: none; }
+  .print-proof::after { background: Highlight; }
+}
+</style>
+  <style>body.lab-ui { margin: 0; }
+.lab-extra { margin-block: 3rem 0; padding: clamp(1rem, 3vi, 2rem); }
+@scope (.lab-ui) {
+  :scope {
+    color-scheme: light;
+    --page: #F4F1E8;
+    --surface: #FFFDF6;
+    --ink: #242820;
+    --muted: #50574B;
+    --rule: #858B78;
+    --accent: #304B34;
+    --on-accent: #FFFFFF;
+    --focus: #134FB0;
+    font: 100%/1.55 system-ui, sans-serif;
+    background: var(--page);
+    color: var(--ink);
+  }
+  * { box-sizing: border-box; }
+  main { inline-size: min(100% - 2rem, 68rem); margin-inline: auto; padding-block: 2rem 5rem; }
+  header { margin-block: 2.25rem; }
+  h1, h2, h3, p, figure { margin-block: 0; }
+  h1 { font: 500 clamp(2.6rem, 1.65rem + 5vi, 5.5rem)/1 Georgia, serif; letter-spacing: -.045em; }
+  .example-intro { margin-block-end: 1.15rem; }
+  h2 { font: 500 clamp(1.5rem, 3vi, 2.15rem)/1.18 Georgia, serif; }
+  h3 { font-size: 1.05rem; }
+  header p, .example-intro p { margin-block-start: .75rem; max-inline-size: 56ch; color: var(--muted); }
+  a { color: var(--accent); text-underline-offset: .19em; }
+  a:hover { text-decoration-thickness: .13em; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+  nav a, summary, button, select { min-block-size: 44px; }
+  nav a { display: inline-flex; align-items: center; }
+  button, input, select, textarea { font: inherit; }
+  button, select { padding: .45rem .8rem; }
+  button { cursor: pointer; }
+  button:disabled { opacity: .66; cursor: default; }
+  button, select, input:not([type="checkbox"], [type="radio"], [type="range"]), textarea {
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: .4rem;
+  }
+  input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--accent); }
+  input[type="checkbox"], input[type="radio"] { inline-size: 1.15rem; block-size: 1.15rem; margin: 0; }
+  button.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  button.plain { background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: .2em; }
+  button:hover:enabled, summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+  fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+  legend { font-weight: 650; padding: 0; margin-block-end: .3rem; }
+  label { display: block; }
+  summary { padding-block: .65rem; cursor: pointer; }
+  .collapsible > * { margin-block-end: .65rem; }
+  .sample {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: clamp(1rem, 3vi, 2rem);
+    min-inline-size: 0;
+  }
+  .sample + .sample { margin-block-start: 1rem; }
+  .sample > * + * { margin-block-start: .9rem; }
+  .cluster { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+  .check { display: inline-flex; align-items: center; gap: .55rem; min-block-size: 44px; cursor: pointer; }
+  .help { color: var(--muted); font-size: .925rem; }
+  [hidden] { display: none !important; }
+  @media (forced-colors: active) {
+    :focus-visible { outline-color: Highlight; }
+    button.plain { border-color: ButtonText; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  figure { margin-inline: 0; }
+}
+</style>
+  <link rel="stylesheet" href="../implementation/style.css">
+</head>
+<body>
+  <main>
+    <section class="intro">
+      <h1>Reading a registration plate</h1>
+      <p>The crosses align successive ink passes. As the plate comes into view, the print area expands gently inside its fixed frame.</p>
+    </section>
+    <figure id="proof" tabindex="-1">
+      <div class="plate"><div class="print-proof" role="img" aria-label="Print plate with four outer registration crosses and two overlapping ink shapes."><i aria-hidden="true"></i></div></div>
+      <figcaption>Alignment happens outside the visible crop. Both passes should meet at the center.</figcaption>
+    </figure>
+    <section class="outro">
+      <h2>Check the proof</h2>
+      <p>Inspect the outer marks and the overlap before printing the edition.</p>
+    </section>
+
+    <section class="lab-ui lab-extra" id="scroll-effects" aria-labelledby="scroll-effects-title">
+      <div class="reading-line" aria-hidden="true"></div>
+
+      <div class="example-intro"><h2 id="scroll-effects-title">Scroll effects</h2><p>Compare the print reveal with parallax, then move between plates in the rail.</p></div>
+      <nav class="chapter-links" aria-label="Scroll examples">
+        <a href="#proof">Print reveal</a>
+        <a href="#depth">Parallax layers</a>
+        <a href="#rail">Snap rail</a>
+      </nav>
+      <section class="chapter" id="depth" aria-labelledby="depth-heading">
+        <div class="chapter-copy">
+          <h3 id="depth-heading">Parallax layers</h3>
+          <p>Sky and foreground travel different distances inside the same frame.</p>
+        </div>
+        <figure>
+          <div class="frame landscape" aria-hidden="true"><div class="sky"></div><div class="ground"></div></div>
+          <figcaption>Delta across two planes</figcaption>
+        </figure>
+      </section>
+      <section class="chapter" id="rail" aria-labelledby="rail-heading">
+        <div class="chapter-copy">
+          <h3 id="rail-heading">Snap rail</h3>
+          <p>Scroll the rail or jump directly to a plate.</p>
+          <nav class="cluster" aria-label="Plates"><a href="#estuary">Estuary</a> <a href="#basin">Basin</a> <a href="#shelf">Shelf</a></nav>
+        </div>
+        <div class="rail" role="region" aria-label="Landscape plates" tabindex="0">
+          <figure id="estuary" tabindex="-1"><div class="art estuary" aria-hidden="true"></div><figcaption>Estuary</figcaption></figure>
+          <figure id="basin" tabindex="-1"><div class="art basin" aria-hidden="true"></div><figcaption>Basin</figcaption></figure>
+          <figure id="shelf" tabindex="-1"><div class="art shelf" aria-hidden="true"></div><figcaption>Shelf</figcaption></figure>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

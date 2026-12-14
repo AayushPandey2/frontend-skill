@@ -1,16 +1,19 @@
-name: Validate Formforge
+name: Validate Repository & Core Tests
 
-on: [push, pull_request]
-
-permissions:
-  contents: read
+on:
+  pull_request:
+  push:
+    branches: [main]
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/validate.py --check
-      - run: python3 scripts/validate.py --lint-ui catalog/laboratory/
-      - run: python3 scripts/validate-catalog.py
-      - run: python3 -m unittest discover -s tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts --prefix skills/formforge
+      - run: npm run validate
+      - run: npm run test:unit
+      - run: npm run test:routing

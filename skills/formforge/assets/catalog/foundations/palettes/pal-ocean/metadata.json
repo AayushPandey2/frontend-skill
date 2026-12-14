@@ -1,0 +1,114 @@
+{
+  "id": "pal-ocean",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "foundations",
+  "family": "palettes",
+  "semanticRole": "ocean",
+  "summary": "Ocean Coastal Instrument",
+  "intentTags": [
+    "palettes",
+    "ocean"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 949,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "ba2dda0144c08ad122d9d33232e7d95db5b4edc31cc1cec85f5408e2f0e42630",
+    "adaptedSha256": "ba2dda0144c08ad122d9d33232e7d95db5b4edc31cc1cec85f5408e2f0e42630"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "pal-ocean",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "pal-ocean",
+    "title": "Ocean Coastal Instrument",
+    "slug": "ocean",
+    "theme": "light",
+    "tokens": {
+      "bg": "#EFF6F7",
+      "surface": "#FFFFFF",
+      "raised": "#E1EEF0",
+      "text": "#16333C",
+      "muted": "#466069",
+      "accent": "#00647A",
+      "accent_on": "#FFFFFF",
+      "border": "#C0D7DC",
+      "focus": "#00647A",
+      "success": "#047857",
+      "warning": "#92400E",
+      "error": "#B91C1C",
+      "info": "#00647A"
+    },
+    "wcag_contrast_ratios": {
+      "text_on_bg": 12.2,
+      "text_on_surface": 13.35,
+      "muted_on_bg": 6.12,
+      "muted_on_surface": 6.69,
+      "accent_on_surface": 6.77,
+      "accent_on_text": 6.77
+    },
+    "observed_upstream_reference_tokens": {
+      "uiverse_switch_quiet_panther_93": [
+        "#cccccc",
+        "#4296f4"
+      ],
+      "source_url": "https://uiverse.io/namecho/quiet-panther-93"
+    },
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "status": "accepted"
+  }
+}

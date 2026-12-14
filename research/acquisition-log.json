@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "5.0.0",
+  "updatedAt": "2026-12-14",
+  "method": "Isolated shallow clones under /tmp/ff-v5-research (no untrusted scripts executed) plus HTTP status verification and license audits.",
+  "upstreams": {
+    "taste-skill": {
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "license": "MIT (code); third-party media/icons keep per-asset licenses"
+    },
+    "impeccable": {
+      "url": "https://github.com/pbakaus/impeccable",
+      "commit": "f62fb69834780a3794a15656a1121ed51e915c05",
+      "license": "Apache-2.0 (except consent-rules.js MPL-2.0, excluded)"
+    },
+    "anthropic-frontend-design": {
+      "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0"
+    }
+  },
+  "decisions": [
+    {
+      "source": "taste-skill",
+      "path": "skills/taste-skill/SKILL.md",
+      "decision": "ADAPT",
+      "target": "skills/formforge/SKILL.md + references/craft/*",
+      "rationale": "Extract anti-slop quality checks and progressive disclosure; replace 381-line monolith and rigid house rules with <=60-line router and flexible domain profiles."
+    },
+    {
+      "source": "taste-skill",
+      "path": "skills/taste-skill/scripts/start.mjs",
+      "decision": "ADAPT",
+      "target": "skills/formforge/scripts/lib/selection/solve.mjs + tokens/*",
+      "rationale": "Preserve trade-aware palette/type selection and bounded history penalty; replace random draws with deterministic seeded beam search across all candidates."
+    },
+    {
+      "source": "taste-skill",
+      "path": "skills/taste-skill/scripts/gate.mjs",
+      "decision": "REIMPLEMENT",
+      "target": "skills/formforge/scripts/lib/lifecycle/gate.mjs + hook.mjs",
+      "rationale": "Adopt persistent state + thin provider hook delegation; remove manual completion override and bind cryptographic seals to brief/IR/catalog/policy/build/review."
+    },
+    {
+      "source": "taste-skill",
+      "path": "skills/taste-skill/scripts/consistency.mjs",
+      "decision": "ADAPT",
+      "target": "skills/formforge/scripts/lib/audit/{visual,behavior,quality}/*.mjs",
+      "rationale": "Decompose monolithic checker into independently testable Playwright inspectors across canonical widths [320,390,768,1024,1440]."
+    },
+    {
+      "source": "taste-skill",
+      "path": "skills/taste-skill/scripts/copy-lint.mjs",
+      "decision": "ADAPT",
+      "target": "skills/formforge/scripts/lib/audit/static/copy.mjs",
+      "rationale": "Adopt HTML/mock separation and register checks; avoid brittle global word bans that false-positive on legitimate technical domains."
+    },
+    {
+      "source": "taste-skill",
+      "path": "skills/taste-skill/scripts/photos.mjs",
+      "decision": "REIMPLEMENT",
+      "target": "skills/formforge/scripts/lib/research/acquire.mjs + audit/visual/media.mjs",
+      "rationale": "Enforce strict client-media priority, per-item license tracking, and explicit draft stand-in labeling."
+    },
+    {
+      "source": "taste-skill",
+      "path": "skills/taste-skill/scripts/icons.mjs",
+      "decision": "REIMPLEMENT",
+      "target": "skills/formforge/assets/catalog/icons/ + audit/visual/icons.mjs",
+      "rationale": "Keep local SVG icons with explicit per-set ISC/CC0/MIT notices and trademark checks; avoid runtime CDN reliance."
+    },
+    {
+      "source": "taste-skill",
+      "path": "skills/taste-skill/scripts/effects.mjs & assets/effects/fx.js",
+      "decision": "ADAPT",
+      "target": "skills/formforge/scripts/lib/choreography/* + assets/catalog/effects/*",
+      "rationale": "Adopt OKLab gamut-safe conversion, mount/pause/resume/destroy lifecycle API, DPR cap, and no-GPU CSS fallback; enforce 4-context desktop WebGL cap."
+    },
+    {
+      "source": "taste-skill",
+      "path": "skills/taste-skill/scripts/moments.mjs",
+      "decision": "ADAPT",
+      "target": "skills/formforge/scripts/lib/choreography/budgets.mjs + assets/catalog/moments/*",
+      "rationale": "Adopt seeded cycle selection and avoidWith conflict graph; integrate into joint beam search instead of isolated random picks."
+    },
+    {
+      "source": "taste-skill",
+      "path": "skills/taste-skill/scripts/perf.mjs",
+      "decision": "ADAPT",
+      "target": "skills/formforge/scripts/lib/audit/quality/performance.mjs",
+      "rationale": "Adopt multi-run median/spread lab measurement and byte budgets; clearly label as lab proxy rather than field Core Web Vitals."
+    },
+    {
+      "source": "taste-skill",
+      "path": "skills/taste-skill/scripts/shoot.mjs",
+      "decision": "ADAPT",
+      "target": "skills/formforge/scripts/lib/audit/evidence/capture.mjs",
+      "rationale": "Adopt per-section tile capture and sticky/fixed stabilization; store under unique route/viewport/state/test-id paths."
+    },
+    {
+      "source": "taste-skill",
+      "path": "skills/taste-skill/assets/layout/{deal.mjs,check.mjs}",
+      "decision": "REIMPLEMENT",
+      "target": "skills/formforge/scripts/lib/composition/* + audit/quality/resilience.mjs",
+      "rationale": "Adopt material-availability filtering and headline-length stress checks; remove rigid 1-section-per-screen lock."
+    },
+    {
+      "source": "taste-skill",
+      "path": "skills/taste-skill/library/{palettes.json,type.json}",
+      "decision": "ADAPT",
+      "target": "skills/formforge/assets/catalog/foundations/{palettes,typography}/",
+      "rationale": "Curate verified contrast-checked palettes and font stacks into DTCG-compatible foundations with explicit license records."
+    },
+    {
+      "source": "taste-skill",
+      "path": "skills/taste-skill/assets/{backgrounds,diagrams,motion,scenes,ui}",
+      "decision": "ADAPT",
+      "target": "skills/formforge/assets/catalog/{backgrounds,diagrams,motion,scenes,product-experiences}/",
+      "rationale": "Adopt structured catalog contracts with explicit fallback, cases.json, and provenance; keep 0-100 quality scores separate from author priors."
+    },
+    {
+      "source": "taste-skill",
+      "path": "skills/taste-skill/assets/{components,objects}",
+      "decision": "REJECT",
+      "target": "skills/formforge/assets/catalog/components/ (Formforge 200+ native primitives) + procedural/",
+      "rationale": "Formforge already maintains 200 validated MIT primitives with strict >=4px rounded geometry and full state coverage; heavy print objects conflict with portable runtime budgets."
+    },
+    {
+      "source": "impeccable",
+      "path": "skill/SKILL.src.md & skill/reference/{routing,critique,polish,harden}.md",
+      "decision": "ADAPT",
+      "target": "skills/formforge/assets/policy/routing.json + references/commands/{refine,audit}.md",
+      "rationale": "Adopt single routing registry, refinement vs redesign semantics, and mode classification (Persuade/Operate/Read/Experience)."
+    },
+    {
+      "source": "impeccable",
+      "path": "browser-bundle/40-overlay.js",
+      "decision": "ADAPT",
+      "target": "skills/formforge/scripts/lib/perception/* + audit/evidence/overlays.mjs",
+      "rationale": "Adapt non-intrusive visual inspection overlay presentation (with Apache-2.0 NOTICE) for perception diagnostics."
+    },
+    {
+      "source": "impeccable",
+      "path": "extension/walks/consent-rules.js",
+      "decision": "REJECT",
+      "target": "None",
+      "rationale": "MPL-2.0 copyleft file excluded to keep Formforge portable runtime cleanly MIT/Apache-2.0 compatible."
+    },
+    {
+      "source": "anthropic-frontend-design",
+      "path": "skills/frontend-design/SKILL.md",
+      "decision": "ADAPT",
+      "target": "skills/formforge/references/craft/{art-direction,copy-and-content}.md",
+      "rationale": "Adopt two-pass brief-grounded planning, AI-tell calibration list, and active-voice outcome-matched microcopy (preserve Apache-2.0 NOTICE)."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cmp-menus-popovers-filter",
+  "provenanceType": "ORIGINAL_ADAPTATION",
+  "license": "MIT",
+  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
+  "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "f57d0e9ea14173d4d176b97e663e95e4e3599acf655f0f54a91d76b50b4faacf",
+  "adaptedSha256": "ddf2e59c1cca63a66e9863b3197b171f489f482fbec6e73ed67b658bf3e95802",
+  "legacyVersionHash": "ddf2e59c1cca63a66e9863b3197b171f489f482fbec6e73ed67b658bf3e95802"
+}

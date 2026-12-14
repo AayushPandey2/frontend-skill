@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-menus-popovers-filter",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-men-filter",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "ant-generic-bento-slop",
+  "signals": [
+    "identical-card-grid",
+    "all-caps-eyebrow-every-heading",
+    "ungrounded-metrics"
+  ],
+  "remedy": "Replace repeated decorative cards with a task-specific live specimen or structured comparison."
+}

@@ -1,0 +1,75 @@
+{
+  "id": "ff-rec-0008",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "effects",
+  "family": "interactive-surfaces",
+  "semanticRole": "progressive-blur-rail",
+  "summary": "Apply localized layered backdrop blur at both rail edges and behind readable artwork captions.",
+  "intentTags": [
+    "effects",
+    "progressive-blur-rail"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.65
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "gesture",
+  "motionTriggers": [
+    "pointer"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Local CSS layers enhance an ordinary horizontal scroll area.",
+    "aria": [
+      "keyboard",
+      "reduced-motion"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 3433,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "Local CSS layers enhance an ordinary horizontal scroll area.",
+  "implementationEntries": [
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://www.w3.org/TR/filter-effects-2/",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "5c04a649a94b90062d4786d6cc6e40ef37bab70cfae8a864fcb008b4df15a72b",
+    "adaptedSha256": "5c04a649a94b90062d4786d6cc6e40ef37bab70cfae8a864fcb008b4df15a72b"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.8
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-REC-0008"
+}

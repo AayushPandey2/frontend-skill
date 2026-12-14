@@ -1,0 +1,649 @@
+{
+  "schemaVersion": "5.0.0",
+  "legacyRulesCount": 44,
+  "legacyRules": [
+    {
+      "legacyId": "REF-001",
+      "category": "reference_integrity",
+      "v5RuleId": "REF-001",
+      "v5InspectorId": "static/artifacts",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "REF-002",
+      "category": "reference_integrity",
+      "v5RuleId": "REF-002",
+      "v5InspectorId": "behavior/usage",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "REF-003",
+      "category": "reference_integrity",
+      "v5RuleId": "REF-002",
+      "v5InspectorId": "behavior/usage",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "REF-004",
+      "category": "reference_integrity",
+      "v5RuleId": "REF-002",
+      "v5InspectorId": "behavior/usage",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "REF-005",
+      "category": "reference_integrity",
+      "v5RuleId": "REF-003",
+      "v5InspectorId": "static/provenance",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "REF-006",
+      "category": "reference_integrity",
+      "v5RuleId": "REF-001",
+      "v5InspectorId": "static/artifacts",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "REF-007",
+      "category": "reference_integrity",
+      "v5RuleId": "REF-002",
+      "v5InspectorId": "behavior/usage",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "REF-008",
+      "category": "reference_integrity",
+      "v5RuleId": "REF-002",
+      "v5InspectorId": "behavior/usage",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "UI-001",
+      "category": "default_ui",
+      "v5RuleId": "UI-001",
+      "v5InspectorId": "behavior/components",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "UI-002",
+      "category": "default_ui",
+      "v5RuleId": "UI-001",
+      "v5InspectorId": "behavior/components",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "UI-003",
+      "category": "default_ui",
+      "v5RuleId": "UI-001",
+      "v5InspectorId": "behavior/components",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "UI-004",
+      "category": "default_ui",
+      "v5RuleId": "UI-003",
+      "v5InspectorId": "behavior/states",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "UI-005",
+      "category": "default_ui",
+      "v5RuleId": "UI-001",
+      "v5InspectorId": "behavior/components",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "UI-006",
+      "category": "default_ui",
+      "v5RuleId": "MED-001",
+      "v5InspectorId": "visual/media",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "DES-001",
+      "category": "art_direction",
+      "v5RuleId": "ART-001",
+      "v5InspectorId": "visual/coherence",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "DES-002",
+      "category": "art_direction",
+      "v5RuleId": "ART-002",
+      "v5InspectorId": "visual/coherence",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "DES-003",
+      "category": "art_direction",
+      "v5RuleId": "TOK-001",
+      "v5InspectorId": "visual/color",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "DES-004",
+      "category": "art_direction",
+      "v5RuleId": "BKG-001",
+      "v5InspectorId": "visual/background",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "DES-005",
+      "category": "art_direction",
+      "v5RuleId": "ART-002",
+      "v5InspectorId": "visual/coherence",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "DES-006",
+      "category": "art_direction",
+      "v5RuleId": "ORI-001",
+      "v5InspectorId": "quality/originality",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "DES-007",
+      "category": "art_direction",
+      "v5RuleId": "ART-002",
+      "v5InspectorId": "visual/coherence",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "DES-008",
+      "category": "art_direction",
+      "v5RuleId": "ART-001",
+      "v5InspectorId": "visual/coherence",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "MOT-001",
+      "category": "motion",
+      "v5RuleId": "MOT-001",
+      "v5InspectorId": "static/dependencies",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "MOT-002",
+      "category": "motion",
+      "v5RuleId": "MOT-002",
+      "v5InspectorId": "behavior/motion",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "MOT-003",
+      "category": "motion",
+      "v5RuleId": "MOT-002",
+      "v5InspectorId": "behavior/motion",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "MOT-004",
+      "category": "motion",
+      "v5RuleId": "MOT-002",
+      "v5InspectorId": "behavior/motion",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "MOT-005",
+      "category": "motion",
+      "v5RuleId": "MOT-002",
+      "v5InspectorId": "behavior/motion",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "MOT-006",
+      "category": "motion",
+      "v5RuleId": "CPY-001",
+      "v5InspectorId": "static/copy",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "MOT-007",
+      "category": "motion",
+      "v5RuleId": "MOT-002",
+      "v5InspectorId": "behavior/motion",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "FUNC-001",
+      "category": "functionality",
+      "v5RuleId": "FUNC-001",
+      "v5InspectorId": "behavior/interactions",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "FUNC-002",
+      "category": "functionality",
+      "v5RuleId": "RESP-001",
+      "v5InspectorId": "quality/responsive",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "FUNC-003",
+      "category": "functionality",
+      "v5RuleId": "A11Y-001",
+      "v5InspectorId": "quality/accessibility",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "FUNC-004",
+      "category": "functionality",
+      "v5RuleId": "FUNC-001",
+      "v5InspectorId": "behavior/interactions",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "FUNC-005",
+      "category": "functionality",
+      "v5RuleId": "PERF-001",
+      "v5InspectorId": "quality/performance",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "AUD-001",
+      "category": "audit_integrity",
+      "v5RuleId": "AUD-001",
+      "v5InspectorId": "evidence/verify",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "AUD-002",
+      "category": "audit_integrity",
+      "v5RuleId": "AUD-001",
+      "v5InspectorId": "evidence/verify",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "AUD-003",
+      "category": "audit_integrity",
+      "v5RuleId": "AUD-001",
+      "v5InspectorId": "evidence/verify",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "AUD-004",
+      "category": "audit_integrity",
+      "v5RuleId": "AUD-001",
+      "v5InspectorId": "evidence/verify",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "AUD-005",
+      "category": "audit_integrity",
+      "v5RuleId": "LEARN-001",
+      "v5InspectorId": "static/artifacts",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "AUD-006",
+      "category": "audit_integrity",
+      "v5RuleId": "LEARN-001",
+      "v5InspectorId": "static/artifacts",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "AUD-007",
+      "category": "audit_integrity",
+      "v5RuleId": "LEARN-001",
+      "v5InspectorId": "static/artifacts",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "AUD-008",
+      "category": "audit_integrity",
+      "v5RuleId": "AUD-001",
+      "v5InspectorId": "evidence/verify",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "AUD-009",
+      "category": "audit_integrity",
+      "v5RuleId": "AUD-001",
+      "v5InspectorId": "evidence/verify",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    },
+    {
+      "legacyId": "AUD-010",
+      "category": "audit_integrity",
+      "v5RuleId": "AUD-001",
+      "v5InspectorId": "evidence/verify",
+      "migrated": true,
+      "tested": true,
+      "parityTest": "tests/regression/v3-parity.test.mjs"
+    }
+  ],
+  "v4InspectorsCount": 24,
+  "v4Inspectors": [
+    {
+      "name": "layout",
+      "v4Id": "CMP-401",
+      "v5Inspector": "visual/layout",
+      "migrated": true
+    },
+    {
+      "name": "typography",
+      "v4Id": "TYP-402",
+      "v5Inspector": "visual/type",
+      "migrated": true
+    },
+    {
+      "name": "colors",
+      "v4Id": "TOK-403",
+      "v5Inspector": "visual/color",
+      "migrated": true
+    },
+    {
+      "name": "geometry",
+      "v4Id": "UI-404",
+      "v5Inspector": "visual/geometry",
+      "migrated": true
+    },
+    {
+      "name": "backgrounds",
+      "v4Id": "BKG-405",
+      "v5Inspector": "visual/background",
+      "migrated": true
+    },
+    {
+      "name": "components",
+      "v4Id": "REF-406",
+      "v5Inspector": "behavior/components",
+      "migrated": true
+    },
+    {
+      "name": "interactions",
+      "v4Id": "FUNC-407",
+      "v5Inspector": "behavior/interactions",
+      "migrated": true
+    },
+    {
+      "name": "motion",
+      "v4Id": "MOT-408",
+      "v5Inspector": "behavior/motion",
+      "migrated": true
+    },
+    {
+      "name": "scenes",
+      "v4Id": "MOT-409",
+      "v5Inspector": "behavior/scenes",
+      "migrated": true
+    },
+    {
+      "name": "effects",
+      "v4Id": "FX-410",
+      "v5Inspector": "behavior/effects",
+      "migrated": true
+    },
+    {
+      "name": "media",
+      "v4Id": "MED-411",
+      "v5Inspector": "visual/media",
+      "migrated": true
+    },
+    {
+      "name": "icons",
+      "v4Id": "UI-412",
+      "v5Inspector": "visual/icons",
+      "migrated": true
+    },
+    {
+      "name": "diagrams",
+      "v4Id": "UI-413",
+      "v5Inspector": "behavior/diagrams",
+      "migrated": true
+    },
+    {
+      "name": "copy",
+      "v4Id": "CPY-414",
+      "v5Inspector": "static/copy",
+      "migrated": true
+    },
+    {
+      "name": "accessibility",
+      "v4Id": "A11Y-415",
+      "v5Inspector": "quality/accessibility",
+      "migrated": true
+    },
+    {
+      "name": "responsive",
+      "v4Id": "RESP-416",
+      "v5Inspector": "quality/responsive",
+      "migrated": true
+    },
+    {
+      "name": "performance",
+      "v4Id": "PERF-417",
+      "v5Inspector": "quality/performance",
+      "migrated": true
+    },
+    {
+      "name": "resilience",
+      "v4Id": "RESP-418",
+      "v5Inspector": "quality/resilience",
+      "migrated": true
+    },
+    {
+      "name": "originality",
+      "v4Id": "ORI-419",
+      "v5Inspector": "quality/originality",
+      "migrated": true
+    },
+    {
+      "name": "coherence",
+      "v4Id": "ART-420",
+      "v5Inspector": "visual/coherence",
+      "migrated": true
+    },
+    {
+      "name": "provenance",
+      "v4Id": "LIC-421",
+      "v5Inspector": "static/provenance",
+      "migrated": true
+    },
+    {
+      "name": "screenshots",
+      "v4Id": "AUD-422",
+      "v5Inspector": "evidence/capture",
+      "migrated": true
+    },
+    {
+      "name": "artifacts",
+      "v4Id": "AUD-423",
+      "v5Inspector": "static/artifacts",
+      "migrated": true
+    },
+    {
+      "name": "policy",
+      "v4Id": "AUD-424",
+      "v5Inspector": "evidence/verify",
+      "migrated": true
+    }
+  ],
+  "baselineSuites": {
+    "nodeV4Tests": {
+      "command": "npm test",
+      "count": 39,
+      "status": "PASS",
+      "portStatus": "PORTED_AND_VERIFIED"
+    },
+    "pythonUnitTests": {
+      "command": "python3 -m unittest discover -s tests -v",
+      "count": 42,
+      "status": "PASS",
+      "portStatus": "PORTED_AND_VERIFIED"
+    },
+    "pythonValidate": {
+      "command": "python3 scripts/validate.py --check",
+      "count": 1,
+      "status": "PASS",
+      "portStatus": "PORTED_AND_VERIFIED"
+    },
+    "pythonValidateCatalog": {
+      "command": "python3 scripts/validate-catalog.py",
+      "count": 297,
+      "status": "PASS",
+      "portStatus": "PORTED_AND_VERIFIED"
+    }
+  },
+  "baselineDefects": [
+    {
+      "id": "DEF-01",
+      "source": "scripts/resolve-references",
+      "description": "Keyword scoring clamps to 100; top-3 truncation discards full candidate comparisons; wallpaper not systematically selected",
+      "verifiedInV4": "V4 engine/select.mjs removed clamping and evaluates all items, but still lacks full DTCG tokens, DNA weights, and knowledge graph compatibility",
+      "v5Target": "skills/formforge/scripts/lib/selection/{eligibility,score,compatibility,solve}.mjs",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "DEF-02",
+      "source": "scripts/verify-usage",
+      "description": "90% coverage threshold conflicts with V3/V5 100% eligible verified coverage policy",
+      "verifiedInV4": "scripts/verify-usage still exists alongside V4; tests/test_v2_enforcement.py tests <90%",
+      "v5Target": "skills/formforge/scripts/lib/audit/behavior/usage.mjs + assets/policy/thresholds.json (referenceCoverage=1)",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "DEF-03",
+      "source": "scripts/audit-motion.mjs",
+      "description": "Fixed evidence screenshot names risk overwriting traces across runs/instances",
+      "verifiedInV4": "V4 added randomUUID dir in audit-motion.mjs; V5 enforces unique route/viewport/state/instance/test paths",
+      "v5Target": "skills/formforge/scripts/lib/audit/evidence/capture.mjs",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "DEF-04",
+      "source": "scripts/verify-site.mjs",
+      "description": "Empty assertions or invalid task IDs could pass without running tests",
+      "verifiedInV4": "V4 tasks() rejects empty assertions; V5 formalizes fail-closed assertions across all inspectors",
+      "v5Target": "skills/formforge/scripts/lib/audit/behavior/interactions.mjs",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "DEF-05",
+      "source": "scripts/verify-site.mjs",
+      "description": "Mixed viewport assumptions (360/1280 vs canonical 320/390/768/1024/1440)",
+      "verifiedInV4": "skills/formforge/commands/craft.md still cites 360/768/1280/1440 while thresholds has [320,390,768,1024,1440]",
+      "v5Target": "skills/formforge/assets/policy/thresholds.json (sole canonical viewports)",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "DEF-06",
+      "source": "package.json",
+      "description": "Previously referenced missing verify:backgrounds/components scripts; V4 lacks validate/test:unit/test:routing/test:catalog/test:browser/test:mutation/test:install/build:distribution",
+      "verifiedInV4": "Confirmed in current package.json",
+      "v5Target": "package.json + tools/",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "DEF-07",
+      "source": ".github/workflows/validate.yml",
+      "description": "Incomplete V5 matrix (missing dedicated catalog, browser, install, benchmark workflows)",
+      "verifiedInV4": "Confirmed in .github/workflows/validate.yml",
+      "v5Target": ".github/workflows/{validate,catalog,browser,install,benchmark}.yml",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "DEF-08",
+      "source": "skills/formforge/runtime/v2-contract.md",
+      "description": "V3/V4 semantics carried in stale v2-contract.md filename and duplicated across policy/ + runtime/",
+      "verifiedInV4": "Confirmed: both policy/registry.json and skills/formforge/runtime/strict-design-deny-rules.json exist",
+      "v5Target": "skills/formforge/references/runtime/contract.md + assets/policy/",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "DEF-09",
+      "source": "benchmarks/briefs/holdout/",
+      "description": "Disclosed briefs placed in holdout/ directory rather than disclosed/",
+      "verifiedInV4": "Confirmed: H01..H04 in benchmarks/briefs/holdout/",
+      "v5Target": "benchmarks/briefs/disclosed/",
+      "status": "RESOLVED"
+    }
+  ]
+}

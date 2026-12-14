@@ -1,0 +1,2 @@
+.ff-bg-diagonal-hatching { background-color: var(--ff-bg, #f6f5f0); background-image: repeating-linear-gradient(45deg, transparent, transparent 14px, var(--ff-border) 14px, var(--ff-border) 15px); background-size: auto; }
+@media (prefers-reduced-motion: reduce) { .ff-bg-diagonal-hatching { background-attachment: scroll; } }

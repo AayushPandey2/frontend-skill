@@ -1,0 +1,31 @@
+export function decomposeReference({
+  sourceId,
+  url,
+  hierarchy,
+  spacingRhythm,
+  typography,
+  palette,
+  motif,
+  motionTriggers,
+  stateBehavior,
+  imageComposition,
+  accessibilityRisks = [],
+  doNotCopy = [],
+}) {
+  return {
+    schemaVersion: "5.0.0",
+    sourceId,
+    url,
+    hierarchy,
+    spacingRhythm,
+    typography,
+    palette,
+    motif,
+    motionTriggers,
+    stateBehavior,
+    imageComposition,
+    accessibilityRisks,
+    doNotCopy,
+    transferablePrinciples: [hierarchy, motif, stateBehavior].filter(Boolean),
+  };
+}

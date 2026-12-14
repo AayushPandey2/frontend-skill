@@ -1,0 +1,36 @@
+{
+  "grotesk": {
+    "family": "system-ui, -apple-system, 'Segoe UI', sans-serif",
+    "weights": [
+      400,
+      600,
+      700
+    ],
+    "scripts": [
+      "latin"
+    ],
+    "license": "OS-System"
+  },
+  "editorialSerif": {
+    "family": "Iowan Old Style, Georgia, 'Times New Roman', serif",
+    "weights": [
+      400,
+      700
+    ],
+    "scripts": [
+      "latin"
+    ],
+    "license": "OS-System"
+  },
+  "technicalMono": {
+    "family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    "weights": [
+      400,
+      600
+    ],
+    "scripts": [
+      "latin"
+    ],
+    "license": "OS-System"
+  }
+}

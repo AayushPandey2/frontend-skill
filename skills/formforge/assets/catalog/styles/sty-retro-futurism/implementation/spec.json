@@ -1,0 +1,9 @@
+{
+  "id": "sty-retro-futurism",
+  "title": "Retro-Futurist CRT",
+  "slug": "retro-futurism",
+  "archetype": "immersive",
+  "density": "balanced",
+  "geometry": "soft-rect",
+  "summary": "Phosphor accents on dark graphite, crisp hairline grids, and motion-reduced static telemetry fallback."
+}

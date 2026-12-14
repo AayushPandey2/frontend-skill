@@ -1,0 +1,75 @@
+{
+  "id": "ff-rec-0005",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "materials",
+  "family": "surface-studies",
+  "semanticRole": "surface-study",
+  "summary": "Compare a localized highlight with a quiet contour texture and solid caption panels.",
+  "intentTags": [
+    "materials",
+    "surface-study"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.65
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "gesture",
+  "motionTriggers": [
+    "pointer"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Self-contained HTML and CSS with a static baseline.",
+    "aria": [
+      "keyboard",
+      "reduced-motion"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 1192,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "Self-contained HTML and CSS with a static baseline.",
+  "implementationEntries": [
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://www.w3.org/TR/css-images-3/#gradients",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "ee865bc17629e6fffcb5816116d0085351d1b965a426ada05f6f9abd3d87709c",
+    "adaptedSha256": "ee865bc17629e6fffcb5816116d0085351d1b965a426ada05f6f9abd3d87709c"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.8
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-REC-0005"
+}

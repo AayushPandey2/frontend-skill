@@ -1,0 +1,75 @@
+{
+  "id": "ff-rec-0006",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "moments",
+  "family": "interactive",
+  "semanticRole": "mode-instruments",
+  "summary": "Compare three gate states and try switches, segmented controls and action feedback.",
+  "intentTags": [
+    "moments",
+    "mode-instruments"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "motionEnergy": 0.65
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "gesture",
+  "motionTriggers": [
+    "pointer"
+  ],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "Self-contained HTML and CSS with a static baseline.",
+    "aria": [
+      "keyboard",
+      "reduced-motion"
+    ]
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 3563,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "Self-contained HTML and CSS with a static baseline.",
+  "implementationEntries": [
+    "implementation/style.css"
+  ],
+  "demo": "demo/index.html",
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://www.w3.org/TR/css-transforms-1/",
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "ad609ca932a785733198863d07c55d985c9cad0e559fd0d13efd208b5bd07faa",
+    "adaptedSha256": "ad609ca932a785733198863d07c55d985c9cad0e559fd0d13efd208b5bd07faa"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.8
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "FF-REC-0006"
+}

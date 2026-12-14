@@ -1,0 +1,87 @@
+{
+  "id": "lay-modular-dashboard",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "compositions",
+  "family": "pages",
+  "semanticRole": "modular-dashboard",
+  "summary": "240px Rail + 12-Col Ops Grid",
+  "intentTags": [
+    "layouts",
+    "modular-dashboard"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [],
+  "optionalStates": [],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static fallback",
+    "aria": [
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true
+  },
+  "resourceCost": {
+    "bytes": 378,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "semantic HTML",
+  "implementationEntries": [
+    "implementation/spec.json"
+  ],
+  "demo": null,
+  "testCases": null,
+  "provenance": {
+    "type": "ORIGINAL_ADAPTATION",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "5f0a890b376718c94916a1fe96526fc6c032d996254c06d8326003ce9a54c2c9",
+    "adaptedSha256": "5f0a890b376718c94916a1fe96526fc6c032d996254c06d8326003ce9a54c2c9"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.75
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "lay-modular-dashboard",
+  "spec": {
+    "schema_version": "2.0.0",
+    "id": "lay-modular-dashboard",
+    "title": "240px Rail + 12-Col Ops Grid",
+    "slug": "modular-dashboard",
+    "max_width": "1440px",
+    "gutter": "16px",
+    "desktop_config": "240px sidebar + fluid workspace",
+    "mobile_transform": "collapsible filter header + stacked row cards",
+    "provenance_type": "ORIGINAL_ADAPTATION",
+    "status": "accepted"
+  }
+}

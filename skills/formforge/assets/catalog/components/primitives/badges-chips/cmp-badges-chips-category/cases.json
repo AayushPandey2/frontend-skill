@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-badges-chips-category",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-bad-category",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

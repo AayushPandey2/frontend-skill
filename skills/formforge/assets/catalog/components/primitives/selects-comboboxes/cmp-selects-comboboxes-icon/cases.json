@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-selects-comboboxes-icon",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-sel-icon",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}
