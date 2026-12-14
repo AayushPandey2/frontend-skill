@@ -45,12 +45,12 @@
       "id": "M06",
       "title": "Media/icons/copy, motion/effects/scenes, product/diagram libraries",
       "status": "COMPLETED",
-      "commit": null
+      "commit": "648b53a"
     },
     {
       "id": "M07",
       "title": "Procedural generators, component genomes, reference intelligence",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "commit": null
     },
     {
@@ -91,5 +91,5 @@
     }
   ],
   "blockers": [],
-  "nextStep": "M07: Implement procedural generators, component genome evolution, and reference intelligence"
+  "nextStep": "M08: Implement unified Playwright browser harness, all 28 audit inspectors, and 12-category mutation suite"
 }

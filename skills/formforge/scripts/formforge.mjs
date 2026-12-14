@@ -17,6 +17,8 @@ import { buildTokenSystem } from "./lib/tokens/export.mjs";
 import { buildCompositionPlan } from "./lib/composition/plan.mjs";
 import { buildDesignIr } from "./lib/compiler/ir.mjs";
 import { compileRun } from "./lib/compiler/emit.mjs";
+import { validateSourceRecord } from "./lib/research/sources.mjs";
+import { resolveMediaPlan } from "./lib/research/acquire.mjs";
 import { formatOutput, logError } from "./lib/core/logging.mjs";
 import { resolveRoute } from "./lib/routing/resolve.mjs";
 import { getRuntimeCapabilities } from "./lib/providers/capabilities.mjs";
@@ -386,10 +388,34 @@ async function dispatch(argv) {
       data = compileRun({ projectRoot, runId, dryRun: Boolean(flags["dry-run"]) });
       break;
     }
-    case "research":
+    case "research": {
       if (!["plan", "ingest"].includes(sub)) throw badArgs(`Unknown research subcommand '${sub || ""}'`);
-      unimplemented(`research ${sub}`, "M07");
+      if (sub === "plan") {
+        const projectRoot = requireProject(flags);
+        const runId = resolveActiveRunId(projectRoot, flags);
+        const rDir = runDir(projectRoot, runId);
+        const brief = readJson(path.join(rDir, "plan/brief.json"));
+        const scores = fs.existsSync(path.join(rDir, "selection/scores.json"))
+          ? readJson(path.join(rDir, "selection/scores.json"))
+          : { researchEscalations: [] };
+        const media = resolveMediaPlan(brief, projectRoot);
+        const refPlan = {
+          schemaVersion: "5.0.0",
+          runId,
+          escalations: scores.researchEscalations || [],
+          media,
+        };
+        writeJsonAtomic(path.join(rDir, "plan/reference-plan.json"), refPlan);
+        data = { ok: true, runId, escalationsCount: refPlan.escalations.length, mediaCount: media.records.length };
+      } else {
+        if (!flags["source-record"]) throw badArgs("research ingest requires --source-record PATH");
+        const rec = readJson(path.resolve(flags["source-record"]));
+        const res = validateSourceRecord(rec);
+        data = { ok: res.valid, ...res, id: rec.id };
+        if (!res.valid) return { asJson, code: EXIT_CODES.RULE_FAILURE, data };
+      }
       break;
+    }
     case "audit":
       unimplemented("audit", "M08");
       break;
