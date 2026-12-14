@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "id": "cmp-toasts-alerts-success",
-  "title": "Success Confirmation Toast",
+  "title": "Dismissible Live-Region Success Toast",
   "family": "toasts-alerts",
   "role": "success",
   "semantic_role": "toasts-alerts",
@@ -42,11 +42,11 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Notifications/ActiveIceDigital_fuzzy-fly-47.html",
     "raw_source_sha256": "ecf271e07fdaedf8b98a78b5543268f9e4d0c4b5a0fc7a34332ce26dcc7420e7",
-    "adapted_sha256": "6e6c64db251ce66eb16a0918512eb2c2d5f2d762799eda2b48f04f3f6e009a3f"
+    "adapted_sha256": "b5c8e248e907b4c3cd5cebb6d113333fa77fc306b34e78d51743d737346f6e21"
   },
   "tokens": [
     "--ff-bg",
@@ -57,7 +57,8 @@
     "--ff-accent",
     "--ff-accent-on",
     "--ff-border",
-    "--ff-focus"
+    "--ff-focus",
+    "--ff-error"
   ],
   "api": "toasts-alerts",
   "states": [
@@ -94,8 +95,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/toasts-alerts/cmp-toasts-alerts-success/preview/index.html"
+    "live_preview": "references/components/toasts-alerts/cmp-toasts-alerts-success/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": [
     "H1-booking-workbench",

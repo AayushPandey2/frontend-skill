@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://opensource.org/license/MIT",
-    "license_notice": "Copyright (c) 2026 Formforge \u2014 MIT License (ORIGINAL_ADAPTATION)",
+    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "9bf75c75cd8cace9b52f15418c7519c6a0b8cf3d55f9b286f14c35296b199f91",
@@ -94,8 +94,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/badges-chips/cmp-badges-chips-avatar-chip/preview/index.html"
+    "live_preview": "references/components/badges-chips/cmp-badges-chips-avatar-chip/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": []
 }

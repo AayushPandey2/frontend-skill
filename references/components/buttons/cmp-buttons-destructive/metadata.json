@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "id": "cmp-buttons-destructive",
-  "title": "Two-Step Guarded Delete Button",
+  "title": "Two-Step Guarded Destructive Action With Esc Cancel",
   "family": "buttons",
   "role": "destructive",
   "semantic_role": "button[data-armed]",
@@ -42,11 +42,11 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Buttons/3bdel3ziz-T_brown-earwig-37.html",
     "raw_source_sha256": "a97690d9b1531c14dc289ca01eac9288efa96376d22d78647c8f527708e767e1",
-    "adapted_sha256": "71aaacf0cf9419f3a06585bf49f29bc89e178cc21ed420d1d1db8913aecd01bd"
+    "adapted_sha256": "ac579012080dfc90bac03e838a246f79efdd3e6cc08603ae85456f5e8883af3a"
   },
   "tokens": [
     "--ff-bg",
@@ -57,7 +57,8 @@
     "--ff-accent",
     "--ff-accent-on",
     "--ff-border",
-    "--ff-focus"
+    "--ff-focus",
+    "--ff-error"
   ],
   "api": "button[data-armed]",
   "states": [
@@ -95,8 +96,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/buttons/cmp-buttons-destructive/preview/index.html"
+    "live_preview": "references/components/buttons/cmp-buttons-destructive/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": []
 }

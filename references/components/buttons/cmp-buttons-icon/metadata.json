@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Buttons/2Fl00rian6_empty-dolphin-52.html",
     "raw_source_sha256": "8652bf1f4527a175ae88ec8f25b8c11f900da9226d9fcb205b959c0ac87f791c",
@@ -95,8 +95,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/buttons/cmp-buttons-icon/preview/index.html"
+    "live_preview": "references/components/buttons/cmp-buttons-icon/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": []
 }

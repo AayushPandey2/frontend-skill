@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "id": "cmp-toasts-alerts-undo",
-  "title": "Reversible Undo Toast",
+  "title": "Reversible Action/Undo Record Toast",
   "family": "toasts-alerts",
   "role": "undo",
   "semantic_role": "toasts-alerts",
@@ -42,11 +42,11 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Notifications/MijailVillegas_swift-fireant-79.html",
     "raw_source_sha256": "89e8a02a3900886070795d8d62070d5d0216560354d899fa36640fab223bd75a",
-    "adapted_sha256": "b2f8b65a5ac116257068aa5afc9a88ade60f02d525610ca095f19cfe20c2d892"
+    "adapted_sha256": "21c363b81195cb2d7c12e5fdf85cb045fc888b4f85266dc04451965fd6f68c99"
   },
   "tokens": [
     "--ff-bg",
@@ -57,7 +57,8 @@
     "--ff-accent",
     "--ff-accent-on",
     "--ff-border",
-    "--ff-focus"
+    "--ff-focus",
+    "--ff-error"
   ],
   "api": "toasts-alerts",
   "states": [
@@ -94,8 +95,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/toasts-alerts/cmp-toasts-alerts-undo/preview/index.html"
+    "live_preview": "references/components/toasts-alerts/cmp-toasts-alerts-undo/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": []
 }

@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Cards/Alaner-xs_sweet-seahorse-62.html",
     "raw_source_sha256": "a2880ba0ffef1b1d588d28bd3aefc89699fd8263058c55e0d95331163549f079",
@@ -94,8 +94,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/cards/cmp-cards-pricing/preview/index.html"
+    "live_preview": "references/components/cards/cmp-cards-pricing/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": [
     "T1-saas-landing"

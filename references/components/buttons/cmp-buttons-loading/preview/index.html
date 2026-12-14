@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Async Busy-State Spinner Button — cmp-buttons-loading</title>
+<title>Tactile Async Loading & Double-Submit Lock Button — cmp-buttons-loading</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
@@ -14,7 +14,7 @@
     --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
     --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
     --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
-    --ff-danger: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
+    --ff-error: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
   }
   .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
   .ff-status-log { font-size: 13px; padding: 10px 12px; background: #e5e2d9; color: #16181a; border-radius: 6px; font-family: ui-monospace, monospace; }
@@ -29,12 +29,18 @@
   --ff-accent-on: #ffffff;
   --ff-border: #cfc9bc;
   --ff-focus: #1d4ed8;
-  --ff-danger: #b91c1c;
+  --ff-error: #b91c1c;
   --ff-success: #047857;
   --ff-warning: #92400e;
   --ff-radius: 8px;
 }
-.ff-but-loading__b{min-height:44px;padding:.65rem 1.25rem;display:inline-flex;align-items:center;gap:8px;background:var(--ff-accent);color:var(--ff-accent-on);border:0;border-radius:8px;font:600 .92rem/1.2 inherit;cursor:pointer}.ff-but-loading__dot{width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:none;animation:ff-but-loading-spin 650ms linear infinite}.ff-but-loading__b[aria-busy="true"] .ff-but-loading__dot{display:inline-block}@keyframes ff-but-loading-spin{to{transform:rotate(360deg)}}
+.ff-but-loading__b { min-height: 44px; padding: 0.65rem 1.35rem; display: inline-flex; align-items: center; gap: 8px; background: var(--ff-accent); color: var(--ff-accent-on); border: 1px solid var(--ff-accent); border-radius: var(--ff-radius); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 2px 6px rgba(0,0,0,0.14); font: 600 0.95rem/1.2 inherit; cursor: pointer; transition: transform 110ms ease, filter 140ms ease; }
+.ff-but-loading__b:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+.ff-but-loading__b:active:not(:disabled) { transform: translateY(1px); }
+.ff-but-loading__b[aria-busy="true"] { opacity: 0.88; cursor: progress; }
+.ff-but-loading__sp { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; display: none; animation: ff-but-loading-rot 650ms linear infinite; }
+.ff-but-loading__b[aria-busy="true"] .ff-but-loading__sp { display: inline-block; }
+@keyframes ff-but-loading-rot { to { transform: rotate(360deg); } }
 .ff-but-loading { color: var(--ff-text); max-width: 100%; min-width: 0; }
 .ff-but-loading :focus-visible, .ff-but-loading:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-but-loading, .ff-but-loading * { transition: none !important; animation: none !important; } }
@@ -46,16 +52,25 @@
   <main class="preview-shell" data-ff-component="cmp-buttons-loading">
     <div class="preview-stage" data-theme="light">
       <p class="stage-label">cmp-buttons-loading — Light Stage</p>
-      <div id="mount-primary"><div class="ff-but-loading"><button type="button" class="ff-but-loading__b" aria-busy="false" data-ff-trigger><span class="ff-but-loading__dot" aria-hidden="true"></span><span class="ff-but-loading__t">Verify Build</span></button></div></div>
+      <div id="mount-primary"><div class="ff-but-loading"><button type="button" class="ff-but-loading__b" aria-busy="false" data-ff-trigger><span class="ff-but-loading__sp" aria-hidden="true"></span><span class="ff-but-loading__t">Provision Workspace</span></button></div></div>
     </div>
     <div class="preview-stage" data-theme="dark">
       <p class="stage-label">cmp-buttons-loading — Dark Stage</p>
-      <div id="mount-dark"><div class="ff-but-loading"><button type="button" class="ff-but-loading__b" aria-busy="false" data-ff-trigger><span class="ff-but-loading__dot" aria-hidden="true"></span><span class="ff-but-loading__t">Verify Build</span></button></div></div>
+      <div id="mount-dark"><div class="ff-but-loading"><button type="button" class="ff-but-loading__b" aria-busy="false" data-ff-trigger><span class="ff-but-loading__sp" aria-hidden="true"></span><span class="ff-but-loading__t">Provision Workspace</span></button></div></div>
     </div>
     <div class="ff-status-log" id="ff-log" aria-live="polite">State: ready</div>
   </main>
   <script>
-document.querySelectorAll(".ff-but-loading button").forEach(b=>b.addEventListener("click",()=>{const l=document.getElementById("ff-log");if(b.hasAttribute("aria-pressed"))b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));if(b.dataset.armed==="false"){b.dataset.armed="true";b.textContent="Confirm Delete";}else if(b.dataset.armed==="true"){b.dataset.armed="false";b.textContent="Deleted";}if(b.hasAttribute("aria-busy")){b.setAttribute("aria-busy","true");const t=b.querySelector(".ff-but-loading__t");if(t)t.textContent="Running…";}if(b.classList.contains("ff-but-loading__c")){const m=b.nextElementSibling;if(m){m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden));}}if(l)l.textContent="Button activated: "+b.textContent.trim();}));
+document.querySelectorAll('.ff-but-loading__b').forEach(btn => btn.addEventListener('click', () => {
+  if (btn.getAttribute('aria-busy') === 'true') return;
+  const txt = btn.querySelector('.ff-but-loading__t'), l = document.getElementById('ff-log');
+  btn.setAttribute('aria-busy', 'true'); btn.disabled = true; txt.textContent = 'Provisioning…';
+  if (l) l.textContent = 'Async busy=true (locked)';
+  setTimeout(() => {
+    btn.setAttribute('aria-busy', 'false'); btn.disabled = false; txt.textContent = 'Workspace Ready';
+    if (l) l.textContent = 'Async settled';
+  }, 160);
+}));
   </script>
 </body>
 </html>

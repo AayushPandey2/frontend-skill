@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "id": "cmp-buttons-loading",
-  "title": "Async Busy-State Spinner Button",
+  "title": "Tactile Async Loading & Double-Submit Lock Button",
   "family": "buttons",
   "role": "loading",
   "semantic_role": "button[aria-busy]",
@@ -42,11 +42,11 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Buttons/AKAspidey01_moody-moose-26.html",
     "raw_source_sha256": "29572568776d1e8790b51482ea6fdd42c2d5d3f8e81ddd5bf0d4bc3d468aab4a",
-    "adapted_sha256": "d386ac1e01077c6db748d8301cfd3861c3d0020e6cea78b997e741b96f1f4332"
+    "adapted_sha256": "e054a4eec35d06a2f61fc14649eb210619a7dee5e24896a8f2079a3c52ab9f5d"
   },
   "tokens": [
     "--ff-bg",
@@ -57,7 +57,8 @@
     "--ff-accent",
     "--ff-accent-on",
     "--ff-border",
-    "--ff-focus"
+    "--ff-focus",
+    "--ff-error"
   ],
   "api": "button[aria-busy]",
   "states": [
@@ -95,8 +96,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/buttons/cmp-buttons-loading/preview/index.html"
+    "live_preview": "references/components/buttons/cmp-buttons-loading/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": []
 }

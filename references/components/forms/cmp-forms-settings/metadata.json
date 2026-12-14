@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "id": "cmp-forms-settings",
-  "title": "Workspace Settings Form",
+  "title": "Progressive Disclosure & Dirty-State Settings Form",
   "family": "forms",
   "role": "settings",
   "semantic_role": "forms",
@@ -42,11 +42,11 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Forms/FahadArnob52539_bitter-goose-93.html",
     "raw_source_sha256": "44b2a48a51a6f22827e000267fa7f41a28fcdbab1fa9a7e562aef8ef48ce6572",
-    "adapted_sha256": "65f09028382919a5691a81f6126dc9d3157126d7c9d430ddae2c65ec470b7620"
+    "adapted_sha256": "8493e534859b7eb5000f740e8a0c4f64c0542fc8ac8cd26741c387f8275aaa1d"
   },
   "tokens": [
     "--ff-bg",
@@ -57,7 +57,8 @@
     "--ff-accent",
     "--ff-accent-on",
     "--ff-border",
-    "--ff-focus"
+    "--ff-focus",
+    "--ff-error"
   ],
   "api": "forms",
   "states": [
@@ -94,8 +95,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/forms/cmp-forms-settings/preview/index.html"
+    "live_preview": "references/components/forms/cmp-forms-settings/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": []
 }

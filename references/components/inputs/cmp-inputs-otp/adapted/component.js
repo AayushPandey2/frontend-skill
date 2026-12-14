@@ -1,1 +1,9 @@
-document.querySelectorAll(".ff-inp-otp input,.ff-inp-otp textarea").forEach(i=>i.addEventListener("input",()=>{const er=i.closest(".ff-inp-otp")?.querySelector(".ff-inp-otp__er");if(er){const bad=i.value.trim().length<3;er.hidden=!bad;if(bad)i.setAttribute("aria-invalid","true");else i.removeAttribute("aria-invalid");}const l=document.getElementById("ff-log");if(l)l.textContent="Input len="+i.value.length;}));
+document.querySelectorAll('.ff-inp-otp input').forEach(inp => {
+  const cnt = inp.closest('.ff-inp-otp').querySelector('.ff-inp-otp__cnt');
+  inp.addEventListener('input', () => {
+    const d = inp.value.replace(/\D/g, '').slice(0, 6);
+    inp.value = d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d;
+    if (cnt) cnt.textContent = String(d.length);
+    const l = document.getElementById('ff-log'); if (l) l.textContent = 'OTP formatted=' + inp.value;
+  });
+});

@@ -89,10 +89,23 @@ async function runAssertions(page, assertions = []) {
           rec.pass = v === step.expect_aria_checked;
           rec.detail = `aria-checked=${v}`;
         } else if (step.expect_text) {
+          try {
+            await page.waitForFunction((t) => document.body.innerText.includes(t), step.expect_text, { timeout: 1500 });
+          } catch {}
           const bodyText = await page.locator('body').innerText();
           rec.pass = bodyText.includes(step.expect_text);
           rec.detail = rec.pass ? `Found "${step.expect_text}"` : `Missing "${step.expect_text}"`;
         } else if (step.expect_text_in) {
+          try {
+            await page.waitForFunction(
+              ({ sel, txt }) => {
+                const node = document.querySelector(sel);
+                return node && node.innerText.includes(txt);
+              },
+              { sel: step.expect_text_in.selector, txt: step.expect_text_in.text },
+              { timeout: 1500 }
+            );
+          } catch {}
           const t = await page.locator(step.expect_text_in.selector).first().innerText();
           rec.pass = t.includes(step.expect_text_in.text);
           rec.detail = `text="${t.trim()}"`;
@@ -116,7 +129,8 @@ async function runAssertions(page, assertions = []) {
           rec.detail = `Count=${cnt} (expected ${step.expect_count})`;
         } else if (step.expect_text) {
           const bodyText = await page.locator('body').innerText();
-          rec.pass = bodyText.includes(step.expect_text);
+          const valText = await page.locator(step.selector).first().inputValue().catch(() => '');
+          rec.pass = bodyText.includes(step.expect_text) || valText.includes(step.expect_text);
           rec.detail = rec.pass ? `Found "${step.expect_text}"` : `Missing "${step.expect_text}"`;
         }
       } else if (step.type === 'press_escape') {

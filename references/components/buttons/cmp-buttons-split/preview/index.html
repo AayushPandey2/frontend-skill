@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Split Action + Menu Caret Button — cmp-buttons-split</title>
+<title>Keyboard-Navigable Split Action + Menu Button — cmp-buttons-split</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
@@ -14,7 +14,7 @@
     --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
     --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
     --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
-    --ff-danger: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
+    --ff-error: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
   }
   .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
   .ff-status-log { font-size: 13px; padding: 10px 12px; background: #e5e2d9; color: #16181a; border-radius: 6px; font-family: ui-monospace, monospace; }
@@ -29,12 +29,18 @@
   --ff-accent-on: #ffffff;
   --ff-border: #cfc9bc;
   --ff-focus: #1d4ed8;
-  --ff-danger: #b91c1c;
+  --ff-error: #b91c1c;
   --ff-success: #047857;
   --ff-warning: #92400e;
   --ff-radius: 8px;
 }
-.ff-but-split{position:relative;display:inline-flex}.ff-but-split__m,.ff-but-split__c{min-height:44px;padding:.6rem 1rem;background:var(--ff-accent);color:var(--ff-accent-on);border:1px solid var(--ff-accent);font:600 .92rem/1.2 inherit;cursor:pointer}.ff-but-split__m{border-radius:8px 0 0 8px}.ff-but-split__c{min-width:44px;border-left:1px solid var(--ff-accent-on);border-radius:0 8px 8px 0}.ff-but-split__menu{position:absolute;top:calc(100% + 4px);left:0;background:var(--ff-surface);border:1px solid var(--ff-border);border-radius:6px;padding:4px}.ff-but-split__opt{min-height:40px;padding:6px 12px;border:0;background:transparent;color:var(--ff-text);cursor:pointer;font:inherit}
+.ff-but-split { position: relative; display: inline-flex; }
+.ff-but-split__m, .ff-but-split__c { min-height: 44px; padding: 0.6rem 1rem; background: var(--ff-accent); color: var(--ff-accent-on); border: 1px solid var(--ff-accent); font: 600 0.92rem/1.2 inherit; cursor: pointer; }
+.ff-but-split__m { border-radius: var(--ff-radius) 0 0 var(--ff-radius); }
+.ff-but-split__c { min-width: 44px; border-left: 1px solid var(--ff-accent-on); border-radius: 0 var(--ff-radius) var(--ff-radius) 0; }
+.ff-but-split__menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 190px; background: var(--ff-surface); border: 1px solid var(--ff-border); border-radius: var(--ff-radius); padding: 4px; display: grid; gap: 2px; z-index: 20; }
+.ff-but-split__opt { min-height: 40px; padding: 6px 10px; border: 0; border-radius: 4px; background: transparent; color: var(--ff-text); text-align: left; font: inherit; cursor: pointer; }
+.ff-but-split__opt:hover, .ff-but-split__opt:focus-visible { background: var(--ff-raised); }
 .ff-but-split { color: var(--ff-text); max-width: 100%; min-width: 0; }
 .ff-but-split :focus-visible, .ff-but-split:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-but-split, .ff-but-split * { transition: none !important; animation: none !important; } }
@@ -46,16 +52,29 @@
   <main class="preview-shell" data-ff-component="cmp-buttons-split">
     <div class="preview-stage" data-theme="light">
       <p class="stage-label">cmp-buttons-split — Light Stage</p>
-      <div id="mount-primary"><div class="ff-but-split" role="group" aria-label="Publish"><button type="button" class="ff-but-split__m" data-ff-trigger>Publish</button><button type="button" class="ff-but-split__c" aria-haspopup="menu" aria-expanded="false" aria-label="More options">&#9662;</button><div class="ff-but-split__menu" hidden><button type="button" class="ff-but-split__opt">Schedule</button></div></div></div>
+      <div id="mount-primary"><div class="ff-but-split" role="group" aria-label="Deployment Actions"><button type="button" class="ff-but-split__m" data-ff-trigger>Deploy Production</button><button type="button" class="ff-but-split__c" aria-haspopup="menu" aria-expanded="false" aria-label="Choose deployment target">&#9662;</button><div role="menu" class="ff-but-split__menu" hidden><button type="button" role="menuitem" class="ff-but-split__opt">Deploy Production</button><button type="button" role="menuitem" class="ff-but-split__opt">Deploy Staging</button><button type="button" role="menuitem" class="ff-but-split__opt">Dry-Run Check</button></div></div></div>
     </div>
     <div class="preview-stage" data-theme="dark">
       <p class="stage-label">cmp-buttons-split — Dark Stage</p>
-      <div id="mount-dark"><div class="ff-but-split" role="group" aria-label="Publish"><button type="button" class="ff-but-split__m" data-ff-trigger>Publish</button><button type="button" class="ff-but-split__c" aria-haspopup="menu" aria-expanded="false" aria-label="More options">&#9662;</button><div class="ff-but-split__menu" hidden><button type="button" class="ff-but-split__opt">Schedule</button></div></div></div>
+      <div id="mount-dark"><div class="ff-but-split" role="group" aria-label="Deployment Actions"><button type="button" class="ff-but-split__m" data-ff-trigger>Deploy Production</button><button type="button" class="ff-but-split__c" aria-haspopup="menu" aria-expanded="false" aria-label="Choose deployment target">&#9662;</button><div role="menu" class="ff-but-split__menu" hidden><button type="button" role="menuitem" class="ff-but-split__opt">Deploy Production</button><button type="button" role="menuitem" class="ff-but-split__opt">Deploy Staging</button><button type="button" role="menuitem" class="ff-but-split__opt">Dry-Run Check</button></div></div></div>
     </div>
     <div class="ff-status-log" id="ff-log" aria-live="polite">State: ready</div>
   </main>
   <script>
-document.querySelectorAll(".ff-but-split button").forEach(b=>b.addEventListener("click",()=>{const l=document.getElementById("ff-log");if(b.hasAttribute("aria-pressed"))b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));if(b.dataset.armed==="false"){b.dataset.armed="true";b.textContent="Confirm Delete";}else if(b.dataset.armed==="true"){b.dataset.armed="false";b.textContent="Deleted";}if(b.hasAttribute("aria-busy")){b.setAttribute("aria-busy","true");const t=b.querySelector(".ff-but-split__t");if(t)t.textContent="Running…";}if(b.classList.contains("ff-but-split__c")){const m=b.nextElementSibling;if(m){m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden));}}if(l)l.textContent="Button activated: "+b.textContent.trim();}));
+document.querySelectorAll('.ff-but-split').forEach(w => {
+  const m = w.querySelector('.ff-but-split__m'), c = w.querySelector('.ff-but-split__c'), menu = w.querySelector('.ff-but-split__menu'), opts = [...w.querySelectorAll('.ff-but-split__opt')], l = document.getElementById('ff-log');
+  const setOpen = (o) => { menu.hidden = !o; c.setAttribute('aria-expanded', String(o)); if (o && opts[0]) opts[0].focus(); };
+  m.addEventListener('click', () => { if (l) l.textContent = 'Executed: ' + m.textContent.trim(); });
+  c.addEventListener('click', () => setOpen(menu.hidden));
+  w.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !menu.hidden) { setOpen(false); c.focus(); }
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !menu.hidden) {
+      e.preventDefault(); const idx = opts.indexOf(document.activeElement);
+      opts[(idx + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length].focus();
+    }
+  });
+  opts.forEach(o => o.addEventListener('click', () => { m.textContent = o.textContent.trim(); setOpen(false); c.focus(); if (l) l.textContent = 'Switched mode: ' + m.textContent; }));
+});
   </script>
 </body>
 </html>

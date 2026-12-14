@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Tooltips/JhaveLang_strange-wasp-98.html",
     "raw_source_sha256": "1fd47d914dbd9538a1174e50359a3906bc5d99356a967fbe8f16f95ad73f1df4",
@@ -94,8 +94,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/tooltips/cmp-tooltips-icon-help/preview/index.html"
+    "live_preview": "references/components/tooltips/cmp-tooltips-icon-help/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": []
 }

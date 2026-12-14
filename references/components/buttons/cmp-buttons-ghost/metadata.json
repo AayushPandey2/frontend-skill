@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Buttons/212004ALJI_fat-eagle-24.html",
     "raw_source_sha256": "145e04ec4273109799977e3ff32cacc5fe566e519e9609ee8f3676c9427b0448",
@@ -95,8 +95,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/buttons/cmp-buttons-ghost/preview/index.html"
+    "live_preview": "references/components/buttons/cmp-buttons-ghost/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": []
 }

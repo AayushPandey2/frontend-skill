@@ -1,1 +1,10 @@
-document.querySelectorAll(".ff-but-destructive button").forEach(b=>b.addEventListener("click",()=>{const l=document.getElementById("ff-log");if(b.hasAttribute("aria-pressed"))b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));if(b.dataset.armed==="false"){b.dataset.armed="true";b.textContent="Confirm Delete";}else if(b.dataset.armed==="true"){b.dataset.armed="false";b.textContent="Deleted";}if(b.hasAttribute("aria-busy")){b.setAttribute("aria-busy","true");const t=b.querySelector(".ff-but-destructive__t");if(t)t.textContent="Running…";}if(b.classList.contains("ff-but-destructive__c")){const m=b.nextElementSibling;if(m){m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden));}}if(l)l.textContent="Button activated: "+b.textContent.trim();}));
+document.querySelectorAll('.ff-but-destructive').forEach(w => {
+  const b = w.querySelector('.ff-but-destructive__b'), r = w.querySelector('.ff-but-destructive__rst'), l = document.getElementById('ff-log');
+  const disarm = () => { b.dataset.armed = 'false'; b.textContent = 'Revoke Cluster Key'; r.hidden = true; };
+  b.addEventListener('click', () => {
+    if (b.dataset.armed !== 'true') { b.dataset.armed = 'true'; b.textContent = 'Confirm Revoke'; r.hidden = false; if (l) l.textContent = 'Armed destructive confirm'; }
+    else { disarm(); if (l) l.textContent = 'Key revoked'; }
+  });
+  r.addEventListener('click', () => { disarm(); b.focus(); if (l) l.textContent = 'Revoke canceled'; });
+  w.addEventListener('keydown', e => { if (e.key === 'Escape' && b.dataset.armed === 'true') { disarm(); b.focus(); } });
+});

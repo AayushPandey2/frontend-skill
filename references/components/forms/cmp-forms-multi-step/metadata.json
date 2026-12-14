@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "id": "cmp-forms-multi-step",
-  "title": "Reviewed Intake Form",
+  "title": "3-Step Stateful Onboarding Wizard Form",
   "family": "forms",
   "role": "multi-step",
   "semantic_role": "forms",
@@ -42,11 +42,11 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Forms/JkHuger_afraid-frog-82.html",
     "raw_source_sha256": "b959e2522ff0b7a2a63520bf97b9d460676532b9428a4cdd34e9c50021afbd19",
-    "adapted_sha256": "0ac1cdd54ce9eca68528417049d00843c44c656f919c5ae25af90729dc1d7cdf"
+    "adapted_sha256": "118d579215ed7d7fe5d0766e874585125c8bcb396b2e0145d1557af0163b2616"
   },
   "tokens": [
     "--ff-bg",
@@ -57,7 +57,8 @@
     "--ff-accent",
     "--ff-accent-on",
     "--ff-border",
-    "--ff-focus"
+    "--ff-focus",
+    "--ff-error"
   ],
   "api": "forms",
   "states": [
@@ -94,8 +95,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/forms/cmp-forms-multi-step/preview/index.html"
+    "live_preview": "references/components/forms/cmp-forms-multi-step/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": []
 }

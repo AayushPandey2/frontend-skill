@@ -3,7 +3,7 @@
   "id": "bg-fine-grid",
   "title": "Architectural 1px Drafting Grid",
   "slug": "fine-grid",
-  "css": ".ff-bg-fine-grid { background-color: var(--ff-bg, #f6f5f0); background-image: linear-gradient(to right, var(--ff-border) 1px, transparent 1px), linear-gradient(to bottom, var(--ff-border) 1px, transparent 1px); background-size: 28px 28px; }\n@media (prefers-reduced-motion: reduce) { .ff-bg-fine-grid { background-attachment: scroll; } }",
+  "css": ".ff-bg-fine-grid { background-color: var(--ff-bg, #f6f5f0); background-image: linear-gradient(to right, color-mix(in srgb, var(--ff-border) 32%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--ff-border) 32%, transparent) 1px, transparent 1px); background-size: 28px 28px; }\n@media (prefers-reduced-motion: reduce) { .ff-bg-fine-grid { background-attachment: scroll; } }",
   "fallback": "var(--ff-bg)",
   "mobile_safe": true,
   "reduced_motion": "static",

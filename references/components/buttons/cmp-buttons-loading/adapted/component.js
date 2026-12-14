@@ -1,1 +1,10 @@
-document.querySelectorAll(".ff-but-loading button").forEach(b=>b.addEventListener("click",()=>{const l=document.getElementById("ff-log");if(b.hasAttribute("aria-pressed"))b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));if(b.dataset.armed==="false"){b.dataset.armed="true";b.textContent="Confirm Delete";}else if(b.dataset.armed==="true"){b.dataset.armed="false";b.textContent="Deleted";}if(b.hasAttribute("aria-busy")){b.setAttribute("aria-busy","true");const t=b.querySelector(".ff-but-loading__t");if(t)t.textContent="Running…";}if(b.classList.contains("ff-but-loading__c")){const m=b.nextElementSibling;if(m){m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden));}}if(l)l.textContent="Button activated: "+b.textContent.trim();}));
+document.querySelectorAll('.ff-but-loading__b').forEach(btn => btn.addEventListener('click', () => {
+  if (btn.getAttribute('aria-busy') === 'true') return;
+  const txt = btn.querySelector('.ff-but-loading__t'), l = document.getElementById('ff-log');
+  btn.setAttribute('aria-busy', 'true'); btn.disabled = true; txt.textContent = 'Provisioning…';
+  if (l) l.textContent = 'Async busy=true (locked)';
+  setTimeout(() => {
+    btn.setAttribute('aria-busy', 'false'); btn.disabled = false; txt.textContent = 'Workspace Ready';
+    if (l) l.textContent = 'Async settled';
+  }, 160);
+}));

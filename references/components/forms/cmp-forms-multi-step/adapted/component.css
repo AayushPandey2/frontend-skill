@@ -8,13 +8,20 @@
   --ff-accent-on: #ffffff;
   --ff-border: #cfc9bc;
   --ff-focus: #1d4ed8;
-  --ff-danger: #b91c1c;
+  --ff-error: #b91c1c;
   --ff-success: #047857;
   --ff-warning: #92400e;
   --ff-radius: 8px;
 }
-.ff-for-multi-step{display:grid;gap:12px;max-width:420px;padding:16px;background:var(--ff-surface);border:1px solid var(--ff-border);border-radius:8px}.ff-for-multi-step label{display:grid;gap:4px;font-weight:600;font-size:.9rem}.ff-for-multi-step input,.ff-for-multi-step textarea{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:inherit}.ff-for-multi-step__s{min-height:44px;padding:8px 14px;background:var(--ff-accent);color:var(--ff-accent-on);border:0;border-radius:6px;font:600 .95rem/1.2 inherit;cursor:pointer}.ff-for-multi-step__m{font-size:.88rem;color:var(--ff-success);font-weight:600}
-.ff-for-multi-step--multi-step{padding:20px;background:var(--ff-raised)}
+.ff-for-multi-step { display: grid; gap: 12px; max-width: 440px; padding: 18px; background: var(--ff-surface); border: 1px solid var(--ff-border); border-radius: var(--ff-radius); }
+.ff-for-multi-step__bar { font: 700 12px/1.2 ui-monospace, monospace; color: var(--ff-accent); }
+.ff-for-multi-step label { display: grid; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+.ff-for-multi-step input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--ff-border); border-radius: 6px; background: var(--ff-surface); color: var(--ff-text); font: inherit; }
+.ff-for-multi-step__act { display: flex; gap: 8px; flex-wrap: wrap; }
+.ff-for-multi-step__nx, .ff-for-multi-step__s { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 6px; background: var(--ff-accent); color: var(--ff-accent-on); font: 600 0.92rem/1.2 inherit; cursor: pointer; }
+.ff-for-multi-step__bk { min-height: 44px; padding: 8px 14px; border: 1px solid var(--ff-border); border-radius: 6px; background: var(--ff-surface); color: var(--ff-text); font: inherit; cursor: pointer; }
+.ff-for-multi-step__err { color: var(--ff-error); font-weight: 600; font-size: 0.88rem; }
+.ff-for-multi-step__ok { color: var(--ff-success); font-weight: 600; font-size: 0.9rem; }
 .ff-for-multi-step { color: var(--ff-text); max-width: 100%; min-width: 0; }
 .ff-for-multi-step :focus-visible, .ff-for-multi-step:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-for-multi-step, .ff-for-multi-step * { transition: none !important; animation: none !important; } }

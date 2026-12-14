@@ -8,13 +8,14 @@
   --ff-accent-on: #ffffff;
   --ff-border: #cfc9bc;
   --ff-focus: #1d4ed8;
-  --ff-danger: #b91c1c;
+  --ff-error: #b91c1c;
   --ff-success: #047857;
   --ff-warning: #92400e;
   --ff-radius: 8px;
 }
-.ff-inp-otp{display:grid;gap:6px;max-width:100%}.ff-inp-otp label{font-size:.9rem;font-weight:600}.ff-inp-otp input,.ff-inp-otp textarea{width:100%;max-width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:inherit}
-.ff-inp-otp--otp{input{letter-spacing:.2em;font-family:ui-monospace,monospace;max-width:180px};background:var(--ff-raised)}
+.ff-inp-otp { display: grid; gap: 6px; max-width: 260px; }
+.ff-inp-otp label { font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ff-inp-otp input { width: 100%; min-height: 46px; padding: 8px 14px; border: 1.5px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-surface); color: var(--ff-text); font: 700 1.05rem/1.2 ui-monospace, monospace; letter-spacing: 0.16em; }
 .ff-inp-otp { color: var(--ff-text); max-width: 100%; min-width: 0; }
 .ff-inp-otp :focus-visible, .ff-inp-otp:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-inp-otp, .ff-inp-otp * { transition: none !important; animation: none !important; } }

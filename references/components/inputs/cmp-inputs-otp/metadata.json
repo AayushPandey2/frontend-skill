@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "id": "cmp-inputs-otp",
-  "title": "6-Digit Numeric Code Input",
+  "title": "Formatted 6-Digit XXX-XXX Invite/OTP Input",
   "family": "inputs",
   "role": "otp",
   "semantic_role": "inputs",
@@ -42,11 +42,11 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Inputs/AmIt-DasIT_weak-donkey-85.html",
     "raw_source_sha256": "5cd85a78d3dc089edf3a7f7045819a6ac3cd75eeb875fc1f51e6e28bb5a79442",
-    "adapted_sha256": "25c7a782b6cfcf2241334a4bf65215a9ed6df8a5a2e622a81b199871865d5416"
+    "adapted_sha256": "05b2967cc33d3fe8f6e231e7baccf5448132b31c38d1899094cc026a9b0d5f42"
   },
   "tokens": [
     "--ff-bg",
@@ -57,7 +57,8 @@
     "--ff-accent",
     "--ff-accent-on",
     "--ff-border",
-    "--ff-focus"
+    "--ff-focus",
+    "--ff-error"
   ],
   "api": "inputs",
   "states": [
@@ -94,8 +95,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/inputs/cmp-inputs-otp/preview/index.html"
+    "live_preview": "references/components/inputs/cmp-inputs-otp/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": []
 }

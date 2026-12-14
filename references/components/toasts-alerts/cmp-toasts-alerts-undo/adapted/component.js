@@ -1,1 +1,7 @@
-document.querySelectorAll(".ff-toa-undo .ff-toa-undo__act").forEach(b=>b.addEventListener("click",()=>{const a=b.closest(".ff-toa-undo");if(a)a.dataset.ack="true";const l=document.getElementById("ff-log");if(l)l.textContent="Alert action: "+b.textContent;}));
+document.querySelectorAll('.ff-toa-undo').forEach(w => {
+  const b = w.querySelector('.ff-toa-undo__act'), txt = w.querySelector('.ff-toa-undo__txt'), l = document.getElementById('ff-log');
+  b.addEventListener('click', () => {
+    txt.textContent = 'Webhook endpoint restored cleanly.'; b.hidden = true;
+    if (l) l.textContent = 'Undo executed — state restored';
+  });
+});

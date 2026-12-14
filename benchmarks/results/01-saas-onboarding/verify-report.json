@@ -1,0 +1,139 @@
+{
+  "siteDir": "benchmarks/results/01-saas-onboarding",
+  "verifiedAt": "2026-12-14T03:30:21.195Z",
+  "viewports": {
+    "360": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 81
+    },
+    "768": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 81
+    },
+    "1280": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 81
+    },
+    "1440": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 81
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "keyboard": {
+    "tabStopsTested": 8,
+    "focusVisibleFound": true,
+    "trapDetected": false
+  },
+  "reducedMotion": {
+    "pass": true,
+    "runningAnimations": 0
+  },
+  "interactions": [
+    {
+      "step": {
+        "type": "submit_empty",
+        "form": "#arcweld-wizard",
+        "expect_invalid": true
+      },
+      "pass": true,
+      "detail": "invalidState=true"
+    },
+    {
+      "step": {
+        "type": "fill_submit",
+        "form": "#arcweld-wizard",
+        "fields": {
+          "#onb-email": "ada@arcweld.dev",
+          "#onb-pass": "Str0ngPass!9"
+        },
+        "expect_text": "Workspace & Invite"
+      },
+      "pass": true,
+      "detail": "Found \"Workspace & Invite\""
+    },
+    {
+      "step": {
+        "type": "type",
+        "selector": "#onb-ws",
+        "value": "core-prod",
+        "expect_text": "Workspace & Invite"
+      },
+      "pass": true,
+      "detail": "Found \"Workspace & Invite\""
+    },
+    {
+      "step": {
+        "type": "type",
+        "selector": "#onb-otp",
+        "value": "482910",
+        "expect_text": "482-910"
+      },
+      "pass": true,
+      "detail": "Found \"482-910\""
+    },
+    {
+      "step": {
+        "type": "click_selector",
+        "selector": "#wizard-next",
+        "expect_text": "Review & Launch"
+      },
+      "pass": true,
+      "detail": "Found \"Review & Launch\""
+    },
+    {
+      "step": {
+        "type": "click_selector",
+        "selector": "#wizard-back",
+        "expect_text": "Workspace & Invite"
+      },
+      "pass": true,
+      "detail": "Found \"Workspace & Invite\""
+    },
+    {
+      "step": {
+        "type": "click_selector",
+        "selector": "#wizard-next",
+        "expect_text": "Review & Launch"
+      },
+      "pass": true,
+      "detail": "Found \"Review & Launch\""
+    },
+    {
+      "step": {
+        "type": "click_selector",
+        "selector": "#launch-btn",
+        "expect_text": "Temporary timeout"
+      },
+      "pass": true,
+      "detail": "Found \"Temporary timeout\""
+    },
+    {
+      "step": {
+        "type": "click_selector",
+        "selector": "#retry-launch-btn",
+        "expect_text": "Workspace provisioned"
+      },
+      "pass": true,
+      "detail": "Found \"Workspace provisioned\""
+    }
+  ],
+  "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "violations": []
+  },
+  "pass": true,
+  "undefinedTokens": []
+}

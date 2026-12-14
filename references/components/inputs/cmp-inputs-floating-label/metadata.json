@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "id": "cmp-inputs-floating-label",
-  "title": "Compact Boxed Input",
+  "title": "CSS Floating Label Input With Live Validation",
   "family": "inputs",
   "role": "floating-label",
   "semantic_role": "inputs",
@@ -42,11 +42,11 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Inputs/AbanoubMagdy1_afraid-yak-99.html",
     "raw_source_sha256": "c6d57ff2af73d470d743f01c041c0d3145424f3acae0b48a937904fb22d954c3",
-    "adapted_sha256": "f0b5bd2ad24a8d5344f61358f6e1dfb8026f7e5b8fbd3312443413f06481a3b1"
+    "adapted_sha256": "f577837017e99f2f0d6b5dc7c6db6269bf7dd2b18fa272870fc58d5ec24f3502"
   },
   "tokens": [
     "--ff-bg",
@@ -57,7 +57,8 @@
     "--ff-accent",
     "--ff-accent-on",
     "--ff-border",
-    "--ff-focus"
+    "--ff-focus",
+    "--ff-error"
   ],
   "api": "inputs",
   "states": [
@@ -94,8 +95,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/inputs/cmp-inputs-floating-label/preview/index.html"
+    "live_preview": "references/components/inputs/cmp-inputs-floating-label/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": []
 }

@@ -1,1 +1,14 @@
-document.querySelectorAll(".ff-but-split button").forEach(b=>b.addEventListener("click",()=>{const l=document.getElementById("ff-log");if(b.hasAttribute("aria-pressed"))b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));if(b.dataset.armed==="false"){b.dataset.armed="true";b.textContent="Confirm Delete";}else if(b.dataset.armed==="true"){b.dataset.armed="false";b.textContent="Deleted";}if(b.hasAttribute("aria-busy")){b.setAttribute("aria-busy","true");const t=b.querySelector(".ff-but-split__t");if(t)t.textContent="Running…";}if(b.classList.contains("ff-but-split__c")){const m=b.nextElementSibling;if(m){m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden));}}if(l)l.textContent="Button activated: "+b.textContent.trim();}));
+document.querySelectorAll('.ff-but-split').forEach(w => {
+  const m = w.querySelector('.ff-but-split__m'), c = w.querySelector('.ff-but-split__c'), menu = w.querySelector('.ff-but-split__menu'), opts = [...w.querySelectorAll('.ff-but-split__opt')], l = document.getElementById('ff-log');
+  const setOpen = (o) => { menu.hidden = !o; c.setAttribute('aria-expanded', String(o)); if (o && opts[0]) opts[0].focus(); };
+  m.addEventListener('click', () => { if (l) l.textContent = 'Executed: ' + m.textContent.trim(); });
+  c.addEventListener('click', () => setOpen(menu.hidden));
+  w.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !menu.hidden) { setOpen(false); c.focus(); }
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !menu.hidden) {
+      e.preventDefault(); const idx = opts.indexOf(document.activeElement);
+      opts[(idx + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length].focus();
+    }
+  });
+  opts.forEach(o => o.addEventListener('click', () => { m.textContent = o.textContent.trim(); setOpen(false); c.focus(); if (l) l.textContent = 'Switched mode: ' + m.textContent; }));
+});

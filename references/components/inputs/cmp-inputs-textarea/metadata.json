@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Inputs/Anas92876_terrible-owl-47.html",
     "raw_source_sha256": "5025a923e132e513fe13b0118b3ba0798b6c145021891fff6f7a5c52d070e54d",
@@ -94,8 +94,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/inputs/cmp-inputs-textarea/preview/index.html"
+    "live_preview": "references/components/inputs/cmp-inputs-textarea/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": []
 }

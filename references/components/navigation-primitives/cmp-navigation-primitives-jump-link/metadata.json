@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://opensource.org/license/MIT",
-    "license_notice": "Copyright (c) 2026 Formforge \u2014 MIT License (ORIGINAL_ADAPTATION)",
+    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "a3b410d37123a97f61d1f6e39cd547d8eb91128c0500e51841404f0087fbc912",
@@ -94,8 +94,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/navigation-primitives/cmp-navigation-primitives-jump-link/preview/index.html"
+    "live_preview": "references/components/navigation-primitives/cmp-navigation-primitives-jump-link/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": []
 }

@@ -1209,7 +1209,7 @@
       },
       {
         "id": "cmp-buttons-destructive",
-        "title": "Two-Step Guarded Delete Button",
+        "title": "Two-Step Guarded Destructive Action With Esc Cancel",
         "family": "buttons",
         "role": "destructive",
         "semantic_role": "button[data-armed]",
@@ -1225,7 +1225,7 @@
         "license": "MIT",
         "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
         "raw_source_sha256": "a97690d9b1531c14dc289ca01eac9288efa96376d22d78647c8f527708e767e1",
-        "adapted_sha256": "71aaacf0cf9419f3a06585bf49f29bc89e178cc21ed420d1d1db8913aecd01bd",
+        "adapted_sha256": "ac579012080dfc90bac03e838a246f79efdd3e6cc08603ae85456f5e8883af3a",
         "signature_selectors": [
           ".ff-but-destructive"
         ],
@@ -1433,7 +1433,7 @@
       },
       {
         "id": "cmp-buttons-loading",
-        "title": "Async Busy-State Spinner Button",
+        "title": "Tactile Async Loading & Double-Submit Lock Button",
         "family": "buttons",
         "role": "loading",
         "semantic_role": "button[aria-busy]",
@@ -1449,7 +1449,7 @@
         "license": "MIT",
         "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
         "raw_source_sha256": "29572568776d1e8790b51482ea6fdd42c2d5d3f8e81ddd5bf0d4bc3d468aab4a",
-        "adapted_sha256": "d386ac1e01077c6db748d8301cfd3861c3d0020e6cea78b997e741b96f1f4332",
+        "adapted_sha256": "e054a4eec35d06a2f61fc14649eb210619a7dee5e24896a8f2079a3c52ab9f5d",
         "signature_selectors": [
           ".ff-but-loading"
         ],
@@ -1660,7 +1660,7 @@
       },
       {
         "id": "cmp-buttons-split",
-        "title": "Split Action + Menu Caret Button",
+        "title": "Keyboard-Navigable Split Action + Menu Button",
         "family": "buttons",
         "role": "split",
         "semantic_role": "group+menu",
@@ -1676,7 +1676,7 @@
         "license": "MIT",
         "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
         "raw_source_sha256": "9c07cb7ba3ff4d9fefc6f033265d418f4f35f27d01c3f84027a0c2d5aeda29cc",
-        "adapted_sha256": "7427ddec9eb6910ccb4a1599b4823cfe0cd6bfeecbe80d1874f73f9a4b65cde7",
+        "adapted_sha256": "d6d4240b47c1b6cdc8611aa0204acb827c55600150c628113f15f60dc99abe39",
         "signature_selectors": [
           ".ff-but-split"
         ],
@@ -4721,7 +4721,7 @@
       },
       {
         "id": "cmp-forms-multi-step",
-        "title": "Reviewed Intake Form",
+        "title": "3-Step Stateful Onboarding Wizard Form",
         "family": "forms",
         "role": "multi-step",
         "semantic_role": "forms",
@@ -4737,7 +4737,7 @@
         "license": "MIT",
         "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
         "raw_source_sha256": "b959e2522ff0b7a2a63520bf97b9d460676532b9428a4cdd34e9c50021afbd19",
-        "adapted_sha256": "0ac1cdd54ce9eca68528417049d00843c44c656f919c5ae25af90729dc1d7cdf",
+        "adapted_sha256": "118d579215ed7d7fe5d0766e874585125c8bcb396b2e0145d1557af0163b2616",
         "signature_selectors": [
           ".ff-for-multi-step"
         ],
@@ -4945,7 +4945,7 @@
       },
       {
         "id": "cmp-forms-settings",
-        "title": "Workspace Settings Form",
+        "title": "Progressive Disclosure & Dirty-State Settings Form",
         "family": "forms",
         "role": "settings",
         "semantic_role": "forms",
@@ -4961,7 +4961,7 @@
         "license": "MIT",
         "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
         "raw_source_sha256": "44b2a48a51a6f22827e000267fa7f41a28fcdbab1fa9a7e562aef8ef48ce6572",
-        "adapted_sha256": "65f09028382919a5691a81f6126dc9d3157126d7c9d430ddae2c65ec470b7620",
+        "adapted_sha256": "8493e534859b7eb5000f740e8a0c4f64c0542fc8ac8cd26741c387f8275aaa1d",
         "signature_selectors": [
           ".ff-for-settings"
         ],
@@ -5057,7 +5057,7 @@
       },
       {
         "id": "cmp-forms-sign-up",
-        "title": "Registration Account Form",
+        "title": "Inline-Validated Sectioned Sign-Up Form",
         "family": "forms",
         "role": "sign-up",
         "semantic_role": "forms",
@@ -5073,7 +5073,7 @@
         "license": "MIT",
         "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
         "raw_source_sha256": "374c91982fade11d54cc66ac5b63080bcae823d08c50992b14ef696238316159",
-        "adapted_sha256": "d6504561591481da2c250faca3c5bd2136ac31e62d75508295d872f2806fe942",
+        "adapted_sha256": "c3c872145accd1266807a9bce29cedfca11d7ef7d6be9eeda210435a3292ad51",
         "signature_selectors": [
           ".ff-for-sign-up"
         ],
@@ -5171,7 +5171,7 @@
       },
       {
         "id": "cmp-inputs-floating-label",
-        "title": "Compact Boxed Input",
+        "title": "CSS Floating Label Input With Live Validation",
         "family": "inputs",
         "role": "floating-label",
         "semantic_role": "inputs",
@@ -5187,7 +5187,7 @@
         "license": "MIT",
         "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
         "raw_source_sha256": "c6d57ff2af73d470d743f01c041c0d3145424f3acae0b48a937904fb22d954c3",
-        "adapted_sha256": "f0b5bd2ad24a8d5344f61358f6e1dfb8026f7e5b8fbd3312443413f06481a3b1",
+        "adapted_sha256": "f577837017e99f2f0d6b5dc7c6db6269bf7dd2b18fa272870fc58d5ec24f3502",
         "signature_selectors": [
           ".ff-inp-floating-label"
         ],
@@ -5397,7 +5397,7 @@
       },
       {
         "id": "cmp-inputs-otp",
-        "title": "6-Digit Numeric Code Input",
+        "title": "Formatted 6-Digit XXX-XXX Invite/OTP Input",
         "family": "inputs",
         "role": "otp",
         "semantic_role": "inputs",
@@ -5413,7 +5413,7 @@
         "license": "MIT",
         "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
         "raw_source_sha256": "5cd85a78d3dc089edf3a7f7045819a6ac3cd75eeb875fc1f51e6e28bb5a79442",
-        "adapted_sha256": "25c7a782b6cfcf2241334a4bf65215a9ed6df8a5a2e622a81b199871865d5416",
+        "adapted_sha256": "05b2967cc33d3fe8f6e231e7baccf5448132b31c38d1899094cc026a9b0d5f42",
         "signature_selectors": [
           ".ff-inp-otp"
         ],
@@ -5565,7 +5565,7 @@
       },
       {
         "id": "cmp-inputs-search",
-        "title": "Search Filter Input",
+        "title": "Clearable Escape-Reset Search Input",
         "family": "inputs",
         "role": "search",
         "semantic_role": "inputs",
@@ -5581,7 +5581,7 @@
         "license": "MIT",
         "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
         "raw_source_sha256": "d685d38cb9fd0cf5de1db351fb77eab87fc7f6ff1e50dfcf99c09d19e02c9ea5",
-        "adapted_sha256": "bad094182c120cf1a4024e9204e5754a8d95000de98d6dba3d96d638ae9e5590",
+        "adapted_sha256": "7709fdd3d766e2134395883da3c2734894d766fd544aa194800f6abfbfa6a651",
         "signature_selectors": [
           ".ff-inp-search"
         ],
@@ -10190,7 +10190,7 @@
       },
       {
         "id": "cmp-toasts-alerts-error",
-        "title": "Recovery Error Alert",
+        "title": "Validation Summary Banner With Retry Recovery",
         "family": "toasts-alerts",
         "role": "error",
         "semantic_role": "toasts-alerts",
@@ -10206,7 +10206,7 @@
         "license": "MIT",
         "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
         "raw_source_sha256": "dbf1ece2c484cebaba48c1a83c4c8961d8242e078c369fbc5aeb5fa4885ae30f",
-        "adapted_sha256": "884b6919c12e197fc0e27b5602c95b915a28dd2aa8e5a4512602d0e699bc47a1",
+        "adapted_sha256": "9a664efd878ab05b0beba56ff69b924210d2cf2341c76098010a62cc7a8c341d",
         "signature_selectors": [
           ".ff-toa-error"
         ],
@@ -10586,7 +10586,7 @@
       },
       {
         "id": "cmp-toasts-alerts-success",
-        "title": "Success Confirmation Toast",
+        "title": "Dismissible Live-Region Success Toast",
         "family": "toasts-alerts",
         "role": "success",
         "semantic_role": "toasts-alerts",
@@ -10602,7 +10602,7 @@
         "license": "MIT",
         "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
         "raw_source_sha256": "ecf271e07fdaedf8b98a78b5543268f9e4d0c4b5a0fc7a34332ce26dcc7420e7",
-        "adapted_sha256": "6e6c64db251ce66eb16a0918512eb2c2d5f2d762799eda2b48f04f3f6e009a3f",
+        "adapted_sha256": "b5c8e248e907b4c3cd5cebb6d113333fa77fc306b34e78d51743d737346f6e21",
         "signature_selectors": [
           ".ff-toa-success"
         ],
@@ -10645,7 +10645,7 @@
       },
       {
         "id": "cmp-toasts-alerts-undo",
-        "title": "Reversible Undo Toast",
+        "title": "Reversible Action/Undo Record Toast",
         "family": "toasts-alerts",
         "role": "undo",
         "semantic_role": "toasts-alerts",
@@ -10661,7 +10661,7 @@
         "license": "MIT",
         "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
         "raw_source_sha256": "89e8a02a3900886070795d8d62070d5d0216560354d899fa36640fab223bd75a",
-        "adapted_sha256": "b2f8b65a5ac116257068aa5afc9a88ade60f02d525610ca095f19cfe20c2d892",
+        "adapted_sha256": "21c363b81195cb2d7c12e5fdf85cb045fc888b4f85266dc04451965fd6f68c99",
         "signature_selectors": [
           ".ff-toa-undo"
         ],

@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Buttons/0xnihilism_fast-cat-82.html",
     "raw_source_sha256": "c8dc2c9cafacde5d1046996f537d272a821740fc56dfacac977e180ac5fdd3b1",
@@ -95,8 +95,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/buttons/cmp-buttons-secondary/preview/index.html"
+    "live_preview": "references/components/buttons/cmp-buttons-secondary/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": []
 }

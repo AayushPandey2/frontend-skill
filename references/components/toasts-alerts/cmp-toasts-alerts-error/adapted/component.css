@@ -8,13 +8,13 @@
   --ff-accent-on: #ffffff;
   --ff-border: #cfc9bc;
   --ff-focus: #1d4ed8;
-  --ff-danger: #b91c1c;
+  --ff-error: #b91c1c;
   --ff-success: #047857;
   --ff-warning: #92400e;
   --ff-radius: 8px;
 }
-.ff-toa-error{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface)}.ff-toa-error__act{min-height:38px;padding:4px 12px;border:1px solid var(--ff-border);border-radius:4px;background:var(--ff-raised);color:var(--ff-text);font:600 .85rem/1.2 inherit;cursor:pointer}
-.ff-toa-error--error{border-radius:10px;border-left:4px solid var(--ff-accent)}
+.ff-toa-error { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 14px; border: 1px solid var(--ff-error); border-left: 4px solid var(--ff-error); border-radius: 6px; background: var(--ff-surface); color: var(--ff-text); }
+.ff-toa-error__act { min-height: 44px; padding: 6px 14px; border: 1.5px solid var(--ff-error); border-radius: 6px; background: var(--ff-surface); color: var(--ff-error); font: 700 0.88rem/1.2 inherit; cursor: pointer; }
 .ff-toa-error { color: var(--ff-text); max-width: 100%; min-width: 0; }
 .ff-toa-error :focus-visible, .ff-toa-error:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-toa-error, .ff-toa-error * { transition: none !important; animation: none !important; } }

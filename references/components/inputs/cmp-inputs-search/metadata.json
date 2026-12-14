@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "id": "cmp-inputs-search",
-  "title": "Search Filter Input",
+  "title": "Clearable Escape-Reset Search Input",
   "family": "inputs",
   "role": "search",
   "semantic_role": "inputs",
@@ -42,11 +42,11 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Inputs/Alanav29_tough-ape-65.html",
     "raw_source_sha256": "d685d38cb9fd0cf5de1db351fb77eab87fc7f6ff1e50dfcf99c09d19e02c9ea5",
-    "adapted_sha256": "bad094182c120cf1a4024e9204e5754a8d95000de98d6dba3d96d638ae9e5590"
+    "adapted_sha256": "7709fdd3d766e2134395883da3c2734894d766fd544aa194800f6abfbfa6a651"
   },
   "tokens": [
     "--ff-bg",
@@ -57,7 +57,8 @@
     "--ff-accent",
     "--ff-accent-on",
     "--ff-border",
-    "--ff-focus"
+    "--ff-focus",
+    "--ff-error"
   ],
   "api": "inputs",
   "states": [
@@ -94,8 +95,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/inputs/cmp-inputs-search/preview/index.html"
+    "live_preview": "references/components/inputs/cmp-inputs-search/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": [
     "T2-ops-dashboard",

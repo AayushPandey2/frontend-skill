@@ -42,7 +42,7 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://opensource.org/license/MIT",
-    "license_notice": "Copyright (c) 2026 Formforge \u2014 MIT License (ORIGINAL_ADAPTATION)",
+    "license_notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
     "github_commit": null,
     "github_path": null,
     "raw_source_sha256": "c503062669b829b5c684bb9db6e15e3a29c2f04d5c9b5300157ae21ee42ad856",
@@ -94,8 +94,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/badges-chips/cmp-badges-chips-tag/preview/index.html"
+    "live_preview": "references/components/badges-chips/cmp-badges-chips-tag/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": [
     "T3-commerce-catalog"

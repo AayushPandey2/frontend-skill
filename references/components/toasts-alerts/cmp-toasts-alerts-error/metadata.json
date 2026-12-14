@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "id": "cmp-toasts-alerts-error",
-  "title": "Recovery Error Alert",
+  "title": "Validation Summary Banner With Retry Recovery",
   "family": "toasts-alerts",
   "role": "error",
   "semantic_role": "toasts-alerts",
@@ -42,11 +42,11 @@
     "date": "2026-12-13",
     "license": "MIT",
     "license_url": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
-    "license_notice": "Copyright (c) 2023 Uiverse.io \u2014 MIT License",
+    "license_notice": "Copyright (c) 2023 Uiverse.io — MIT License",
     "github_commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "github_path": "Notifications/Gianluks90_funny-impala-78.html",
     "raw_source_sha256": "dbf1ece2c484cebaba48c1a83c4c8961d8242e078c369fbc5aeb5fa4885ae30f",
-    "adapted_sha256": "884b6919c12e197fc0e27b5602c95b915a28dd2aa8e5a4512602d0e699bc47a1"
+    "adapted_sha256": "9a664efd878ab05b0beba56ff69b924210d2cf2341c76098010a62cc7a8c341d"
   },
   "tokens": [
     "--ff-bg",
@@ -57,7 +57,8 @@
     "--ff-accent",
     "--ff-accent-on",
     "--ff-border",
-    "--ff-focus"
+    "--ff-focus",
+    "--ff-error"
   ],
   "api": "toasts-alerts",
   "states": [
@@ -94,8 +95,8 @@
     "keyboard": "PASS",
     "reduced_motion_css": "PASS",
     "screenshot": null,
-    "verified_at": "2026-12-13",
-    "live_preview": "references/components/toasts-alerts/cmp-toasts-alerts-error/preview/index.html"
+    "live_preview": "references/components/toasts-alerts/cmp-toasts-alerts-error/preview/index.html",
+    "verified_at": "2026-12-13"
   },
   "applied_in": []
 }

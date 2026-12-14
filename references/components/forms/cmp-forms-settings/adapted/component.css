@@ -8,13 +8,19 @@
   --ff-accent-on: #ffffff;
   --ff-border: #cfc9bc;
   --ff-focus: #1d4ed8;
-  --ff-danger: #b91c1c;
+  --ff-error: #b91c1c;
   --ff-success: #047857;
   --ff-warning: #92400e;
   --ff-radius: 8px;
 }
-.ff-for-settings{display:grid;gap:12px;max-width:420px;padding:16px;background:var(--ff-surface);border:1px solid var(--ff-border);border-radius:8px}.ff-for-settings label{display:grid;gap:4px;font-weight:600;font-size:.9rem}.ff-for-settings input,.ff-for-settings textarea{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:inherit}.ff-for-settings__s{min-height:44px;padding:8px 14px;background:var(--ff-accent);color:var(--ff-accent-on);border:0;border-radius:6px;font:600 .95rem/1.2 inherit;cursor:pointer}.ff-for-settings__m{font-size:.88rem;color:var(--ff-success);font-weight:600}
-.ff-for-settings--settings{gap:14px;padding:14px}
+.ff-for-settings { display: grid; gap: 12px; max-width: 420px; padding: 18px; background: var(--ff-surface); border: 1px solid var(--ff-border); border-radius: var(--ff-radius); }
+.ff-for-settings label { display: grid; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+.ff-for-settings input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1.5px solid var(--ff-border); border-radius: 6px; background: var(--ff-surface); color: var(--ff-text); font: inherit; }
+.ff-for-settings__adv { border: 1px solid var(--ff-border); border-radius: 6px; padding: 6px 12px; }
+.ff-for-settings__adv summary { min-height: 40px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.ff-for-settings__bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ff-for-settings__d { font-size: 0.85rem; color: var(--ff-muted); }
+.ff-for-settings__s { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 6px; background: var(--ff-accent); color: var(--ff-accent-on); font: 600 0.92rem/1.2 inherit; cursor: pointer; }
 .ff-for-settings { color: var(--ff-text); max-width: 100%; min-width: 0; }
 .ff-for-settings :focus-visible, .ff-for-settings:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-for-settings, .ff-for-settings * { transition: none !important; animation: none !important; } }

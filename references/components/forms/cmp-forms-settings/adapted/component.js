@@ -1,1 +1,5 @@
-document.querySelectorAll("form.ff-for-settings").forEach(f=>f.addEventListener("submit",(e)=>{e.preventDefault();const m=f.querySelector(".ff-for-settings__m"),l=document.getElementById("ff-log");if(m){m.hidden=false;m.textContent=f.checkValidity()?"Submitted cleanly":"Invalid field";if(l)l.textContent=m.textContent;}}));
+document.querySelectorAll('.ff-for-settings').forEach(f => {
+  const d = f.querySelector('.ff-for-settings__d'), l = document.getElementById('ff-log');
+  f.querySelectorAll('input').forEach(i => i.addEventListener('input', () => { d.textContent = 'Unsaved edits'; if (l) l.textContent = 'Settings dirty=true'; }));
+  f.addEventListener('submit', e => { e.preventDefault(); d.textContent = 'Saved cleanly'; if (l) l.textContent = 'Settings saved'; });
+});

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Workspace Settings Form — cmp-forms-settings</title>
+<title>Progressive Disclosure & Dirty-State Settings Form — cmp-forms-settings</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
@@ -14,7 +14,7 @@
     --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
     --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
     --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
-    --ff-danger: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
+    --ff-error: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
   }
   .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
   .ff-status-log { font-size: 13px; padding: 10px 12px; background: #e5e2d9; color: #16181a; border-radius: 6px; font-family: ui-monospace, monospace; }
@@ -29,13 +29,19 @@
   --ff-accent-on: #ffffff;
   --ff-border: #cfc9bc;
   --ff-focus: #1d4ed8;
-  --ff-danger: #b91c1c;
+  --ff-error: #b91c1c;
   --ff-success: #047857;
   --ff-warning: #92400e;
   --ff-radius: 8px;
 }
-.ff-for-settings{display:grid;gap:12px;max-width:420px;padding:16px;background:var(--ff-surface);border:1px solid var(--ff-border);border-radius:8px}.ff-for-settings label{display:grid;gap:4px;font-weight:600;font-size:.9rem}.ff-for-settings input,.ff-for-settings textarea{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:inherit}.ff-for-settings__s{min-height:44px;padding:8px 14px;background:var(--ff-accent);color:var(--ff-accent-on);border:0;border-radius:6px;font:600 .95rem/1.2 inherit;cursor:pointer}.ff-for-settings__m{font-size:.88rem;color:var(--ff-success);font-weight:600}
-.ff-for-settings--settings{gap:14px;padding:14px}
+.ff-for-settings { display: grid; gap: 12px; max-width: 420px; padding: 18px; background: var(--ff-surface); border: 1px solid var(--ff-border); border-radius: var(--ff-radius); }
+.ff-for-settings label { display: grid; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+.ff-for-settings input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1.5px solid var(--ff-border); border-radius: 6px; background: var(--ff-surface); color: var(--ff-text); font: inherit; }
+.ff-for-settings__adv { border: 1px solid var(--ff-border); border-radius: 6px; padding: 6px 12px; }
+.ff-for-settings__adv summary { min-height: 40px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.ff-for-settings__bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ff-for-settings__d { font-size: 0.85rem; color: var(--ff-muted); }
+.ff-for-settings__s { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 6px; background: var(--ff-accent); color: var(--ff-accent-on); font: 600 0.92rem/1.2 inherit; cursor: pointer; }
 .ff-for-settings { color: var(--ff-text); max-width: 100%; min-width: 0; }
 .ff-for-settings :focus-visible, .ff-for-settings:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-for-settings, .ff-for-settings * { transition: none !important; animation: none !important; } }
@@ -47,16 +53,20 @@
   <main class="preview-shell" data-ff-component="cmp-forms-settings">
     <div class="preview-stage" data-theme="light">
       <p class="stage-label">cmp-forms-settings — Light Stage</p>
-      <div id="mount-primary"><form class="ff-for-settings ff-for-settings--settings" novalidate><label>Slug <input type="text" required value="core-lab"></label><button type="submit" class="ff-for-settings__s" data-ff-trigger>Submit settings</button><div class="ff-for-settings__m" role="status" hidden></div></form></div>
+      <div id="mount-primary"><form class="ff-for-settings" novalidate><label>Cluster Name <input type="text" required value="core-eu-1" data-ff-trigger></label><details class="ff-for-settings__adv"><summary>Advanced Retention Options</summary><label style="margin-top:8px;">Snapshot TTL (days) <input type="number" value="30" min="7"></label></details><div class="ff-for-settings__bar"><span class="ff-for-settings__d">Saved</span><button type="submit" class="ff-for-settings__s">Save Settings</button></div></form></div>
     </div>
     <div class="preview-stage" data-theme="dark">
       <p class="stage-label">cmp-forms-settings — Dark Stage</p>
-      <div id="mount-dark"><form class="ff-for-settings ff-for-settings--settings" novalidate><label>Slug <input type="text" required value="core-lab"></label><button type="submit" class="ff-for-settings__s" data-ff-trigger>Submit settings</button><div class="ff-for-settings__m" role="status" hidden></div></form></div>
+      <div id="mount-dark"><form class="ff-for-settings" novalidate><label>Cluster Name <input type="text" required value="core-eu-1" data-ff-trigger></label><details class="ff-for-settings__adv"><summary>Advanced Retention Options</summary><label style="margin-top:8px;">Snapshot TTL (days) <input type="number" value="30" min="7"></label></details><div class="ff-for-settings__bar"><span class="ff-for-settings__d">Saved</span><button type="submit" class="ff-for-settings__s">Save Settings</button></div></form></div>
     </div>
     <div class="ff-status-log" id="ff-log" aria-live="polite">State: ready</div>
   </main>
   <script>
-document.querySelectorAll("form.ff-for-settings").forEach(f=>f.addEventListener("submit",(e)=>{e.preventDefault();const m=f.querySelector(".ff-for-settings__m"),l=document.getElementById("ff-log");if(m){m.hidden=false;m.textContent=f.checkValidity()?"Submitted cleanly":"Invalid field";if(l)l.textContent=m.textContent;}}));
+document.querySelectorAll('.ff-for-settings').forEach(f => {
+  const d = f.querySelector('.ff-for-settings__d'), l = document.getElementById('ff-log');
+  f.querySelectorAll('input').forEach(i => i.addEventListener('input', () => { d.textContent = 'Unsaved edits'; if (l) l.textContent = 'Settings dirty=true'; }));
+  f.addEventListener('submit', e => { e.preventDefault(); d.textContent = 'Saved cleanly'; if (l) l.textContent = 'Settings saved'; });
+});
   </script>
 </body>
 </html>

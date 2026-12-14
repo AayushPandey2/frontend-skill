@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two-Step Guarded Delete Button — cmp-buttons-destructive</title>
+<title>Two-Step Guarded Destructive Action With Esc Cancel — cmp-buttons-destructive</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
@@ -14,7 +14,7 @@
     --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
     --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
     --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
-    --ff-danger: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
+    --ff-error: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
   }
   .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
   .ff-status-log { font-size: 13px; padding: 10px 12px; background: #e5e2d9; color: #16181a; border-radius: 6px; font-family: ui-monospace, monospace; }
@@ -29,12 +29,15 @@
   --ff-accent-on: #ffffff;
   --ff-border: #cfc9bc;
   --ff-focus: #1d4ed8;
-  --ff-danger: #b91c1c;
+  --ff-error: #b91c1c;
   --ff-success: #047857;
   --ff-warning: #92400e;
   --ff-radius: 8px;
 }
-.ff-but-destructive__b{min-height:44px;padding:.6rem 1.2rem;font:600 .92rem/1.2 inherit;background:var(--ff-surface);color:var(--ff-danger);border:1.5px solid var(--ff-danger);border-radius:6px;cursor:pointer}.ff-but-destructive__b[data-armed="true"]{background:var(--ff-danger);color:#111317;border-color:var(--ff-danger);font-weight:700}
+.ff-but-destructive { display: inline-flex; align-items: center; gap: 8px; }
+.ff-but-destructive__b { min-height: 44px; padding: 0.6rem 1.2rem; background: var(--ff-surface); color: var(--ff-error); border: 1.5px solid var(--ff-error); border-radius: var(--ff-radius); font: 600 0.92rem/1.2 inherit; cursor: pointer; }
+.ff-but-destructive__b[data-armed="true"] { background: var(--ff-error); color: #111317; font-weight: 700; }
+.ff-but-destructive__rst { min-height: 44px; padding: 0 12px; border: 1px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-surface); color: var(--ff-text); font: inherit; cursor: pointer; }
 .ff-but-destructive { color: var(--ff-text); max-width: 100%; min-width: 0; }
 .ff-but-destructive :focus-visible, .ff-but-destructive:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ff-but-destructive, .ff-but-destructive * { transition: none !important; animation: none !important; } }
@@ -46,16 +49,25 @@
   <main class="preview-shell" data-ff-component="cmp-buttons-destructive">
     <div class="preview-stage" data-theme="light">
       <p class="stage-label">cmp-buttons-destructive — Light Stage</p>
-      <div id="mount-primary"><div class="ff-but-destructive"><button type="button" class="ff-but-destructive__b" data-armed="false" data-ff-trigger>Delete Key</button></div></div>
+      <div id="mount-primary"><div class="ff-but-destructive"><button type="button" class="ff-but-destructive__b" data-armed="false" data-ff-trigger>Revoke Cluster Key</button><button type="button" class="ff-but-destructive__rst" hidden>Cancel</button></div></div>
     </div>
     <div class="preview-stage" data-theme="dark">
       <p class="stage-label">cmp-buttons-destructive — Dark Stage</p>
-      <div id="mount-dark"><div class="ff-but-destructive"><button type="button" class="ff-but-destructive__b" data-armed="false" data-ff-trigger>Delete Key</button></div></div>
+      <div id="mount-dark"><div class="ff-but-destructive"><button type="button" class="ff-but-destructive__b" data-armed="false" data-ff-trigger>Revoke Cluster Key</button><button type="button" class="ff-but-destructive__rst" hidden>Cancel</button></div></div>
     </div>
     <div class="ff-status-log" id="ff-log" aria-live="polite">State: ready</div>
   </main>
   <script>
-document.querySelectorAll(".ff-but-destructive button").forEach(b=>b.addEventListener("click",()=>{const l=document.getElementById("ff-log");if(b.hasAttribute("aria-pressed"))b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));if(b.dataset.armed==="false"){b.dataset.armed="true";b.textContent="Confirm Delete";}else if(b.dataset.armed==="true"){b.dataset.armed="false";b.textContent="Deleted";}if(b.hasAttribute("aria-busy")){b.setAttribute("aria-busy","true");const t=b.querySelector(".ff-but-destructive__t");if(t)t.textContent="Running…";}if(b.classList.contains("ff-but-destructive__c")){const m=b.nextElementSibling;if(m){m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden));}}if(l)l.textContent="Button activated: "+b.textContent.trim();}));
+document.querySelectorAll('.ff-but-destructive').forEach(w => {
+  const b = w.querySelector('.ff-but-destructive__b'), r = w.querySelector('.ff-but-destructive__rst'), l = document.getElementById('ff-log');
+  const disarm = () => { b.dataset.armed = 'false'; b.textContent = 'Revoke Cluster Key'; r.hidden = true; };
+  b.addEventListener('click', () => {
+    if (b.dataset.armed !== 'true') { b.dataset.armed = 'true'; b.textContent = 'Confirm Revoke'; r.hidden = false; if (l) l.textContent = 'Armed destructive confirm'; }
+    else { disarm(); if (l) l.textContent = 'Key revoked'; }
+  });
+  r.addEventListener('click', () => { disarm(); b.focus(); if (l) l.textContent = 'Revoke canceled'; });
+  w.addEventListener('keydown', e => { if (e.key === 'Escape' && b.dataset.armed === 'true') { disarm(); b.focus(); } });
+});
   </script>
 </body>
 </html>
