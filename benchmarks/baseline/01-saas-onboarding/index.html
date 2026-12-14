@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcweld Cloud — Onboarding Baseline</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #ffffff; color: #1f2937; padding: 24px; line-height: 1.5; }
+  .card { max-width: 520px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px; }
+  label { display: grid; gap: 6px; margin-bottom: 12px; font-weight: 600; font-size: 14px; }
+  input { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; }
+  button { padding: 8px 14px; border: 1px solid #2563eb; background: #2563eb; color: #ffffff; border-radius: 6px; font: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .msg { margin-top: 10px; font-size: 14px; color: #065f46; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>Arcweld Cloud Signup</h1>
+    <form id="arcweld-wizard" novalidate onsubmit="handleSub(event)">
+      <div id="step-1">
+        <h2>Account Credentials</h2>
+        <label>Work Email <input id="onb-email" type="email" required></label>
+        <label>Password <input id="onb-pass" type="password" required minlength="8"></label>
+      </div>
+      <div id="step-2" hidden>
+        <h2>Workspace &amp; Invite</h2>
+        <label>Workspace Slug <input id="onb-ws" type="text"></label>
+        <label>Invite Code <input id="onb-otp" type="text"></label>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="submit">Continue</button>
+      </div>
+      <div id="res" class="msg" hidden></div>
+    </form>
+  </main>
+  <script>
+  let st = 1;
+  function handleSub(e) {
+    e.preventDefault();
+    const em = document.getElementById('onb-email'), pw = document.getElementById('onb-pass');
+    const res = document.getElementById('res');
+    if (st === 1) {
+      if (!em.checkValidity() || !pw.checkValidity()) { res.hidden = false; res.textContent = 'Invalid fields'; return; }
+      st = 2; document.getElementById('step-1').hidden = true; document.getElementById('step-2').hidden = false;
+      res.hidden = true;
+    } else {
+      res.hidden = false; res.textContent = 'Saved';
+    }
+  }
+  </script>
+</body>
+</html>

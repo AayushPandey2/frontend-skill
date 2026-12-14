@@ -63,6 +63,11 @@ def validate():
                 if ver.get("status") != "PASS" or (meta.get("score") or 0) < 85:
                     errors.append(f"{cid}: accepted entry lacks PASS >=85 verification")
 
+    # Orphan component directory check
+    for cdir in sorted((REF / "components").glob("*/*")):
+        if cdir.is_dir() and cdir.name not in seen_ids:
+            errors.append(f"orphan component directory not indexed in manifest.json: {cdir.relative_to(ROOT)}")
+
     # Check palette contrast ratios
     for p_entry in m.get("visual", {}).get("palettes", []):
         p = json.loads((ROOT / p_entry["path"]).read_text(encoding="utf-8"))

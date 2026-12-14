@@ -37,9 +37,9 @@ def check_usage(site_dir: Path, manifest_file: Path = None):
     verified_count = 0
     for entry in du["components_used"]:
         rid = entry.get("reference_id")
-        if entry.get("exception") == "ORIGINAL_NATIVE_EXCEPTION":
+        if entry.get("exception") in ("NATIVE_ORIGINAL", "ORIGINAL_NATIVE_EXCEPTION"):
             if not entry.get("reason") or not entry.get("implementation_path"):
-                errors.append(f"incomplete ORIGINAL_NATIVE_EXCEPTION entry: {entry}")
+                errors.append(f"incomplete {entry.get('exception')} entry: {entry}")
             continue
 
         if rid not in accepted_map:

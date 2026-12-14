@@ -94,6 +94,24 @@ class CatalogAndUsageTests(unittest.TestCase):
             )
             self.assertEqual(proc.returncode, 0, msg=proc.stderr)
 
+    def test_usage_check_accepts_native_original_exception(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            (tdir / "index.html").write_text("<label>Region <select><option>eu-west</option></select></label>", encoding="utf-8")
+            (tdir / "design-use-manifest.json").write_text(json.dumps({
+                "components_used": [{
+                    "requirement": "Native region select",
+                    "exception": "NATIVE_ORIGINAL",
+                    "reason": "Standard native <select> provides superior OS accessibility",
+                    "implementation_path": "index.html"
+                }]
+            }), encoding="utf-8")
+            proc = subprocess.run(
+                ["python3", str(ROOT / "scripts/check-reference-usage.py"), str(tdir)],
+                capture_output=True, text=True
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

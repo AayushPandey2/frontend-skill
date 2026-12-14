@@ -1,0 +1,139 @@
+{
+  "siteDir": "benchmarks/baseline/01-saas-onboarding",
+  "verifiedAt": "2026-12-14T03:17:32.669Z",
+  "viewports": {
+    "360": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 26
+    },
+    "768": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 26
+    },
+    "1280": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 26
+    },
+    "1440": {
+      "overflow": 0,
+      "findings": [],
+      "runningAnimations": 0,
+      "domNodes": 26
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "keyboard": {
+    "tabStopsTested": 8,
+    "focusVisibleFound": true,
+    "trapDetected": false
+  },
+  "reducedMotion": {
+    "pass": true,
+    "runningAnimations": 0
+  },
+  "interactions": [
+    {
+      "step": {
+        "type": "submit_empty",
+        "form": "#arcweld-wizard",
+        "expect_invalid": true
+      },
+      "pass": true,
+      "detail": "invalidState=true"
+    },
+    {
+      "step": {
+        "type": "fill_submit",
+        "form": "#arcweld-wizard",
+        "fields": {
+          "#onb-email": "ada@arcweld.dev",
+          "#onb-pass": "Str0ngPass!9"
+        },
+        "expect_text": "Workspace & Invite"
+      },
+      "pass": true,
+      "detail": "Found \"Workspace & Invite\""
+    },
+    {
+      "step": {
+        "type": "type",
+        "selector": "#onb-ws",
+        "value": "core-prod",
+        "expect_text": "Workspace & Invite"
+      },
+      "pass": true,
+      "detail": "Found \"Workspace & Invite\""
+    },
+    {
+      "step": {
+        "type": "type",
+        "selector": "#onb-otp",
+        "value": "482910",
+        "expect_text": "482-910"
+      },
+      "pass": false,
+      "detail": "Missing \"482-910\""
+    },
+    {
+      "step": {
+        "type": "click_selector",
+        "selector": "#wizard-next",
+        "expect_text": "Review & Launch"
+      },
+      "pass": false,
+      "detail": "locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('#wizard-next').first()\n"
+    },
+    {
+      "step": {
+        "type": "click_selector",
+        "selector": "#wizard-back",
+        "expect_text": "Workspace & Invite"
+      },
+      "pass": false,
+      "detail": "locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('#wizard-back').first()\n"
+    },
+    {
+      "step": {
+        "type": "click_selector",
+        "selector": "#wizard-next",
+        "expect_text": "Review & Launch"
+      },
+      "pass": false,
+      "detail": "locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('#wizard-next').first()\n"
+    },
+    {
+      "step": {
+        "type": "click_selector",
+        "selector": "#launch-btn",
+        "expect_text": "Temporary timeout"
+      },
+      "pass": false,
+      "detail": "locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('#launch-btn').first()\n"
+    },
+    {
+      "step": {
+        "type": "click_selector",
+        "selector": "#retry-launch-btn",
+        "expect_text": "Workspace provisioned"
+      },
+      "pass": false,
+      "detail": "locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('#retry-launch-btn').first()\n"
+    }
+  ],
+  "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "violations": []
+  },
+  "pass": false,
+  "undefinedTokens": []
+}
