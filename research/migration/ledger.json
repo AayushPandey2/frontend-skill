@@ -9,12 +9,12 @@
       "id": "M00",
       "title": "Repository discovery, baseline verification and dependency analysis",
       "status": "COMPLETED",
-      "commit": null
+      "commit": "a4d2bfc"
     },
     {
       "id": "M01",
       "title": "Upstream research, source/license matrix, migration plan",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "commit": null
     },
     {
@@ -91,5 +91,5 @@
     }
   ],
   "blockers": [],
-  "nextStep": "M01: Inspect Taste Skill, Impeccable, Anthropic frontend-design, and complete source registry research"
+  "nextStep": "M02: Build portable skills/formforge runtime package, schemas, policy registry, routing, and ASD-STE100 docs"
 }
