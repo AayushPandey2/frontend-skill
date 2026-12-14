@@ -51,13 +51,13 @@
       "id": "M07",
       "title": "Procedural generators, component genomes, reference intelligence",
       "status": "COMPLETED",
-      "commit": null
+      "commit": "cddc034"
     },
     {
       "id": "M08",
       "title": "Browser harness and modular inspectors, provenance/usage/evidence",
-      "status": "PENDING",
-      "commit": null
+      "status": "COMPLETED",
+      "commit": "pending"
     },
     {
       "id": "M09",
@@ -91,5 +91,5 @@
     }
   ],
   "blockers": [],
-  "nextStep": "M08: Implement unified Playwright browser harness, all 28 audit inspectors, and 12-category mutation suite"
+  "nextStep": "M09: Persistent cryptographic gate, review calibration, hook delegation, host adapters & standalone install"
 }

@@ -19,6 +19,7 @@ import { buildDesignIr } from "./lib/compiler/ir.mjs";
 import { compileRun } from "./lib/compiler/emit.mjs";
 import { validateSourceRecord } from "./lib/research/sources.mjs";
 import { resolveMediaPlan } from "./lib/research/acquire.mjs";
+import { runAudit } from "./lib/audit/runner.mjs";
 import { formatOutput, logError } from "./lib/core/logging.mjs";
 import { resolveRoute } from "./lib/routing/resolve.mjs";
 import { getRuntimeCapabilities } from "./lib/providers/capabilities.mjs";
@@ -416,9 +417,22 @@ async function dispatch(argv) {
       }
       break;
     }
-    case "audit":
-      unimplemented("audit", "M08");
-      break;
+    case "audit": {
+      const projectRoot = requireProject(flags);
+      const runId = resolveActiveRunId(projectRoot, flags);
+      const viewports = flags.viewports
+        ? String(flags.viewports).split(",").map((v) => Number(v.trim())).filter((n) => Number.isFinite(n) && n > 0)
+        : null;
+      const res = await runAudit({
+        projectRoot,
+        runId,
+        all: Boolean(flags.all || !flags.inspect),
+        inspect: flags.inspect ? String(flags.inspect) : null,
+        viewports,
+        browser: typeof flags.browser === "string" ? flags.browser : "chromium",
+      });
+      return { asJson, code: res.exitCode, data: res };
+    }
     case "review":
       if (!["request", "ingest"].includes(sub)) throw badArgs(`Unknown review subcommand '${sub || ""}'`);
       unimplemented(`review ${sub}`, "M09");
