@@ -11,9 +11,9 @@ Source MIT Archive: [Uiverse Galaxy](https://github.com/uiverse-io/galaxy) · Ac
 python3 scripts/resolve-references --brief "SaaS billing landing" --families buttons,tabs-segments,cards,forms,accordions --top 3
 ```
 
-## Component Families (20 active families, 200 accepted primitives)
+## Component Families (20 active families, 200 legacy entries)
 
-| Family | Approved IDs |
+| Family | Catalog IDs |
 | --- | --- |
 | `accordions` (10) | `cmp-accordions-borderless`, `cmp-accordions-card`, `cmp-accordions-compact`, `cmp-accordions-disclosure`, `cmp-accordions-faq`, `cmp-accordions-mobile`, `cmp-accordions-multi-open`, `cmp-accordions-nested`, `cmp-accordions-settings`, `cmp-accordions-single-open` |
 | `badges-chips` (10) | `cmp-badges-chips-avatar-chip`, `cmp-badges-chips-category`, `cmp-badges-chips-count`, `cmp-badges-chips-notification-dot`, `cmp-badges-chips-outlined`, `cmp-badges-chips-priority`, `cmp-badges-chips-removable`, `cmp-badges-chips-selectable`, `cmp-badges-chips-status`, `cmp-badges-chips-tag` |
@@ -36,10 +36,10 @@ python3 scripts/resolve-references --brief "SaaS billing landing" --families but
 | `toasts-alerts` (10) | `cmp-toasts-alerts-error`, `cmp-toasts-alerts-info`, `cmp-toasts-alerts-inline-alert`, `cmp-toasts-alerts-offline`, `cmp-toasts-alerts-persistent-banner`, `cmp-toasts-alerts-progress`, `cmp-toasts-alerts-stacked`, `cmp-toasts-alerts-success`, `cmp-toasts-alerts-undo`, `cmp-toasts-alerts-warning` |
 | `tooltips` (10) | `cmp-tooltips-accessible-no-motion`, `cmp-tooltips-bottom`, `cmp-tooltips-icon-help`, `cmp-tooltips-left`, `cmp-tooltips-multiline`, `cmp-tooltips-right`, `cmp-tooltips-shortcut`, `cmp-tooltips-status`, `cmp-tooltips-top`, `cmp-tooltips-truncated-text` |
 
-## Visual Design Registries (10 entries each)
+## Visual design registries
 
 - **Design Directions**: `dir-commerce`, `dir-dashboard`, `dir-documentation`, `dir-editorial`, `dir-expressive`, `dir-immersive`, `dir-minimal`, `dir-mobile`, `dir-product-led`, `dir-technical`
-- **Palettes (WCAG AA >= 4.5:1)**: `pal-botanical`, `pal-dark-graphite`, `pal-deep-violet`, `pal-industrial`, `pal-ink-and-paper`, `pal-ocean`, `pal-quiet-monochrome`, `pal-rose-editorial`, `pal-technical-blue`, `pal-warm-editorial`
+- **Palettes**: `pal-botanical`, `pal-dark-graphite`, `pal-deep-violet`, `pal-industrial`, `pal-ink-and-paper`, `pal-ocean`, `pal-quiet-monochrome`, `pal-rose-editorial`, `pal-technical-blue`, `pal-warm-editorial`
 - **Typography Systems**: `type-condensed-display-neutral`, `type-display-serif-text-serif`, `type-editorial-serif-sans`, `type-geometric-sans`, `type-humanist-sans`, `type-monospace-accent-sans`, `type-neo-grotesk`, `type-rounded-sans`, `type-slab-sans`, `type-system-native`
 - **Backgrounds (CSS-native)**: `bg-concentric-rings`, `bg-diagonal-hatching`, `bg-dot-matrix`, `bg-fine-grid`, `bg-layered-mesh`, `bg-monochrome-grain`, `bg-radial-halo`, `bg-soft-corner-glow`, `bg-subtle-checker`, `bg-topographic-lines`
 - **Layouts**: `lay-bento-feature`, `lay-catalog`, `lay-centered-visual-below`, `lay-documentation`, `lay-editorial-asymmetric`, `lay-image-first-immersive`, `lay-minimal-one-page`, `lay-modular-dashboard`, `lay-product-led-split`, `lay-typographic-feature`

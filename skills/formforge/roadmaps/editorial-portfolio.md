@@ -6,7 +6,7 @@
 - **Recommended Supporting Families:** `accordions`, `forms`
 
 ## 1. Visual Direction & Atmosphere
-- **Canvas & Surface:** High-contrast gallery paper (`#F4F2EC`) or deep studio charcoal (`#141413`) with subtle `monochrome-grain` or `topographic-lines` texture. Separate case studies and index rows with crisp `1px` architectural hairlines (`0px–2px` corners).
+- **Canvas & Surface:** High-contrast gallery paper (`#F4F2EC`) or deep studio charcoal (`#141413`) with subtle `monochrome-grain` or `topographic-lines` texture. Separate case studies and index rows with crisp `1px` architectural hairlines and rounded surfaced controls.
 - **Ban Decorative Fluff:** Zero neon blobs, zero rounded SaaS pricing cards, zero stock icons in tinted boxes.
 
 ## 2. Mandatory Component Quota
@@ -25,7 +25,7 @@ Must load and apply explicit non-default webfonts via `<link>` or `@import`:
 
 ## 4. Layout Rhythm & Anti-Sameness Rules
 - **Pacing:** Monumental typographic opening + metadata rail -> asymmetric featured case-study split -> numbered interactive archive/index -> expandable dossier or inquiry drawer.
-- **Breakpoints (`360px`, `768px`, `1280px`, `1440px`):** Fluid `clamp()` display headline scaling cleanly without horizontal overflow at `360px`, `prefers-reduced-motion` support.
+- **Use policy widths.** Fluid `clamp()` display headline scaling cleanly without horizontal overflow at the narrowest width, `prefers-reduced-motion` support.
 
 ## 5. Step-by-Step Build Sequence
 1. Classify request as `editorial-portfolio`.

@@ -24,7 +24,7 @@ Must load and apply explicit non-default webfonts via `<link>` or `@import`:
 
 ## 4. Layout Rhythm & Anti-Sameness Rules
 - **Pacing:** Editorial hero lookbook split -> live filterable catalog grid (varying 2-col featured + 3-col catalog cadence) -> interactive variant selector -> slide-over cart drawer with quantity `+`/`-` and empty-bag state.
-- **Breakpoints (`360px`, `768px`, `1280px`, `1440px`):** `1` column at `360px`, `2` columns at `768px`, `3` columns at `1280px+`, zero overflow, `>=44px` swatch/stepper targets.
+- **Use policy widths.** `1` column at the narrowest width, `2` columns at `768px`, `3` columns at `1280px+`, zero overflow, `>=44px` swatch/stepper targets.
 
 ## 5. Step-by-Step Build Sequence
 1. Classify request as `ecommerce-store`.

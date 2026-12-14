@@ -1,16 +1,32 @@
 name: Validate Formforge
-
 on: [push, pull_request]
-
 permissions:
   contents: read
-
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run doctor
+      - run: python3 scripts/build-index.py
+      - run: python3 scripts/validate.py --write-indexes
+      - run: npm run docs
+      - run: git diff --exit-code
       - run: python3 scripts/validate.py --check
       - run: python3 scripts/validate.py --lint-ui catalog/laboratory/
       - run: python3 scripts/validate-catalog.py
       - run: python3 -m unittest discover -s tests -v
+      - run: npm test
+      - run: npm run verify:components
+      - run: npm run verify:backgrounds
+      - run: npm run verify:creative
+      - run: node scripts/proof.mjs
+      - run: node scripts/check-proof.mjs .formforge/proofs
+      - run: node scripts/install.mjs "$RUNNER_TEMP/formforge" generic
+      - run: node "$RUNNER_TEMP/formforge/bundle/scripts/formforge.mjs" plan "Architecture portfolio" "$RUNNER_TEMP/plan"

@@ -1,55 +1,60 @@
-# Formforge (`v2.0.0` / `SKILL v3.2.0`)
+# Formforge V4 candidate
 
-A motion-first, reference-driven frontend design and engineering skill for coding agents. Combines a self-contained portable skill package (`skills/formforge/`), a verified 200-component V2 design catalog (`catalog/`), executable enforcement scripts (`scripts/`), and unit/negative enforcement tests (`tests/`).
+Formforge helps coding agents choose a design direction, inspect local references, generate tokens and verify a rendered frontend. This branch is a development candidate. Release status is **BLOCKED**.
 
-## Repository Layout
+## Installation
 
-```text
-skills/formforge/     # Self-contained portable skill package (copy anywhere)
-  SKILL.md            # Hard V2 design & build router
-  roadmaps/           # 6 site-type design roadmaps (saas-landing, dashboard-app, ecommerce-store, editorial-portfolio, developer-docs, mobile-settings-flows)
-  runtime/            # Two-agent contracts (agent-builder.md, agent-checker.md, v2-contract.md)
-  commands/           # 16 slash-command playbooks + INDEX.md
-  references/         # Typography, layout, motion, accessibility, color, component & QA guides + catalog-index.md
-  knowledge/          # Persistent product & design-system memory templates
-  scripts/            # Portable browser probe (inspect.js)
-catalog/              # Verified local design & UI component catalog (not shipped inside portable skill copies)
-  manifest.json       # Indexed V2 catalog manifest (200 accepted: 40 static + 160 animated)
-  components/         # 20 UI primitive families × 10 verified implementations (2 static + 8 animated each)
-  visual/             # design-directions, backgrounds, palettes, typography, layouts, sections, motion (70 entries)
-  assets/             # 15 inline animated SVGs (FF-AST-0001..0015)
-  laboratory/         # 12 interactive UI craft recipes + interactive gallery (FF-REC-0001..0012)
-  licenses/           # Canonical upstream MIT license archive (uiverse-io/galaxy)
-scripts/              # Catalog indexer/validator + V2 resolver & web build enforcement suite
-tests/                # Portability, catalog integrity, retrieval, usage, and negative enforcement tests
-```
-
-## Install Portable Skill
-
-Copy `skills/formforge/` into your project or global agent skills directory:
+Use Node.js 22 or later, npm, Python 3.10 or later and the Chromium build for the locked Playwright version. Run these commands from the checkout.
 
 ```sh
-dest="${PROJECT:?Set PROJECT to your project directory}/.agents/skills"
-mkdir -p "$dest" && test ! -e "$dest/formforge" && cp -R skills/formforge "$dest/formforge"
+npm ci
+npx playwright install chromium
+npm run doctor
+node scripts/install.mjs /path/to/new/formforge generic
 ```
 
-Standalone installations use [catalog-index.md](skills/formforge/references/catalog-index.md) and [reference-pipeline.md](skills/formforge/references/reference-pipeline.md) offline. Inside this repository checkout, use the executable V2 pipeline below.
+Choose an existing parent directory and a new destination. The installer copies the skill and a runnable bundle, installs dependencies and runs the doctor. It leaves provider settings untouched. Use the destination's bundle directory as the runtime root after installation. Copying only the instruction directory omits the executable tools.
 
-## Verify & Enforce V2 Design Pipeline
+The installer accepts generic, codex, claude, gemini and copilot. The [capability record](adapters/providers.json) lists the integration level. The optional [Stop adapter](adapters/stop.mjs) reads an event on standard input. Configure a command hook to run `node /absolute/path/to/bundle/adapters/stop.mjs /absolute/project` for an active project. It requests one continuation on an unresolved gate. Host enforcement has not been tested. Use the CLI exit status in CI.
+
+## Planning and verification
 
 ```sh
-# Repo & catalog verification
+node scripts/formforge.mjs plan "Architecture portfolio for a housing studio" .formforge/plan
+python3 scripts/resolve-references --brief "Contact inquiry" --families forms --top 3
+node scripts/proof.mjs
+```
+
+The proof command builds two examples in .formforge/proofs and checks that missing review evidence blocks acceptance. Each example contains a brief, plan, source and public dist directory. View dist/index.html or serve dist on localhost. See the [project contract](skills/formforge/runtime/v2-contract.md) for route assertions.
+
+```sh
+node scripts/formforge.mjs prepare PROJECT
+node scripts/formforge.mjs audit PROJECT
+node scripts/formforge.mjs gate PROJECT
+```
+
+Inspect the returned evidence directory. Audit and gate return nonzero for unresolved sites. The current audit supports local static HTML, named control references, visible text changes, target transitions and selected stylesheets. Other interactions need additional adapters. Keep generated state outside the public build.
+
+The gate checks a reviewer-supplied Ed25519 signature against the public key file specified by FORMFORGE_REVIEW_KEY. Provision that key independently. Sign UTF-8 JSON.stringify of the review object before adding its base64 signature. Include seal, assessor, builder, mode INDEPENDENT, approved, scores by rubric key, all snapshot paths in evidence and legacyHash. Store the result as PROJECT/.formforge/review.json. The reviewer must inspect the complete evidence. A signature authenticates the supplied decision only.
+
+Keep legacy V3 evidence in PROJECT/legacy. Its digest must match legacyHash. The gate stages these files beside a copy of dist and runs the retained generation, usage and deny validators. The legacy contract still requires its own design-use manifest, audit-workspace, verified web fonts and reports. The proof fixtures do not satisfy that contract.
+
+## Development
+
+```sh
+python3 scripts/build-index.py
+python3 scripts/validate.py --write-indexes
+npm run docs
 python3 scripts/validate.py --check
 python3 scripts/validate.py --lint-ui catalog/laboratory/
-python3 scripts/build-index.py && python3 scripts/validate-catalog.py
+python3 scripts/validate-catalog.py
 python3 -m unittest discover -s tests -v
-
-# Runtime UI generation resolution & audit gates
-python3 scripts/resolve-references --brief "Architectural portfolio" --families navigation-primitives,tabs-segments,cards,buttons,dialogs-drawers --motion-profile expressive --top 3
-python3 scripts/audit-generation <generated-site-dir>
-python3 scripts/verify-usage <generated-site-dir>
-node scripts/audit-motion.mjs <generated-site-dir>
-node scripts/verify-site.mjs <generated-site-dir>
+npm test
+npm run verify:components
+npm run verify:backgrounds
+npm run verify:creative
 ```
 
-[MIT License](LICENSE) · [Skill License](skills/formforge/LICENSE) · [Interactive Lab Gallery](catalog/laboratory/index.html)
+The galleries and probe results live under .formforge/gallery. Historical component scores are excluded from selection. A successful probe establishes a limited state change. It cannot certify visual quality.
+
+Read the [development comparison](benchmarks/v4/README.md), [limitations and checks](research/verification.md), [architecture and commands](research/architecture.md), [migration map](research/migration-plan.json), [upstream analysis](research/competitor-analysis.md), [policy](policy/INDEX.md) and [license](LICENSE).

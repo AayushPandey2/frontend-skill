@@ -24,7 +24,7 @@ Must load and apply explicit non-default webfonts via `<link>` or `@import`:
 
 ## 4. Layout Rhythm & Anti-Sameness Rules
 - **Pacing:** Sticky search/nav bar -> 2-or-3-column doc layout (sidebar nav + prose column + sticky code/try-it rail on `1280px+`) -> live tabbed SDK examples + expandable parameter reference.
-- **Breakpoints (`360px`, `768px`, `1280px`, `1440px`):** Drawer/collapsible nav at `360px`/`768px`, horizontal code scrolling contained cleanly without widening page viewport (`0` overflow).
+- **Use policy widths.** Drawer/collapsible nav at the narrowest width/`768px`, horizontal code scrolling contained cleanly without widening page viewport (`0` overflow).
 
 ## 5. Step-by-Step Build Sequence
 1. Classify request as `developer-docs`.

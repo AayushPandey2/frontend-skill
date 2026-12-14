@@ -25,7 +25,7 @@ Must load and apply explicit non-default webfonts via `<link>` or `@import`:
 
 ## 4. Layout Rhythm & Anti-Sameness Rules
 - **Pacing:** Compact split context (`desktop`) / clean single stack (`mobile`) -> visual segmented progress bar -> focused single-concern steps -> `<dl>` review ledger -> resilient launch/save with explicit error/retry + success toast.
-- **Breakpoints (`360px`, `768px`, `1280px`, `1440px`):** Zero 2-line label clipping at `360px`, every tap target `>=44px`, focus restored when steps advance, go back, or toasts dismiss.
+- **Use policy widths.** Zero 2-line label clipping at the narrowest width, every tap target `>=44px`, focus restored when steps advance, go back, or toasts dismiss.
 
 ## 5. Step-by-Step Build Sequence
 1. Classify request as `mobile-settings-flows`.

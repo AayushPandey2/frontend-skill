@@ -15691,8 +15691,8 @@
  },
  {
   "path": "catalog/laboratory/rotary-dial-picker/style.css",
-  "action": "KEEP",
-  "reason": "Preserve source and compatibility until verified",
+  "action": "REWRITE",
+  "reason": "Cancel active transitions when reduced motion becomes enabled",
   "dependents": [
    "catalog/laboratory/rotary-dial-picker/RECIPE.md",
    "catalog/laboratory/rotary-dial-picker/demo.html"
@@ -16621,14 +16621,14 @@
  },
  {
   "path": "scripts/build-index.py",
-  "action": "KEEP",
-  "reason": "Preserve source and compatibility until verified",
+  "action": "REWRITE",
+  "reason": "Align compatibility rules, generated documentation or roadmap with V4",
   "dependents": [
    "README.md",
    "scripts/validate-catalog.py"
   ],
   "replacement": "scripts/build-index.py",
-  "risk": "low"
+  "risk": "medium"
  },
  {
   "path": "scripts/evaluate-deny-policy.py",
@@ -16665,8 +16665,8 @@
  },
  {
   "path": "scripts/validate-catalog.py",
-  "action": "KEEP",
-  "reason": "Preserve source and compatibility until verified",
+  "action": "REWRITE",
+  "reason": "Align compatibility rules, generated documentation or roadmap with V4",
   "dependents": [
    ".github/workflows/validate.yml",
    "README.md",
@@ -16674,12 +16674,12 @@
    "tests/test_catalog_and_usage.py"
   ],
   "replacement": "scripts/validate-catalog.py",
-  "risk": "low"
+  "risk": "medium"
  },
  {
   "path": "scripts/validate.py",
-  "action": "KEEP",
-  "reason": "Preserve source and compatibility until verified",
+  "action": "REWRITE",
+  "reason": "Align compatibility rules, generated documentation or roadmap with V4",
   "dependents": [
    ".github/workflows/validate.yml",
    "README.md",
@@ -16689,7 +16689,7 @@
    "tests/test_validate.py"
   ],
   "replacement": "scripts/validate.py",
-  "risk": "low"
+  "risk": "medium"
  },
  {
   "path": "scripts/verify-site.mjs",
@@ -17138,63 +17138,63 @@
  },
  {
   "path": "skills/formforge/roadmaps/dashboard-app.md",
-  "action": "KEEP",
-  "reason": "Preserve source and compatibility until verified",
+  "action": "REWRITE",
+  "reason": "Align compatibility rules, generated documentation or roadmap with V4",
   "dependents": [
    "skills/formforge/SKILL.md"
   ],
   "replacement": "skills/formforge/roadmaps/dashboard-app.md",
-  "risk": "low"
+  "risk": "medium"
  },
  {
   "path": "skills/formforge/roadmaps/developer-docs.md",
-  "action": "KEEP",
-  "reason": "Preserve source and compatibility until verified",
+  "action": "REWRITE",
+  "reason": "Align compatibility rules, generated documentation or roadmap with V4",
   "dependents": [
    "skills/formforge/SKILL.md"
   ],
   "replacement": "skills/formforge/roadmaps/developer-docs.md",
-  "risk": "low"
+  "risk": "medium"
  },
  {
   "path": "skills/formforge/roadmaps/ecommerce-store.md",
-  "action": "KEEP",
-  "reason": "Preserve source and compatibility until verified",
+  "action": "REWRITE",
+  "reason": "Align compatibility rules, generated documentation or roadmap with V4",
   "dependents": [
    "skills/formforge/SKILL.md"
   ],
   "replacement": "skills/formforge/roadmaps/ecommerce-store.md",
-  "risk": "low"
+  "risk": "medium"
  },
  {
   "path": "skills/formforge/roadmaps/editorial-portfolio.md",
-  "action": "KEEP",
-  "reason": "Preserve source and compatibility until verified",
+  "action": "REWRITE",
+  "reason": "Align compatibility rules, generated documentation or roadmap with V4",
   "dependents": [
    "skills/formforge/SKILL.md"
   ],
   "replacement": "skills/formforge/roadmaps/editorial-portfolio.md",
-  "risk": "low"
+  "risk": "medium"
  },
  {
   "path": "skills/formforge/roadmaps/mobile-settings-flows.md",
-  "action": "KEEP",
-  "reason": "Preserve source and compatibility until verified",
+  "action": "REWRITE",
+  "reason": "Align compatibility rules, generated documentation or roadmap with V4",
   "dependents": [
    "skills/formforge/SKILL.md"
   ],
   "replacement": "skills/formforge/roadmaps/mobile-settings-flows.md",
-  "risk": "low"
+  "risk": "medium"
  },
  {
   "path": "skills/formforge/roadmaps/saas-landing.md",
-  "action": "KEEP",
-  "reason": "Preserve source and compatibility until verified",
+  "action": "REWRITE",
+  "reason": "Align compatibility rules, generated documentation or roadmap with V4",
   "dependents": [
    "skills/formforge/SKILL.md"
   ],
   "replacement": "skills/formforge/roadmaps/saas-landing.md",
-  "risk": "low"
+  "risk": "medium"
  },
  {
   "path": "skills/formforge/runtime/agent-builder.md",

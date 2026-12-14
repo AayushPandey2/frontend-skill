@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
  * Real-browser site verification harness using local Playwright, axe-core, and inspect.js.
- * Tests 360, 768, 1280, 1440 viewports, keyboard navigation, reduced-motion, contrast/a11y,
- * and task-specific functional interactions. Saves desktop-1440.png & mobile-360.png.
+ * Tests policy viewports, keyboard navigation, reduced-motion, contrast/a11y,
+ * and task-specific functional interactions. Saves desktop-1440.png & mobile-390.png.
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import http from 'node:http';
+import {serve} from '../engine/browser.mjs';
+import {limits} from '../engine/core.mjs';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -14,43 +15,6 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const { chromium } = require(path.join(ROOT, 'node_modules/playwright'));
 const axeSource = fs.readFileSync(path.join(ROOT, 'node_modules/axe-core/axe.min.js'), 'utf8');
 const inspectSource = fs.readFileSync(path.join(ROOT, 'skills/formforge/scripts/inspect.js'), 'utf8');
-
-const MIME = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.woff2': 'font/woff2'
-};
-
-function startStaticServer(dir) {
-  return new Promise((resolve) => {
-    const server = http.createServer((req, res) => {
-      const urlPath = (req.url || '/').split('?')[0];
-      let filePath = path.join(dir, urlPath === '/' ? 'index.html' : urlPath);
-      if (!filePath.startsWith(dir)) {
-        res.writeHead(403); res.end('Forbidden'); return;
-      }
-      if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
-        filePath = path.join(filePath, 'index.html');
-      }
-      if (!fs.existsSync(filePath)) {
-        res.writeHead(404); res.end('Not found'); return;
-      }
-      const ext = path.extname(filePath).toLowerCase();
-      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
-      fs.createReadStream(filePath).pipe(res);
-    });
-    server.listen(0, '127.0.0.1', () => {
-      const addr = server.address();
-      resolve({ server, baseUrl: `http://127.0.0.1:${addr.port}` });
-    });
-  });
-}
 
 async function runAssertions(page, assertions = []) {
   const outcomes = [];
@@ -171,11 +135,11 @@ async function runAssertions(page, assertions = []) {
   return outcomes;
 }
 
-export async function verifySiteDir(siteDir, { outDir = siteDir, assertions = [], viewports = [320, 390, 768, 1024, 1440] } = {}) {
+export async function verifySiteDir(siteDir, { outDir = siteDir, assertions = [], viewports = limits.viewport_widths_css_px } = {}) {
   const absSiteDir = path.resolve(siteDir);
   const absOutDir = path.resolve(outDir);
   fs.mkdirSync(absOutDir, { recursive: true });
-  const { server, baseUrl } = await startStaticServer(absSiteDir);
+  const { server, baseUrl } = await serve(absSiteDir);
   const browser = await chromium.launch();
   const report = {
     siteDir: path.relative(ROOT, absSiteDir),
@@ -213,7 +177,7 @@ export async function verifySiteDir(siteDir, { outDir = siteDir, assertions = []
         domNodes: await page.locator('*').count()
       };
 
-      if (width === 1440) {
+      if (width === 1440 || width === 390) {
         await page.addScriptTag({ content: axeSource });
         const axeRes = await page.evaluate(async () => {
           return await window.axe.run(document, {
@@ -231,7 +195,7 @@ export async function verifySiteDir(siteDir, { outDir = siteDir, assertions = []
             targets: v.nodes.slice(0, 3).map((n) => n.target.join(' '))
           });
         }
-        await page.screenshot({ path: path.join(absOutDir, 'desktop-1440.png'), fullPage: true });
+        if (width === 1440) await page.screenshot({ path: path.join(absOutDir, 'desktop-1440.png'), fullPage: true });
       }
       if (width === 390) {
         await page.screenshot({ path: path.join(absOutDir, 'mobile-390.png'), fullPage: true });
@@ -283,12 +247,12 @@ export async function verifySiteDir(siteDir, { outDir = siteDir, assertions = []
       await context.close();
     }
 
-    // Functional assertions at 1280 (fresh context)
-    if (assertions.length > 0) {
-      const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    // Functional journeys in fresh mobile and desktop contexts
+    for (const width of [390, 1440]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: width === 390 });
       const page = await context.newPage();
       await page.goto(baseUrl, { waitUntil: 'load' });
-      report.interactions = await runAssertions(page, assertions);
+      report.interactions.push(...(await runAssertions(page, assertions)).map(x => ({...x,width})));
       await context.close();
     }
 
@@ -303,7 +267,7 @@ export async function verifySiteDir(siteDir, { outDir = siteDir, assertions = []
 
     const noOverflow = Object.values(report.viewports).every((v) => v.overflow === 0);
     const noProbeFindings = Object.values(report.viewports).every((v) => v.findings.length === 0);
-    const interactionsOk = report.interactions.every((r) => r.pass);
+    const interactionsOk = report.interactions.length > 0 && report.interactions.every((r) => r.pass);
     report.pass = (
       report.consoleErrors.length === 0 &&
       report.pageErrors.length === 0 &&
@@ -348,9 +312,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (raw.task && (!taskId || raw.task.id === taskId)) assertions = raw.task.assertions || [];
     else if (Array.isArray(raw.tasks)) {
       const found = raw.tasks.find((t) => t.id === taskId);
+      if (!found) throw Error("Invalid task ID");
       if (found) assertions = found.assertions || [];
     }
   }
+  if (!taskId || !taskFile) throw Error("Required task ID and task file missing");
+  if (!assertions.length) throw Error("Empty functional assertions or invalid task ID");
   const rep = await verifySiteDir(siteDir, { outDir, assertions });
   console.log(JSON.stringify({
     siteDir: rep.siteDir,

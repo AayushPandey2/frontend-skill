@@ -1,0 +1,7 @@
+{
+ "codex":{"event":"Stop","capability":"Optional continuation request","source":"https://developers.openai.com/codex/hooks/"},
+ "claude":{"event":"Stop","capability":"Optional continuation request","source":"https://code.claude.com/docs/en/hooks"},
+ "gemini":{"event":null,"capability":"Manual CLI or CI only in this adapter","source":"https://geminicli.com/docs/hooks/reference/"},
+ "copilot":{"event":null,"capability":"Manual CLI or CI only in this adapter","source":"https://docs.github.com/en/copilot/reference/hooks-reference"},
+ "generic":{"event":null,"capability":"Manual CLI or CI"}
+}

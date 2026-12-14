@@ -25,7 +25,7 @@ Must load and apply explicit non-default webfonts via `<link>` or `@import`:
 
 ## 4. Layout Rhythm & Anti-Sameness Rules
 - **Pacing:** Asymmetric workspace header (title + live pending/dirty counter + primary action) -> filterable control/data surface -> interactive table or setting rows with explicit empty state + state snapshot (`Save` / `Discard` / `Reset`).
-- **Breakpoints (`360px`, `768px`, `1280px`, `1440px`):** Responsive wrap at `360px`, zero clipping of placeholders or headers, focus return on modal close/undo, `prefers-reduced-motion` support.
+- **Use policy widths.** Responsive wrap at the narrowest width, zero clipping of placeholders or headers, focus return on modal close/undo, `prefers-reduced-motion` support.
 
 ## 5. Step-by-Step Build Sequence
 1. Classify request as `dashboard-app`.

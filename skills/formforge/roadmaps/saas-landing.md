@@ -25,7 +25,7 @@ Must load and apply explicit non-default webfonts via `<link>` or `@import`:
 
 ## 4. Layout Rhythm & Anti-Sameness Rules
 - **Ban Cookie-Cutter Stack:** Never use `[Centered Badge -> 2-line Gradient Headline -> 2 Pills -> Grayscale Logos -> 3 Icon-Box Cards -> 3-Tier Pricing]`. Use an asymmetric split hero (`7fr 5fr` or `5fr 7fr`) with an interactive widget/preview above the fold.
-- **Breakpoints (`360px`, `768px`, `1280px`, `1440px`):** Single-column flow with `>=44px` tap targets at `360px`, zero horizontal overflow, `@media (prefers-reduced-motion: reduce)` killing all animations.
+- **Use policy widths.** Single-column flow with `>=44px` tap targets at the narrowest width, zero horizontal overflow, `@media (prefers-reduced-motion: reduce)` killing all animations.
 
 ## 5. Step-by-Step Build Sequence
 1. Classify request as `saas-landing`.

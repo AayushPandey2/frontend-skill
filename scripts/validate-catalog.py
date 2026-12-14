@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / "catalog"
+LIMITS = json.loads((ROOT / "skills/formforge/runtime/strict-design-deny-rules.json").read_text())["thresholds"]
 
 REQUIRED_V2_FIELDS = (
     "version", "motion_class", "motion_intensity", "event_trigger",
@@ -96,12 +97,12 @@ def validate():
 
             if bucket == "accepted":
                 ver = meta.get("verification", {})
-                if ver.get("status") != "PASS" or (meta.get("score") or 0) < 85:
+                if ver.get("status") != "PASS" or (meta.get("score") or 0) < LIMITS["min_catalog_score"]:
                     errors.append(f"{cid}: accepted entry lacks PASS >=85 verification")
 
     # Enforce per-family V2 motion composition (1-3 static, 7-9 animated)
     for fam, fc in sorted(fam_motion_counts.items()):
-        if not (1 <= fc["static"] <= 3 and 7 <= fc["animated"] <= 9):
+        if not (LIMITS["static_min"] <= fc["static"] <= LIMITS["static_max"] and LIMITS["animated_min"] <= fc["animated"] <= LIMITS["animated_max"]):
             errors.append(f"family {fam} static/animated split {fc} violates V2 rule (1-3 static, 7-9 animated)")
 
     # Orphan component directory check
@@ -113,7 +114,7 @@ def validate():
     for p_entry in m.get("visual", {}).get("palettes", []):
         p = json.loads((ROOT / p_entry["path"]).read_text(encoding="utf-8"))
         for pair, val in p.get("wcag_contrast_ratios", {}).items():
-            if val < 4.5:
+            if val < LIMITS["normal_contrast"]:
                 errors.append(f"palette {p['id']} contrast {pair}={val} < 4.5")
 
     return errors

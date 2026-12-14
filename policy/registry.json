@@ -1,0 +1,434 @@
+{
+  "layout": {
+    "id": "CMP-401",
+    "description": "One main region and visible heading",
+    "applicability": "layout",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "layout",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#layout",
+    "negative": "tests/rules.test.mjs#layout",
+    "correction": "Restore semantic hierarchy"
+  },
+  "typography": {
+    "id": "TYP-402",
+    "description": "Resolved body face without failed font requests",
+    "applicability": "typography",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "typography",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#typography",
+    "negative": "tests/rules.test.mjs#typography",
+    "correction": "Repair font sources"
+  },
+  "colors": {
+    "id": "TOK-403",
+    "description": "No axe contrast violations",
+    "applicability": "colors",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "colors",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#colors",
+    "negative": "tests/rules.test.mjs#colors",
+    "correction": "Adjust paired color tokens"
+  },
+  "geometry": {
+    "id": "UI-404",
+    "description": "Rounded applicable surfaces",
+    "applicability": "geometry",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "geometry",
+    "threshold": "radius_min",
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#geometry",
+    "negative": "tests/rules.test.mjs#geometry",
+    "correction": "Correct computed physical corners"
+  },
+  "backgrounds": {
+    "id": "BKG-405",
+    "description": "Active selected background",
+    "applicability": "backgrounds",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "backgrounds",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#backgrounds",
+    "negative": "tests/rules.test.mjs#backgrounds",
+    "correction": "Apply the selected layer"
+  },
+  "components": {
+    "id": "REF-406",
+    "description": "Visible planned controls with verified sources",
+    "applicability": "components",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "components",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#components",
+    "negative": "tests/rules.test.mjs#components",
+    "correction": "Reconcile rendered and planned instances"
+  },
+  "interactions": {
+    "id": "FUNC-407",
+    "description": "All actions reach required states",
+    "applicability": "interactions",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "interactions",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#interactions",
+    "negative": "tests/rules.test.mjs#interactions",
+    "correction": "Repair event handlers"
+  },
+  "motion": {
+    "id": "MOT-408",
+    "description": "Observable motion with interruption and reduced fallback",
+    "applicability": "motion",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "motion",
+    "threshold": "max_animations",
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#motion",
+    "negative": "tests/rules.test.mjs#motion",
+    "correction": "Inspect target transitions"
+  },
+  "scenes": {
+    "id": "MOT-409",
+    "description": "Review scroll narrative and fallback",
+    "applicability": "scenes",
+    "severity": "blocker",
+    "enforcement": "review",
+    "inspector": "scenes",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#scenes",
+    "negative": "tests/rules.test.mjs#scenes",
+    "correction": "Capture scroll states"
+  },
+  "effects": {
+    "id": "FX-410",
+    "description": "Context budget and canvas quality",
+    "applicability": "effects",
+    "severity": "blocker",
+    "enforcement": "hybrid",
+    "inspector": "effects",
+    "threshold": "max_webgl",
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#effects",
+    "negative": "tests/rules.test.mjs#effects",
+    "correction": "Reduce contexts and inspect fallback"
+  },
+  "media": {
+    "id": "MED-411",
+    "description": "Loaded image with dimensions and alt attribute",
+    "applicability": "media",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "media",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#media",
+    "negative": "tests/rules.test.mjs#media",
+    "correction": "Supply accessible media"
+  },
+  "icons": {
+    "id": "UI-412",
+    "description": "Named or decorative SVG",
+    "applicability": "icons",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "icons",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#icons",
+    "negative": "tests/rules.test.mjs#icons",
+    "correction": "Add accessible name"
+  },
+  "diagrams": {
+    "id": "UI-413",
+    "description": "Accessible diagrams",
+    "applicability": "diagrams",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "diagrams",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#diagrams",
+    "negative": "tests/rules.test.mjs#diagrams",
+    "correction": "Provide a description"
+  },
+  "copy": {
+    "id": "CPY-414",
+    "description": "Specific copy without unsupported claims",
+    "applicability": "copy",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "copy",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#copy",
+    "negative": "tests/rules.test.mjs#copy",
+    "correction": "Substantiate claims and remove filler"
+  },
+  "accessibility": {
+    "id": "A11Y-415",
+    "description": "Keyboard focus and no serious axe failures",
+    "applicability": "accessibility",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "accessibility",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#accessibility",
+    "negative": "tests/rules.test.mjs#accessibility",
+    "correction": "Repair semantics and focus"
+  },
+  "responsive": {
+    "id": "RESP-416",
+    "description": "No horizontal overflow before or after interaction",
+    "applicability": "responsive",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "responsive",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#responsive",
+    "negative": "tests/rules.test.mjs#responsive",
+    "correction": "Allow content to wrap"
+  },
+  "performance": {
+    "id": "PERF-417",
+    "description": "Transfer within budget",
+    "applicability": "performance",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "performance",
+    "threshold": "max_bytes",
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#performance",
+    "negative": "tests/rules.test.mjs#performance",
+    "correction": "Reduce payload"
+  },
+  "resilience": {
+    "id": "RESP-418",
+    "description": "Stable layout under content stress",
+    "applicability": "resilience",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "resilience",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#resilience",
+    "negative": "tests/rules.test.mjs#resilience",
+    "correction": "Allow text growth"
+  },
+  "originality": {
+    "id": "ORI-419",
+    "description": "Independent visual comparison",
+    "applicability": "originality",
+    "severity": "blocker",
+    "enforcement": "review",
+    "inspector": "originality",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#originality",
+    "negative": "tests/rules.test.mjs#originality",
+    "correction": "Review repeated structures"
+  },
+  "coherence": {
+    "id": "ART-420",
+    "description": "Independent review of hierarchy and visual consistency",
+    "applicability": "coherence",
+    "severity": "blocker",
+    "enforcement": "review",
+    "inspector": "coherence",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#coherence",
+    "negative": "tests/rules.test.mjs#coherence",
+    "correction": "Reconcile visual decisions"
+  },
+  "provenance": {
+    "id": "LIC-421",
+    "description": "Reproducible selections and notices",
+    "applicability": "provenance",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "provenance",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#provenance",
+    "negative": "tests/rules.test.mjs#provenance",
+    "correction": "Restore sources and attribution"
+  },
+  "screenshots": {
+    "id": "AUD-422",
+    "description": "Captured route states",
+    "applicability": "screenshots",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "screenshots",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#screenshots",
+    "negative": "tests/rules.test.mjs#screenshots",
+    "correction": "Capture screenshots"
+  },
+  "artifacts": {
+    "id": "AUD-423",
+    "description": "Complete deterministic planning records",
+    "applicability": "artifacts",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "artifacts",
+    "threshold": null,
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#artifacts",
+    "negative": "tests/rules.test.mjs#artifacts",
+    "correction": "Regenerate plans"
+  },
+  "policy": {
+    "id": "AUD-424",
+    "description": "Required viewport and nonempty tasks",
+    "applicability": "policy",
+    "severity": "blocker",
+    "enforcement": "machine",
+    "inspector": "policy",
+    "threshold": "viewport_widths_css_px",
+    "evidence": [
+      "snapshot.json",
+      "before.png",
+      "after.png"
+    ],
+    "exception": "specific observed absence only",
+    "positive": "tests/rules.test.mjs#policy",
+    "negative": "tests/rules.test.mjs#policy",
+    "correction": "Supply all required tasks"
+  }
+}

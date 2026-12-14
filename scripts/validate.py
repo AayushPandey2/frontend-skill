@@ -496,7 +496,7 @@ def check():
         errors.append("kernel must route to the command index")
     paths = []
     for directory, dirs, files in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if d not in {".git", "node_modules", ".venv", "__pycache__"}]
+        dirs[:] = [d for d in dirs if d not in {".git", "node_modules", ".venv", ".formforge", "__pycache__"}]
         paths.extend(Path(directory) / name for name in files)
     for path in sorted(paths):
         if path.suffix not in {".md", ".svg", ".html", ".css"} or not path.is_file():

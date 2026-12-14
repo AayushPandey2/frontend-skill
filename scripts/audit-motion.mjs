@@ -7,40 +7,13 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import http from 'node:http';
+import {serve} from '../engine/browser.mjs';
+import {limits} from '../engine/core.mjs';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const { chromium } = require(path.join(ROOT, 'node_modules/playwright'));
-
-const MIME = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.json': 'application/json',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-};
-
-function startServer(rootDir) {
-  return new Promise((resolve) => {
-    const server = http.createServer((req, res) => {
-      const clean = decodeURIComponent((req.url || '/').split('?')[0]);
-      let target = path.join(rootDir, clean === '/' ? 'index.html' : clean);
-      if (!target.startsWith(rootDir) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) {
-        res.writeHead(404); res.end('Not Found'); return;
-      }
-      const ext = path.extname(target).toLowerCase();
-      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
-      fs.createReadStream(target).pipe(res);
-    });
-    server.listen(0, '127.0.0.1', () => {
-      const addr = server.address();
-      resolve({ server, baseUrl: `http://127.0.0.1:${addr.port}` });
-    });
-  });
-}
 
 async function sampleNode(page, selector) {
   return page.evaluate((sel) => {
@@ -48,7 +21,7 @@ async function sampleNode(page, selector) {
     if (!el) return null;
     const cs = getComputedStyle(el);
     const r = el.getBoundingClientRect();
-    const anims = document.getAnimations({ subtree: true }).map((a) => ({
+    const anims = el.getAnimations({ subtree: true }).map((a) => ({
       name: a.animationName || a.transitionProperty || a.id || 'waapi',
       playState: a.playState,
     }));
@@ -76,8 +49,8 @@ async function sampleNode(page, selector) {
 
 function deltaObserved(before, mid, settled) {
   if (!before || !settled) return false;
-  if (mid && mid.anims && mid.anims.length > 0) return true;
-  if (settled.anims && settled.anims.length > 0) return true;
+
+
   for (const k of ['transform', 'opacity', 'clipPath']) {
     if (mid && mid[k] !== before[k]) return true;
     if (settled[k] !== before[k]) return true;
@@ -96,7 +69,7 @@ export async function auditMotionDir(siteDir) {
     throw new Error(`Missing audit-workspace/reference-usage.json in ${siteDir}`);
   }
   const usage = JSON.parse(fs.readFileSync(usagePath, 'utf8'));
-  const tracesDir = path.join(wsDir, 'traces');
+  const tracesDir = path.join(wsDir, 'traces', crypto.randomUUID());
   fs.mkdirSync(tracesDir, { recursive: true });
 
   const animated = (usage.instances || []).filter((x) => !x.excluded && x.motion_class && x.motion_class !== 'static');
@@ -104,7 +77,7 @@ export async function auditMotionDir(siteDir) {
     throw new Error('Zero animated instances found in reference-usage.json');
   }
 
-  const { server, baseUrl } = await startServer(absDir);
+  const { server, baseUrl } = await serve(absDir);
   const browser = await chromium.launch();
   const instanceResults = [];
   const consoleErrors = [];
@@ -141,9 +114,9 @@ export async function auditMotionDir(siteDir) {
 
       const before = await sampleNode(page, targ);
       const slug = item.test_id || `inst-${i}`;
-      const captureCanonical = i === 0 || slug.includes('wave') || slug.includes('slider');
-      if (captureCanonical) {
-        await page.screenshot({ path: path.join(tracesDir, 'motion-before.png') });
+      rec.trace = String(i);
+      {
+        await page.screenshot({ path: path.join(tracesDir, i + '-motion-before.png') });
       }
 
       if (evt === 'hover') {
@@ -159,14 +132,14 @@ export async function auditMotionDir(siteDir) {
 
       await page.waitForTimeout(45);
       const mid = await sampleNode(page, targ);
-      if (captureCanonical) {
-        await page.screenshot({ path: path.join(tracesDir, 'motion-mid.png') });
+      {
+        await page.screenshot({ path: path.join(tracesDir, i + '-motion-mid.png') });
       }
 
       await page.waitForTimeout(340);
       const settled = await sampleNode(page, targ);
-      if (captureCanonical) {
-        await page.screenshot({ path: path.join(tracesDir, 'motion-settled.png') });
+      {
+        await page.screenshot({ path: path.join(tracesDir, i + '-motion-settled.png') });
       }
 
       // Interruption & re-entry safety: close modal via Escape if an open dialog intercepts, else rapid re-toggle
@@ -210,7 +183,7 @@ export async function auditMotionDir(siteDir) {
       }
     }
     const rmRunning = await rmPage.evaluate(() =>
-      document.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length
+      document.getAnimations().filter((a) => a.playState === 'running').length
     );
     await rmCtx.close();
 

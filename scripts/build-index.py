@@ -101,9 +101,9 @@ def build():
         "python3 scripts/resolve-references --brief \"SaaS billing landing\" --families buttons,tabs-segments,cards,forms,accordions --top 3",
         "```",
         "",
-        f"## Component Families ({len(by_fam)} active families, {len(components['accepted'])} accepted primitives)",
+        f"## Component Families ({len(by_fam)} active families, {len(components['accepted'])} legacy entries)",
         "",
-        "| Family | Approved IDs |",
+        "| Family | Catalog IDs |",
         "| --- | --- |",
     ]
     for fam in sorted(by_fam):
@@ -111,10 +111,10 @@ def build():
         lines.append(f"| `{fam}` ({len(by_fam[fam])}) | {ids_str} |")
     lines += [
         "",
-        "## Visual Design Registries (10 entries each)",
+        "## Visual design registries",
         "",
         "- **Design Directions**: " + ", ".join(f"`{x['id']}`" for x in visual["design-directions"]),
-        "- **Palettes (WCAG AA >= 4.5:1)**: " + ", ".join(f"`{x['id']}`" for x in visual["palettes"]),
+        "- **Palettes**: " + ", ".join(f"`{x['id']}`" for x in visual["palettes"]),
         "- **Typography Systems**: " + ", ".join(f"`{x['id']}`" for x in visual["typography"]),
         "- **Backgrounds (CSS-native)**: " + ", ".join(f"`{x['id']}`" for x in visual["backgrounds"]),
         "- **Layouts**: " + ", ".join(f"`{x['id']}`" for x in visual["layouts"]),

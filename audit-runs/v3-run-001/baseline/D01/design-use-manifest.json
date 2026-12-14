@@ -1,8 +1,0 @@
-{
-  "roadmap": "saas-landing",
-  "design_tokens_path": "design-tokens.css",
-  "visual_system": {"palette": "default-slate", "typography": "space-grotesk-inter"},
-  "components_used": [
-    {"requirement": "Primary button", "reference_id": "cmp-buttons-primary", "opened_before_coding": true, "implementation_path": "index.html", "license_notice_preserved": true}
-  ]
-}

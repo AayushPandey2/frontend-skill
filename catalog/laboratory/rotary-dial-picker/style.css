@@ -79,3 +79,7 @@ select { display: block; margin-block-start: .5rem; min-height: 44px; font: inhe
   [aria-selected="true"] span { text-decoration: underline; }
   .wheel:focus-visible, select:focus-visible { outline-color: Highlight; }
 }
+/* Cancel in-flight tick transitions when the system preference changes. */
+@media (prefers-reduced-motion: reduce) {
+  [role="option"] span { transition: none; }
+}

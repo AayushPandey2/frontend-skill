@@ -1,7 +1,7 @@
 {
   "$comment": "Operational deny-rule specification. JSON alone is not enforcement. Implement and exercise an evaluator; hybrid/review rules need evidence-based judgment. No rule is a blanket ban on semantic HTML, accessible foundations or intentionally quiet design.",
   "policy_id": "frontend-design-v3-deny",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "default_decision": "DENY_PROMOTION",
   "applies_to": [
     "skill_changes",
@@ -52,7 +52,7 @@
     "min_site_score": 90,
     "min_expressive_originality_out_of_20": 17,
     "min_expressive_motion_out_of_15": 12,
-    "min_development_sites": 8,
+    "min_development_sites": 12,
     "min_holdout_sites": 4,
     "default_max_skill_rounds": 6,
     "default_max_site_rounds": 8,
@@ -64,7 +64,33 @@
       768,
       1024,
       1440
-    ]
+    ],
+    "radius_min": 4,
+    "control_range": [
+      6,
+      10
+    ],
+    "card_range": [
+      8,
+      14
+    ],
+    "dialog_range": [
+      8,
+      14
+    ],
+    "max_webgl": 4,
+    "constrained_webgl": 1,
+    "max_static_expressive": 3,
+    "max_animations": 8,
+    "max_bytes": 2000000,
+    "beam": 12,
+    "min_fit": 0.8,
+    "max_iterations": 10,
+    "stagnant_limit": 3,
+    "preference": 0.7,
+    "min_catalog_score": 85,
+    "normal_contrast": 4.5,
+    "concept_count": 3
   },
   "coverage_definition": {
     "inventory": "Freeze brief-derived instances then reconcile rendered routes and hidden states; merge additions without dropping required items.",
@@ -1156,5 +1182,17 @@
         "not_evaluated"
       ]
     }
-  ]
+  ],
+  "rubric": {
+    "direction": 15,
+    "originality": 15,
+    "composition": 15,
+    "typography": 10,
+    "components": 10,
+    "motion": 10,
+    "functionality": 10,
+    "accessibility": 5,
+    "performance": 5,
+    "provenance": 5
+  }
 }

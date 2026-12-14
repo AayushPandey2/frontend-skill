@@ -3,7 +3,7 @@
 
 Rejects non-zero on missing audit-workspace files, invalid component IDs,
 sourceHash mismatches, comment-only or dead/unrendered claims, missing motion CSS
-on animated claims, or verified eligible coverage < 90%.
+on animated claims, or verified eligible coverage below policy.
 """
 import argparse
 import hashlib
@@ -48,9 +48,10 @@ def verify_usage(site_dir: Path):
     plan = json.loads((ws_dir / "reference-plan.json").read_text(encoding="utf-8"))
     usage = json.loads((ws_dir / "reference-usage.json").read_text(encoding="utf-8"))
 
+    thresholds = json.loads((ROOT / "skills/formforge/runtime/strict-design-deny-rules.json").read_text())["thresholds"]
     profile = brief.get("motion_profile", "product")
     concept_list = concepts.get("concepts", [])
-    if profile in ("expressive", "immersive") and len(concept_list) < 3:
+    if profile in ("expressive", "immersive") and len(concept_list) < thresholds["concept_count"]:
         errors.append(f"motion_profile='{profile}' requires >= 3 distinct concepts in design-concepts.json (found {len(concept_list)})")
     elif len(concept_list) >= 2:
         skeletons = {c.get("layout_skeleton") for c in concept_list if c.get("layout_skeleton")}
@@ -163,8 +164,9 @@ def verify_usage(site_dir: Path):
 
     raw_cov = round((verified_count / total_raw), 4) if total_raw else 0.0
     adj_cov = round((verified_count / total_eligible), 4) if total_eligible else 0.0
-    if adj_cov < 0.90:
-        errors.append(f"adjusted verified coverage {adj_cov:.2%} < required 90.00% ({verified_count}/{total_eligible})")
+    minimum = thresholds["eligible_verified_reference_coverage"]
+    if total_eligible and verified_count < minimum * total_eligible:
+        errors.append(f"adjusted verified coverage {adj_cov:.2%} < required {minimum:.2%} ({verified_count}/{total_eligible})")
 
     return {
         "status": "REJECT" if errors else "PASS",
