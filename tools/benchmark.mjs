@@ -45,6 +45,8 @@ export async function runBenchmarkSuite({ quick = false, outDir = path.join(REPO
     const projDir = path.join(outDir, entry.id);
     fs.rmSync(projDir, { recursive: true, force: true });
     ensureDir(projDir);
+    const stacks = ["vanilla", "react", "next", "vue", "svelte", "astro"];
+    const chosenStack = stacks[idx % stacks.length];
     const briefJsonPath = path.join(projDir, "input-brief.json");
     fs.writeFileSync(
       briefJsonPath,
@@ -52,7 +54,7 @@ export async function runBenchmarkSuite({ quick = false, outDir = path.join(REPO
         id: entry.id.toLowerCase(),
         rawBrief: mdText,
         motionProfile: entry.motion_profile,
-        stack: idx % 4 === 1 ? "react" : "vanilla",
+        stack: chosenStack,
       }),
     );
 
@@ -62,9 +64,10 @@ export async function runBenchmarkSuite({ quick = false, outDir = path.join(REPO
     const selR = runCli(["select", "--project", projDir, "--run", runId, "--json"]);
     const compR = runCli(["compile", "--project", projDir, "--run", runId, "--json"]);
     const audR = runCli(["audit", "--project", projDir, "--run", runId, "--all", "--json"]);
+    const revReqR = runCli(["review", "request", "--project", projDir, "--run", runId, "--json"]);
     const gateR = runCli(["gate", "--project", projDir, "--run", runId, "--allow-limitations", "--json"]);
 
-    const pipelineOk = [initR, planR, selR, compR].every((r) => r.status === 0) && gateR.status === 0;
+    const pipelineOk = [initR, planR, selR, compR, revReqR].every((r) => r.status === 0) && gateR.status === 0;
     const findingsDoc = fs.existsSync(path.join(projDir, `.formforge/runs/${runId}/reports/findings.json`))
       ? readJson(path.join(projDir, `.formforge/runs/${runId}/reports/findings.json`))
       : { findings: [] };
@@ -90,6 +93,7 @@ export async function runBenchmarkSuite({ quick = false, outDir = path.join(REPO
 
     perBuild.push({
       id: entry.id,
+      stack: chosenStack,
       split: entry.split,
       holdoutStatus: entry.holdout_status,
       briefSha256: actualHash,

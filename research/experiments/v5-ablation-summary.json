@@ -1,19 +1,19 @@
 {
   "schemaVersion": "5.0.0",
-  "createdAt": "2026-12-14T12:25:40.679Z",
+  "createdAt": "2026-12-14T12:50:54.018Z",
   "ablationCount": 16,
   "results": [
     {
       "briefId": "D01",
       "mechanism": "dna",
       "outcome": "REGRESSED",
-      "delta": -0.0833
+      "delta": -0.0464
     },
     {
       "briefId": "D01",
       "mechanism": "selection",
       "outcome": "IMPROVED",
-      "delta": 1.971
+      "delta": 1.9937
     },
     {
       "briefId": "D01",
@@ -30,14 +30,14 @@
     {
       "briefId": "D02",
       "mechanism": "dna",
-      "outcome": "NEUTRAL",
-      "delta": 0
+      "outcome": "IMPROVED",
+      "delta": 0.0011
     },
     {
       "briefId": "D02",
       "mechanism": "selection",
       "outcome": "IMPROVED",
-      "delta": 2.2353
+      "delta": 2.2498
     },
     {
       "briefId": "D02",
@@ -52,16 +52,40 @@
       "delta": 1
     },
     {
-      "briefId": "D04",
+      "briefId": "D03",
       "mechanism": "dna",
       "outcome": "REGRESSED",
-      "delta": -0.0001
+      "delta": -0.0378
+    },
+    {
+      "briefId": "D03",
+      "mechanism": "selection",
+      "outcome": "IMPROVED",
+      "delta": 1.9829
+    },
+    {
+      "briefId": "D03",
+      "mechanism": "procedural",
+      "outcome": "IMPROVED",
+      "delta": 587
+    },
+    {
+      "briefId": "D03",
+      "mechanism": "motion",
+      "outcome": "IMPROVED",
+      "delta": 1
+    },
+    {
+      "briefId": "D04",
+      "mechanism": "dna",
+      "outcome": "IMPROVED",
+      "delta": 0.0763
     },
     {
       "briefId": "D04",
       "mechanism": "selection",
       "outcome": "IMPROVED",
-      "delta": 2.2293
+      "delta": 2.3037
     },
     {
       "briefId": "D04",
@@ -71,30 +95,6 @@
     },
     {
       "briefId": "D04",
-      "mechanism": "motion",
-      "outcome": "IMPROVED",
-      "delta": 1
-    },
-    {
-      "briefId": "D05",
-      "mechanism": "dna",
-      "outcome": "REGRESSED",
-      "delta": -0.1032
-    },
-    {
-      "briefId": "D05",
-      "mechanism": "selection",
-      "outcome": "IMPROVED",
-      "delta": 1.93
-    },
-    {
-      "briefId": "D05",
-      "mechanism": "procedural",
-      "outcome": "IMPROVED",
-      "delta": 589
-    },
-    {
-      "briefId": "D05",
       "mechanism": "motion",
       "outcome": "IMPROVED",
       "delta": 1

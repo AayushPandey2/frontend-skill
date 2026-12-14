@@ -5,7 +5,7 @@
 - **Canonical Runtime (`M02`):** Consolidated skill runtime, schemas, policies, and progressive references solely under [`skills/formforge/`](skills/formforge/SKILL.md).
 - **Catalog & License Provenance (`M03`, `M06`):** Migrated `300` legacy assets and added `29` creative/design-language assets (`329` total), preserving third-party MIT/ISC/Apache-2.0 notices in [`THIRD_PARTY_NOTICES.md`](skills/formforge/THIRD_PARTY_NOTICES.md).
 - **Brief Intelligence, Design DNA & DTCG Tokens (`M04`):** Implemented brief normalization, domain classification, style knowledge graph, full-pool beam joint selection, and DTCG token alias/AA-contrast resolution.
-- **Composition, IR & Adapters (`M05`):** Added structural design IR, dependency closure validation, and browser-verified `vanilla` and `react` adapters.
+- **Composition, IR & Adapters (`M05`, `V5.1`):** Added structural design IR, dependency closure validation, and browser-verified adapters across `vanilla`, `react`, `next`, `vue`, `svelte`, and `astro`.
 - **Procedural, Genomes & Research (`M07`):** Added seeded PRNG procedural SVG/texture/pattern generators, semantic-preserving component genome evolution, and source provenance records.
 - **28-Inspector Browser Harness (`M08`):** Replaced legacy verification scripts with 28 modular inspectors, PostCSS + computed DOM `>=4px` applicable corner checks, `100%` usage proof, and a 12-category mutation suite.
 - **Persistent Cryptographic Gate & Standalone Packaging (`M09`):** Added SHA-256 run seals, Ed25519 independent review validation, live freshness hooks, and spaced-path standalone installation tests.

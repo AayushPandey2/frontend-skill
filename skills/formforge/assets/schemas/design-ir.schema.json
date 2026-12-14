@@ -13,7 +13,7 @@
     "producer": { "type": "string" },
     "inputDigest": { "type": "string" },
     "createdAt": { "type": "string" },
-    "adapter": { "type": "string", "enum": ["vanilla", "react"] },
+    "adapter": { "type": "string", "enum": ["vanilla", "react", "next", "vue", "svelte", "astro"] },
     "routes": { "type": "array", "minItems": 1 },
     "tokensRef": { "type": "string" },
     "nodes": {

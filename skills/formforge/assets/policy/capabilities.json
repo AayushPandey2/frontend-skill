@@ -4,10 +4,10 @@
   "adapters": {
     "vanilla": { "status": "supported", "build": false, "serve": true, "notes": "Static HTML/CSS/ESM output" },
     "react": { "status": "supported", "build": true, "serve": true, "notes": "ESM React component tree with Vite/esbuild or static ESM mount" },
-    "next": { "status": "unavailable", "build": false, "serve": false, "notes": "Not yet implemented with verified browser fixture" },
-    "vue": { "status": "unavailable", "build": false, "serve": false, "notes": "Not yet implemented with verified browser fixture" },
-    "svelte": { "status": "unavailable", "build": false, "serve": false, "notes": "Not yet implemented with verified browser fixture" },
-    "astro": { "status": "unavailable", "build": false, "serve": false, "notes": "Not yet implemented with verified browser fixture" }
+    "next": { "status": "supported", "build": true, "serve": true, "notes": "Next.js App Router source output + standalone browser-verifiable dist bundle" },
+    "vue": { "status": "supported", "build": true, "serve": true, "notes": "Vue 3 SFC source output + standalone browser-verifiable dist bundle" },
+    "svelte": { "status": "supported", "build": true, "serve": true, "notes": "Svelte SFC source output + standalone browser-verifiable dist bundle" },
+    "astro": { "status": "supported", "build": true, "serve": true, "notes": "Astro page source output + standalone browser-verifiable dist bundle" }
   },
   "browsers": {
     "chromium": { "required": true, "status": "supported" },

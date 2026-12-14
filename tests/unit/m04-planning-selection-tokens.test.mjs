@@ -62,11 +62,11 @@ test("joint solver evaluates all candidates deterministically without truncation
 
 test("hard eligibility filters precede ranking and trigger research escalation", () => {
   const items = loadAllCatalogItems();
-  const brief = normalizeBrief({ rawBrief: "Developer API docs", stack: "astro" });
+  const brief = normalizeBrief({ rawBrief: "Developer API docs", stack: "angular" });
   const dna = generateDesignDna(brief);
   const res = solveJointSelection(brief, dna, { items });
   assert.ok(res.selection.researchEscalations.length > 0);
-  assert.ok(res.selection.evaluatedCandidates.every((c) => !c.eligible && c.ineligibleReasons.includes("unsupported-adapter:astro")));
+  assert.ok(res.selection.evaluatedCandidates.every((c) => !c.eligible && c.ineligibleReasons.includes("unsupported-adapter:angular")));
 });
 
 test("DTCG token system detects circular aliases and passes AA contrast checks", () => {

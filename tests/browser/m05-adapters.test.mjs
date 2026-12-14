@@ -17,8 +17,8 @@ const { chromium } = require(path.join(SKILL_ROOT, "node_modules/playwright"));
 const CLI = path.join(SKILL_ROOT, "scripts/formforge.mjs");
 
 test("IR validation rejects cycles and unavailable adapters throw BLOCKED", () => {
-  assert.throws(() => getAdapter("astro"), /unavailable/i);
-  assert.throws(() => getAdapter("next"), /unavailable/i);
+  assert.throws(() => getAdapter("angular"), /unavailable/i);
+  assert.throws(() => getAdapter("unknown-framework"), /unavailable/i);
   assert.throws(
     () =>
       validateDesignIr({

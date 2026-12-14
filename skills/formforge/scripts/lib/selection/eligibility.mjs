@@ -1,4 +1,4 @@
-import { getProfiles } from "../core/config.mjs";
+import { getCapabilities, getProfiles } from "../core/config.mjs";
 
 const ALLOWED_LICENSES = new Set(["MIT", "ISC", "CC0-1.0", "Apache-2.0", "BSD-3-Clause", "OFL-1.1"]);
 
@@ -15,7 +15,11 @@ export function checkCandidateEligibility(item, brief, dna, opts = {}) {
     reasons.push(`license:${item.provenance?.license || "missing"}`);
   }
   const adapter = brief.stack || "vanilla";
-  if (!item.frameworkSupport?.includes(adapter)) {
+  const caps = getCapabilities().adapters;
+  const portableFallback = ["next", "vue", "svelte", "astro"].includes(adapter) ? "vanilla" : adapter;
+  if (!caps[adapter] || caps[adapter].status !== "supported") {
+    reasons.push(`unsupported-adapter:${adapter}`);
+  } else if (!item.frameworkSupport?.includes(adapter) && !item.frameworkSupport?.includes(portableFallback)) {
     reasons.push(`unsupported-adapter:${adapter}`);
   }
   const themePin = brief.userPins?.theme;

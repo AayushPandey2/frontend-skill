@@ -342,6 +342,12 @@ export async function runAudit({
             });
             await trigger.click();
             await page.waitForTimeout(80);
+            // Allow transient async loading transitions (e.g. 160ms button settle) to finish before checking stuck states
+            await page.waitForFunction(
+              () => document.querySelectorAll('[aria-busy="true"]').length === 0,
+              null,
+              { timeout: 300 },
+            ).catch(() => {});
             const afterState = await page.evaluate(() => {
               const t = document.querySelector("[data-ff-trigger]") || document.querySelector("button:not([disabled])");
               const res = document.querySelector("#ff-result");

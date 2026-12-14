@@ -25,7 +25,7 @@ npm test
 
 ## Implemented vs. Unavailable Support
 
-- **Framework Adapters:** `vanilla` and `react` are implemented and browser-verified; `next`, `vue`, `svelte`, and `astro` are marked `unavailable` in [`capabilities.json`](skills/formforge/assets/policy/capabilities.json).
+- **Framework Adapters:** `vanilla`, `react`, `next`, `vue`, `svelte`, and `astro` are implemented and browser-verified; unlisted frameworks fail closed with `BLOCKED` (exit `3`) in [`capabilities.json`](skills/formforge/assets/policy/capabilities.json).
 - **Browsers:** `chromium` is supported locally; `firefox` and `webkit` are optional and fail closed with `BLOCKED` (exit code `3`) unless locally installed.
 - **Independent Review:** Supports blinded candidate packets (`review request`), Ed25519 signature verification (`review ingest`), and explicit `ACCEPTED_WITH_LIMITATIONS` when external evaluators are absent.
 

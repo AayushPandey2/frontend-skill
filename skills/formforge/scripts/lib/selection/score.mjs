@@ -18,9 +18,53 @@ export function scoreCandidate(item, brief, dna, context = {}) {
   const domainMatch = item.domainTags?.includes(brief.domain) ? 1 : item.domainTags?.includes("*") ? 0.72 : 0.25;
 
   const dnaDensityTarget = dna.traits.density >= 0.7 ? "compact" : dna.traits.density <= 0.35 ? "spacious" : "balanced";
-  const densityFit = item.density === dnaDensityTarget ? 1 : 0.65;
+  const densityFit = item.density === dnaDensityTarget ? 1 : 0.68;
+
+  const styleList = Array.isArray(item.styleDescriptors)
+    ? item.styleDescriptors
+    : item.styleDescriptors && typeof item.styleDescriptors === "object"
+      ? Object.values(item.styleDescriptors)
+      : [];
+  const intentList = Array.isArray(item.intentTags) ? item.intentTags : [];
+  const itemDescriptors = [
+    ...styleList,
+    ...intentList,
+    item.summary || "",
+    item.id || "",
+  ]
+    .join(" ")
+    .toLowerCase();
+
+  const dnaTokens = [
+    dna.visualThesis,
+    dna.compositionGrammar,
+    dna.motionPersonality,
+    dna.tone,
+    dna.motif?.primary,
+    dna.motif?.secondary,
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length >= 4);
+  const dnaHits = dnaTokens.filter((tok) => itemDescriptors.includes(tok)).length;
+  const motifStyleFit = Math.min(1, dnaHits / 4);
+
+  let traitCharacterFit = 0.55;
+  if ((dna.traits.technicality || 0) >= 0.7 && /tech|grid|mono|telemetry|code|minimal|wire|cli|dark/.test(itemDescriptors)) {
+    traitCharacterFit += 0.35;
+  }
+  if ((dna.traits.editorialCharacter || 0) >= 0.7 && /editorial|serif|gallery|monograph|magazine|swiss|asymmetric|quiet/.test(itemDescriptors)) {
+    traitCharacterFit += 0.35;
+  }
+  if ((dna.traits.warmth || 0) >= 0.65 && /warm|tactile|cream|craft|organic|soft|pill|gentle/.test(itemDescriptors)) {
+    traitCharacterFit += 0.35;
+  }
+  traitCharacterFit = Math.min(1, traitCharacterFit);
+
   const recommendedBonus = context.recommendedIds?.has(item.id) ? 0.25 : 0;
-  const visualDnaFit = Math.min(1, 0.55 + (densityFit * 0.2) + recommendedBonus);
+  const visualDnaFit = Math.min(1, 0.25 + densityFit * 0.20 + traitCharacterFit * 0.25 + motifStyleFit * 0.15 + recommendedBonus);
 
   const taskFit = Math.min(1, domainMatch * 0.65 + (intentHits > 0 ? 0.35 : 0.15));
   const siblingCompatibility = context.siblingCompat ?? 0.85;

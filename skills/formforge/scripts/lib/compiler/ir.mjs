@@ -1,3 +1,4 @@
+import { getCapabilities } from "../core/config.mjs";
 import { sha256 } from "../core/hash.mjs";
 import { assertSchema } from "../core/schema.mjs";
 
@@ -125,7 +126,9 @@ export function buildDesignIr({ brief, dna, content, inventory, composition, sel
     }
   }
 
-  const adapter = ["vanilla", "react"].includes(brief.stack) ? brief.stack : "vanilla";
+  const caps = getCapabilities().adapters;
+  const supported = Object.entries(caps).filter(([, v]) => v.status === "supported").map(([k]) => k);
+  const adapter = supported.includes(brief.stack) ? brief.stack : "vanilla";
 
   const ir = {
     schemaVersion: "5.0.0",
