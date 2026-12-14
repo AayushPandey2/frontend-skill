@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "5.0.0",
+  "repository": "https://github.com/AayushPandey2/frontend-skill",
+  "baseBranch": "feat/formforge-v3",
+  "baseCommit": "28268ad7f0b4678be344c931495ea86e86c166d4",
+  "migrationBranch": "feat/formforge-v5-rebuild",
+  "milestones": [
+    {
+      "id": "M00",
+      "title": "Repository discovery, baseline verification and dependency analysis",
+      "status": "COMPLETED",
+      "commit": null
+    },
+    {
+      "id": "M01",
+      "title": "Upstream research, source/license matrix, migration plan",
+      "status": "PENDING",
+      "commit": null
+    },
+    {
+      "id": "M02",
+      "title": "Portable package, canonical core paths/schemas/routing, policy registry",
+      "status": "PENDING",
+      "commit": null
+    },
+    {
+      "id": "M03",
+      "title": "Move catalog, migrate valid assets, indexes, provenance, compatibility wrappers",
+      "status": "PENDING",
+      "commit": null
+    },
+    {
+      "id": "M04",
+      "title": "Brief/brand, DNA, style graph, joint resolver, token system",
+      "status": "PENDING",
+      "commit": null
+    },
+    {
+      "id": "M05",
+      "title": "Composition, IR, initial adapters, responsive behavior, state graph",
+      "status": "PENDING",
+      "commit": null
+    },
+    {
+      "id": "M06",
+      "title": "Media/icons/copy, motion/effects/scenes, product/diagram libraries",
+      "status": "PENDING",
+      "commit": null
+    },
+    {
+      "id": "M07",
+      "title": "Procedural generators, component genomes, reference intelligence",
+      "status": "PENDING",
+      "commit": null
+    },
+    {
+      "id": "M08",
+      "title": "Browser harness and modular inspectors, provenance/usage/evidence",
+      "status": "PENDING",
+      "commit": null
+    },
+    {
+      "id": "M09",
+      "title": "Gate, provider capabilities, critique and calibration",
+      "status": "PENDING",
+      "commit": null
+    },
+    {
+      "id": "M10",
+      "title": "Prototype tournament, visual perception, originality and scoped surgery",
+      "status": "PENDING",
+      "commit": null
+    },
+    {
+      "id": "M11",
+      "title": "Learning, ablation, bounded improvement, promotion/retirement",
+      "status": "PENDING",
+      "commit": null
+    },
+    {
+      "id": "M12",
+      "title": "Optional Studio, expanded adapters, remaining creative libraries",
+      "status": "PENDING",
+      "commit": null
+    },
+    {
+      "id": "M13",
+      "title": "Full comparative benchmarks, disclosed/sealed holdouts, final cleanup",
+      "status": "PENDING",
+      "commit": null
+    }
+  ],
+  "blockers": [],
+  "nextStep": "M01: Inspect Taste Skill, Impeccable, Anthropic frontend-design, and complete source registry research"
+}
