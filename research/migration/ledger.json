@@ -75,13 +75,13 @@
       "id": "M11",
       "title": "Learning, ablation, bounded improvement, promotion/retirement",
       "status": "COMPLETED",
-      "commit": "pending"
+      "commit": "ca09bb5"
     },
     {
       "id": "M12",
       "title": "Optional Studio, expanded adapters, remaining creative libraries",
-      "status": "PENDING",
-      "commit": null
+      "status": "COMPLETED",
+      "commit": "pending"
     },
     {
       "id": "M13",
@@ -91,5 +91,5 @@
     }
   ],
   "blockers": [],
-  "nextStep": "M12: Optional local Formforge Studio (read-only API consumer), followed by M13 benchmarks, parity port, cleanup, and release verification"
+  "nextStep": "M13: Comparative benchmarks, full V3 parity port, legacy cleanup, repo validation, CI, docs, and final verification"
 }
