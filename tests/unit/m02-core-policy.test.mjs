@@ -27,12 +27,12 @@ test("all 14 JSON schemas exist and compile cleanly", () => {
 });
 
 test("all 44 legacy rules map cleanly to V5 rules with no missing or duplicate mappings", () => {
-  const legacy = readJson(path.join(ROOT, "skills/formforge/runtime/strict-design-deny-rules.json")).rules;
+  const legacy = readJson(path.join(ROOT, "research/migration/parity.json")).legacyRules;
   const { bundle, byId, legacyToV5 } = loadRuleRegistry();
   assert.equal(legacy.length, 44);
   for (const r of legacy) {
-    assert.ok(legacyToV5.has(r.id), `Missing V5 mapping for legacy rule ${r.id}`);
-    assert.ok(byId.has(legacyToV5.get(r.id)));
+    assert.ok(legacyToV5.has(r.legacyId), `Missing V5 mapping for legacy rule ${r.legacyId}`);
+    assert.ok(byId.has(legacyToV5.get(r.legacyId)));
   }
   assert.equal(legacyToV5.size, 44);
   assert.ok(bundle.rules.length >= 20);

@@ -1,9 +1,0 @@
-{
-  "schema_version": "2.0.0",
-  "id": "sec-hero",
-  "title": "Hero Section Pattern",
-  "slug": "hero",
-  "responsive_breakpoint": "768px",
-  "provenance_type": "ORIGINAL_ADAPTATION",
-  "status": "accepted"
-}

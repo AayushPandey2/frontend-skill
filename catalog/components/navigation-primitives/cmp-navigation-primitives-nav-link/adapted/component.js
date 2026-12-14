@@ -1,1 +1,0 @@
-document.querySelectorAll(".ff-nav-nav-link button,.ff-nav-nav-link a").forEach(b=>b.addEventListener("click",(e)=>{if(b.tagName==="A")e.preventDefault();b.setAttribute("aria-current","page");const l=document.getElementById("ff-log");if(l)l.textContent="Nav="+b.textContent.trim();}));

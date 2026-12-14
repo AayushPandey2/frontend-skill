@@ -1,9 +1,0 @@
-{
-  "schema_version": "2.0.0",
-  "id": "sec-navbar",
-  "title": "Navbar Section Pattern",
-  "slug": "navbar",
-  "responsive_breakpoint": "768px",
-  "provenance_type": "ORIGINAL_ADAPTATION",
-  "status": "accepted"
-}

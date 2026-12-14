@@ -81,15 +81,17 @@
       "id": "M12",
       "title": "Optional Studio, expanded adapters, remaining creative libraries",
       "status": "COMPLETED",
-      "commit": "pending"
+      "commit": "1cbb6f0"
     },
     {
       "id": "M13",
       "title": "Full comparative benchmarks, disclosed/sealed holdouts, final cleanup",
-      "status": "PENDING",
-      "commit": null
+      "status": "COMPLETED",
+      "commit": "pending"
     }
   ],
-  "blockers": [],
-  "nextStep": "M13: Comparative benchmarks, full V3 parity port, legacy cleanup, repo validation, CI, docs, and final verification"
+  "blockers": [
+    "External blind human/model aesthetic review and unseen external holdout briefs remain external to this local sandbox environment; release classified honestly as ACCEPTED_WITH_LIMITATIONS."
+  ],
+  "nextStep": "Complete — M00..M13 verified on feat/formforge-v5-rebuild (ACCEPTED_WITH_LIMITATIONS pending external review and unseen holdouts)"
 }

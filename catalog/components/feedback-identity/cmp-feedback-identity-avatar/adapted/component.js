@@ -1,1 +1,0 @@
-document.querySelectorAll(".ff-fee-avatar .ff-fee-avatar__btn").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.copy)b.textContent="Copied!";const l=document.getElementById("ff-log");if(l)l.textContent="Feedback="+b.textContent;}));

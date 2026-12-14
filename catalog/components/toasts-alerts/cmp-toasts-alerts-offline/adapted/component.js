@@ -1,1 +1,0 @@
-document.querySelectorAll(".ff-toa-offline .ff-toa-offline__act").forEach(b=>b.addEventListener("click",()=>{const a=b.closest(".ff-toa-offline");if(a)a.dataset.ack="true";const l=document.getElementById("ff-log");if(l)l.textContent="Alert action: "+b.textContent;}));

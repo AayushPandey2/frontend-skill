@@ -1,60 +1,38 @@
-# Formforge V4 candidate
+# Formforge V5
 
-Formforge helps coding agents choose a design direction, inspect local references, generate tokens and verify a rendered frontend. This branch is a development candidate. Release status is **BLOCKED**.
+Formforge is a portable frontend engineering skill, catalog system, and browser-verified quality harness for planning, compiling, auditing, and gating web interfaces.
 
-## Installation
+## Canonical Architecture
 
-Use Node.js 22 or later, npm, Python 3.10 or later and the Chromium build for the locked Playwright version. Run these commands from the checkout.
+- **Portable Distribution Root:** All runtime code, schemas, central policies, catalog assets, kit adapters, templates, and documentation live inside [`skills/formforge/`](skills/formforge/SKILL.md).
+- **Single Policy Authority:** Numeric thresholds live exclusively in [`skills/formforge/assets/policy/thresholds.json`](skills/formforge/assets/policy/thresholds.json), rules in [`rules.json`](skills/formforge/assets/policy/rules.json), and intent routing in [`routing.json`](skills/formforge/assets/policy/routing.json).
+- **Catalog:** `329` validated asset packages across `23` categories (including `200` primitive UI variants following the 1–3 static / 7–9 animated per-family split, `25` design languages, and executable creative/motion/procedural modules).
+- **Browser Audit & Persistent Gate:** `28` modular inspectors executed across `[320, 390, 768, 1024, 1440]` in Chromium + `axe-core`, backed by a SHA-256 cryptographic seal (`gate.json`).
 
-```sh
-npm ci
-npx playwright install chromium
-npm run doctor
-node scripts/install.mjs /path/to/new/formforge generic
+## Quick Start
+
+```bash
+node skills/formforge/scripts/formforge.mjs doctor --json
+node skills/formforge/scripts/formforge.mjs route --intent "build a finance ledger" --json
 ```
 
-Choose an existing parent directory and a new destination. The installer copies the skill and a runnable bundle, installs dependencies and runs the doctor. It leaves provider settings untouched. Use the destination's bundle directory as the runtime root after installation. Copying only the instruction directory omits the executable tools.
+Run repository validation and tests from checkout:
 
-The installer accepts generic, codex, claude, gemini and copilot. The [capability record](adapters/providers.json) lists the integration level. The optional [Stop adapter](adapters/stop.mjs) reads an event on standard input. Configure a command hook to run `node /absolute/path/to/bundle/adapters/stop.mjs /absolute/project` for an active project. It requests one continuation on an unresolved gate. Host enforcement has not been tested. Use the CLI exit status in CI.
-
-## Planning and verification
-
-```sh
-node scripts/formforge.mjs plan "Architecture portfolio for a housing studio" .formforge/plan
-python3 scripts/resolve-references --brief "Contact inquiry" --families forms --top 3
-node scripts/proof.mjs
-```
-
-The proof command builds two examples in .formforge/proofs and checks that missing review evidence blocks acceptance. Each example contains a brief, plan, source and public dist directory. View dist/index.html or serve dist on localhost. See the [project contract](skills/formforge/runtime/v2-contract.md) for route assertions.
-
-```sh
-node scripts/formforge.mjs prepare PROJECT
-node scripts/formforge.mjs audit PROJECT
-node scripts/formforge.mjs gate PROJECT
-```
-
-Inspect the returned evidence directory. Audit and gate return nonzero for unresolved sites. The current audit supports local static HTML, named control references, visible text changes, target transitions and selected stylesheets. Other interactions need additional adapters. Keep generated state outside the public build.
-
-The gate checks a reviewer-supplied Ed25519 signature against the public key file specified by FORMFORGE_REVIEW_KEY. Provision that key independently. Sign UTF-8 JSON.stringify of the review object before adding its base64 signature. Include seal, assessor, builder, mode INDEPENDENT, approved, scores by rubric key, all snapshot paths in evidence and legacyHash. Store the result as PROJECT/.formforge/review.json. The reviewer must inspect the complete evidence. A signature authenticates the supplied decision only.
-
-Keep legacy V3 evidence in PROJECT/legacy. Its digest must match legacyHash. The gate stages these files beside a copy of dist and runs the retained generation, usage and deny validators. The legacy contract still requires its own design-use manifest, audit-workspace, verified web fonts and reports. The proof fixtures do not satisfy that contract.
-
-## Development
-
-```sh
-python3 scripts/build-index.py
-python3 scripts/validate.py --write-indexes
-npm run docs
-python3 scripts/validate.py --check
-python3 scripts/validate.py --lint-ui catalog/laboratory/
-python3 scripts/validate-catalog.py
-python3 -m unittest discover -s tests -v
+```bash
+npm run validate
 npm test
-npm run verify:components
-npm run verify:backgrounds
-npm run verify:creative
 ```
 
-The galleries and probe results live under .formforge/gallery. Historical component scores are excluded from selection. A successful probe establishes a limited state change. It cannot certify visual quality.
+## Implemented vs. Unavailable Support
 
-Read the [development comparison](benchmarks/v4/README.md), [limitations and checks](research/verification.md), [architecture and commands](research/architecture.md), [migration map](research/migration-plan.json), [upstream analysis](research/competitor-analysis.md), [policy](policy/INDEX.md) and [license](LICENSE).
+- **Framework Adapters:** `vanilla` and `react` are implemented and browser-verified; `next`, `vue`, `svelte`, and `astro` are marked `unavailable` in [`capabilities.json`](skills/formforge/assets/policy/capabilities.json).
+- **Browsers:** `chromium` is supported locally; `firefox` and `webkit` are optional and fail closed with `BLOCKED` (exit code `3`) unless locally installed.
+- **Independent Review:** Supports blinded candidate packets (`review request`), Ed25519 signature verification (`review ingest`), and explicit `ACCEPTED_WITH_LIMITATIONS` when external evaluators are absent.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Migration Guide](docs/migration.md)
+- [Development Guide](docs/development.md)
+- [Release & Benchmarks](docs/release.md)
+- [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)

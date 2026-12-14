@@ -28,7 +28,7 @@ Use the project’s build, test and lint commands within scope. Missing tooling 
 
 ## Inspect an actual state
 
-With a browser console or page evaluation tool, review then evaluate [inspect.js](../scripts/inspect.js) as one expression. It returns viewport width, scroll excess in CSS pixels, focus, motion and a bounded list of suspect elements. Run it after content settles, again after changing state, and at each affected width. No installation or page mutation is needed. When script execution is unavailable, perform the checks manually.
+With a browser console or `formforge audit`, review [measure.mjs](../scripts/lib/browser/measure.mjs). It returns viewport width, scroll excess in CSS pixels, applicable corner radii, focus, motion, contrast samples, and suspect elements across `[320, 390, 768, 1024, 1440]`. Run it after content settles, again after changing state, and at each canonical width.
 
 - For page overflow, inspect the first offending ancestor and its computed track, minimum size and intrinsic ratio. Resize through the failing interval. Keep intentional scrolling inside a named region. Hiding page overflow can conceal clipped actions.
 - For a name warning, inspect the accessibility tree after changing the value. Prefer native button text including the live amount. Preserve meaningful icon labels. The probe approximates text matching and cannot compute the accessible name or judge semantic equivalence.
@@ -60,8 +60,8 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 | Display copy uses three periods for an ellipsis | Use the ellipsis character (`…`). |
 | A sticky header covers an anchor target | Set `scroll-margin-top` to clear the header and verify target focus. |
 
-## Anchored 0–100 Score & Usage Gate
+## Canonical 0–100 Review Rubric & Gate
 
-Score builds strictly on verified render, accessibility and interaction evidence: Usability/Functionality (25), Visual Quality/Coherence (20), Accessibility (20), Responsive Behavior across `360/768/1280/1440` (10), Maintainability (10), Performance/Motion (10), and Provenance/Traceability (5). Require `>=85`, zero critical failures, working keyboard/Escape/reduced-motion behavior, and `scripts/audit-generation` + `scripts/verify-usage` pass per [the reference pipeline](reference-pipeline.md). Label unavailable checks `NOT_RUN` or `UNVERIFIED`.
+See [`rubric.json`](../assets/policy/rubric.json) for dimension weights and [`thresholds.json`](../assets/policy/thresholds.json) for release gates (`minimumFullReviewScore`, `referenceCoverage`, and canonical viewports). Run `formforge audit --all` and `formforge gate` per [the reference pipeline](reference-pipeline.md). Label unavailable external checks `BLOCKED` or `UNVERIFIED`.
 
 [Impeccable audit](https://github.com/pbakaus/impeccable/blob/main/skill/reference/audit.md) · [Vercel Web Interface Guidelines](https://vercel.com/design/guidelines) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/)

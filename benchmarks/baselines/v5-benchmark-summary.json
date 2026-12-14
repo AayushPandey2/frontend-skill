@@ -1,6 +1,6 @@
 {
   "schemaVersion": "5.0.0",
-  "createdAt": "2026-12-14T12:15:46.687Z",
+  "createdAt": "2026-12-14T12:25:40.677Z",
   "mode": "quick",
   "cohortHoldoutLabel": "DISCLOSED_EVALUATION (H01..H04 authored in prior repo commit and relocated from holdout/ to disclosed/; unseen generalization requires external sealed holdouts outside this repo)",
   "counts": {

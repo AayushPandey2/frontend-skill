@@ -1,1 +1,0 @@
-document.querySelectorAll(".ff-swi-theme [role=switch]").forEach(s=>s.addEventListener("click",()=>{const n=s.getAttribute("aria-checked")!=="true";s.setAttribute("aria-checked",String(n));const p=s.querySelector(".ff-swi-theme__p");if(p)p.textContent=n?"ON":"OFF";const l=document.getElementById("ff-log");if(l)l.textContent="Switch="+n;}));
