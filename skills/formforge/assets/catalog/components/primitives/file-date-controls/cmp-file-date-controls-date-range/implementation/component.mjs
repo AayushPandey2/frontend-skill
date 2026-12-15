@@ -1,1 +1,10 @@
-document.querySelectorAll(".ff-fil-date-range").forEach(w=>{const l=document.getElementById("ff-log");w.querySelectorAll("input").forEach(i=>i.addEventListener("change",()=>{if(l)l.textContent="Changed="+i.value;}));w.querySelectorAll(".ff-fil-date-range__btn").forEach(b=>b.addEventListener("click",()=>{b.setAttribute("aria-pressed","true");if(l)l.textContent="Slot="+b.textContent;}));});
+document.querySelectorAll('.ff-fdt-rng').forEach(w => {
+  const s = w.querySelector('.ff-fdt-rng__s'), e = w.querySelector('.ff-fdt-rng__e'), msg = w.querySelector('.ff-fdt-rng__msg');
+  const validate = () => {
+    const bad = Boolean(s.value && e.value && e.value < s.value);
+    e.setAttribute('aria-invalid', String(bad));
+    if (msg) msg.textContent = bad ? 'End date must be on or after start date.' : '';
+  };
+  s?.addEventListener('change', validate);
+  e?.addEventListener('change', validate);
+});

@@ -1,1 +1,11 @@
-document.querySelectorAll(".ff-bad-removable .ff-bad-removable__b").forEach(b=>b.addEventListener("click",()=>{const n=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(n));const l=document.getElementById("ff-log");if(l)l.textContent="Chip toggled="+n;}));
+document.querySelectorAll('.ff-chp-rem').forEach(w => {
+  const tags = [...w.querySelectorAll('.ff-chp-rem__tag')], undo = w.querySelector('.ff-chp-rem__undo');
+  tags.forEach(t => t.querySelector('.ff-chp-rem__x')?.addEventListener('click', () => {
+    t.hidden = true;
+    if (undo) undo.hidden = false;
+  }));
+  undo?.addEventListener('click', () => {
+    tags.forEach(t => { t.hidden = false; });
+    undo.hidden = true;
+  });
+});

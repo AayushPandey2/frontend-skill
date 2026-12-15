@@ -7,6 +7,7 @@ import { getPromotionPolicy } from "../core/config.mjs";
 import { loadAllCatalogItems, loadCatalogIndex } from "./load.mjs";
 import { computeAdaptedHash } from "./index.mjs";
 import { detectDependencyCycles } from "./graph.mjs";
+import { buildKnowledgeGraph, validateKnowledgeGraph } from "../intelligence/graph.mjs";
 
 const ALLOWED_LICENSES = new Set(["MIT", "ISC", "CC0-1.0", "Apache-2.0", "BSD-3-Clause", "OFL-1.1"]);
 
@@ -117,6 +118,12 @@ export function validateCatalog(opts = {}) {
     const { cycles, missing } = detectDependencyCycles(items);
     for (const c of cycles) errors.push(`Cyclic dependency: ${c.join(" -> ")}`);
     for (const m of missing) errors.push(`Missing dependency: ${m.item} -> ${m.missingDep}`);
+
+    try {
+      validateKnowledgeGraph(buildKnowledgeGraph(items));
+    } catch (err) {
+      errors.push(err.message);
+    }
 
     const idx = loadCatalogIndex();
     if (!idx) {

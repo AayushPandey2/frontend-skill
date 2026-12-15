@@ -1,65 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Destructive (dialogs-drawers) — cmp-dialogs-drawers-destructive</title>
-<style>
-  *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
-  .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
-  .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
-  .preview-stage[data-theme="dark"] {
-    --stage-bg: #111317; --stage-fg: #f3f4f6;
-    --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
-    --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
-    --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
-    --ff-danger: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
-  }
-  .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
-  .ff-status-log { font-size: 13px; padding: 10px 12px; background: #e5e2d9; color: #16181a; border-radius: 6px; font-family: ui-monospace, monospace; }
-  [hidden] { display: none !important; }
-:where(:root) {
-  --ff-bg: #f6f5f0;
-  --ff-surface: #ffffff;
-  --ff-raised: #ebe8df;
-  --ff-text: #16181a;
-  --ff-muted: #525860;
-  --ff-accent: #1d4ed8;
-  --ff-accent-on: #ffffff;
-  --ff-border: #cfc9bc;
-  --ff-focus: #1d4ed8;
-  --ff-danger: #b91c1c;
-  --ff-success: #047857;
-  --ff-warning: #92400e;
-  --ff-radius: 8px;
-}
-.ff-dia-destructive__btn,.ff-dia-destructive__c{min-height:44px;padding:8px 14px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:600 .9rem/1.2 inherit;cursor:pointer}.ff-dia-destructive__dlg{border:1px solid var(--ff-border);border-radius:10px;background:var(--ff-surface);color:var(--ff-text);padding:20px;max-width:min(440px,calc(100vw - 24px))}.ff-dia-destructive__dlg:modal{overscroll-behavior:contain}.ff-dia-destructive__dlg::backdrop{background:rgba(0,0,0,.55);overflow:hidden;overscroll-behavior:contain}
-.ff-dia-destructive--destructive{border-radius:10px}
-.ff-dia-destructive { color: var(--ff-text); max-width: 100%; min-width: 0; }
-@keyframes ff-dia-destructive-v2 { from { opacity: 0.7; transform: translateY(5px) scale(0.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
-.ff-dia-destructive > * { transition: transform 268ms cubic-bezier(0.16, 1, 0.3, 1), opacity 268ms ease; }
-.ff-dia-destructive [open], .ff-dia-destructive [role='listbox'], .ff-dia-destructive [role='menu'], .ff-dia-destructive [role='tooltip'] { animation: ff-dia-destructive-v2 268ms cubic-bezier(0.16, 1, 0.3, 1); }
-.ff-dia-destructive button:hover { transform: translateX(2px); }
-.ff-dia-destructive :focus-visible, .ff-dia-destructive:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .ff-dia-destructive, .ff-dia-destructive * { transition: none !important; animation: none !important; } }
-@media (forced-colors: active) { .ff-dia-destructive, .ff-dia-destructive * { forced-color-adjust: auto; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Guarded Destructive Confirmation Dialog With Danger Token — cmp-dialogs-drawers-destructive</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+    .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+    .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+    .preview-stage[data-theme="dark"] {
+      --stage-bg: #111317; --stage-fg: #f3f4f6;
+      --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+      --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+      --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+      --ff-danger: #f87171; --ff-danger-on: #111317; --ff-error: var(--ff-danger);
+      --ff-success: #34d399; --ff-warning: #fbbf24;
+    }
+    .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+    [hidden] { display: none !important; }
+:where(:root){--ff-bg:#f6f5f0;--ff-surface:#ffffff;--ff-raised:#ebe8df;--ff-text:#16181a;--ff-muted:#525860;--ff-accent:#1d4ed8;--ff-accent-on:#ffffff;--ff-border:#cfc9bc;--ff-focus:#1d4ed8;--ff-danger:#b91c1c;--ff-danger-on:#ffffff;--ff-error:var(--ff-danger);--ff-success:#047857;--ff-warning:#92400e;--ff-radius:8px;--ff-duration:180ms;--ff-ease:cubic-bezier(0.22,1,0.36,1);}
+.ff-dlg-dest__open { min-height: 44px; padding: 0.55rem 1rem; border: 1.5px solid var(--ff-danger); border-radius: var(--ff-radius); background: var(--ff-surface); color: var(--ff-danger); font: 600 0.9rem/1 inherit; cursor: pointer; }
+.ff-dlg-dest__box { border: 1px solid var(--ff-border); border-radius: calc(var(--ff-radius) + 4px); background: var(--ff-surface); color: var(--ff-text); padding: 1.25rem; max-width: 400px; }
+.ff-dlg-dest__acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 1rem; }
+.ff-dlg-dest__cancel { min-height: 44px; padding: 0.5rem 0.9rem; border: 1px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-surface); color: var(--ff-text); font: inherit; cursor: pointer; }
+.ff-dlg-dest__confirm { min-height: 44px; padding: 0.5rem 0.9rem; border: 1px solid var(--ff-danger); border-radius: var(--ff-radius); background: var(--ff-danger); color: var(--ff-danger-on, #ffffff); font: 700 0.9rem/1 inherit; cursor: pointer; }
+.ff-dlg-dest, .ff-dlg-dest * { box-sizing: border-box; max-width: 100%; min-width: 0; }
+.ff-dlg-dest :focus-visible, .ff-dlg-dest:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-dlg-dest, .ff-dlg-dest * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-dlg-dest, .ff-dlg-dest * { forced-color-adjust: auto; } }
+
+  </style>
 </head>
 <body>
   <main class="preview-shell" data-ff-component="cmp-dialogs-drawers-destructive">
     <div class="preview-stage" data-theme="light">
       <p class="stage-label">cmp-dialogs-drawers-destructive — Light Stage</p>
-      <div id="mount-primary"><div class="ff-dia-destructive ff-dia-destructive--destructive"><button type="button" class="ff-dia-destructive__btn" data-ff-trigger>Open destructive</button><dialog class="ff-dia-destructive__dlg" aria-labelledby="dh-destructive"><h2 id="dh-destructive" style="margin:0 0 8px;">Destructive (dialogs-drawers)</h2><form method="dialog"><button type="submit" value="cancel" class="ff-dia-destructive__c" autofocus>Cancel</button></form></dialog></div></div>
+      <div><div class="ff-dlg-dest"><button type="button" class="ff-dlg-dest__open" data-ff-trigger="true">Purge Cache</button><dialog class="ff-dlg-dest__box" aria-labelledby="ff-dest-t"><h3 id="ff-dest-t">Confirm Cache Purge</h3><p>This removes cached browser snapshots for the active run.</p><div class="ff-dlg-dest__acts"><button type="button" class="ff-dlg-dest__cancel">Cancel</button><button type="button" class="ff-dlg-dest__confirm">Purge</button></div></dialog></div></div>
     </div>
     <div class="preview-stage" data-theme="dark">
       <p class="stage-label">cmp-dialogs-drawers-destructive — Dark Stage</p>
-      <div id="mount-dark"><div class="ff-dia-destructive ff-dia-destructive--destructive"><button type="button" class="ff-dia-destructive__btn" data-ff-trigger>Open destructive</button><dialog class="ff-dia-destructive__dlg" aria-labelledby="dk-dh-destructive"><h2 id="dk-dh-destructive" style="margin:0 0 8px;">Destructive (dialogs-drawers)</h2><form method="dialog"><button type="submit" value="cancel" class="ff-dia-destructive__c" autofocus>Cancel</button></form></dialog></div></div>
+      <div><div class="ff-dlg-dest"><button type="button" class="ff-dlg-dest__open" data-ff-trigger="true">Purge Cache</button><dialog class="ff-dlg-dest__box" aria-labelledby="ff-dest-t"><h3 id="ff-dest-t">Confirm Cache Purge</h3><p>This removes cached browser snapshots for the active run.</p><div class="ff-dlg-dest__acts"><button type="button" class="ff-dlg-dest__cancel">Cancel</button><button type="button" class="ff-dlg-dest__confirm">Purge</button></div></dialog></div></div>
     </div>
-    <div class="ff-status-log" id="ff-log" aria-live="polite">State: ready</div>
   </main>
-  <script>
-document.querySelectorAll(".ff-dia-destructive").forEach(w=>{const b=w.querySelector(".ff-dia-destructive__btn"),d=w.querySelector("dialog"),l=document.getElementById("ff-log");if(!b||!d)return;b.addEventListener("click",()=>{d.showModal();if(l)l.textContent="Dialog opened";});d.addEventListener("close",()=>{d.returnValue="";if(l)l.textContent="Dialog closed";});});
+  <script type="module">
+document.querySelectorAll('.ff-dlg-dest').forEach(w => {
+  const open = w.querySelector('.ff-dlg-dest__open'), box = w.querySelector('dialog'), cancel = w.querySelector('.ff-dlg-dest__cancel'), confirm = w.querySelector('.ff-dlg-dest__confirm');
+  open?.addEventListener('click', () => box?.showModal?.());
+  cancel?.addEventListener('click', () => { box?.close?.(); open?.focus(); });
+  confirm?.addEventListener('click', () => { open.textContent = 'Cache Purged'; box?.close?.(); open?.focus(); });
+});
   </script>
 </body>
 </html>

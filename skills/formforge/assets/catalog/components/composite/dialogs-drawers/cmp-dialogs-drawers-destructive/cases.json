@@ -6,10 +6,11 @@
       "name": "initial-visible",
       "states": [
         "default",
+        "hover",
         "active",
         "focus-visible"
       ],
-      "expectVisible": ".ff-dia-destructive",
+      "expectVisible": ".ff-dlg-dest",
       "expectRoundedMinPx": 4,
       "keyboard": true
     }

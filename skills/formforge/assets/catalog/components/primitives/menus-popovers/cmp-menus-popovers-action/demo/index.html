@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ARIA Action Menu With Arrow-Key Navigation & Escape Return — cmp-menus-popovers-action</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+    .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+    .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+    .preview-stage[data-theme="dark"] {
+      --stage-bg: #111317; --stage-fg: #f3f4f6;
+      --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+      --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+      --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+      --ff-danger: #f87171; --ff-danger-on: #111317; --ff-error: var(--ff-danger);
+      --ff-success: #34d399; --ff-warning: #fbbf24;
+    }
+    .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+    [hidden] { display: none !important; }
+:where(:root){--ff-bg:#f6f5f0;--ff-surface:#ffffff;--ff-raised:#ebe8df;--ff-text:#16181a;--ff-muted:#525860;--ff-accent:#1d4ed8;--ff-accent-on:#ffffff;--ff-border:#cfc9bc;--ff-focus:#1d4ed8;--ff-danger:#b91c1c;--ff-danger-on:#ffffff;--ff-error:var(--ff-danger);--ff-success:#047857;--ff-warning:#92400e;--ff-radius:8px;--ff-duration:180ms;--ff-ease:cubic-bezier(0.22,1,0.36,1);}
+.ff-mnu-act { position: relative; display: inline-flex; align-items: center; gap: 10px; }
+.ff-mnu-act__t { min-height: 44px; padding: 0.5rem 1rem; border: 1px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-surface); color: var(--ff-text); font: 600 0.9rem/1 inherit; cursor: pointer; }
+.ff-mnu-act__m { position: absolute; top: calc(100% + 4px); left: 0; min-width: 180px; padding: 4px; border: 1px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-surface); display: grid; gap: 2px; z-index: 20; }
+.ff-mnu-act__i { min-height: 44px; padding: 0.45rem 0.75rem; border: 0; border-radius: 6px; background: transparent; color: var(--ff-text); text-align: left; font: inherit; cursor: pointer; }
+.ff-mnu-act__i:hover { background: var(--ff-raised); }
+.ff-mnu-act__out { font-size: 0.85rem; color: var(--ff-muted); }
+.ff-mnu-act, .ff-mnu-act * { box-sizing: border-box; max-width: 100%; min-width: 0; }
+.ff-mnu-act :focus-visible, .ff-mnu-act:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-mnu-act, .ff-mnu-act * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-mnu-act, .ff-mnu-act * { forced-color-adjust: auto; } }
+
+  </style>
+</head>
+<body>
+  <main class="preview-shell" data-ff-component="cmp-menus-popovers-action">
+    <div class="preview-stage" data-theme="light">
+      <p class="stage-label">cmp-menus-popovers-action — Light Stage</p>
+      <div><div class="ff-mnu-act"><button type="button" class="ff-mnu-act__t" aria-haspopup="menu" aria-expanded="false" data-ff-trigger="true">Run Actions &#9662;</button><div role="menu" class="ff-mnu-act__m" hidden><button type="button" role="menuitem" class="ff-mnu-act__i">Export Tokens</button><button type="button" role="menuitem" class="ff-mnu-act__i">Verify Seal</button></div><output class="ff-mnu-act__out" aria-live="polite"></output></div></div>
+    </div>
+    <div class="preview-stage" data-theme="dark">
+      <p class="stage-label">cmp-menus-popovers-action — Dark Stage</p>
+      <div><div class="ff-mnu-act"><button type="button" class="ff-mnu-act__t" aria-haspopup="menu" aria-expanded="false" data-ff-trigger="true">Run Actions &#9662;</button><div role="menu" class="ff-mnu-act__m" hidden><button type="button" role="menuitem" class="ff-mnu-act__i">Export Tokens</button><button type="button" role="menuitem" class="ff-mnu-act__i">Verify Seal</button></div><output class="ff-mnu-act__out" aria-live="polite"></output></div></div>
+    </div>
+  </main>
+  <script type="module">
+document.querySelectorAll('.ff-mnu-act').forEach(w => {
+  const t = w.querySelector('.ff-mnu-act__t'), m = w.querySelector('[role="menu"]'), items = [...w.querySelectorAll('[role="menuitem"]')], out = w.querySelector('.ff-mnu-act__out');
+  const close = () => { m.hidden = true; t.setAttribute('aria-expanded', 'false'); };
+  t?.addEventListener('click', () => {
+    const open = m.hidden; m.hidden = !open; t.setAttribute('aria-expanded', String(open));
+    if (open) items[0]?.focus();
+  });
+  items.forEach((it, i) => {
+    it.addEventListener('click', () => { if (out) out.textContent = it.textContent.trim(); close(); t.focus(); });
+    it.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { close(); t.focus(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    });
+  });
+});
+  </script>
+</body>
+</html>

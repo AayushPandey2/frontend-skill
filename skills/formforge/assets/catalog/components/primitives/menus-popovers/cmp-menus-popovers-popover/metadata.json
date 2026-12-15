@@ -1,0 +1,99 @@
+{
+  "id": "cmp-menus-popovers-popover",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "components",
+  "family": "menus-popovers",
+  "semanticRole": "dialog",
+  "summary": "Anchored Info Popover With Focus-Return Close Button",
+  "intentTags": [
+    "popover",
+    "info",
+    "overlay"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5,
+    "motionEnergy": 0.1
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [
+    "default",
+    "hover",
+    "active",
+    "focus-visible"
+  ],
+  "optionalStates": [
+    "disabled",
+    "loading"
+  ],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "motionTiming": {
+    "durationMs": 0,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "interruptionSafe": true
+  },
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static-instant-state",
+    "aria": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
+  },
+  "resourceCost": {
+    "bytes": 2119,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/component.html",
+  "implementationEntries": [
+    "implementation/component.html",
+    "implementation/component.css",
+    "implementation/component.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": "cases.json",
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/menus-popovers/cmp-menus-popovers-popover",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "9fabe806fc0a90da7bb2fc0e87641d5a5d32899bbe2832290d6e5d8725c4aaab",
+    "adaptedSha256": "9fabe806fc0a90da7bb2fc0e87641d5a5d32899bbe2832290d6e5d8725c4aaab"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.88
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "cmp-menus-popovers-popover",
+  "signatureSelectors": [
+    ".ff-pop-info"
+  ]
+}

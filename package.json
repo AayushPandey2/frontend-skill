@@ -4,6 +4,13 @@
   "private": true,
   "type": "module",
   "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "skills/formforge",
+    "studio"
+  ],
   "scripts": {
     "validate": "node tools/validate-repo.mjs",
     "test": "node --test tests/unit/*.test.mjs tests/routing/*.test.mjs tests/catalog/*.test.mjs tests/browser/*.test.mjs tests/mutation/*.test.mjs tests/installation/*.test.mjs tests/integration/*.test.mjs tests/regression/*.test.mjs",
@@ -16,9 +23,5 @@
     "build:distribution": "node tools/build-distribution.mjs",
     "benchmark": "node tools/benchmark.mjs --quick",
     "studio": "npm --prefix studio start"
-  },
-  "dependencies": {
-    "axe-core": "^4.14.1",
-    "playwright": "^1.66.0"
   }
 }

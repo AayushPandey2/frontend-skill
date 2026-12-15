@@ -1,7 +1,12 @@
 {
   "schemaVersion": "5.0.0",
   "policyId": "formforge-v5-policy",
-  "statuses": ["PASS", "FAIL", "BLOCKED", "NOT_APPLICABLE"],
+  "statuses": [
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "NOT_APPLICABLE"
+  ],
   "failClosedOnUnknown": true,
   "rules": [
     {
@@ -15,15 +20,21 @@
       "inspector": "static/artifacts",
       "severity": "blocker",
       "thresholdKey": null,
-      "requiredEvidence": ["routing.json", "route-resolution"],
+      "requiredEvidence": [
+        "routing.json",
+        "route-resolution"
+      ],
       "exceptionPolicy": "none",
       "positiveTest": "tests/routing/router.test.mjs#canonical-aliases",
-      "negativeTest": "tests/mutation/routing-collision.test.mjs#unknown-or-duplicate"
+      "negativeTest": "tests/routing/router.test.mjs#unknown-command"
     },
     {
       "id": "ART-001",
       "group": "ART",
-      "legacyIds": ["DES-001", "DES-008"],
+      "legacyIds": [
+        "DES-001",
+        "DES-008"
+      ],
       "description": "Creative builds produce distinct structural art-direction concepts grounded in the brief rather than stock templates or surface-only recolors.",
       "scope": "build-planning-and-review",
       "applicabilityPredicate": "isNewBuild",
@@ -31,15 +42,23 @@
       "inspector": "visual/coherence",
       "severity": "blocker",
       "thresholdKey": "minimumExpressiveConcepts",
-      "requiredEvidence": ["concepts.json", "design-dna.json", "prototype-screenshots"],
+      "requiredEvidence": [
+        "concepts.json",
+        "design-dna.json",
+        "prototype-screenshots"
+      ],
       "exceptionPolicy": "explicit_conventional_layout",
-      "positiveTest": "tests/unit/dna.test.mjs#distinct-concepts",
-      "negativeTest": "tests/mutation/art-direction.test.mjs#identical-skeletons"
+      "positiveTest": "tests/unit/m04-planning-selection-tokens.test.mjs#distinct-concepts",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#blocked-review"
     },
     {
       "id": "ART-002",
       "group": "ART",
-      "legacyIds": ["DES-002", "DES-005", "DES-007"],
+      "legacyIds": [
+        "DES-002",
+        "DES-005",
+        "DES-007"
+      ],
       "description": "Visual motifs, reference synthesis, and signature interactions align coherently with the subject without copying a single reference wholesale.",
       "scope": "expressive-and-rendered",
       "applicabilityPredicate": "isExpressiveBuild",
@@ -47,10 +66,14 @@
       "inspector": "visual/coherence",
       "severity": "blocker",
       "thresholdKey": null,
-      "requiredEvidence": ["reference-influence-map", "section-screenshots", "interaction-trace"],
+      "requiredEvidence": [
+        "reference-influence-map",
+        "section-screenshots",
+        "interaction-trace"
+      ],
       "exceptionPolicy": "brief_justified_motif",
-      "positiveTest": "tests/unit/dna.test.mjs#motif-synthesis",
-      "negativeTest": "tests/mutation/art-direction.test.mjs#missing-signature-moment"
+      "positiveTest": "tests/unit/m04-planning-selection-tokens.test.mjs#brief-dna-archetype",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#blocked-review"
     },
     {
       "id": "CMP-001",
@@ -63,15 +86,20 @@
       "inspector": "visual/layout",
       "severity": "blocker",
       "thresholdKey": null,
-      "requiredEvidence": ["dom-snapshot", "screenshots"],
+      "requiredEvidence": [
+        "dom-snapshot",
+        "screenshots"
+      ],
       "exceptionPolicy": "none",
-      "positiveTest": "tests/browser/inspectors.test.mjs#layout-valid",
-      "negativeTest": "tests/mutation/matrix.test.mjs#missing-main-or-heading"
+      "positiveTest": "tests/browser/m08-inspectors.test.mjs#28-inspectors",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#missing-main-or-heading"
     },
     {
       "id": "TOK-001",
       "group": "TOK",
-      "legacyIds": ["DES-003"],
+      "legacyIds": [
+        "DES-003"
+      ],
       "description": "Design tokens resolve cleanly without circular aliases, meet contrast pairs, and load actively in stylesheets.",
       "scope": "all-routes-and-viewports",
       "applicabilityPredicate": "hasRenderedDom",
@@ -79,15 +107,22 @@
       "inspector": "visual/color",
       "severity": "blocker",
       "thresholdKey": null,
-      "requiredEvidence": ["tokens.json", "axe-contrast", "css-token-check"],
+      "requiredEvidence": [
+        "tokens.json",
+        "axe-contrast",
+        "css-token-check"
+      ],
       "exceptionPolicy": "none",
-      "positiveTest": "tests/unit/tokens.test.mjs#dtcg-resolution",
-      "negativeTest": "tests/mutation/matrix.test.mjs#contrast-failure"
+      "positiveTest": "tests/unit/m04-planning-selection-tokens.test.mjs#dtcg-contrast",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#contrast-failure"
     },
     {
       "id": "REF-001",
       "group": "REF",
-      "legacyIds": ["REF-001", "REF-006"],
+      "legacyIds": [
+        "REF-001",
+        "REF-006"
+      ],
       "description": "Every eligible component and visual mechanism is selected from full non-truncated candidate evaluation without silent fallback to generic defaults.",
       "scope": "planning-and-selection",
       "applicabilityPredicate": "hasSelectionPlan",
@@ -95,15 +130,24 @@
       "inspector": "static/artifacts",
       "severity": "blocker",
       "thresholdKey": "candidateEvaluationCoverage",
-      "requiredEvidence": ["selection/scores.json", "selection/compatibility.json"],
+      "requiredEvidence": [
+        "selection/scores.json",
+        "selection/compatibility.json"
+      ],
       "exceptionPolicy": "approved_original_only",
-      "positiveTest": "tests/unit/selection.test.mjs#full-evaluation",
-      "negativeTest": "tests/mutation/matrix.test.mjs#truncated-candidates"
+      "positiveTest": "tests/unit/m04-planning-selection-tokens.test.mjs#full-selection",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#selection-truncation"
     },
     {
       "id": "REF-002",
       "group": "REF",
-      "legacyIds": ["REF-002", "REF-003", "REF-004", "REF-007", "REF-008"],
+      "legacyIds": [
+        "REF-002",
+        "REF-003",
+        "REF-004",
+        "REF-007",
+        "REF-008"
+      ],
       "description": "100% of eligible inventoried controls and regions are visibly rendered, reachable, and backed by verified adapted mechanisms rather than dead imports or dummy nodes.",
       "scope": "all-routes-and-states",
       "applicabilityPredicate": "hasInventory",
@@ -111,15 +155,21 @@
       "inspector": "behavior/usage",
       "severity": "blocker",
       "thresholdKey": "referenceCoverage",
-      "requiredEvidence": ["build/usage.json", "dom-snapshot", "behavior-trace"],
+      "requiredEvidence": [
+        "build/usage.json",
+        "dom-snapshot",
+        "behavior-trace"
+      ],
       "exceptionPolicy": "approved_original_only",
       "positiveTest": "tests/regression/v3-parity.test.mjs#full-usage-proof",
-      "negativeTest": "tests/mutation/matrix.test.mjs#dead-import-or-dummy-node"
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#usage-failure"
     },
     {
       "id": "REF-003",
       "group": "REF",
-      "legacyIds": ["REF-005"],
+      "legacyIds": [
+        "REF-005"
+      ],
       "description": "Every selected asset carries matching SHA-256 source/adapted hashes and verified provenance.",
       "scope": "build-and-catalog",
       "applicabilityPredicate": "hasSelectionPlan",
@@ -127,15 +177,23 @@
       "inspector": "static/provenance",
       "severity": "blocker",
       "thresholdKey": null,
-      "requiredEvidence": ["provenance-records", "notices"],
+      "requiredEvidence": [
+        "provenance-records",
+        "notices"
+      ],
       "exceptionPolicy": "none",
       "positiveTest": "tests/catalog/catalog.test.mjs#provenance-hashes",
-      "negativeTest": "tests/mutation/matrix.test.mjs#wrong-source-hash"
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#wrong-source-hash"
     },
     {
       "id": "UI-001",
       "group": "UI",
-      "legacyIds": ["UI-001", "UI-002", "UI-003", "UI-005"],
+      "legacyIds": [
+        "UI-001",
+        "UI-002",
+        "UI-003",
+        "UI-005"
+      ],
       "description": "All applicable interactive controls retain semantic HTML/ARIA roles and intentional adapted styling rather than unstyled browser defaults.",
       "scope": "all-routes-and-states",
       "applicabilityPredicate": "hasControls",
@@ -143,10 +201,13 @@
       "inspector": "behavior/components",
       "severity": "blocker",
       "thresholdKey": null,
-      "requiredEvidence": ["dom-controls", "screenshots"],
+      "requiredEvidence": [
+        "dom-controls",
+        "screenshots"
+      ],
       "exceptionPolicy": "platform_or_user_required",
-      "positiveTest": "tests/browser/inspectors.test.mjs#styled-controls",
-      "negativeTest": "tests/mutation/matrix.test.mjs#unstyled-control"
+      "positiveTest": "tests/browser/m08-inspectors.test.mjs#28-inspectors",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#unstyled-control"
     },
     {
       "id": "UI-002",
@@ -159,15 +220,21 @@
       "inspector": "visual/geometry",
       "severity": "blocker",
       "thresholdKey": "minimumApplicableRadiusPx",
-      "requiredEvidence": ["postcss-ast", "computed-radii", "screenshots"],
+      "requiredEvidence": [
+        "postcss-ast",
+        "computed-radii",
+        "screenshots"
+      ],
       "exceptionPolicy": "explicit_user_budget_change",
-      "positiveTest": "tests/browser/geometry.test.mjs#root-and-flat-exemptions",
-      "negativeTest": "tests/mutation/matrix.test.mjs#sharp-applicable-surface"
+      "positiveTest": "tests/browser/m08-inspectors.test.mjs#geometry-exemptions",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#sharp-applicable-surface"
     },
     {
       "id": "UI-003",
       "group": "UI",
-      "legacyIds": ["UI-004"],
+      "legacyIds": [
+        "UI-004"
+      ],
       "description": "Interactive elements support required initial, focus, hover, active, loading, empty, error, and disabled states where applicable.",
       "scope": "all-routes-and-states",
       "applicabilityPredicate": "hasControls",
@@ -175,15 +242,20 @@
       "inspector": "behavior/states",
       "severity": "blocker",
       "thresholdKey": null,
-      "requiredEvidence": ["state-transitions", "screenshots"],
+      "requiredEvidence": [
+        "state-transitions",
+        "screenshots"
+      ],
       "exceptionPolicy": "none",
-      "positiveTest": "tests/browser/inspectors.test.mjs#state-completeness",
-      "negativeTest": "tests/mutation/matrix.test.mjs#stuck-loading-state"
+      "positiveTest": "tests/browser/m08-inspectors.test.mjs#28-inspectors",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#stuck-loading-state"
     },
     {
       "id": "MOT-001",
       "group": "MOT",
-      "legacyIds": ["MOT-001"],
+      "legacyIds": [
+        "MOT-001"
+      ],
       "description": "Every 10-variant catalog component family maintains 1-3 static and 7-9 verified animated variants, and expressive sites respect the static-family cap.",
       "scope": "catalog-and-expressive-builds",
       "applicabilityPredicate": "isCatalogOrExpressive",
@@ -191,15 +263,24 @@
       "inspector": "static/dependencies",
       "severity": "blocker",
       "thresholdKey": "maximumStaticEligibleFamiliesExpressive",
-      "requiredEvidence": ["catalog-index", "motion-plan.json"],
+      "requiredEvidence": [
+        "catalog-index",
+        "motion-plan.json"
+      ],
       "exceptionPolicy": "quiet_utility_or_user_constraint",
       "positiveTest": "tests/catalog/catalog.test.mjs#family-motion-split",
-      "negativeTest": "tests/mutation/matrix.test.mjs#catalog-split-violation"
+      "negativeTest": "tests/browser/m06-choreography-effects.test.mjs#static-family-cap"
     },
     {
       "id": "MOT-002",
       "group": "MOT",
-      "legacyIds": ["MOT-002", "MOT-003", "MOT-004", "MOT-005", "MOT-007"],
+      "legacyIds": [
+        "MOT-002",
+        "MOT-003",
+        "MOT-004",
+        "MOT-005",
+        "MOT-007"
+      ],
       "description": "Declared animations produce observable DOM/style deltas, survive rapid interruption, pause offscreen, and respect prefers-reduced-motion.",
       "scope": "all-animated-instances",
       "applicabilityPredicate": "hasMotionInstances",
@@ -207,10 +288,14 @@
       "inspector": "behavior/motion",
       "severity": "blocker",
       "thresholdKey": null,
-      "requiredEvidence": ["motion-frames", "reduced-motion-trace", "screenshots"],
+      "requiredEvidence": [
+        "motion-frames",
+        "reduced-motion-trace",
+        "screenshots"
+      ],
       "exceptionPolicy": "none",
-      "positiveTest": "tests/browser/motion.test.mjs#observable-motion",
-      "negativeTest": "tests/mutation/matrix.test.mjs#fake-or-unreduced-motion"
+      "positiveTest": "tests/browser/m08-inspectors.test.mjs#28-inspectors",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#fake-or-unreduced-motion"
     },
     {
       "id": "MOT-003",
@@ -223,15 +308,20 @@
       "inspector": "behavior/scenes",
       "severity": "blocker",
       "thresholdKey": null,
-      "requiredEvidence": ["scroll-state-shots", "scene-probe"],
+      "requiredEvidence": [
+        "scroll-state-shots",
+        "scene-probe"
+      ],
       "exceptionPolicy": "none",
-      "positiveTest": "tests/browser/inspectors.test.mjs#scene-progress",
-      "negativeTest": "tests/mutation/matrix.test.mjs#broken-scene-fallback"
+      "positiveTest": "tests/browser/m08-inspectors.test.mjs#28-inspectors",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#broken-scene-fallback"
     },
     {
       "id": "BKG-001",
       "group": "BKG",
-      "legacyIds": ["DES-004"],
+      "legacyIds": [
+        "DES-004"
+      ],
       "description": "Selected background or explicit flat treatment renders visibly with sufficient text contrast and mobile safety.",
       "scope": "all-routes-and-viewports",
       "applicabilityPredicate": "hasBackgroundPlan",
@@ -239,10 +329,14 @@
       "inspector": "visual/background",
       "severity": "blocker",
       "thresholdKey": null,
-      "requiredEvidence": ["background-plan.json", "computed-background", "screenshots"],
+      "requiredEvidence": [
+        "background-plan.json",
+        "computed-background",
+        "screenshots"
+      ],
       "exceptionPolicy": "none",
-      "positiveTest": "tests/browser/inspectors.test.mjs#background-rendered",
-      "negativeTest": "tests/mutation/matrix.test.mjs#missing-planned-background"
+      "positiveTest": "tests/browser/m08-inspectors.test.mjs#28-inspectors",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#missing-planned-background"
     },
     {
       "id": "FX-001",
@@ -255,15 +349,21 @@
       "inspector": "behavior/effects",
       "severity": "blocker",
       "thresholdKey": "maximumDesktopImmersiveWebGLContexts",
-      "requiredEvidence": ["gpu-context-count", "canvas-pixel-probe", "nogpu-fallback-shot"],
+      "requiredEvidence": [
+        "gpu-context-count",
+        "canvas-pixel-probe",
+        "nogpu-fallback-shot"
+      ],
       "exceptionPolicy": "none",
-      "positiveTest": "tests/browser/effects.test.mjs#webgl-budget-and-fallback",
-      "negativeTest": "tests/mutation/matrix.test.mjs#excessive-webgl-contexts"
+      "positiveTest": "tests/browser/m06-choreography-effects.test.mjs#orbital-canvas-reduced-motion",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#excessive-webgl-contexts"
     },
     {
       "id": "MED-001",
       "group": "MED",
-      "legacyIds": ["UI-006"],
+      "legacyIds": [
+        "UI-006"
+      ],
       "description": "Media assets decode with reserved dimensions and alt text, icons render cleanly with proper aria labels, and diagrams supply accessible alternatives.",
       "scope": "pages-with-media-icons-diagrams",
       "applicabilityPredicate": "hasMediaOrIconsOrDiagrams",
@@ -271,10 +371,14 @@
       "inspector": "visual/media",
       "severity": "blocker",
       "thresholdKey": "brokenRequiredAssetsAllowed",
-      "requiredEvidence": ["image-dimensions", "svg-check", "diagram-check"],
+      "requiredEvidence": [
+        "image-dimensions",
+        "svg-check",
+        "diagram-check"
+      ],
       "exceptionPolicy": "user_requested_demo_or_style",
-      "positiveTest": "tests/browser/inspectors.test.mjs#media-icons-diagrams",
-      "negativeTest": "tests/mutation/matrix.test.mjs#broken-img-or-unlabeled-svg"
+      "positiveTest": "tests/browser/m06-choreography-effects.test.mjs#accessible-bar-chart",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#broken-img-or-unlabeled-svg"
     },
     {
       "id": "TYP-001",
@@ -287,15 +391,21 @@
       "inspector": "visual/type",
       "severity": "blocker",
       "thresholdKey": null,
-      "requiredEvidence": ["document-fonts", "clipping-check", "screenshots"],
+      "requiredEvidence": [
+        "document-fonts",
+        "clipping-check",
+        "screenshots"
+      ],
       "exceptionPolicy": "none",
-      "positiveTest": "tests/browser/inspectors.test.mjs#type-loaded",
-      "negativeTest": "tests/mutation/matrix.test.mjs#broken-font-or-clipped-heading"
+      "positiveTest": "tests/browser/m08-inspectors.test.mjs#28-inspectors",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#clipped-heading"
     },
     {
       "id": "CPY-001",
       "group": "CPY",
-      "legacyIds": ["MOT-006"],
+      "legacyIds": [
+        "MOT-006"
+      ],
       "description": "Visible copy avoids placeholders, fabricated claims/metrics, repeated headings, vague CTAs, and unlabeled simulations.",
       "scope": "all-routes",
       "applicabilityPredicate": "hasRenderedDom",
@@ -303,15 +413,20 @@
       "inspector": "static/copy",
       "severity": "blocker",
       "thresholdKey": null,
-      "requiredEvidence": ["extracted-copy", "copy-findings"],
+      "requiredEvidence": [
+        "extracted-copy",
+        "copy-findings"
+      ],
       "exceptionPolicy": "user_requested_demo_or_style",
-      "positiveTest": "tests/unit/copy.test.mjs#technical-terms-allowed",
-      "negativeTest": "tests/mutation/matrix.test.mjs#placeholder-or-fake-metric"
+      "positiveTest": "tests/regression/v3-parity.test.mjs#technical-terms-allowed",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#placeholder-or-fake-metric"
     },
     {
       "id": "A11Y-001",
       "group": "A11Y",
-      "legacyIds": ["FUNC-003"],
+      "legacyIds": [
+        "FUNC-003"
+      ],
       "description": "Pages pass axe-core without critical/serious violations, preserve keyboard Tab order and focus-visible indicators, and provide accessible names.",
       "scope": "all-routes-and-states",
       "applicabilityPredicate": "hasRenderedDom",
@@ -319,15 +434,20 @@
       "inspector": "quality/accessibility",
       "severity": "blocker",
       "thresholdKey": null,
-      "requiredEvidence": ["axe-results", "keyboard-focus-probe"],
+      "requiredEvidence": [
+        "axe-results",
+        "keyboard-focus-probe"
+      ],
       "exceptionPolicy": "none",
-      "positiveTest": "tests/browser/inspectors.test.mjs#a11y-pass",
-      "negativeTest": "tests/mutation/matrix.test.mjs#missing-accessible-name"
+      "positiveTest": "tests/browser/m08-inspectors.test.mjs#28-inspectors",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#missing-accessible-name"
     },
     {
       "id": "RESP-001",
       "group": "RESP",
-      "legacyIds": ["FUNC-002"],
+      "legacyIds": [
+        "FUNC-002"
+      ],
       "description": "Layouts adapt cleanly across all canonical viewports [320,390,768,1024,1440], 200% text zoom, and long-label stress with zero unintended horizontal overflow.",
       "scope": "all-canonical-viewports",
       "applicabilityPredicate": "hasRenderedDom",
@@ -335,15 +455,22 @@
       "inspector": "quality/responsive",
       "severity": "blocker",
       "thresholdKey": "horizontalOverflowTolerancePx",
-      "requiredEvidence": ["viewport-measurements", "resilience-stress", "screenshots"],
+      "requiredEvidence": [
+        "viewport-measurements",
+        "resilience-stress",
+        "screenshots"
+      ],
       "exceptionPolicy": "none",
-      "positiveTest": "tests/browser/inspectors.test.mjs#responsive-zero-overflow",
-      "negativeTest": "tests/mutation/matrix.test.mjs#overflow-320-390"
+      "positiveTest": "tests/browser/m08-inspectors.test.mjs#28-inspectors",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#overflow-320-390"
     },
     {
       "id": "FUNC-001",
       "group": "FUNC",
-      "legacyIds": ["FUNC-001", "FUNC-004"],
+      "legacyIds": [
+        "FUNC-001",
+        "FUNC-004"
+      ],
       "description": "All required user journeys execute with non-empty assertions, zero console/page errors, zero failed network assets, and valid state changes.",
       "scope": "all-required-routes-and-tasks",
       "applicabilityPredicate": "hasRequiredTasks",
@@ -351,15 +478,21 @@
       "inspector": "behavior/interactions",
       "severity": "blocker",
       "thresholdKey": "requiredFunctionalPassRate",
-      "requiredEvidence": ["interaction-assertions", "console-log", "network-log"],
+      "requiredEvidence": [
+        "interaction-assertions",
+        "console-log",
+        "network-log"
+      ],
       "exceptionPolicy": "none",
-      "positiveTest": "tests/browser/inspectors.test.mjs#interactions-pass",
-      "negativeTest": "tests/mutation/matrix.test.mjs#empty-assertions-or-dead-click"
+      "positiveTest": "tests/browser/m05-adapters.test.mjs#adapter-click-verification",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#dead-click"
     },
     {
       "id": "PERF-001",
       "group": "PERF",
-      "legacyIds": ["FUNC-005"],
+      "legacyIds": [
+        "FUNC-005"
+      ],
       "description": "Transfer bytes and lab performance observations stay within the active domain profile budget.",
       "scope": "all-routes",
       "applicabilityPredicate": "hasRenderedDom",
@@ -367,15 +500,20 @@
       "inspector": "quality/performance",
       "severity": "blocker",
       "thresholdKey": null,
-      "requiredEvidence": ["lab-perf-metrics", "environment"],
+      "requiredEvidence": [
+        "lab-perf-metrics",
+        "environment"
+      ],
       "exceptionPolicy": "explicit_user_budget_change",
-      "positiveTest": "tests/browser/inspectors.test.mjs#perf-within-budget",
-      "negativeTest": "tests/mutation/matrix.test.mjs#payload-over-budget"
+      "positiveTest": "tests/browser/m08-inspectors.test.mjs#28-inspectors",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#payload-over-budget"
     },
     {
       "id": "ORI-001",
       "group": "ORI",
-      "legacyIds": ["DES-006"],
+      "legacyIds": [
+        "DES-006"
+      ],
       "description": "Structural fingerprints and independent review verify brief-specific originality rather than cohort template collapse.",
       "scope": "expressive-and-full-builds",
       "applicabilityPredicate": "isNewBuild",
@@ -383,10 +521,14 @@
       "inspector": "quality/originality",
       "severity": "blocker",
       "thresholdKey": "minimumFullReviewScore",
-      "requiredEvidence": ["fingerprint.json", "review.json", "screenshots"],
+      "requiredEvidence": [
+        "fingerprint.json",
+        "review.json",
+        "screenshots"
+      ],
       "exceptionPolicy": "shared_product_design_system",
-      "positiveTest": "tests/unit/originality.test.mjs#fingerprint-diverse",
-      "negativeTest": "tests/mutation/matrix.test.mjs#cloned-fingerprint"
+      "positiveTest": "tests/integration/m10-tournaments-surgery.test.mjs#cohort-diversity",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#cloned-fingerprint"
     },
     {
       "id": "LIC-001",
@@ -399,15 +541,26 @@
       "inspector": "static/provenance",
       "severity": "blocker",
       "thresholdKey": null,
-      "requiredEvidence": ["THIRD_PARTY_NOTICES.md", "provenance-records"],
+      "requiredEvidence": [
+        "THIRD_PARTY_NOTICES.md",
+        "provenance-records"
+      ],
       "exceptionPolicy": "none",
       "positiveTest": "tests/catalog/catalog.test.mjs#license-notices",
-      "negativeTest": "tests/mutation/matrix.test.mjs#unlicensed-asset"
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#unlicensed-asset"
     },
     {
       "id": "AUD-001",
       "group": "AUD",
-      "legacyIds": ["AUD-001", "AUD-002", "AUD-003", "AUD-004", "AUD-008", "AUD-009", "AUD-010"],
+      "legacyIds": [
+        "AUD-001",
+        "AUD-002",
+        "AUD-003",
+        "AUD-004",
+        "AUD-008",
+        "AUD-009",
+        "AUD-010"
+      ],
       "description": "Evidence hashes, unique screenshot paths, policy digests, and independent review seals are fresh, untampered, and fail closed.",
       "scope": "audit-and-gate",
       "applicabilityPredicate": "hasAuditRun",
@@ -415,15 +568,22 @@
       "inspector": "evidence/verify",
       "severity": "blocker",
       "thresholdKey": "mandatoryBlockedAllowed",
-      "requiredEvidence": ["evidence/verify-report", "gate.json"],
+      "requiredEvidence": [
+        "evidence/verify-report",
+        "gate.json"
+      ],
       "exceptionPolicy": "none",
-      "positiveTest": "tests/unit/gate.test.mjs#sealed-gate",
-      "negativeTest": "tests/mutation/matrix.test.mjs#stale-seal-or-self-review"
+      "positiveTest": "tests/unit/m09-gate-review.test.mjs#sealed-gate",
+      "negativeTest": "tests/mutation/m08-mutation-matrix.test.mjs#stale-seal-or-self-review"
     },
     {
       "id": "LEARN-001",
       "group": "LEARN",
-      "legacyIds": ["AUD-005", "AUD-006", "AUD-007"],
+      "legacyIds": [
+        "AUD-005",
+        "AUD-006",
+        "AUD-007"
+      ],
       "description": "Skill promotions and benchmark claims require multi-brief evidence, zero regressions, zero threshold weakening, and honest holdout labeling.",
       "scope": "skill-improvement-and-benchmarks",
       "applicabilityPredicate": "isSkillImprovementOrBenchmark",
@@ -431,10 +591,14 @@
       "inspector": "static/artifacts",
       "severity": "blocker",
       "thresholdKey": null,
-      "requiredEvidence": ["experiments/ledger.jsonl", "regression-matrix", "cohort-manifest"],
+      "requiredEvidence": [
+        "experiments/ledger.jsonl",
+        "regression-matrix",
+        "cohort-manifest"
+      ],
       "exceptionPolicy": "none",
-      "positiveTest": "tests/unit/learning.test.mjs#valid-promotion",
-      "negativeTest": "tests/mutation/matrix.test.mjs#disclosed-holdout-mislabeled"
+      "positiveTest": "tests/unit/m11-learning.test.mjs#valid-promotion",
+      "negativeTest": "tests/unit/m11-learning.test.mjs#holdout-leakage-blocked"
     }
   ]
 }

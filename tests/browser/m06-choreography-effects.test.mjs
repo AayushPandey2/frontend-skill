@@ -7,10 +7,9 @@ import { createRequire } from "node:module";
 
 import { SKILL_ROOT, CATALOG_ROOT } from "../../skills/formforge/scripts/lib/core/paths.mjs";
 import { evaluateMotionBudget } from "../../skills/formforge/scripts/lib/choreography/budgets.mjs";
-import { buildMotionTimeline } from "../../skills/formforge/scripts/lib/choreography/timeline.mjs";
 
-const require = createRequire(import.meta.url);
-const { chromium } = require(path.join(SKILL_ROOT, "node_modules/playwright"));
+const require = createRequire(path.join(SKILL_ROOT, "package.json"));
+const { chromium } = require("playwright");
 
 test("motion budget enforces static-family cap on expressive builds and exempts quiet builds", () => {
   const fourStatic = [1, 2, 3, 4].map((i) => ({
@@ -27,9 +26,6 @@ test("motion budget enforces static-family cap on expressive builds and exempts 
   const quiet = evaluateMotionBudget({ motionProfile: "quiet" }, fourStatic);
   assert.equal(quiet.staticLimitExceeded, false);
   assert.equal(quiet.withinBudget, true);
-
-  const tl = buildMotionTimeline({ runId: "r1", motionProfile: "expressive" }, { motionPersonality: "precise-mechanical" }, fourStatic);
-  assert.equal(tl.events.length, 4);
 });
 
 test("new creative catalog demos pass interactive and reduced-motion browser checks", async (t) => {

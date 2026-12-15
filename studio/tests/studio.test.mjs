@@ -20,7 +20,7 @@ describe("M12 Formforge Studio", () => {
       assert.equal(health.ok, true);
 
       const cat = await fetch(`${srv.baseUrl}/api/catalog`).then((r) => r.json());
-      assert.ok(cat.total >= 329);
+      assert.ok(cat.total >= 165);
 
       const prov = await fetch(`${srv.baseUrl}/api/provenance?id=bg-fine-grid`).then((r) => r.json());
       assert.equal(prov.id, "bg-fine-grid");
@@ -28,6 +28,11 @@ describe("M12 Formforge Studio", () => {
 
       const missing = await fetch(`${srv.baseUrl}/api/item?id=does-not-exist`);
       assert.equal(missing.status, 404);
+
+      const xssProbe = await fetch(`${srv.baseUrl}/api/catalog?q=${encodeURIComponent("<img src=x onerror=alert(1)>")}`);
+      assert.equal(xssProbe.status, 200);
+      const rootHtml = await fetch(`${srv.baseUrl}/`).then((r) => r.text());
+      assert.equal(rootHtml.includes("grid.innerHTML"), false);
 
       const browser = await pw.chromium.launch({ headless: true });
       const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });

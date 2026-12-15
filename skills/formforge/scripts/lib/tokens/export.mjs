@@ -97,6 +97,8 @@ export function buildTokenSystem(selectedItems, dna, brand = null) {
         accent: { $type: "color", $value: "{primitive.color.accent}" },
         onAccent: { $type: "color", $value: "{primitive.color.accentOn}" },
         focus: { $type: "color", $value: "{primitive.color.focus}" },
+        danger: { $type: "color", $value: "{primitive.color.danger}" },
+        onDanger: { $type: "color", $value: "{primitive.color.dangerOn}" },
       },
     },
     component: {
@@ -127,6 +129,8 @@ export function buildTokenSystem(selectedItems, dna, brand = null) {
     accentOn: resolved["semantic.ink.onAccent"],
     border: resolved["semantic.surface.border"],
     focus: resolved["semantic.ink.focus"],
+    danger: resolved["semantic.ink.danger"],
+    dangerOn: resolved["semantic.ink.onDanger"],
     displayFamily: resolved["primitive.typography.displayFamily"],
     bodyFamily: resolved["primitive.typography.bodyFamily"],
     monoFamily: resolved["primitive.typography.monoFamily"],

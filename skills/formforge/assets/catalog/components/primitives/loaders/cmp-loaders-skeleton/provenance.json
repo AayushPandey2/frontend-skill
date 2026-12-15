@@ -1,12 +1,11 @@
 {
   "id": "cmp-loaders-skeleton",
-  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "provenanceType": "ORIGINAL_V5",
   "license": "MIT",
-  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
-  "sourceUrl": "https://uiverse.io/Admin12121/horrible-hound-96",
-  "author": "Admin12121",
-  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
-  "rawSourceSha256": "d65db3f10ff99936b1901896bd6d6ae43f832a79ab75db90951f3463b3fce8aa",
-  "adaptedSha256": "345595b33a12d6394fa443a8f374241411f9a0f50bb2f1a6d41e019021563b6c",
-  "legacyVersionHash": "345595b33a12d6394fa443a8f374241411f9a0f50bb2f1a6d41e019021563b6c"
+  "notice": "Copyright (c) Formforge Contributors — MIT License",
+  "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/loaders/cmp-loaders-skeleton",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "8a5314a3e68a02ee8404ab92781c276753b01ffdecc3497f873a5f683a7f5b42",
+  "adaptedSha256": "8a5314a3e68a02ee8404ab92781c276753b01ffdecc3497f873a5f683a7f5b42"
 }

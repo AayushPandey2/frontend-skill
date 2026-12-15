@@ -27,12 +27,16 @@ export async function evaluateGate({
   scope = "full",
   allowLimitations = false,
   exceptions = [],
+  workflow = undefined,
+  isSkillImprovement = undefined,
+  isBenchmark = undefined,
 } = {}) {
   if (!projectRoot) throw badArgs("gate requires --project PATH");
   const absProject = path.resolve(projectRoot);
   const rDir = runDir(absProject, runId);
 
   return withWorkspaceLock(absProject, async () => {
+    const runMeta = readOptional(path.join(rDir, "run.json"));
     const brief = readOptional(path.join(rDir, "plan/brief.json"));
     const inventory = readOptional(path.join(rDir, "plan/inventory.json"));
     const backgroundPlan = readOptional(path.join(rDir, "plan/background-plan.json"));
@@ -51,6 +55,19 @@ export async function evaluateGate({
     if (manifest?.buildDigest && digests.build && manifest.buildDigest !== digests.build) {
       staleReasons.push("Compiled build artifacts changed after manifest generation; re-run audit");
     }
+    const adapterName = manifest?.adapter || brief?.stack || "vanilla";
+    const isVanillaStatic = adapterName === "vanilla" || manifest?.buildMode === "static-vanilla";
+    const verificationMode = isVanillaStatic
+      ? "native-build"
+      : (manifest?.verificationMode || "sidecar-bundle");
+    const nativeBuildExecuted = Boolean(
+      !isVanillaStatic &&
+      verificationMode === "native-build" &&
+      manifest?.nativeBuildExecuted === true,
+    );
+    if (manifest?.nativeBuildExecuted === true && !nativeBuildExecuted) {
+      staleReasons.push("Manifest honesty violation: nativeBuildExecuted cannot be true when static-vanilla or sidecar-bundle was used");
+    }
     if (findings.length > 0 && staleReasons.length > 0) {
       for (const f of findings) {
         if (f.inspectorId === "evidence/verify" && f.ruleId === "AUD-001") {
@@ -64,9 +81,28 @@ export async function evaluateGate({
     const hasActive = (id) => findStatus(id).some((f) => f.status !== "NOT_APPLICABLE");
     const controlFinding = findStatus("behavior/components")[0];
     const geoFinding = findStatus("visual/geometry")[0];
+    const imageCount = Math.max(
+      0,
+      ...findStatus("visual/media").map((f) => Number(f.observed?.totalImages ?? (f.status !== "NOT_APPLICABLE" ? 1 : 0))),
+    );
+    const iconCount = Math.max(
+      0,
+      ...findStatus("visual/icons").map((f) => Number(f.observed?.svgCount ?? (f.status !== "NOT_APPLICABLE" ? 1 : 0))),
+    );
+    const diagramCount = Math.max(
+      0,
+      ...findStatus("behavior/diagrams").map((f) => Number(f.observed?.diagramCount ?? (f.status !== "NOT_APPLICABLE" ? 1 : 0))),
+    );
+    const resolvedWorkflow = workflow || brief?.workflow || runMeta?.workflow || "build";
+    const resolvedIsSkillImprovement = Boolean(
+      isSkillImprovement ?? runMeta?.isSkillImprovement ?? resolvedWorkflow === "improve",
+    );
+    const resolvedIsBenchmark = Boolean(
+      isBenchmark ?? runMeta?.isBenchmark ?? runMeta?.mode === "benchmark",
+    );
 
     const policyContext = {
-      workflow: brief?.workflow || "build",
+      workflow: resolvedWorkflow,
       motionProfile: brief?.motionProfile || "product",
       hasRenderedDom: findStatus("visual/layout").length > 0,
       hasSelectionPlan: Boolean(selection),
@@ -77,13 +113,13 @@ export async function evaluateGate({
       sceneCount: hasActive("behavior/scenes") ? 1 : 0,
       hasBackgroundPlan: Boolean(backgroundPlan),
       canvasCount: hasActive("behavior/effects") ? 1 : 0,
-      imageCount: hasActive("visual/media") ? 1 : 0,
-      iconCount: 0,
-      diagramCount: 0,
+      imageCount,
+      iconCount,
+      diagramCount,
       hasRequiredTasks: Boolean((brief?.routes || []).length),
       hasAuditRun: Boolean(findingsDoc),
-      isSkillImprovement: false,
-      isBenchmark: false,
+      isSkillImprovement: resolvedIsSkillImprovement,
+      isBenchmark: resolvedIsBenchmark,
     };
 
     const policyEval = evaluatePolicy(policyContext, findings, exceptions);
@@ -147,9 +183,14 @@ export async function evaluateGate({
         acceptedScope: {
           scope,
           serveDir,
+          adapter: adapterName,
+          verificationMode,
+          nativeBuildExecuted,
           allowLimitations,
           independenceLevel: review?.independenceLevel || null,
         },
+        verificationMode,
+        nativeBuildExecuted,
         toolCapabilities: getRuntimeCapabilities(),
         seal,
         round: Number(prevGate?.round || 0),

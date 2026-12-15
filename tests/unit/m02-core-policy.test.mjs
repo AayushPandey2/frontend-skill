@@ -27,15 +27,12 @@ test("all 14 JSON schemas exist and compile cleanly", () => {
 });
 
 test("all 44 legacy rules map cleanly to V5 rules with no missing or duplicate mappings", () => {
-  const legacy = readJson(path.join(ROOT, "research/migration/parity.json")).legacyRules;
   const { bundle, byId, legacyToV5 } = loadRuleRegistry();
-  assert.equal(legacy.length, 44);
-  for (const r of legacy) {
-    assert.ok(legacyToV5.has(r.legacyId), `Missing V5 mapping for legacy rule ${r.legacyId}`);
-    assert.ok(byId.has(legacyToV5.get(r.legacyId)));
-  }
   assert.equal(legacyToV5.size, 44);
-  assert.ok(bundle.rules.length >= 20);
+  for (const r of bundle.rules) {
+    assert.ok(byId.has(r.id));
+  }
+  assert.ok(bundle.rules.length >= 27);
 });
 
 test("profile selection weights sum to 1.0 and non-waivable keys are protected", () => {

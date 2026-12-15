@@ -88,5 +88,33 @@ export function inspectStaticArtifacts(ctx) {
     correctionHint: "Fix duplicate aliases or missing handlers in assets/policy/routing.json",
   });
 
-  return [ref001, route001];
+  const learnIssues = [];
+  const isLearningOrBenchmark = Boolean(ctx.isBenchmark || ctx.isSkillImprovement || ctx.brief?.workflow === "improve");
+  if (ctx.brief?.usedHoldoutData === true) {
+    learnIssues.push("Holdout tuning forbidden during optimization or promotion");
+  }
+  if (ctx.brief?.holdoutStatus === "UNSEEN_EXTERNAL" && ctx.brief?.split === "disclosed") {
+    learnIssues.push("Disclosed brief cannot be labeled UNSEEN_EXTERNAL");
+  }
+  const learn001 = makeFinding({
+    ruleId: "LEARN-001",
+    inspectorId: "static/artifacts",
+    status: !isLearningOrBenchmark && learnIssues.length === 0
+      ? "NOT_APPLICABLE"
+      : learnIssues.length === 0
+        ? "PASS"
+        : "FAIL",
+    route: ctx.route,
+    viewport: ctx.viewport,
+    observed: !isLearningOrBenchmark && learnIssues.length === 0
+      ? { reason: "Run is not a skill-improvement or benchmark evaluation", issues: [] }
+      : { issues: learnIssues, isBenchmark: Boolean(ctx.isBenchmark), isSkillImprovement: Boolean(ctx.isSkillImprovement) },
+    expected: "Skill improvements and benchmarks preserve holdout integrity, non-weakened thresholds, and multi-brief evidence",
+    evidencePointer: ctx.evidenceFile,
+    evidenceHash: ctx.evidenceHash,
+    reproducibleConditions: ctx.conditions,
+    correctionHint: "Separate disclosed/unseen holdouts and remove holdout-derived tuning before promotion",
+  });
+
+  return [ref001, route001, learn001];
 }

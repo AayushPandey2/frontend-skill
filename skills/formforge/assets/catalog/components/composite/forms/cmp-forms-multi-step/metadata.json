@@ -4,18 +4,19 @@
   "version": "5.0.0",
   "category": "components",
   "family": "forms",
-  "semanticRole": "forms",
-  "summary": "3-Step Stateful Onboarding Wizard Form",
+  "semanticRole": "form",
+  "summary": "Two-Step Progressive Configuration Form",
   "intentTags": [
-    "forms",
-    "multi-step"
+    "form",
+    "wizard",
+    "steps"
   ],
   "domainTags": [
     "*"
   ],
   "styleDescriptors": {
     "density": 0.5,
-    "motionEnergy": 0.55
+    "motionEnergy": 0.1
   },
   "density": "balanced",
   "geometry": "rounded",
@@ -30,6 +31,7 @@
   ],
   "requiredStates": [
     "default",
+    "hover",
     "active",
     "focus-visible"
   ],
@@ -37,12 +39,10 @@
     "disabled",
     "loading"
   ],
-  "motionClass": "state",
-  "motionTriggers": [
-    "step/submit-state"
-  ],
+  "motionClass": "static",
+  "motionTriggers": [],
   "motionTiming": {
-    "durationMs": 241,
+    "durationMs": 0,
     "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
     "interruptionSafe": true
   },
@@ -60,10 +60,10 @@
   "responsiveConstraints": {
     "minWidthPx": 320,
     "mobileSafe": true,
-    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
   },
   "resourceCost": {
-    "bytes": 4745,
+    "bytes": 2459,
     "webglContexts": 0,
     "tier": "low"
   },
@@ -76,24 +76,24 @@
   "demo": "demo/index.html",
   "testCases": "cases.json",
   "provenance": {
-    "type": "UPSTREAM_MIT_ADAPTED",
+    "type": "ORIGINAL_V5",
     "license": "MIT",
-    "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
-    "sourceUrl": "https://uiverse.io/JkHuger/afraid-frog-82",
-    "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
-    "author": "JkHuger"
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/composite/forms/cmp-forms-multi-step",
+    "upstreamCommit": null,
+    "author": "Formforge"
   },
   "contentHashes": {
-    "sourceSha256": "b959e2522ff0b7a2a63520bf97b9d460676532b9428a4cdd34e9c50021afbd19",
-    "adaptedSha256": "dd2cf3fe81d4113445e136a02d47a4a812bd8ba4d4f7a8eee1df26c7b4f65c9b"
+    "sourceSha256": "454c6c9c760d91ddaa1eb3aced1ddf3b0dcfd5a9d6e11738bc51f83ed6e9d912",
+    "adaptedSha256": "454c6c9c760d91ddaa1eb3aced1ddf3b0dcfd5a9d6e11738bc51f83ed6e9d912"
   },
   "authorPriors": {
-    "estimatedCraft": 0.78
+    "estimatedCraft": 0.88
   },
   "observedQuality": null,
   "validationStatus": "accepted",
   "legacyId": "cmp-forms-multi-step",
   "signatureSelectors": [
-    ".ff-for-multi-step"
+    ".ff-frm-stp"
   ]
 }

@@ -10,20 +10,28 @@ import { validateCatalog } from "../../skills/formforge/scripts/lib/catalog/vali
 import { detectDependencyCycles, resolveDependencyClosure } from "../../skills/formforge/scripts/lib/catalog/graph.mjs";
 import { exportCatalogSelection } from "../../skills/formforge/scripts/lib/catalog/export.mjs";
 
-test("all 300 migrated catalog assets pass schema, hash, license, and family motion validation", () => {
+test("all 169 curated catalog assets pass schema, hash, license, and zero-harness-glue validation", () => {
   const res = validateCatalog();
   assert.equal(res.valid, true, res.errors.join("\n"));
-  assert.ok(res.checked >= 329);
+  assert.ok(res.checked >= 165);
 
   const idx = loadCatalogIndex();
-  assert.ok(idx.totalItems >= 329);
-  assert.ok(idx.acceptedItems >= 329);
+  assert.ok(idx.totalItems >= 165);
+  assert.ok(idx.acceptedItems >= 165);
 
-  // Verify no hardcoded score=97 leaks into V5 catalog metadata
+  // Verify no hardcoded score=97 leaks into V5 catalog metadata and zero #ff-log harness glue exists
   const sample = getCatalogItemById("cmp-buttons-animated-cta");
   assert.equal(sample.score, undefined);
   assert.equal(sample.observedQuality, null);
   assert.ok(sample.authorPriors.estimatedCraft > 0 && sample.authorPriors.estimatedCraft <= 1);
+
+  const items = loadAllCatalogItems({ includeAllStatuses: true });
+  for (const item of items) {
+    for (const rel of item.implementationEntries || []) {
+      const txt = fs.readFileSync(path.join(item._absDir, rel), "utf8");
+      assert.equal(txt.includes("ff-log"), false, `Forbidden #ff-log glue in ${item.id}/${rel}`);
+    }
+  }
 });
 
 test("dependency graph detects cycles and resolves closures cleanly", () => {

@@ -21,7 +21,7 @@ const EXPANDED = [
 
 describe("M14 Expanded Framework Adapters (next, vue, svelte, astro)", () => {
   for (const spec of EXPANDED) {
-    it(`${spec.stack} compiles native framework files and passes 5-viewport Chromium audit with 100% usage`, () => {
+    it(`${spec.stack} scaffolds framework sources, audits sidecar bundle in Chromium, and records honest verificationMode`, () => {
       const proj = fs.mkdtempSync(path.join(os.tmpdir(), `ff-m14-${spec.stack}-`));
       try {
         const briefPath = path.join(proj, "brief.json");
@@ -53,7 +53,10 @@ describe("M14 Expanded Framework Adapters (next, vue, svelte, astro)", () => {
 
         const gate = runCli(["gate", "--project", proj, "--run", runId, "--allow-limitations", "--json"]);
         assert.equal(gate.status, 0, gate.stderr || gate.stdout);
-        assert.equal(JSON.parse(gate.stdout).decision, "ACCEPTED_WITH_LIMITATIONS");
+        const gateJson = JSON.parse(gate.stdout);
+        assert.equal(gateJson.decision, "ACCEPTED_WITH_LIMITATIONS");
+        assert.equal(gateJson.verificationMode, "sidecar-bundle");
+        assert.equal(gateJson.nativeBuildExecuted, false);
       } finally {
         fs.rmSync(proj, { recursive: true, force: true });
       }

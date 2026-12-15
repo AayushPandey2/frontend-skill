@@ -1,12 +1,11 @@
 {
   "id": "cmp-dialogs-drawers-destructive",
-  "provenanceType": "ORIGINAL_ADAPTATION",
+  "provenanceType": "ORIGINAL_V5",
   "license": "MIT",
-  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
-  "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+  "notice": "Copyright (c) Formforge Contributors — MIT License",
+  "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/composite/dialogs-drawers/cmp-dialogs-drawers-destructive",
   "author": "Formforge",
   "upstreamCommit": null,
-  "rawSourceSha256": "df68cec6ca6774851e6cf8e1b64cda2eef6e72a1951a6f3f26b5c4bbd0f70d18",
-  "adaptedSha256": "ee3bcbb35b7df5b1f9dfc570270614aa774996d4d8982f0f2c12b3880988497a",
-  "legacyVersionHash": "ee3bcbb35b7df5b1f9dfc570270614aa774996d4d8982f0f2c12b3880988497a"
+  "rawSourceSha256": "51cb86c74da624eb4b23689d7d989929e0d5f3d00d730e6024de95201f1503af",
+  "adaptedSha256": "51cb86c74da624eb4b23689d7d989929e0d5f3d00d730e6024de95201f1503af"
 }

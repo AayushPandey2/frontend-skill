@@ -1,8 +1,61 @@
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { SKILL_ROOT } from "../../../../scripts/lib/core/paths.mjs";
+import { blockedError } from "../../../../scripts/lib/core/errors.mjs";
 import { writeAtomic } from "../../../../scripts/lib/core/io.mjs";
 import { readItemEntry } from "../../../../scripts/lib/catalog/load.mjs";
+
+export function runFrameworkBuild(projectRoot, { adapterName, binName, args = ["build"], modeName }, opts = {}) {
+  const candidates = process.platform === "win32" ? [`${binName}.cmd`, binName] : [binName];
+  const binPath = candidates
+    .map((name) => path.join(projectRoot, "node_modules/.bin", name))
+    .find((p) => fs.existsSync(p));
+
+  if (binPath) {
+    const res = spawnSync(binPath, args, { cwd: projectRoot, encoding: "utf8" });
+    if (res.status !== 0) {
+      throw Error(`${adapterName} native build (${binName} ${args.join(" ")}) failed: ${res.stderr || res.stdout || `exit ${res.status}`}`);
+    }
+    return {
+      built: true,
+      mode: modeName || binName,
+      verificationMode: "native-build",
+      nativeBuildExecuted: true,
+      compilerBinary: binPath,
+    };
+  }
+
+  if (opts.requireNativeBuild) {
+    throw blockedError(
+      `Native build requested for '${adapterName}' adapter, but toolchain binary '${binName}' is not installed in ${path.join(projectRoot, "node_modules/.bin")}.`,
+      { adapter: adapterName, expectedBinary: binName, verificationMode: "sidecar-bundle" },
+    );
+  }
+
+  return {
+    built: true,
+    mode: "sidecar-bundle",
+    verificationMode: "sidecar-bundle",
+    nativeBuildExecuted: false,
+    compilerBinary: null,
+  };
+}
+
+export function compactEmittedCss(css, { stripFallbackRoot = false } = {}) {
+  let out = String(css || "");
+  if (stripFallbackRoot) {
+    out = out.replace(/:where\(:root\)\s*\{[^}]*\}/g, "");
+  }
+  out = out
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*([{};,])\s*/g, "$1")
+    .replace(/:\s+/g, ":")
+    .replace(/;}/g, "}")
+    .trim();
+  return out ? `${out}\n` : "";
+}
 
 export const esc = (s) =>
   String(s || "")
@@ -73,8 +126,8 @@ export function emitFrameworkDistBundle({
   }
 
   const combinedTokens = `${tokens.css}\n${bgCss}\n`;
-  writeAtomic(path.join(distDir, "design-tokens.css"), combinedTokens);
-  writeAtomic(path.join(distDir, "system.css"), systemCss);
+  writeAtomic(path.join(distDir, "design-tokens.css"), compactEmittedCss(combinedTokens));
+  writeAtomic(path.join(distDir, "system.css"), compactEmittedCss(systemCss));
   writtenFiles.push("dist/design-tokens.css", "dist/system.css");
 
   const allComponents = depsClosure.filter((x) => x.category === "components");
@@ -88,7 +141,7 @@ export function emitFrameworkDistBundle({
     const jsEntry = includeJs ? (comp.implementationEntries || []).find((e) => e.endsWith(".mjs") || e.endsWith(".js")) : null;
     if (cssEntry) {
       const rel = `assets/${comp.id}/${path.basename(cssEntry)}`;
-      writeAtomic(path.join(distDir, rel), readItemEntry(comp, cssEntry));
+      writeAtomic(path.join(distDir, rel), compactEmittedCss(readItemEntry(comp, cssEntry), { stripFallbackRoot: true }));
       writtenFiles.push(`dist/${rel}`);
       componentCssLinks.push(`<link rel="stylesheet" href="${rel}">`);
     }

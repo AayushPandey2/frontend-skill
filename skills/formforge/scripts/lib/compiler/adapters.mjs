@@ -20,7 +20,7 @@ export function getAdapter(name = "vanilla") {
   const caps = getCapabilities().adapters;
   const spec = caps[name];
   if (!spec || spec.status !== "supported" || !ADAPTERS[name]) {
-    throw blockedError(`Adapter '${name}' is unavailable in this Formforge V5 distribution.`, {
+    throw blockedError(`Adapter '${name}' is unavailable in this Formforge distribution.`, {
       adapter: name,
       available: Object.entries(caps).filter(([, v]) => v.status === "supported").map(([k]) => k),
     });

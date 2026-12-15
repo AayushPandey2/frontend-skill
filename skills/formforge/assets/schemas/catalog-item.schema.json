@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://formforge.dev/schemas/catalog-item.schema.json",
-  "title": "Formforge V5 Catalog Asset Metadata",
+  "title": "Formforge Catalog Asset Metadata",
   "type": "object",
   "required": [
     "id", "schemaVersion", "version", "category", "family", "semanticRole", "summary",

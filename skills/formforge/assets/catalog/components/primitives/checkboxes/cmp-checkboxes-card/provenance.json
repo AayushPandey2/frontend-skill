@@ -1,0 +1,11 @@
+{
+  "id": "cmp-checkboxes-card",
+  "provenanceType": "ORIGINAL_V5",
+  "license": "MIT",
+  "notice": "Copyright (c) Formforge Contributors — MIT License",
+  "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/checkboxes/cmp-checkboxes-card",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "cb779c0e968c79cc548ca0c12809dbd8192e435df876a23b7ac3f6662a3940ee",
+  "adaptedSha256": "cb779c0e968c79cc548ca0c12809dbd8192e435df876a23b7ac3f6662a3940ee"
+}

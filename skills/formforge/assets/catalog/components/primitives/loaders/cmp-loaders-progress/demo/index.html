@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Determinate Progress Bar With Interactive Advance Control — cmp-loaders-progress</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+    .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+    .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+    .preview-stage[data-theme="dark"] {
+      --stage-bg: #111317; --stage-fg: #f3f4f6;
+      --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+      --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+      --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+      --ff-danger: #f87171; --ff-danger-on: #111317; --ff-error: var(--ff-danger);
+      --ff-success: #34d399; --ff-warning: #fbbf24;
+    }
+    .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+    [hidden] { display: none !important; }
+:where(:root){--ff-bg:#f6f5f0;--ff-surface:#ffffff;--ff-raised:#ebe8df;--ff-text:#16181a;--ff-muted:#525860;--ff-accent:#1d4ed8;--ff-accent-on:#ffffff;--ff-border:#cfc9bc;--ff-focus:#1d4ed8;--ff-danger:#b91c1c;--ff-danger-on:#ffffff;--ff-error:var(--ff-danger);--ff-success:#047857;--ff-warning:#92400e;--ff-radius:8px;--ff-duration:180ms;--ff-ease:cubic-bezier(0.22,1,0.36,1);}
+.ff-ldr-prog { display: grid; gap: 8px; max-width: 340px; padding: 0.85rem 1rem; border: 1px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-surface); }
+.ff-ldr-prog__row { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; }
+.ff-ldr-prog__pct { font-variant-numeric: tabular-nums; }
+.ff-ldr-prog__track { height: 10px; border-radius: 999px; background: var(--ff-raised); overflow: hidden; }
+.ff-ldr-prog__fill { height: 100%; background: var(--ff-accent); border-radius: 999px; transition: width var(--ff-duration) var(--ff-ease); }
+.ff-ldr-prog__btn { justify-self: start; min-height: 44px; padding: 0.45rem 0.9rem; border: 1px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-raised); color: var(--ff-text); font: 600 0.85rem/1 inherit; cursor: pointer; }
+.ff-ldr-prog, .ff-ldr-prog * { box-sizing: border-box; max-width: 100%; min-width: 0; }
+.ff-ldr-prog :focus-visible, .ff-ldr-prog:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-ldr-prog, .ff-ldr-prog * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-ldr-prog, .ff-ldr-prog * { forced-color-adjust: auto; } }
+
+  </style>
+</head>
+<body>
+  <main class="preview-shell" data-ff-component="cmp-loaders-progress">
+    <div class="preview-stage" data-theme="light">
+      <p class="stage-label">cmp-loaders-progress — Light Stage</p>
+      <div><div class="ff-ldr-prog"><div class="ff-ldr-prog__row"><span>Audit Coverage</span><output class="ff-ldr-prog__pct">60%</output></div><div class="ff-ldr-prog__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="Audit coverage"><div class="ff-ldr-prog__fill" style="width:60%"></div></div><button type="button" class="ff-ldr-prog__btn" data-ff-trigger="true">Advance Step</button></div></div>
+    </div>
+    <div class="preview-stage" data-theme="dark">
+      <p class="stage-label">cmp-loaders-progress — Dark Stage</p>
+      <div><div class="ff-ldr-prog"><div class="ff-ldr-prog__row"><span>Audit Coverage</span><output class="ff-ldr-prog__pct">60%</output></div><div class="ff-ldr-prog__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="Audit coverage"><div class="ff-ldr-prog__fill" style="width:60%"></div></div><button type="button" class="ff-ldr-prog__btn" data-ff-trigger="true">Advance Step</button></div></div>
+    </div>
+  </main>
+  <script type="module">
+document.querySelectorAll('.ff-ldr-prog').forEach(w => {
+  const bar = w.querySelector('[role="progressbar"]'), fill = w.querySelector('.ff-ldr-prog__fill'), pct = w.querySelector('.ff-ldr-prog__pct'), btn = w.querySelector('.ff-ldr-prog__btn');
+  btn?.addEventListener('click', () => {
+    const cur = Number(bar.getAttribute('aria-valuenow')) || 0;
+    const next = cur >= 100 ? 20 : cur + 20;
+    bar.setAttribute('aria-valuenow', String(next));
+    if (fill) fill.style.width = next + '%';
+    if (pct) pct.textContent = next + '%';
+  });
+});
+  </script>
+</body>
+</html>

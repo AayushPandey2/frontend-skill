@@ -1,0 +1,99 @@
+{
+  "id": "cmp-checkboxes-card",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "components",
+  "family": "checkboxes",
+  "semanticRole": "group",
+  "summary": "Selectable Checkbox Option Tile",
+  "intentTags": [
+    "checkboxes",
+    "card",
+    "tile"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5,
+    "motionEnergy": 0.1
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [
+    "default",
+    "hover",
+    "active",
+    "focus-visible"
+  ],
+  "optionalStates": [
+    "disabled",
+    "loading"
+  ],
+  "motionClass": "static",
+  "motionTriggers": [],
+  "motionTiming": {
+    "durationMs": 0,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "interruptionSafe": true
+  },
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static-instant-state",
+    "aria": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
+  },
+  "resourceCost": {
+    "bytes": 1864,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/component.html",
+  "implementationEntries": [
+    "implementation/component.html",
+    "implementation/component.css",
+    "implementation/component.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": "cases.json",
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/checkboxes/cmp-checkboxes-card",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "cb779c0e968c79cc548ca0c12809dbd8192e435df876a23b7ac3f6662a3940ee",
+    "adaptedSha256": "cb779c0e968c79cc548ca0c12809dbd8192e435df876a23b7ac3f6662a3940ee"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.88
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "cmp-checkboxes-card",
+  "signatureSelectors": [
+    ".ff-chk-tile"
+  ]
+}

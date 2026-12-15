@@ -5,11 +5,12 @@
     {
       "name": "initial-visible",
       "states": [
-        "off",
-        "on",
+        "default",
+        "hover",
+        "active",
         "focus-visible"
       ],
-      "expectVisible": ".ff-swi-labeled",
+      "expectVisible": ".ff-sw-lbl",
       "expectRoundedMinPx": 4,
       "keyboard": true
     }

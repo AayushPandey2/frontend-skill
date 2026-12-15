@@ -1,12 +1,11 @@
 {
   "id": "cmp-selects-comboboxes-native",
-  "provenanceType": "ORIGINAL_ADAPTATION",
+  "provenanceType": "ORIGINAL_V5",
   "license": "MIT",
-  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
-  "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+  "notice": "Copyright (c) Formforge Contributors — MIT License",
+  "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/selects-comboboxes/cmp-selects-comboboxes-native",
   "author": "Formforge",
   "upstreamCommit": null,
-  "rawSourceSha256": "bf13abda809c88fe754cda6f5c3c7071a30e7e19e399436ef7d5a632537c017c",
-  "adaptedSha256": "b6c1f8a92abd35a56fdab785e062ff78220efcb7842104a6ca073ac4b28be98d",
-  "legacyVersionHash": "b6c1f8a92abd35a56fdab785e062ff78220efcb7842104a6ca073ac4b28be98d"
+  "rawSourceSha256": "19afca0b4695d242418f98c6d4521ad7c9820154c87658add430472a19d8f092",
+  "adaptedSha256": "19afca0b4695d242418f98c6d4521ad7c9820154c87658add430472a19d8f092"
 }

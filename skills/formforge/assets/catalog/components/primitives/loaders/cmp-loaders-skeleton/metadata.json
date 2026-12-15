@@ -4,18 +4,19 @@
   "version": "5.0.0",
   "category": "components",
   "family": "loaders",
-  "semanticRole": "loaders",
-  "summary": "Skeleton Card + Refresh Trigger",
+  "semanticRole": "status",
+  "summary": "Toggleable Loaded-State Preview Without Stuck Aria-Busy",
   "intentTags": [
-    "loaders",
-    "skeleton"
+    "loader",
+    "skeleton",
+    "async"
   ],
   "domainTags": [
     "*"
   ],
   "styleDescriptors": {
     "density": 0.5,
-    "motionEnergy": 0.55
+    "motionEnergy": 0.1
   },
   "density": "balanced",
   "geometry": "rounded",
@@ -30,6 +31,7 @@
   ],
   "requiredStates": [
     "default",
+    "hover",
     "active",
     "focus-visible"
   ],
@@ -37,13 +39,11 @@
     "disabled",
     "loading"
   ],
-  "motionClass": "ambient",
-  "motionTriggers": [
-    "loading-active"
-  ],
+  "motionClass": "static",
+  "motionTriggers": [],
   "motionTiming": {
-    "durationMs": 650,
-    "easing": "linear",
+    "durationMs": 0,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
     "interruptionSafe": true
   },
   "accessibilityContract": {
@@ -60,10 +60,10 @@
   "responsiveConstraints": {
     "minWidthPx": 320,
     "mobileSafe": true,
-    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
   },
   "resourceCost": {
-    "bytes": 2040,
+    "bytes": 1855,
     "webglContexts": 0,
     "tier": "low"
   },
@@ -76,24 +76,24 @@
   "demo": "demo/index.html",
   "testCases": "cases.json",
   "provenance": {
-    "type": "UPSTREAM_MIT_ADAPTED",
+    "type": "ORIGINAL_V5",
     "license": "MIT",
-    "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
-    "sourceUrl": "https://uiverse.io/Admin12121/horrible-hound-96",
-    "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
-    "author": "Admin12121"
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/loaders/cmp-loaders-skeleton",
+    "upstreamCommit": null,
+    "author": "Formforge"
   },
   "contentHashes": {
-    "sourceSha256": "d65db3f10ff99936b1901896bd6d6ae43f832a79ab75db90951f3463b3fce8aa",
-    "adaptedSha256": "345595b33a12d6394fa443a8f374241411f9a0f50bb2f1a6d41e019021563b6c"
+    "sourceSha256": "8a5314a3e68a02ee8404ab92781c276753b01ffdecc3497f873a5f683a7f5b42",
+    "adaptedSha256": "8a5314a3e68a02ee8404ab92781c276753b01ffdecc3497f873a5f683a7f5b42"
   },
   "authorPriors": {
-    "estimatedCraft": 0.78
+    "estimatedCraft": 0.88
   },
   "observedQuality": null,
   "validationStatus": "accepted",
   "legacyId": "cmp-loaders-skeleton",
   "signatureSelectors": [
-    ".ff-loa-skeleton"
+    ".ff-ldr-skel"
   ]
 }

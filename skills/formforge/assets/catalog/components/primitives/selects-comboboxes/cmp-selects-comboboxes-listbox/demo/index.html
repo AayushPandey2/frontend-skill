@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Accessible Custom Select Button & Keyboard Listbox — cmp-selects-comboboxes-listbox</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+    .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+    .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+    .preview-stage[data-theme="dark"] {
+      --stage-bg: #111317; --stage-fg: #f3f4f6;
+      --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+      --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+      --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+      --ff-danger: #f87171; --ff-danger-on: #111317; --ff-error: var(--ff-danger);
+      --ff-success: #34d399; --ff-warning: #fbbf24;
+    }
+    .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+    [hidden] { display: none !important; }
+:where(:root){--ff-bg:#f6f5f0;--ff-surface:#ffffff;--ff-raised:#ebe8df;--ff-text:#16181a;--ff-muted:#525860;--ff-accent:#1d4ed8;--ff-accent-on:#ffffff;--ff-border:#cfc9bc;--ff-focus:#1d4ed8;--ff-danger:#b91c1c;--ff-danger-on:#ffffff;--ff-error:var(--ff-danger);--ff-success:#047857;--ff-warning:#92400e;--ff-radius:8px;--ff-duration:180ms;--ff-ease:cubic-bezier(0.22,1,0.36,1);}
+.ff-sel-box { position: relative; display: inline-block; }
+.ff-sel-box__btn { min-height: 44px; min-width: 190px; padding: 0.55rem 0.9rem; border: 1px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-surface); color: var(--ff-text); text-align: left; font: 600 0.9rem/1.2 inherit; cursor: pointer; }
+.ff-sel-box__list { position: absolute; top: calc(100% + 4px); left: 0; min-width: 190px; margin: 0; padding: 4px; list-style: none; border: 1px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-surface); z-index: 20; display: grid; gap: 2px; }
+.ff-sel-box__list [role="option"] { min-height: 40px; padding: 8px 10px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; }
+.ff-sel-box__list [role="option"][aria-selected="true"] { background: var(--ff-raised); font-weight: 600; }
+.ff-sel-box, .ff-sel-box * { box-sizing: border-box; max-width: 100%; min-width: 0; }
+.ff-sel-box :focus-visible, .ff-sel-box:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-sel-box, .ff-sel-box * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-sel-box, .ff-sel-box * { forced-color-adjust: auto; } }
+
+  </style>
+</head>
+<body>
+  <main class="preview-shell" data-ff-component="cmp-selects-comboboxes-listbox">
+    <div class="preview-stage" data-theme="light">
+      <p class="stage-label">cmp-selects-comboboxes-listbox — Light Stage</p>
+      <div><div class="ff-sel-box"><button type="button" class="ff-sel-box__btn" aria-haspopup="listbox" aria-expanded="false" data-ff-trigger="true">Target: Vanilla</button><ul role="listbox" class="ff-sel-box__list" hidden><li role="option" aria-selected="true" tabindex="0">Vanilla</li><li role="option" aria-selected="false" tabindex="-1">React</li><li role="option" aria-selected="false" tabindex="-1">Astro</li></ul></div></div>
+    </div>
+    <div class="preview-stage" data-theme="dark">
+      <p class="stage-label">cmp-selects-comboboxes-listbox — Dark Stage</p>
+      <div><div class="ff-sel-box"><button type="button" class="ff-sel-box__btn" aria-haspopup="listbox" aria-expanded="false" data-ff-trigger="true">Target: Vanilla</button><ul role="listbox" class="ff-sel-box__list" hidden><li role="option" aria-selected="true" tabindex="0">Vanilla</li><li role="option" aria-selected="false" tabindex="-1">React</li><li role="option" aria-selected="false" tabindex="-1">Astro</li></ul></div></div>
+    </div>
+  </main>
+  <script type="module">
+document.querySelectorAll('.ff-sel-box').forEach(w => {
+  const btn = w.querySelector('.ff-sel-box__btn'), list = w.querySelector('[role="listbox"]'), opts = [...w.querySelectorAll('[role="option"]')];
+  const close = () => { if (list) list.hidden = true; btn?.setAttribute('aria-expanded', 'false'); };
+  btn?.addEventListener('click', () => {
+    const open = list.hidden;
+    list.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) opts.find(o => o.getAttribute('aria-selected') === 'true')?.focus();
+  });
+  opts.forEach((o, i) => {
+    const choose = () => {
+      opts.forEach(x => { x.setAttribute('aria-selected', 'false'); x.tabIndex = -1; });
+      o.setAttribute('aria-selected', 'true'); o.tabIndex = 0;
+      btn.textContent = 'Target: ' + o.textContent.trim();
+      close(); btn.focus();
+    };
+    o.addEventListener('click', choose);
+    o.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); }
+      else if (e.key === 'Escape') { close(); btn.focus(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); opts[(i + 1) % opts.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); opts[(i - 1 + opts.length) % opts.length].focus(); }
+    });
+  });
+});
+  </script>
+</body>
+</html>

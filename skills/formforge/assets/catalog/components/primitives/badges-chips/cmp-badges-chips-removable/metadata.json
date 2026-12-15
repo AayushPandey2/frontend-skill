@@ -4,18 +4,20 @@
   "version": "5.0.0",
   "category": "components",
   "family": "badges-chips",
-  "semanticRole": "badges-chips",
-  "summary": "Removable (badges-chips)",
+  "semanticRole": "list",
+  "summary": "Removable Tag Chips With Undo Restore Control",
   "intentTags": [
-    "badges-chips",
-    "removable"
+    "badges",
+    "chips",
+    "removable",
+    "tags"
   ],
   "domainTags": [
     "*"
   ],
   "styleDescriptors": {
     "density": 0.5,
-    "motionEnergy": 0.55
+    "motionEnergy": 0.1
   },
   "density": "balanced",
   "geometry": "rounded",
@@ -30,6 +32,7 @@
   ],
   "requiredStates": [
     "default",
+    "hover",
     "active",
     "focus-visible"
   ],
@@ -37,13 +40,11 @@
     "disabled",
     "loading"
   ],
-  "motionClass": "data",
-  "motionTriggers": [
-    "state-change/hover"
-  ],
+  "motionClass": "static",
+  "motionTriggers": [],
   "motionTiming": {
-    "durationMs": 202,
-    "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "durationMs": 0,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
     "interruptionSafe": true
   },
   "accessibilityContract": {
@@ -60,10 +61,10 @@
   "responsiveConstraints": {
     "minWidthPx": 320,
     "mobileSafe": true,
-    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
   },
   "resourceCost": {
-    "bytes": 2066,
+    "bytes": 2250,
     "webglContexts": 0,
     "tier": "low"
   },
@@ -76,24 +77,24 @@
   "demo": "demo/index.html",
   "testCases": "cases.json",
   "provenance": {
-    "type": "ORIGINAL_ADAPTATION",
+    "type": "ORIGINAL_V5",
     "license": "MIT",
-    "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
-    "sourceUrl": "https://www.saasframe.io/patterns",
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/badges-chips/cmp-badges-chips-removable",
     "upstreamCommit": null,
     "author": "Formforge"
   },
   "contentHashes": {
-    "sourceSha256": "5e4ef9eb0ff59f96ff06380b0f95c65d430e9435684361f8630d025fd1b2c2ff",
-    "adaptedSha256": "2339feef7631395c583e827016b59f9113dd1c85c9ab57a85309f8ea099cdd7d"
+    "sourceSha256": "64cc099a8fc25f15bb1d344344c4864c610aa14fd91684d93551f60d56555c39",
+    "adaptedSha256": "64cc099a8fc25f15bb1d344344c4864c610aa14fd91684d93551f60d56555c39"
   },
   "authorPriors": {
-    "estimatedCraft": 0.78
+    "estimatedCraft": 0.88
   },
   "observedQuality": null,
   "validationStatus": "accepted",
   "legacyId": "cmp-badges-chips-removable",
   "signatureSelectors": [
-    ".ff-bad-removable"
+    ".ff-chp-rem"
   ]
 }

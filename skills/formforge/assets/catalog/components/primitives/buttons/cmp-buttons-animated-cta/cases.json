@@ -10,7 +10,7 @@
         "active",
         "focus-visible"
       ],
-      "expectVisible": ".ff-but-animated-cta",
+      "expectVisible": ".ff-but-animated",
       "expectRoundedMinPx": 4,
       "keyboard": true
     }

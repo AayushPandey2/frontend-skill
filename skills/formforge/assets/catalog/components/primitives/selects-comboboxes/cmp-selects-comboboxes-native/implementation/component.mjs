@@ -1,1 +1,5 @@
-document.querySelectorAll(".ff-sel-native").forEach(w=>{const l=document.getElementById("ff-log");w.querySelectorAll("select").forEach(s=>s.addEventListener("change",()=>{if(l)l.textContent="Select="+s.value;}));w.querySelectorAll(".ff-sel-native__opt").forEach(o=>o.addEventListener("click",()=>{o.setAttribute("aria-selected","true");if(l)l.textContent="Option="+o.textContent;}));});
+document.querySelectorAll('.ff-sel-nat__ctrl').forEach(s => {
+  s.addEventListener('change', () => {
+    s.closest('.ff-sel-nat')?.dispatchEvent(new CustomEvent('formforge:change', { bubbles: true, detail: { value: s.value } }));
+  });
+});

@@ -4,11 +4,12 @@
   "version": "5.0.0",
   "category": "components",
   "family": "selects-comboboxes",
-  "semanticRole": "selects-comboboxes",
-  "summary": "Native (selects-comboboxes)",
+  "semanticRole": "combobox",
+  "summary": "Styled Native Select With Live Selected Echo",
   "intentTags": [
-    "selects-comboboxes",
-    "native"
+    "select",
+    "native",
+    "form"
   ],
   "domainTags": [
     "*"
@@ -30,6 +31,7 @@
   ],
   "requiredStates": [
     "default",
+    "hover",
     "active",
     "focus-visible"
   ],
@@ -38,17 +40,15 @@
     "loading"
   ],
   "motionClass": "static",
-  "motionTriggers": [
-    "click/keyboard-static"
-  ],
+  "motionTriggers": [],
   "motionTiming": {
     "durationMs": 0,
-    "easing": "none",
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
     "interruptionSafe": true
   },
   "accessibilityContract": {
     "keyboard": true,
-    "reducedMotion": "native-static-baseline",
+    "reducedMotion": "static-instant-state",
     "aria": [
       "keyboard",
       "focus-visible",
@@ -60,10 +60,10 @@
   "responsiveConstraints": {
     "minWidthPx": 320,
     "mobileSafe": true,
-    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
   },
   "resourceCost": {
-    "bytes": 1953,
+    "bytes": 1664,
     "webglContexts": 0,
     "tier": "low"
   },
@@ -76,24 +76,24 @@
   "demo": "demo/index.html",
   "testCases": "cases.json",
   "provenance": {
-    "type": "ORIGINAL_ADAPTATION",
+    "type": "ORIGINAL_V5",
     "license": "MIT",
-    "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
-    "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/selects-comboboxes/cmp-selects-comboboxes-native",
     "upstreamCommit": null,
     "author": "Formforge"
   },
   "contentHashes": {
-    "sourceSha256": "bf13abda809c88fe754cda6f5c3c7071a30e7e19e399436ef7d5a632537c017c",
-    "adaptedSha256": "b6c1f8a92abd35a56fdab785e062ff78220efcb7842104a6ca073ac4b28be98d"
+    "sourceSha256": "19afca0b4695d242418f98c6d4521ad7c9820154c87658add430472a19d8f092",
+    "adaptedSha256": "19afca0b4695d242418f98c6d4521ad7c9820154c87658add430472a19d8f092"
   },
   "authorPriors": {
-    "estimatedCraft": 0.78
+    "estimatedCraft": 0.88
   },
   "observedQuality": null,
   "validationStatus": "accepted",
   "legacyId": "cmp-selects-comboboxes-native",
   "signatureSelectors": [
-    ".ff-sel-native"
+    ".ff-sel-nat"
   ]
 }

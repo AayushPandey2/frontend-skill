@@ -1,7 +1,7 @@
 import path from "node:path";
 import { writeAtomic } from "../../../../scripts/lib/core/io.mjs";
 import * as vanillaAdapter from "../vanilla/adapter.mjs";
-import { esc, emitFrameworkDistBundle, planFrameworkBaseWrites, readPackageDeps } from "../_shared/bundle.mjs";
+import { esc, emitFrameworkDistBundle, planFrameworkBaseWrites, readPackageDeps, runFrameworkBuild } from "../_shared/bundle.mjs";
 
 export function detect(projectRoot) {
   const deps = readPackageDeps(projectRoot);
@@ -9,7 +9,16 @@ export function detect(projectRoot) {
 }
 
 export function capabilities() {
-  return { name: "vue", status: "supported", buildRequired: true, supportsSfc: true };
+  return {
+    name: "vue",
+    status: "supported",
+    build: false,
+    buildRequired: false,
+    verificationMode: "sidecar-bundle",
+    nativeBuildSupported: true,
+    nativeToolchain: "vite",
+    supportsSfc: true,
+  };
 }
 
 export function planWrites({ depsClosure }) {
@@ -30,7 +39,7 @@ export function planWrites({ depsClosure }) {
 export function emit(ctx, writePlan, projectRoot) {
   const { brief, content, depsClosure, tokens } = ctx;
   const bundle = emitFrameworkDistBundle({
-    adapterLabel: "Formforge V5 Vue Adapter",
+    adapterLabel: "Formforge Vue Adapter",
     primarySourceFile: "src/App.vue",
     tokens,
     brief,
@@ -57,7 +66,9 @@ export function emit(ctx, writePlan, projectRoot) {
   };
 }
 
-export const build = vanillaAdapter.build;
+export function build(projectRoot, opts = {}) {
+  return runFrameworkBuild(projectRoot, { adapterName: "vue", binName: "vite", args: ["build"], modeName: "vite" }, opts);
+}
 export const serve = vanillaAdapter.serve;
 export const inspectRoutes = vanillaAdapter.inspectRoutes;
 export const cleanup = vanillaAdapter.cleanup;

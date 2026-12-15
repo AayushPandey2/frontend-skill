@@ -1,1 +1,13 @@
-document.querySelectorAll(".ff-car-interactive [data-ff-trigger]").forEach(b=>b.addEventListener("click",()=>{if(b.hasAttribute("aria-pressed"))b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));if(b.hasAttribute("aria-expanded")){const n=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(n));const x=b.parentElement.querySelector(".ff-car-interactive__x");if(x)x.hidden=!n;}const l=document.getElementById("ff-log");if(l)l.textContent="Card triggered: "+b.textContent.trim();}));
+document.querySelectorAll('.ff-crd-int').forEach(c => {
+  const fav = c.querySelector('.ff-crd-int__fav'), exp = c.querySelector('.ff-crd-int__exp'), det = c.querySelector('.ff-crd-int__det');
+  fav?.addEventListener('click', () => {
+    const next = fav.getAttribute('aria-pressed') !== 'true';
+    fav.setAttribute('aria-pressed', String(next));
+    fav.textContent = next ? 'Saved' : 'Save';
+  });
+  exp?.addEventListener('click', () => {
+    const open = det.hidden;
+    det.hidden = !open;
+    exp.setAttribute('aria-expanded', String(open));
+  });
+});

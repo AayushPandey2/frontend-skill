@@ -236,6 +236,7 @@ export async function runAudit({
   const profiles = getProfiles();
   const selectedInspectors = resolveInspectorSelection({ all, inspect });
 
+  const runMeta = tryReadJson(path.join(rDir, "run.json"));
   const brief = tryReadJson(path.join(rDir, "plan/brief.json"));
   const brand = tryReadJson(path.join(rDir, "plan/brand.json"));
   const dna = tryReadJson(path.join(rDir, "plan/design-dna.json"));
@@ -490,6 +491,8 @@ export async function runAudit({
             taskId,
             cohortFingerprints,
             allowSharedDesignSystem,
+            isBenchmark: Boolean(runMeta?.isBenchmark || runMeta?.mode === "benchmark"),
+            isSkillImprovement: Boolean(runMeta?.isSkillImprovement || brief?.workflow === "improve"),
             evidenceFile: path.relative(rDir, evidenceFile),
             evidenceHash,
             conditions: { browser: browserName, browserVersion, viewport: vp, route: routePath },
@@ -542,11 +545,23 @@ export async function runAudit({
   const blocked = findings.filter((f) => f.status === "BLOCKED").length;
   const notApplicable = findings.filter((f) => f.status === "NOT_APPLICABLE").length;
 
+  const adapterName = manifest?.adapter || brief?.stack || "vanilla";
+  const verificationMode = manifest?.verificationMode || (adapterName === "vanilla" ? "native-build" : "sidecar-bundle");
+  const nativeBuildExecuted = Boolean(
+    manifest?.nativeBuildExecuted &&
+    manifest?.buildMode !== "static-vanilla" &&
+    adapterName !== "vanilla" &&
+    verificationMode === "native-build",
+  );
+
   const coveragePath = path.join(rDir, "reports/coverage.json");
   writeJsonAtomic(coveragePath, {
     schemaVersion: "5.0.0",
     runId,
     policyDigest: getPolicyBundleDigest(),
+    adapter: adapterName,
+    verificationMode,
+    nativeBuildExecuted,
     auditedViewports: targetViewports,
     executedInspectors: selectedInspectors,
     counts: { pass, fail, blocked, notApplicable, total: findings.length },
@@ -578,6 +593,9 @@ export async function runAudit({
     ok: exitCode === EXIT_CODES.OK,
     exitCode,
     runId,
+    adapter: adapterName,
+    verificationMode,
+    nativeBuildExecuted,
     summary: { pass, fail, blocked, notApplicable, total: findings.length },
     usageCoverage: usage?.coverage ?? null,
     findingsPath,

@@ -6,10 +6,11 @@
       "name": "initial-visible",
       "states": [
         "default",
+        "hover",
         "active",
         "focus-visible"
       ],
-      "expectVisible": ".ff-sli-range",
+      "expectVisible": ".ff-sld-rng",
       "expectRoundedMinPx": 4,
       "keyboard": true
     }

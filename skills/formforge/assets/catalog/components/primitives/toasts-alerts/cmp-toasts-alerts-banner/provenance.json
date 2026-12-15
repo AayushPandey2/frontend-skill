@@ -1,0 +1,11 @@
+{
+  "id": "cmp-toasts-alerts-banner",
+  "provenanceType": "ORIGINAL_V5",
+  "license": "MIT",
+  "notice": "Copyright (c) Formforge Contributors — MIT License",
+  "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/toasts-alerts/cmp-toasts-alerts-banner",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "d62b548ad577623b7b013e20c62ea33fe942393e87a8f3b851b81a4b4758f604",
+  "adaptedSha256": "d62b548ad577623b7b013e20c62ea33fe942393e87a8f3b851b81a4b4758f604"
+}

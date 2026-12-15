@@ -1,1 +1,8 @@
-document.querySelectorAll(".ff-loa-skeleton .ff-loa-skeleton__p").forEach(b=>b.addEventListener("click",()=>{const w=b.closest(".ff-loa-skeleton"),p=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(p));if(w)w.dataset.paused=String(p);const l=document.getElementById("ff-log");if(l)l.textContent="Loader control paused="+p;}));
+document.querySelectorAll('.ff-ldr-skel').forEach(w => {
+  const btn = w.querySelector('.ff-ldr-skel__btn'), body = w.querySelector('.ff-ldr-skel__body');
+  let count = 0;
+  btn?.addEventListener('click', () => {
+    count += 1;
+    if (body) body.textContent = 'Snapshot verified (pass #' + count + ').';
+  });
+});

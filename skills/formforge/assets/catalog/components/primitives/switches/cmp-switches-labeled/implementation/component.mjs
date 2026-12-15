@@ -1,1 +1,9 @@
-document.querySelectorAll(".ff-swi-labeled [role=switch]").forEach(s=>s.addEventListener("click",()=>{const n=s.getAttribute("aria-checked")!=="true";s.setAttribute("aria-checked",String(n));const p=s.querySelector(".ff-swi-labeled__p");if(p)p.textContent=n?"ON":"OFF";const l=document.getElementById("ff-log");if(l)l.textContent="Switch="+n;}));
+document.querySelectorAll('.ff-sw-lbl').forEach(w => {
+  const btn = w.querySelector('[role="switch"]'), val = w.querySelector('.ff-sw-lbl__val');
+  btn?.addEventListener('click', () => {
+    const next = btn.getAttribute('aria-checked') !== 'true';
+    btn.setAttribute('aria-checked', String(next));
+    if (val) val.textContent = next ? 'On' : 'Off';
+    w.dispatchEvent(new CustomEvent('formforge:change', { bubbles: true, detail: { checked: next } }));
+  });
+});

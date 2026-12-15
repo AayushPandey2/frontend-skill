@@ -11,7 +11,7 @@ function renderStudioHtml() {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Formforge V5 Studio</title>
+  <title>Formforge Studio</title>
   <style>
     :root { --bg: #f6f4ef; --surface: #ffffff; --text: #18181b; --muted: #52525b; --border: #d4d4d8; --accent: #1d4ed8; --radius: 8px; }
     * { box-sizing: border-box; }
@@ -30,7 +30,7 @@ function renderStudioHtml() {
 <body>
   <header>
     <div>
-      <strong>Formforge V5 Studio</strong>
+      <strong>Formforge Studio</strong>
       <span class="meta">Local Catalog, Tokens & Provenance Explorer</span>
     </div>
     <div class="controls">
@@ -88,9 +88,20 @@ function renderStudioHtml() {
         }
       }
       countEl.textContent = data.total + " items";
-      grid.innerHTML = data.items.slice(0, 48).map(item =>
-        '<article class="card"><h3>' + item.id + '</h3><p class="meta">' + item.category + ' / ' + item.family + ' · ' + item.motionClass + ' · ' + item.license + '</p><p>' + item.summary + '</p></article>'
-      ).join("");
+      const cards = data.items.slice(0, 48).map((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const h3 = document.createElement("h3");
+        h3.textContent = String(item.id || "");
+        const meta = document.createElement("p");
+        meta.className = "meta";
+        meta.textContent = (item.category || "") + " / " + (item.family || "") + " · " + (item.motionClass || "") + " · " + (item.license || "");
+        const summary = document.createElement("p");
+        summary.textContent = String(item.summary || "");
+        card.append(h3, meta, summary);
+        return card;
+      });
+      grid.replaceChildren(...cards);
     }
 
     async function runPlayground() {
@@ -167,7 +178,14 @@ export async function startStudioServer({ port = 0 } = {}) {
       }
       res.writeHead(404).end("Not Found");
     } catch (err) {
-      sendJson(404, { error: err.message });
+      const msg = String(err?.message || "");
+      if (err?.code === "ENOENT" || /not found|unknown catalog item/i.test(msg)) {
+        sendJson(404, { error: msg });
+      } else if (err?.code === "BAD_ARGS" || err?.exitCode === 2) {
+        sendJson(400, { error: msg });
+      } else {
+        sendJson(500, { error: "Internal Server Error" });
+      }
     }
   });
 

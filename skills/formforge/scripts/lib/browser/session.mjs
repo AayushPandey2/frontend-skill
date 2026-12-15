@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const axeSource = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
 export function getBrowserCapabilities() {
-  const pw = require(path.join(SKILL_ROOT, "node_modules/playwright"));
+  const pw = require("playwright");
   const out = {};
   for (const name of ["chromium", "firefox", "webkit"]) {
     try {
@@ -23,7 +23,7 @@ export function getBrowserCapabilities() {
 }
 
 export async function withBrowserSession(serveDir, fn, opts = {}) {
-  const pw = require(path.join(SKILL_ROOT, "node_modules/playwright"));
+  const pw = require("playwright");
   const engineName = opts.browser || "chromium";
   const caps = getBrowserCapabilities();
   if (!caps[engineName]?.available) {

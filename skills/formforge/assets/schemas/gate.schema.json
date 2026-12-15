@@ -40,6 +40,8 @@
     "decision": { "type": "string", "enum": ["ACCEPTED", "ACCEPTED_WITH_LIMITATIONS", "REJECTED", "BLOCKED", "PENDING"] },
     "reasons": { "type": "array", "items": { "type": "string" } },
     "acceptedScope": { "type": "object" },
+    "verificationMode": { "type": "string", "enum": ["native-build", "sidecar-bundle"] },
+    "nativeBuildExecuted": { "type": "boolean" },
     "toolCapabilities": { "type": "object" },
     "seal": { "type": ["string", "null"] },
     "round": { "type": "integer", "minimum": 0 },

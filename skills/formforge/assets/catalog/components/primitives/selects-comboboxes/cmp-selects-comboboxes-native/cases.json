@@ -6,10 +6,11 @@
       "name": "initial-visible",
       "states": [
         "default",
+        "hover",
         "active",
         "focus-visible"
       ],
-      "expectVisible": ".ff-sel-native",
+      "expectVisible": ".ff-sel-nat",
       "expectRoundedMinPx": 4,
       "keyboard": true
     }

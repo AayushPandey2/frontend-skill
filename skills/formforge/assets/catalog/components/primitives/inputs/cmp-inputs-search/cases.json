@@ -6,6 +6,7 @@
       "name": "initial-visible",
       "states": [
         "default",
+        "hover",
         "active",
         "focus-visible"
       ],

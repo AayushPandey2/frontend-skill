@@ -1,0 +1,101 @@
+{
+  "id": "cmp-dialogs-drawers-modal",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "components",
+  "family": "dialogs-drawers",
+  "semanticRole": "dialog",
+  "summary": "Native Dialog Modal With Trigger, Escape Support & Focus Return",
+  "intentTags": [
+    "dialog",
+    "modal",
+    "overlay"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5,
+    "motionEnergy": 0.55
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [
+    "default",
+    "hover",
+    "active",
+    "focus-visible"
+  ],
+  "optionalStates": [
+    "disabled",
+    "loading"
+  ],
+  "motionClass": "state",
+  "motionTriggers": [
+    "hover/active/click"
+  ],
+  "motionTiming": {
+    "durationMs": 180,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "interruptionSafe": true
+  },
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static-instant-state",
+    "aria": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
+  },
+  "resourceCost": {
+    "bytes": 2157,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/component.html",
+  "implementationEntries": [
+    "implementation/component.html",
+    "implementation/component.css",
+    "implementation/component.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": "cases.json",
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/composite/dialogs-drawers/cmp-dialogs-drawers-modal",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "93b2511a2eb50086dcf934a660501713a29e789f0cdea49485d57889af8fbecc",
+    "adaptedSha256": "93b2511a2eb50086dcf934a660501713a29e789f0cdea49485d57889af8fbecc"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.88
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "cmp-dialogs-drawers-modal",
+  "signatureSelectors": [
+    ".ff-dlg-mod"
+  ]
+}

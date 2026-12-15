@@ -29,7 +29,7 @@ test("knowledge graph validates symmetric edges and rejects requires cycles", ()
   const g = buildKnowledgeGraph(items);
   const res = validateKnowledgeGraph(g);
   assert.equal(res.valid, true);
-  assert.ok(res.nodeCount >= 300);
+  assert.ok(res.nodeCount >= 165);
 
   const cyclicGraph = {
     nodes: new Map([["a", {}], ["b", {}]]),

@@ -1,0 +1,11 @@
+{
+  "id": "cmp-inputs-validated",
+  "provenanceType": "ORIGINAL_V5",
+  "license": "MIT",
+  "notice": "Copyright (c) Formforge Contributors — MIT License",
+  "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/inputs/cmp-inputs-validated",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "f83b448baa09a0f01044e5da58fd9812c4c93229118ff84e564b24b12b24281f",
+  "adaptedSha256": "f83b448baa09a0f01044e5da58fd9812c4c93229118ff84e564b24b12b24281f"
+}

@@ -1,0 +1,101 @@
+{
+  "id": "cmp-selects-comboboxes-listbox",
+  "schemaVersion": "5.0.0",
+  "version": "5.0.0",
+  "category": "components",
+  "family": "selects-comboboxes",
+  "semanticRole": "listbox",
+  "summary": "Accessible Custom Select Button & Keyboard Listbox",
+  "intentTags": [
+    "select",
+    "listbox",
+    "dropdown"
+  ],
+  "domainTags": [
+    "*"
+  ],
+  "styleDescriptors": {
+    "density": 0.5,
+    "motionEnergy": 0.55
+  },
+  "density": "balanced",
+  "geometry": "rounded",
+  "paletteSupport": [
+    "light",
+    "dark"
+  ],
+  "dependencies": [],
+  "frameworkSupport": [
+    "vanilla",
+    "react"
+  ],
+  "requiredStates": [
+    "default",
+    "hover",
+    "active",
+    "focus-visible"
+  ],
+  "optionalStates": [
+    "disabled",
+    "loading"
+  ],
+  "motionClass": "state",
+  "motionTriggers": [
+    "hover/active/click"
+  ],
+  "motionTiming": {
+    "durationMs": 180,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "interruptionSafe": true
+  },
+  "accessibilityContract": {
+    "keyboard": true,
+    "reducedMotion": "static-instant-state",
+    "aria": [
+      "keyboard",
+      "focus-visible",
+      "reduced-motion",
+      "wcag-aa"
+    ],
+    "contrastMin": 4.5
+  },
+  "responsiveConstraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
+  },
+  "resourceCost": {
+    "bytes": 3374,
+    "webglContexts": 0,
+    "tier": "low"
+  },
+  "fallback": "implementation/component.html",
+  "implementationEntries": [
+    "implementation/component.html",
+    "implementation/component.css",
+    "implementation/component.mjs"
+  ],
+  "demo": "demo/index.html",
+  "testCases": "cases.json",
+  "provenance": {
+    "type": "ORIGINAL_V5",
+    "license": "MIT",
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/selects-comboboxes/cmp-selects-comboboxes-listbox",
+    "upstreamCommit": null,
+    "author": "Formforge"
+  },
+  "contentHashes": {
+    "sourceSha256": "e7eacc75039b2a16b56ef9c22687a52c169c7ed39eb4c348e39c3592c8290882",
+    "adaptedSha256": "e7eacc75039b2a16b56ef9c22687a52c169c7ed39eb4c348e39c3592c8290882"
+  },
+  "authorPriors": {
+    "estimatedCraft": 0.88
+  },
+  "observedQuality": null,
+  "validationStatus": "accepted",
+  "legacyId": "cmp-selects-comboboxes-listbox",
+  "signatureSelectors": [
+    ".ff-sel-box"
+  ]
+}

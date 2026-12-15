@@ -1,1 +1,3 @@
-document.querySelectorAll(".ff-nav-breadcrumb button,.ff-nav-breadcrumb a").forEach(b=>b.addEventListener("click",(e)=>{if(b.tagName==="A")e.preventDefault();b.setAttribute("aria-current","page");const l=document.getElementById("ff-log");if(l)l.textContent="Nav="+b.textContent.trim();}));
+document.querySelectorAll('.ff-nav-bc a[aria-current="page"]').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); });
+});

@@ -4,11 +4,13 @@
   "version": "5.0.0",
   "category": "components",
   "family": "tabs-segments",
-  "semanticRole": "tabs-segments",
-  "summary": "Pill (tabs-segments)",
+  "semanticRole": "tablist",
+  "summary": "Pill Segmented Tablist With Arrow/Home/End Keyboard Navigation",
   "intentTags": [
-    "tabs-segments",
-    "pill"
+    "tabs",
+    "segments",
+    "pill",
+    "switch"
   ],
   "domainTags": [
     "*"
@@ -30,6 +32,7 @@
   ],
   "requiredStates": [
     "default",
+    "hover",
     "active",
     "focus-visible"
   ],
@@ -39,10 +42,10 @@
   ],
   "motionClass": "state",
   "motionTriggers": [
-    "click/aria-selected"
+    "hover/active/click"
   ],
   "motionTiming": {
-    "durationMs": 218,
+    "durationMs": 180,
     "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
     "interruptionSafe": true
   },
@@ -60,10 +63,10 @@
   "responsiveConstraints": {
     "minWidthPx": 320,
     "mobileSafe": true,
-    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
   },
   "resourceCost": {
-    "bytes": 2585,
+    "bytes": 3378,
     "webglContexts": 0,
     "tier": "low"
   },
@@ -76,19 +79,19 @@
   "demo": "demo/index.html",
   "testCases": "cases.json",
   "provenance": {
-    "type": "ORIGINAL_ADAPTATION",
+    "type": "ORIGINAL_V5",
     "license": "MIT",
-    "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
-    "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/tabs-segments/cmp-tabs-segments-pill",
     "upstreamCommit": null,
     "author": "Formforge"
   },
   "contentHashes": {
-    "sourceSha256": "0d94d0ee41689f22072e2c4679cb5ddecad928c8e5c5c98ad7874a2a217f4757",
-    "adaptedSha256": "a69061f1bedf285140b59df5d1ffa6b706193400913205d232c8613940bcf331"
+    "sourceSha256": "53c0fcbe7a2dc41645d2176dc712a618b33bf3c441e9854d069e12ed6bd7fa66",
+    "adaptedSha256": "53c0fcbe7a2dc41645d2176dc712a618b33bf3c441e9854d069e12ed6bd7fa66"
   },
   "authorPriors": {
-    "estimatedCraft": 0.78
+    "estimatedCraft": 0.88
   },
   "observedQuality": null,
   "validationStatus": "accepted",

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-selects-comboboxes-listbox",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-sel-box",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

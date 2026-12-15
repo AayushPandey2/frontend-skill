@@ -1,12 +1,11 @@
 {
   "id": "cmp-tabs-segments-underline",
-  "provenanceType": "ORIGINAL_ADAPTATION",
+  "provenanceType": "ORIGINAL_V5",
   "license": "MIT",
-  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
-  "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+  "notice": "Copyright (c) Formforge Contributors — MIT License",
+  "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/tabs-segments/cmp-tabs-segments-underline",
   "author": "Formforge",
   "upstreamCommit": null,
-  "rawSourceSha256": "026af91fd8f5f34e58a94fc8f0c66decd58c989e064a4f263a79375c175bddc9",
-  "adaptedSha256": "5377b4b8514d3c33b9d1ff362ee9c66cb61f3aae59c2dacb5ecc83dc1faca771",
-  "legacyVersionHash": "5377b4b8514d3c33b9d1ff362ee9c66cb61f3aae59c2dacb5ecc83dc1faca771"
+  "rawSourceSha256": "f57ff57f323a46cbe10656d8a6b96332c759bf2b101f40985568c0eacd05ad08",
+  "adaptedSha256": "f57ff57f323a46cbe10656d8a6b96332c759bf2b101f40985568c0eacd05ad08"
 }

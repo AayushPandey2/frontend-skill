@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Formforge V5 Migration & Catalog Upgrader.
+ * Formforge Migration & Catalog Upgrader.
  * Default mode: generates M00 research/migration/{inventory,dependencies,plan,parity,ledger}.json.
  * --migrate-catalog mode: migrates all 297 legacy catalog items and licenses into skills/formforge/assets/.
  */
@@ -596,7 +596,7 @@ function migrateCatalogAssets() {
   const noticesLines = [
     "# Third-Party Notices",
     "",
-    "Formforge V5 includes and adapts open-source mechanisms and assets under permissive licenses.",
+    "Formforge includes and adapts open-source mechanisms and assets under permissive licenses.",
     "",
     "## Runtime Dependencies & Standards",
     "- **Playwright** (`playwright`, Apache-2.0, Copyright Microsoft Corporation)",

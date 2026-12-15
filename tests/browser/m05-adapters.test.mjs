@@ -12,8 +12,8 @@ import { validateDesignIr } from "../../skills/formforge/scripts/lib/compiler/va
 import { getAdapter } from "../../skills/formforge/scripts/lib/compiler/adapters.mjs";
 import { getThresholds } from "../../skills/formforge/scripts/lib/core/config.mjs";
 
-const require = createRequire(import.meta.url);
-const { chromium } = require(path.join(SKILL_ROOT, "node_modules/playwright"));
+const require = createRequire(path.join(SKILL_ROOT, "package.json"));
+const { chromium } = require("playwright");
 const CLI = path.join(SKILL_ROOT, "scripts/formforge.mjs");
 
 test("IR validation rejects cycles and unavailable adapters throw BLOCKED", () => {

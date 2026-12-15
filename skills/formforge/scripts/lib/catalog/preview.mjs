@@ -22,7 +22,7 @@ export function generateCatalogPreviewHtml(outFile = path.join(CATALOG_ROOT, "ga
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Formforge V5 Catalog Gallery</title>
+<title>Formforge Catalog Gallery</title>
 <style>
   :root{--bg:#f8f8f6;--surface:#fff;--ink:#16181d;--muted:#586069;--border:#d8dde6;--accent:#1747d6}
   *{box-sizing:border-box}
@@ -37,7 +37,7 @@ export function generateCatalogPreviewHtml(outFile = path.join(CATALOG_ROOT, "ga
 </head>
 <body>
 <header class="top">
-  <h1>Formforge V5 Catalog (${items.length} assets)</h1>
+  <h1>Formforge Catalog (${items.length} assets)</h1>
 </header>
 <main class="grid">
 ${cards}

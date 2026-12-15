@@ -63,28 +63,22 @@ const { verifyStoredGate } = await import(
 );
 
 describe("V2/V3/V4 Complete Parity Verification", () => {
-  it("parity ledger: all 44 legacy rules and 24 V4 inspectors map cleanly to V5 rules and inspectors", () => {
+  it("parity ledger: all 44 legacy rules and 28 V5 inspectors map cleanly in rules.json and INSPECTOR_REGISTRY", () => {
     const { legacyToV5 } = loadRuleRegistry();
     const rulesDoc = getRules();
-    const parity = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "research/migration/parity.json"), "utf8"));
-    assert.equal(parity.legacyRules.length, 44);
     assert.equal(legacyToV5.size, 44);
+    assert.equal(Object.keys(INSPECTOR_REGISTRY).length, 28);
 
-    for (const entry of parity.legacyRules) {
-      const mapped = legacyToV5.get(entry.legacyId);
-      assert.ok(mapped, `Missing V5 mapping for ${entry.legacyId}`);
-      assert.equal(entry.v5RuleId, mapped);
-      assert.equal(entry.migrated, true);
-      assert.equal(entry.tested, true);
-      const rule = rulesDoc.rules.find((r) => r.id === mapped);
-      assert.ok(rule, `Rule ${mapped} missing from rules.json`);
-      assert.ok(INSPECTOR_REGISTRY[rule.inspector], `Inspector ${rule.inspector} missing`);
+    const seenLegacy = new Set();
+    for (const rule of rulesDoc.rules) {
+      assert.ok(INSPECTOR_REGISTRY[rule.inspector], `Inspector ${rule.inspector} missing for rule ${rule.id}`);
+      for (const leg of rule.legacyIds || []) {
+        assert.equal(seenLegacy.has(leg), false, `Duplicate legacy rule mapping ${leg}`);
+        seenLegacy.add(leg);
+        assert.equal(legacyToV5.get(leg), rule.id);
+      }
     }
-
-    for (const insp of parity.v4Inspectors) {
-      assert.equal(insp.migrated, true);
-      assert.ok(INSPECTOR_REGISTRY[insp.v5Inspector], `V4 inspector ${insp.name} -> ${insp.v5Inspector} missing`);
-    }
+    assert.equal(seenLegacy.size, 44);
   });
 
   it("test_validate parity: package path traversal protection, metadata, and repeated-heading copy checks", () => {
@@ -105,14 +99,14 @@ describe("V2/V3/V4 Complete Parity Verification", () => {
     assert.equal(cleanCopy.length, 0);
   });
 
-  it("test_catalog_and_usage parity: validates all catalog items, family motion split, and full non-truncated ranking", () => {
+  it("test_catalog_and_usage parity: validates all catalog items and full non-truncated ranking", () => {
     const val = validateCatalog();
     assert.equal(val.valid, true, JSON.stringify(val.errors));
-    assert.ok(val.checked >= 329);
+    assert.ok(val.checked >= 165);
 
     const items = loadAllCatalogItems({ includeAllStatuses: false });
     const prim = items.filter((i) => i.category === "components");
-    assert.ok(prim.length >= 200);
+    assert.ok(prim.length >= 40);
 
     const brief = normalizeBrief("Build a clinical clinic appointment portal with contact form");
     const dna = generateDesignDna(brief, { name: "Clinic" });

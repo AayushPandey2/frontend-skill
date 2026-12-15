@@ -10,10 +10,13 @@ export function buildPaletteTokens(selectedPaletteItem, brand = null) {
   const accentOn = raw.accent_on || "#ffffff";
   const border = raw.border || "#d5dbe3";
   const focus = raw.focus || accent;
+  const danger = raw.danger || "#b91c1c";
+  const dangerOn = raw.danger_on || "#ffffff";
 
   const textOnBg = Number(contrastRatio(text, bg).toFixed(2));
   const textOnSurface = Number(contrastRatio(text, surface).toFixed(2));
   const accentOnContrast = Number(contrastRatio(accentOn, accent).toFixed(2));
+  const dangerOnContrast = Number(contrastRatio(dangerOn, danger).toFixed(2));
 
   return {
     primitive: {
@@ -26,12 +29,15 @@ export function buildPaletteTokens(selectedPaletteItem, brand = null) {
       accentOn: { $type: "color", $value: accentOn },
       border: { $type: "color", $value: border },
       focus: { $type: "color", $value: focus },
+      danger: { $type: "color", $value: danger },
+      dangerOn: { $type: "color", $value: dangerOn },
     },
     contrastChecks: {
       textOnBg,
       textOnSurface,
       accentOnContrast,
-      aaPass: textOnBg >= 4.5 && textOnSurface >= 4.5,
+      dangerOnContrast,
+      aaPass: textOnBg >= 4.5 && textOnSurface >= 4.5 && dangerOnContrast >= 4.5,
     },
   };
 }

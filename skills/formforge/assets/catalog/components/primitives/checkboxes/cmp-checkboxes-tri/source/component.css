@@ -1,0 +1,10 @@
+:where(:root){--ff-bg:#f6f5f0;--ff-surface:#ffffff;--ff-raised:#ebe8df;--ff-text:#16181a;--ff-muted:#525860;--ff-accent:#1d4ed8;--ff-accent-on:#ffffff;--ff-border:#cfc9bc;--ff-focus:#1d4ed8;--ff-danger:#b91c1c;--ff-danger-on:#ffffff;--ff-error:var(--ff-danger);--ff-success:#047857;--ff-warning:#92400e;--ff-radius:8px;--ff-duration:180ms;--ff-ease:cubic-bezier(0.22,1,0.36,1);}
+.ff-chk-tri { border: 1px solid var(--ff-border); border-radius: var(--ff-radius); padding: 0.85rem 1rem; background: var(--ff-surface); display: grid; gap: 6px; margin: 0; }
+.ff-chk-tri__leg { font-weight: 600; font-size: 0.9rem; padding: 0 4px; }
+.ff-chk-tri__row { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.ff-chk-tri__row input { width: 18px; height: 18px; border-radius: 4px; accent-color: var(--ff-accent); }
+.ff-chk-tri__sub { padding-left: 1.5rem; display: grid; gap: 4px; }
+.ff-chk-tri, .ff-chk-tri * { box-sizing: border-box; max-width: 100%; min-width: 0; }
+.ff-chk-tri :focus-visible, .ff-chk-tri:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-chk-tri, .ff-chk-tri * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-chk-tri, .ff-chk-tri * { forced-color-adjust: auto; } }

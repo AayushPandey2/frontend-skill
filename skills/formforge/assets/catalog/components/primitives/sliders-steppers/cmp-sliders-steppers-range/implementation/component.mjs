@@ -1,1 +1,4 @@
-document.querySelectorAll(".ff-sli-range").forEach(w=>{const l=document.getElementById("ff-log"),o=w.querySelector("output"),r=w.querySelector("input[type=range]");if(r)r.addEventListener("input",()=>{if(o)o.textContent=r.value;if(l)l.textContent="Slider="+r.value;});w.querySelectorAll(".ff-sli-range__btn").forEach(b=>b.addEventListener("click",()=>{if(o)o.textContent=String(Number(o.textContent||1)+1);if(l)l.textContent="Stepper="+o?.textContent;}));});
+document.querySelectorAll('.ff-sld-rng').forEach(w => {
+  const inp = w.querySelector('.ff-sld-rng__in'), out = w.querySelector('.ff-sld-rng__out');
+  inp?.addEventListener('input', () => { if (out) out.textContent = inp.value + 'px'; });
+});

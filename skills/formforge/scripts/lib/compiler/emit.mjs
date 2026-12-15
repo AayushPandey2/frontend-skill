@@ -8,7 +8,7 @@ import { validateDesignIr } from "./validate.mjs";
 import { resolveIrDependencies } from "./dependencies.mjs";
 import { getAdapter } from "./adapters.mjs";
 
-export function compileRun({ projectRoot, runId, dryRun = false }) {
+export function compileRun({ projectRoot, runId, dryRun = false, requireNativeBuild = false }) {
   const absProject = path.resolve(projectRoot);
   const rDir = runDir(absProject, runId);
   const ir = readJson(path.join(rDir, "plan/design-ir.json"));
@@ -52,6 +52,18 @@ export function compileRun({ projectRoot, runId, dryRun = false }) {
     absProject,
   );
 
+  const buildResult = typeof adapter.build === "function"
+    ? adapter.build(absProject, { requireNativeBuild })
+    : { built: true, mode: "sidecar-bundle", verificationMode: "sidecar-bundle", nativeBuildExecuted: false, compilerBinary: null };
+
+  const isVanillaStatic = ir.adapter === "vanilla" || buildResult.mode === "static-vanilla";
+  const verificationMode = isVanillaStatic
+    ? "native-build"
+    : buildResult.verificationMode === "native-build" && buildResult.nativeBuildExecuted
+      ? "native-build"
+      : "sidecar-bundle";
+  const nativeBuildExecuted = Boolean(!isVanillaStatic && verificationMode === "native-build" && buildResult.nativeBuildExecuted);
+
   const distDir = path.join(absProject, emitted.serveDir || "dist");
   const buildDigest = fs.existsSync(distDir) ? digestDirectory(distDir) : sha256(emitted.writtenFiles);
 
@@ -60,6 +72,10 @@ export function compileRun({ projectRoot, runId, dryRun = false }) {
     runId,
     adapter: ir.adapter,
     serveDir: emitted.serveDir || "dist",
+    verificationMode,
+    nativeBuildExecuted,
+    buildMode: buildResult.mode || (isVanillaStatic ? "static-vanilla" : "sidecar-bundle"),
+    compilerBinary: buildResult.compilerBinary || null,
     buildDigest,
     writtenFiles: emitted.writtenFiles,
     nodeMappings: emitted.nodeMappings,
@@ -121,6 +137,9 @@ export function compileRun({ projectRoot, runId, dryRun = false }) {
     runId,
     adapter: ir.adapter,
     serveDir: manifest.serveDir,
+    verificationMode: manifest.verificationMode,
+    nativeBuildExecuted: manifest.nativeBuildExecuted,
+    buildMode: manifest.buildMode,
     buildDigest,
     writtenCount: emitted.writtenFiles.length,
   };

@@ -1,61 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Underline (tabs-segments) — cmp-tabs-segments-underline</title>
-<style>
-  *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
-  .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
-  .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
-  .preview-stage[data-theme="dark"] {
-    --stage-bg: #111317; --stage-fg: #f3f4f6;
-    --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
-    --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
-    --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
-    --ff-danger: #f87171; --ff-success: #34d399; --ff-warning: #fbbf24;
-  }
-  .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
-  .ff-status-log { font-size: 13px; padding: 10px 12px; background: #e5e2d9; color: #16181a; border-radius: 6px; font-family: ui-monospace, monospace; }
-  [hidden] { display: none !important; }
-:where(:root) {
-  --ff-bg: #f6f5f0;
-  --ff-surface: #ffffff;
-  --ff-raised: #ebe8df;
-  --ff-text: #16181a;
-  --ff-muted: #525860;
-  --ff-accent: #1d4ed8;
-  --ff-accent-on: #ffffff;
-  --ff-border: #cfc9bc;
-  --ff-focus: #1d4ed8;
-  --ff-danger: #b91c1c;
-  --ff-success: #047857;
-  --ff-warning: #92400e;
-  --ff-radius: 8px;
-}
-.ff-tab-underline{display:grid;gap:10px}.ff-tab-underline__bar{display:flex;flex-wrap:wrap;gap:6px}.ff-tab-underline__tab{min-height:44px;padding:8px 14px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface);color:var(--ff-text);font:600 .9rem/1.2 inherit;cursor:pointer}.ff-tab-underline__tab[aria-selected='true']{background:var(--ff-accent);color:var(--ff-accent-on);border-color:var(--ff-accent)}.ff-tab-underline__pan{padding:12px;border:1px solid var(--ff-border);border-radius:6px;background:var(--ff-surface)}
-.ff-tab-underline--underline{border-radius:6px}
-.ff-tab-underline { color: var(--ff-text); max-width: 100%; min-width: 0; }
-.ff-tab-underline :focus-visible, .ff-tab-underline:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .ff-tab-underline, .ff-tab-underline * { transition: none !important; animation: none !important; } }
-@media (forced-colors: active) { .ff-tab-underline, .ff-tab-underline * { forced-color-adjust: auto; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Editorial Underline Tabs With Roving Tabindex & Panel Sync — cmp-tabs-segments-underline</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+    .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+    .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+    .preview-stage[data-theme="dark"] {
+      --stage-bg: #111317; --stage-fg: #f3f4f6;
+      --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+      --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+      --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+      --ff-danger: #f87171; --ff-danger-on: #111317; --ff-error: var(--ff-danger);
+      --ff-success: #34d399; --ff-warning: #fbbf24;
+    }
+    .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+    [hidden] { display: none !important; }
+:where(:root){--ff-bg:#f6f5f0;--ff-surface:#ffffff;--ff-raised:#ebe8df;--ff-text:#16181a;--ff-muted:#525860;--ff-accent:#1d4ed8;--ff-accent-on:#ffffff;--ff-border:#cfc9bc;--ff-focus:#1d4ed8;--ff-danger:#b91c1c;--ff-danger-on:#ffffff;--ff-error:var(--ff-danger);--ff-success:#047857;--ff-warning:#92400e;--ff-radius:8px;--ff-duration:180ms;--ff-ease:cubic-bezier(0.22,1,0.36,1);}
+.ff-tab-line { display: grid; gap: 10px; }
+.ff-tab-line__bar { display: flex; gap: 16px; border-bottom: 1px solid var(--ff-border); }
+.ff-tab-line__t { min-height: 44px; padding: 0.5rem 0.25rem; border: 0; border-bottom: 2px solid transparent; border-radius: var(--ff-radius) var(--ff-radius) 0 0; background: transparent; color: var(--ff-muted); font: 600 0.92rem/1.2 inherit; cursor: pointer; }
+.ff-tab-line__t[aria-selected="true"] { color: var(--ff-text); border-bottom-color: var(--ff-accent); }
+.ff-tab-line__p { padding: 0.75rem 0; color: var(--ff-text); }
+.ff-tab-line, .ff-tab-line * { box-sizing: border-box; max-width: 100%; min-width: 0; }
+.ff-tab-line :focus-visible, .ff-tab-line:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-tab-line, .ff-tab-line * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-tab-line, .ff-tab-line * { forced-color-adjust: auto; } }
+
+  </style>
 </head>
 <body>
   <main class="preview-shell" data-ff-component="cmp-tabs-segments-underline">
     <div class="preview-stage" data-theme="light">
       <p class="stage-label">cmp-tabs-segments-underline — Light Stage</p>
-      <div id="mount-primary"><div class="ff-tab-underline ff-tab-underline--underline"><div class="ff-tab-underline__bar" role="tablist" aria-label="Underline (tabs-segments)"><button type="button" role="tab" aria-selected="true" class="ff-tab-underline__tab">Tab A (underline)</button><button type="button" role="tab" aria-selected="false" class="ff-tab-underline__tab" data-ff-trigger>Tab B</button></div><div role="tabpanel" class="ff-tab-underline__pan">Panel A</div><div role="tabpanel" class="ff-tab-underline__pan" hidden>Panel B</div></div></div>
+      <div><div class="ff-tab-line"><div class="ff-tab-line__bar" role="tablist" aria-label="Specification Sections"><button type="button" role="tab" aria-selected="true" class="ff-tab-line__t" data-ff-trigger="true">Overview</button><button type="button" role="tab" aria-selected="false" tabindex="-1" class="ff-tab-line__t">Tokens</button></div><div role="tabpanel" class="ff-tab-line__p">Architecture specification overview.</div><div role="tabpanel" class="ff-tab-line__p" hidden>Resolved DTCG semantic tokens.</div></div></div>
     </div>
     <div class="preview-stage" data-theme="dark">
       <p class="stage-label">cmp-tabs-segments-underline — Dark Stage</p>
-      <div id="mount-dark"><div class="ff-tab-underline ff-tab-underline--underline"><div class="ff-tab-underline__bar" role="tablist" aria-label="Underline (tabs-segments)"><button type="button" role="tab" aria-selected="true" class="ff-tab-underline__tab">Tab A (underline)</button><button type="button" role="tab" aria-selected="false" class="ff-tab-underline__tab" data-ff-trigger>Tab B</button></div><div role="tabpanel" class="ff-tab-underline__pan">Panel A</div><div role="tabpanel" class="ff-tab-underline__pan" hidden>Panel B</div></div></div>
+      <div><div class="ff-tab-line"><div class="ff-tab-line__bar" role="tablist" aria-label="Specification Sections"><button type="button" role="tab" aria-selected="true" class="ff-tab-line__t" data-ff-trigger="true">Overview</button><button type="button" role="tab" aria-selected="false" tabindex="-1" class="ff-tab-line__t">Tokens</button></div><div role="tabpanel" class="ff-tab-line__p">Architecture specification overview.</div><div role="tabpanel" class="ff-tab-line__p" hidden>Resolved DTCG semantic tokens.</div></div></div>
     </div>
-    <div class="ff-status-log" id="ff-log" aria-live="polite">State: ready</div>
   </main>
-  <script>
-document.querySelectorAll(".ff-tab-underline").forEach(w=>{const tabs=[...w.querySelectorAll("[role=tab]")],pans=[...w.querySelectorAll("[role=tabpanel]")],l=document.getElementById("ff-log");tabs.forEach((t,i)=>t.addEventListener("click",()=>{tabs.forEach((x,k)=>{x.setAttribute("aria-selected",String(k===i));if(pans[k])pans[k].hidden=k!==i;});if(l)l.textContent="Tab="+t.textContent;}));});
+  <script type="module">
+document.querySelectorAll('.ff-tab-line').forEach(w => {
+  const tabs = [...w.querySelectorAll('[role="tab"]')];
+  const panels = [...w.querySelectorAll('[role="tabpanel"]')];
+  const activate = (idx) => {
+    tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === idx)); t.tabIndex = i === idx ? 0 : -1; });
+    panels.forEach((p, i) => { p.hidden = i !== idx; });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => activate(i));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const dir = e.key === 'ArrowRight' ? 1 : -1;
+        const n = (i + dir + tabs.length) % tabs.length;
+        activate(n); tabs[n].focus();
+      }
+    });
+  });
+});
   </script>
 </body>
 </html>

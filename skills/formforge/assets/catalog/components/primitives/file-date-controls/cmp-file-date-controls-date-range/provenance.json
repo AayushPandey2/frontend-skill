@@ -1,12 +1,11 @@
 {
   "id": "cmp-file-date-controls-date-range",
-  "provenanceType": "ORIGINAL_ADAPTATION",
+  "provenanceType": "ORIGINAL_V5",
   "license": "MIT",
-  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
-  "sourceUrl": "https://www.saasframe.io/patterns",
+  "notice": "Copyright (c) Formforge Contributors — MIT License",
+  "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/file-date-controls/cmp-file-date-controls-date-range",
   "author": "Formforge",
   "upstreamCommit": null,
-  "rawSourceSha256": "f2ab8b5555f9e4b42b07f785b28ebff6eb5161094ad9dd681a141c95dbd371dd",
-  "adaptedSha256": "a8fa068840b2289ece233c108d9871f7a9cbac0242c7f1d57413edd6ebe7863b",
-  "legacyVersionHash": "a8fa068840b2289ece233c108d9871f7a9cbac0242c7f1d57413edd6ebe7863b"
+  "rawSourceSha256": "8d909678c1f6428c490f148ef0542c0b801adad797dca8a57d9e4ee0626b8f5e",
+  "adaptedSha256": "8d909678c1f6428c490f148ef0542c0b801adad797dca8a57d9e4ee0626b8f5e"
 }

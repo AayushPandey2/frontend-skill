@@ -4,18 +4,19 @@
   "version": "5.0.0",
   "category": "components",
   "family": "feedback-identity",
-  "semanticRole": "feedback-identity",
-  "summary": "Avatar (feedback-identity)",
+  "semanticRole": "button",
+  "summary": "Identity Badge With Interactive Presence Toggle",
   "intentTags": [
-    "feedback-identity",
-    "avatar"
+    "avatar",
+    "identity",
+    "presence"
   ],
   "domainTags": [
     "*"
   ],
   "styleDescriptors": {
     "density": 0.5,
-    "motionEnergy": 0.1
+    "motionEnergy": 0.55
   },
   "density": "balanced",
   "geometry": "rounded",
@@ -30,6 +31,7 @@
   ],
   "requiredStates": [
     "default",
+    "hover",
     "active",
     "focus-visible"
   ],
@@ -37,18 +39,18 @@
     "disabled",
     "loading"
   ],
-  "motionClass": "static",
+  "motionClass": "state",
   "motionTriggers": [
-    "click/keyboard-static"
+    "hover/active/click"
   ],
   "motionTiming": {
-    "durationMs": 0,
-    "easing": "none",
+    "durationMs": 180,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
     "interruptionSafe": true
   },
   "accessibilityContract": {
     "keyboard": true,
-    "reducedMotion": "native-static-baseline",
+    "reducedMotion": "static-instant-state",
     "aria": [
       "keyboard",
       "focus-visible",
@@ -60,10 +62,10 @@
   "responsiveConstraints": {
     "minWidthPx": 320,
     "mobileSafe": true,
-    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
   },
   "resourceCost": {
-    "bytes": 1585,
+    "bytes": 2227,
     "webglContexts": 0,
     "tier": "low"
   },
@@ -76,24 +78,24 @@
   "demo": "demo/index.html",
   "testCases": "cases.json",
   "provenance": {
-    "type": "ORIGINAL_ADAPTATION",
+    "type": "ORIGINAL_V5",
     "license": "MIT",
-    "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
-    "sourceUrl": "https://www.saasframe.io/patterns",
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/feedback-identity/cmp-feedback-identity-avatar",
     "upstreamCommit": null,
     "author": "Formforge"
   },
   "contentHashes": {
-    "sourceSha256": "3d96810be23ae1c9a7847a0f644f5c532e15724b940a01902fec67549c4cc73a",
-    "adaptedSha256": "52b8911c40894ca8d17a8888eaebaa354ecb37a11cfcae10a2ad4585856d02b8"
+    "sourceSha256": "b5a30ec855bf92a849d0f746d5022bfea2b98dc1c0f57259e05a5e6fe160a23d",
+    "adaptedSha256": "b5a30ec855bf92a849d0f746d5022bfea2b98dc1c0f57259e05a5e6fe160a23d"
   },
   "authorPriors": {
-    "estimatedCraft": 0.78
+    "estimatedCraft": 0.88
   },
   "observedQuality": null,
   "validationStatus": "accepted",
   "legacyId": "cmp-feedback-identity-avatar",
   "signatureSelectors": [
-    ".ff-fee-avatar"
+    ".ff-id-av"
   ]
 }

@@ -18,7 +18,16 @@ export function scoreCandidate(item, brief, dna, context = {}) {
   const domainMatch = item.domainTags?.includes(brief.domain) ? 1 : item.domainTags?.includes("*") ? 0.72 : 0.25;
 
   const dnaDensityTarget = dna.traits.density >= 0.7 ? "compact" : dna.traits.density <= 0.35 ? "spacious" : "balanced";
-  const densityFit = item.density === dnaDensityTarget ? 1 : 0.68;
+  let densityFit;
+  if (item.density === dnaDensityTarget) {
+    densityFit = dnaDensityTarget === "balanced" ? 0.85 : 1.0;
+  } else if (item.density === "balanced") {
+    densityFit = 0.85;
+  } else if (dnaDensityTarget === "balanced") {
+    densityFit = 0.78;
+  } else {
+    densityFit = 0.55;
+  }
 
   const styleList = Array.isArray(item.styleDescriptors)
     ? item.styleDescriptors
@@ -51,15 +60,18 @@ export function scoreCandidate(item, brief, dna, context = {}) {
   const dnaHits = dnaTokens.filter((tok) => itemDescriptors.includes(tok)).length;
   const motifStyleFit = Math.min(1, dnaHits / 4);
 
-  let traitCharacterFit = 0.55;
-  if ((dna.traits.technicality || 0) >= 0.7 && /tech|grid|mono|telemetry|code|minimal|wire|cli|dark/.test(itemDescriptors)) {
-    traitCharacterFit += 0.35;
+  let traitCharacterFit = 0.5;
+  if ((dna.traits.technicality || 0) >= 0.7 && /tech|grid|mono|telemetry|code|minimal|wire|cli|dark|graphite|dot|matrix|dashboard|grotesk|tabular|split|scroll/.test(itemDescriptors)) {
+    traitCharacterFit += 0.3;
   }
-  if ((dna.traits.editorialCharacter || 0) >= 0.7 && /editorial|serif|gallery|monograph|magazine|swiss|asymmetric|quiet/.test(itemDescriptors)) {
-    traitCharacterFit += 0.35;
+  if ((dna.traits.editorialCharacter || 0) >= 0.7 && /editorial|serif|gallery|monograph|magazine|swiss|asymmetric|quiet|grain|warm/.test(itemDescriptors)) {
+    traitCharacterFit += 0.3;
   }
-  if ((dna.traits.warmth || 0) >= 0.65 && /warm|tactile|cream|craft|organic|soft|pill|gentle/.test(itemDescriptors)) {
-    traitCharacterFit += 0.35;
+  if ((dna.traits.warmth || 0) >= 0.65 && /warm|tactile|cream|craft|organic|soft|pill|gentle|botanical/.test(itemDescriptors)) {
+    traitCharacterFit += 0.3;
+  }
+  if ((dna.traits.formality || 0) >= 0.7 && /enterprise|finance|ledger|structured|clean|catalog|table|tab|boxed|classic|graphite|grotesk/.test(itemDescriptors)) {
+    traitCharacterFit += 0.2;
   }
   traitCharacterFit = Math.min(1, traitCharacterFit);
 

@@ -4,18 +4,19 @@
   "version": "5.0.0",
   "category": "components",
   "family": "dialogs-drawers",
-  "semanticRole": "dialogs-drawers",
-  "summary": "Destructive (dialogs-drawers)",
+  "semanticRole": "alertdialog",
+  "summary": "Guarded Destructive Confirmation Dialog With Danger Token",
   "intentTags": [
-    "dialogs-drawers",
-    "destructive"
+    "dialog",
+    "destructive",
+    "confirm"
   ],
   "domainTags": [
     "*"
   ],
   "styleDescriptors": {
     "density": 0.5,
-    "motionEnergy": 0.55
+    "motionEnergy": 0.1
   },
   "density": "balanced",
   "geometry": "rounded",
@@ -30,6 +31,7 @@
   ],
   "requiredStates": [
     "default",
+    "hover",
     "active",
     "focus-visible"
   ],
@@ -37,13 +39,11 @@
     "disabled",
     "loading"
   ],
-  "motionClass": "state",
-  "motionTriggers": [
-    "open/showModal"
-  ],
+  "motionClass": "static",
+  "motionTriggers": [],
   "motionTiming": {
-    "durationMs": 268,
-    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "durationMs": 0,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
     "interruptionSafe": true
   },
   "accessibilityContract": {
@@ -60,10 +60,10 @@
   "responsiveConstraints": {
     "minWidthPx": 320,
     "mobileSafe": true,
-    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
   },
   "resourceCost": {
-    "bytes": 2774,
+    "bytes": 2778,
     "webglContexts": 0,
     "tier": "low"
   },
@@ -76,24 +76,24 @@
   "demo": "demo/index.html",
   "testCases": "cases.json",
   "provenance": {
-    "type": "ORIGINAL_ADAPTATION",
+    "type": "ORIGINAL_V5",
     "license": "MIT",
-    "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
-    "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/composite/dialogs-drawers/cmp-dialogs-drawers-destructive",
     "upstreamCommit": null,
     "author": "Formforge"
   },
   "contentHashes": {
-    "sourceSha256": "df68cec6ca6774851e6cf8e1b64cda2eef6e72a1951a6f3f26b5c4bbd0f70d18",
-    "adaptedSha256": "ee3bcbb35b7df5b1f9dfc570270614aa774996d4d8982f0f2c12b3880988497a"
+    "sourceSha256": "51cb86c74da624eb4b23689d7d989929e0d5f3d00d730e6024de95201f1503af",
+    "adaptedSha256": "51cb86c74da624eb4b23689d7d989929e0d5f3d00d730e6024de95201f1503af"
   },
   "authorPriors": {
-    "estimatedCraft": 0.78
+    "estimatedCraft": 0.88
   },
   "observedQuality": null,
   "validationStatus": "accepted",
   "legacyId": "cmp-dialogs-drawers-destructive",
   "signatureSelectors": [
-    ".ff-dia-destructive"
+    ".ff-dlg-dest"
   ]
 }

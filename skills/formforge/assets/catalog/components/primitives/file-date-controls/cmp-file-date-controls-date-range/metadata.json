@@ -4,18 +4,19 @@
   "version": "5.0.0",
   "category": "components",
   "family": "file-date-controls",
-  "semanticRole": "file-date-controls",
-  "summary": "Date Range (file-date-controls)",
+  "semanticRole": "group",
+  "summary": "Date Range Input Group With Chronological Validation",
   "intentTags": [
-    "file-date-controls",
-    "date-range"
+    "date",
+    "range",
+    "calendar"
   ],
   "domainTags": [
     "*"
   ],
   "styleDescriptors": {
     "density": 0.5,
-    "motionEnergy": 0.55
+    "motionEnergy": 0.1
   },
   "density": "balanced",
   "geometry": "rounded",
@@ -30,6 +31,7 @@
   ],
   "requiredStates": [
     "default",
+    "hover",
     "active",
     "focus-visible"
   ],
@@ -37,12 +39,10 @@
     "disabled",
     "loading"
   ],
-  "motionClass": "state",
-  "motionTriggers": [
-    "drag/select-change"
-  ],
+  "motionClass": "static",
+  "motionTriggers": [],
   "motionTiming": {
-    "durationMs": 218,
+    "durationMs": 0,
     "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
     "interruptionSafe": true
   },
@@ -60,10 +60,10 @@
   "responsiveConstraints": {
     "minWidthPx": 320,
     "mobileSafe": true,
-    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
   },
   "resourceCost": {
-    "bytes": 2421,
+    "bytes": 2217,
     "webglContexts": 0,
     "tier": "low"
   },
@@ -76,24 +76,24 @@
   "demo": "demo/index.html",
   "testCases": "cases.json",
   "provenance": {
-    "type": "ORIGINAL_ADAPTATION",
+    "type": "ORIGINAL_V5",
     "license": "MIT",
-    "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
-    "sourceUrl": "https://www.saasframe.io/patterns",
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/file-date-controls/cmp-file-date-controls-date-range",
     "upstreamCommit": null,
     "author": "Formforge"
   },
   "contentHashes": {
-    "sourceSha256": "f2ab8b5555f9e4b42b07f785b28ebff6eb5161094ad9dd681a141c95dbd371dd",
-    "adaptedSha256": "a8fa068840b2289ece233c108d9871f7a9cbac0242c7f1d57413edd6ebe7863b"
+    "sourceSha256": "8d909678c1f6428c490f148ef0542c0b801adad797dca8a57d9e4ee0626b8f5e",
+    "adaptedSha256": "8d909678c1f6428c490f148ef0542c0b801adad797dca8a57d9e4ee0626b8f5e"
   },
   "authorPriors": {
-    "estimatedCraft": 0.78
+    "estimatedCraft": 0.88
   },
   "observedQuality": null,
   "validationStatus": "accepted",
   "legacyId": "cmp-file-date-controls-date-range",
   "signatureSelectors": [
-    ".ff-fil-date-range"
+    ".ff-fdt-rng"
   ]
 }

@@ -1,12 +1,11 @@
 {
   "id": "cmp-badges-chips-removable",
-  "provenanceType": "ORIGINAL_ADAPTATION",
+  "provenanceType": "ORIGINAL_V5",
   "license": "MIT",
-  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
-  "sourceUrl": "https://www.saasframe.io/patterns",
+  "notice": "Copyright (c) Formforge Contributors — MIT License",
+  "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/badges-chips/cmp-badges-chips-removable",
   "author": "Formforge",
   "upstreamCommit": null,
-  "rawSourceSha256": "5e4ef9eb0ff59f96ff06380b0f95c65d430e9435684361f8630d025fd1b2c2ff",
-  "adaptedSha256": "2339feef7631395c583e827016b59f9113dd1c85c9ab57a85309f8ea099cdd7d",
-  "legacyVersionHash": "2339feef7631395c583e827016b59f9113dd1c85c9ab57a85309f8ea099cdd7d"
+  "rawSourceSha256": "64cc099a8fc25f15bb1d344344c4864c610aa14fd91684d93551f60d56555c39",
+  "adaptedSha256": "64cc099a8fc25f15bb1d344344c4864c610aa14fd91684d93551f60d56555c39"
 }

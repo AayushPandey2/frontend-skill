@@ -5,10 +5,12 @@
   "category": "components",
   "family": "buttons",
   "semanticRole": "button",
-  "summary": "Crosshair Architectural Handoff CTA",
+  "summary": "Kinetic Primary Action Button With Async Busy & Live Status",
   "intentTags": [
     "buttons",
-    "animated-cta"
+    "primary",
+    "cta",
+    "action"
   ],
   "domainTags": [
     "*"
@@ -43,7 +45,7 @@
     "hover/active/click"
   ],
   "motionTiming": {
-    "durationMs": 150,
+    "durationMs": 180,
     "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
     "interruptionSafe": true
   },
@@ -61,10 +63,10 @@
   "responsiveConstraints": {
     "minWidthPx": 320,
     "mobileSafe": true,
-    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
   },
   "resourceCost": {
-    "bytes": 2959,
+    "bytes": 2259,
     "webglContexts": 0,
     "tier": "low"
   },
@@ -77,24 +79,24 @@
   "demo": "demo/index.html",
   "testCases": "cases.json",
   "provenance": {
-    "type": "UPSTREAM_MIT_ADAPTED",
+    "type": "ORIGINAL_V5",
     "license": "MIT",
-    "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
-    "sourceUrl": "https://uiverse.io/AKHILJITH-VN/curly-lionfish-0",
-    "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
-    "author": "AKHILJITH-VN"
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/buttons/cmp-buttons-animated-cta",
+    "upstreamCommit": null,
+    "author": "Formforge"
   },
   "contentHashes": {
-    "sourceSha256": "1ec2b173644c77827b54e5e5e49a2acef3a37a7cb5af3bf7ea1c1ec27acb8e95",
-    "adaptedSha256": "20db814f54d5f8b660730489155da9156ba29fd1b941afa97e3eef10a8097c24"
+    "sourceSha256": "dc63a01d99978939624de28339f3dde5f9fbe1e38cf56f90f50b1ad4f840546c",
+    "adaptedSha256": "dc63a01d99978939624de28339f3dde5f9fbe1e38cf56f90f50b1ad4f840546c"
   },
   "authorPriors": {
-    "estimatedCraft": 0.78
+    "estimatedCraft": 0.88
   },
   "observedQuality": null,
   "validationStatus": "accepted",
   "legacyId": "cmp-buttons-animated-cta",
   "signatureSelectors": [
-    ".ff-but-animated-cta"
+    ".ff-but-animated"
   ]
 }

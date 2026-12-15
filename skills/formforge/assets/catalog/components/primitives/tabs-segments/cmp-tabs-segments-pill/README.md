@@ -1,6 +1,3 @@
-# Pill (tabs-segments) (`cmp-tabs-segments-pill`)
+# cmp-tabs-segments-pill
 
-- **Provenance**: `ORIGINAL_ADAPTATION` (W3C APG Tabs Pattern & Saaspo Hero Tabs (https://www.w3.org/WAI/ARIA/apg/patterns/tabs/))
-- **Use**: Use for pill workflows.
-- **Avoid**: Avoid mismatched dense/prominent styling.
-- **Keyboard**: Keyboard operable via Tab/Enter/Space/Arrows/Escape as applicable.
+Pill Segmented Tablist With Arrow/Home/End Keyboard Navigation

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Anchored Info Popover With Focus-Return Close Button — cmp-menus-popovers-popover</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+    .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+    .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+    .preview-stage[data-theme="dark"] {
+      --stage-bg: #111317; --stage-fg: #f3f4f6;
+      --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+      --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+      --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+      --ff-danger: #f87171; --ff-danger-on: #111317; --ff-error: var(--ff-danger);
+      --ff-success: #34d399; --ff-warning: #fbbf24;
+    }
+    .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+    [hidden] { display: none !important; }
+:where(:root){--ff-bg:#f6f5f0;--ff-surface:#ffffff;--ff-raised:#ebe8df;--ff-text:#16181a;--ff-muted:#525860;--ff-accent:#1d4ed8;--ff-accent-on:#ffffff;--ff-border:#cfc9bc;--ff-focus:#1d4ed8;--ff-danger:#b91c1c;--ff-danger-on:#ffffff;--ff-error:var(--ff-danger);--ff-success:#047857;--ff-warning:#92400e;--ff-radius:8px;--ff-duration:180ms;--ff-ease:cubic-bezier(0.22,1,0.36,1);}
+.ff-pop-info { position: relative; display: inline-block; }
+.ff-pop-info__btn, .ff-pop-info__cls { min-height: 44px; padding: 0.45rem 0.9rem; border: 1px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-surface); color: var(--ff-text); font: 600 0.88rem/1 inherit; cursor: pointer; }
+.ff-pop-info__card { margin-top: 6px; padding: 0.85rem; border: 1px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-surface); max-width: 280px; }
+.ff-pop-info__card p { margin: 0 0 0.65rem; font-size: 0.88rem; }
+.ff-pop-info, .ff-pop-info * { box-sizing: border-box; max-width: 100%; min-width: 0; }
+.ff-pop-info :focus-visible, .ff-pop-info:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-pop-info, .ff-pop-info * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-pop-info, .ff-pop-info * { forced-color-adjust: auto; } }
+
+  </style>
+</head>
+<body>
+  <main class="preview-shell" data-ff-component="cmp-menus-popovers-popover">
+    <div class="preview-stage" data-theme="light">
+      <p class="stage-label">cmp-menus-popovers-popover — Light Stage</p>
+      <div><div class="ff-pop-info"><button type="button" class="ff-pop-info__btn" aria-expanded="false" data-ff-trigger="true">Viewport Matrix</button><div class="ff-pop-info__card" hidden><p>Audited across 320, 390, 768, 1024, and 1440px.</p><button type="button" class="ff-pop-info__cls">Close</button></div></div></div>
+    </div>
+    <div class="preview-stage" data-theme="dark">
+      <p class="stage-label">cmp-menus-popovers-popover — Dark Stage</p>
+      <div><div class="ff-pop-info"><button type="button" class="ff-pop-info__btn" aria-expanded="false" data-ff-trigger="true">Viewport Matrix</button><div class="ff-pop-info__card" hidden><p>Audited across 320, 390, 768, 1024, and 1440px.</p><button type="button" class="ff-pop-info__cls">Close</button></div></div></div>
+    </div>
+  </main>
+  <script type="module">
+document.querySelectorAll('.ff-pop-info').forEach(w => {
+  const b = w.querySelector('.ff-pop-info__btn'), c = w.querySelector('.ff-pop-info__card'), cls = w.querySelector('.ff-pop-info__cls');
+  b?.addEventListener('click', () => { const open = c.hidden; c.hidden = !open; b.setAttribute('aria-expanded', String(open)); });
+  cls?.addEventListener('click', () => { c.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); });
+});
+  </script>
+</body>
+</html>

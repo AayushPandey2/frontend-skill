@@ -1,0 +1,8 @@
+:where(:root){--ff-bg:#f6f5f0;--ff-surface:#ffffff;--ff-raised:#ebe8df;--ff-text:#16181a;--ff-muted:#525860;--ff-accent:#1d4ed8;--ff-accent-on:#ffffff;--ff-border:#cfc9bc;--ff-focus:#1d4ed8;--ff-danger:#b91c1c;--ff-danger-on:#ffffff;--ff-error:var(--ff-danger);--ff-success:#047857;--ff-warning:#92400e;--ff-radius:8px;--ff-duration:180ms;--ff-ease:cubic-bezier(0.22,1,0.36,1);}
+.ff-rad-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-raised); }
+.ff-rad-seg__r { min-height: 44px; padding: 0.45rem 0.9rem; border: 0; border-radius: calc(var(--ff-radius) - 2px); background: transparent; color: var(--ff-text); font: 600 0.88rem/1 inherit; cursor: pointer; }
+.ff-rad-seg__r[aria-checked="true"] { background: var(--ff-surface); box-shadow: 0 1px 2px rgba(0,0,0,0.12); color: var(--ff-accent); }
+.ff-rad-seg, .ff-rad-seg * { box-sizing: border-box; max-width: 100%; min-width: 0; }
+.ff-rad-seg :focus-visible, .ff-rad-seg:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-rad-seg, .ff-rad-seg * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-rad-seg, .ff-rad-seg * { forced-color-adjust: auto; } }

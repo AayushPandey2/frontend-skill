@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Formforge V5 includes and adapts open-source mechanisms and assets under permissive licenses.
+Formforge includes and adapts open-source mechanisms and assets under permissive licenses.
 
 ## Runtime Dependencies & Standards
 - **Playwright** (`playwright`, Apache-2.0, Copyright Microsoft Corporation)

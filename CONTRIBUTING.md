@@ -1,4 +1,4 @@
-# Contributing to Formforge V5
+# Contributing to Formforge
 
 ## Development Rules
 

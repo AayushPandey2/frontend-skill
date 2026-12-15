@@ -4,11 +4,12 @@
   "version": "5.0.0",
   "category": "components",
   "family": "navigation-primitives",
-  "semanticRole": "navigation-primitives",
-  "summary": "Breadcrumb (navigation-primitives)",
+  "semanticRole": "navigation",
+  "summary": "Accessible Breadcrumb Trail With Current-Page Marker",
   "intentTags": [
-    "navigation-primitives",
-    "breadcrumb"
+    "navigation",
+    "breadcrumb",
+    "trail"
   ],
   "domainTags": [
     "*"
@@ -30,6 +31,7 @@
   ],
   "requiredStates": [
     "default",
+    "hover",
     "active",
     "focus-visible"
   ],
@@ -38,17 +40,15 @@
     "loading"
   ],
   "motionClass": "static",
-  "motionTriggers": [
-    "click/keyboard-static"
-  ],
+  "motionTriggers": [],
   "motionTiming": {
     "durationMs": 0,
-    "easing": "none",
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
     "interruptionSafe": true
   },
   "accessibilityContract": {
     "keyboard": true,
-    "reducedMotion": "native-static-baseline",
+    "reducedMotion": "static-instant-state",
     "aria": [
       "keyboard",
       "focus-visible",
@@ -60,10 +60,10 @@
   "responsiveConstraints": {
     "minWidthPx": 320,
     "mobileSafe": true,
-    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
   },
   "resourceCost": {
-    "bytes": 1821,
+    "bytes": 1519,
     "webglContexts": 0,
     "tier": "low"
   },
@@ -76,24 +76,24 @@
   "demo": "demo/index.html",
   "testCases": "cases.json",
   "provenance": {
-    "type": "ORIGINAL_ADAPTATION",
+    "type": "ORIGINAL_V5",
     "license": "MIT",
-    "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
-    "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/",
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/composite/navigation-primitives/cmp-navigation-primitives-breadcrumb",
     "upstreamCommit": null,
     "author": "Formforge"
   },
   "contentHashes": {
-    "sourceSha256": "4bc09cd0c0094edadf3b317a452d3ca1b700f62e9ffd440fddaa4351dbc074db",
-    "adaptedSha256": "85efc2108fd0261c0d936d3b9de18f3e11dc2e0bc410fc6b412dc03cc8bf3f85"
+    "sourceSha256": "ffab49814a6b40c2ccef8c0e28b9df1cee561606f39405075bd2cc36d99ce72e",
+    "adaptedSha256": "ffab49814a6b40c2ccef8c0e28b9df1cee561606f39405075bd2cc36d99ce72e"
   },
   "authorPriors": {
-    "estimatedCraft": 0.78
+    "estimatedCraft": 0.88
   },
   "observedQuality": null,
   "validationStatus": "accepted",
   "legacyId": "cmp-navigation-primitives-breadcrumb",
   "signatureSelectors": [
-    ".ff-nav-breadcrumb"
+    ".ff-nav-bc"
   ]
 }

@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
 import { SKILL_ROOT } from "../../../../scripts/lib/core/paths.mjs";
 import { writeAtomic, writeJsonAtomic } from "../../../../scripts/lib/core/io.mjs";
 import { readItemEntry } from "../../../../scripts/lib/catalog/load.mjs";
 import * as vanillaAdapter from "../vanilla/adapter.mjs";
+import { compactEmittedCss, runFrameworkBuild } from "../_shared/bundle.mjs";
 
 const esc = (s) =>
   String(s || "")
@@ -32,7 +32,16 @@ export function detect(projectRoot) {
 }
 
 export function capabilities() {
-  return { name: "react", status: "supported", buildRequired: true, supportsJsx: true };
+  return {
+    name: "react",
+    status: "supported",
+    build: false,
+    buildRequired: false,
+    verificationMode: "sidecar-bundle",
+    nativeBuildSupported: true,
+    nativeToolchain: "vite",
+    supportsJsx: true,
+  };
 }
 
 export function planWrites({ depsClosure }) {
@@ -79,8 +88,8 @@ export function emit(ctx, writePlan, projectRoot) {
   const combinedTokens = `${tokens.css}\n${bgCss}\n`;
   writeAtomic(path.join(srcDir, "design-tokens.css"), combinedTokens);
   writeAtomic(path.join(srcDir, "system.css"), systemCss);
-  writeAtomic(path.join(distDir, "design-tokens.css"), combinedTokens);
-  writeAtomic(path.join(distDir, "system.css"), systemCss);
+  writeAtomic(path.join(distDir, "design-tokens.css"), compactEmittedCss(combinedTokens));
+  writeAtomic(path.join(distDir, "system.css"), compactEmittedCss(systemCss));
   writtenFiles.push("src/design-tokens.css", "src/system.css", "dist/design-tokens.css", "dist/system.css");
 
   const allComponents = depsClosure.filter((x) => x.category === "components");
@@ -94,7 +103,7 @@ export function emit(ctx, writePlan, projectRoot) {
     const jsEntry = includeJs ? (comp.implementationEntries || []).find((e) => e.endsWith(".mjs") || e.endsWith(".js")) : null;
     if (cssEntry) {
       const rel = `assets/${comp.id}/${path.basename(cssEntry)}`;
-      writeAtomic(path.join(distDir, rel), readItemEntry(comp, cssEntry));
+      writeAtomic(path.join(distDir, rel), compactEmittedCss(readItemEntry(comp, cssEntry), { stripFallbackRoot: true }));
       writtenFiles.push(`dist/${rel}`);
       componentCssLinks.push(`<link rel="stylesheet" href="${rel}">`);
     }
@@ -204,7 +213,7 @@ root.innerHTML = \`
     </section>
     ${escapedSecondaryTpl ? `<section class="ff-sec ff-band" data-region="interactive-controls" data-surface="true"><h2>Interactive Controls</h2>${escapedSecondaryTpl}</section>` : ""}
   </main>
-  <footer class="ff-footer"><span>Formforge V5 React Adapter</span><span><a href="NOTICE.txt">Notices</a></span></footer>
+  <footer class="ff-footer"><span>Formforge React Adapter</span><span><a href="NOTICE.txt">Notices</a></span></footer>
 \`;
 const btn = root.querySelector("[data-ff-trigger]");
 const out = root.querySelector("#ff-result");
@@ -220,7 +229,7 @@ if (btn && out) {
   writtenFiles.push("dist/app.mjs");
 
   const noticeText = [
-    "Formforge V5 React Adapter — Third-Party Notices",
+    "Formforge React Adapter — Third-Party Notices",
     "",
     ...depsClosure.map((x) => `- ${x.id} (${x.provenance?.license || "MIT"}): ${x.provenance?.notice || ""}`),
   ].join("\n") + "\n";
@@ -260,14 +269,8 @@ if (btn && out) {
   return { serveDir: "dist", entryHtml: "dist/index.html", writtenFiles, nodeMappings };
 }
 
-export function build(projectRoot) {
-  const viteBin = path.join(projectRoot, "node_modules/.bin/vite");
-  if (fs.existsSync(viteBin)) {
-    const r = spawnSync(viteBin, ["build"], { cwd: projectRoot, encoding: "utf8" });
-    if (r.status !== 0) throw Error(`Vite build failed: ${r.stderr}`);
-    return { built: true, mode: "vite" };
-  }
-  return { built: true, mode: "standalone-esm" };
+export function build(projectRoot, opts = {}) {
+  return runFrameworkBuild(projectRoot, { adapterName: "react", binName: "vite", args: ["build"], modeName: "vite" }, opts);
 }
 
 export const serve = vanillaAdapter.serve;

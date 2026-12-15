@@ -1,12 +1,11 @@
 {
   "id": "cmp-feedback-identity-avatar",
-  "provenanceType": "ORIGINAL_ADAPTATION",
+  "provenanceType": "ORIGINAL_V5",
   "license": "MIT",
-  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
-  "sourceUrl": "https://www.saasframe.io/patterns",
+  "notice": "Copyright (c) Formforge Contributors — MIT License",
+  "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/feedback-identity/cmp-feedback-identity-avatar",
   "author": "Formforge",
   "upstreamCommit": null,
-  "rawSourceSha256": "3d96810be23ae1c9a7847a0f644f5c532e15724b940a01902fec67549c4cc73a",
-  "adaptedSha256": "52b8911c40894ca8d17a8888eaebaa354ecb37a11cfcae10a2ad4585856d02b8",
-  "legacyVersionHash": "52b8911c40894ca8d17a8888eaebaa354ecb37a11cfcae10a2ad4585856d02b8"
+  "rawSourceSha256": "b5a30ec855bf92a849d0f746d5022bfea2b98dc1c0f57259e05a5e6fe160a23d",
+  "adaptedSha256": "b5a30ec855bf92a849d0f746d5022bfea2b98dc1c0f57259e05a5e6fe160a23d"
 }

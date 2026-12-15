@@ -13,11 +13,16 @@ export function evaluatePolicy(context, inspectorFindings = [], exceptions = [])
   const thresholds = getThresholds();
   const { bundle } = loadRuleRegistry();
   const findingsByInspector = new Map();
+  const findingsByRule = new Map();
 
   for (const f of inspectorFindings) {
     const key = f.inspectorId;
     if (!findingsByInspector.has(key)) findingsByInspector.set(key, []);
     findingsByInspector.get(key).push(f);
+    if (f.ruleId) {
+      if (!findingsByRule.has(f.ruleId)) findingsByRule.set(f.ruleId, []);
+      findingsByRule.get(f.ruleId).push(f);
+    }
   }
 
   const results = [];
@@ -41,7 +46,8 @@ export function evaluatePolicy(context, inspectorFindings = [], exceptions = [])
       continue;
     }
 
-    const matched = findingsByInspector.get(rule.inspector) || [];
+    const byRule = findingsByRule.get(rule.id) || [];
+    const matched = byRule.length > 0 ? byRule : (findingsByInspector.get(rule.inspector) || []);
     const ruleSpecific = matched.filter((f) => !f.ruleId || f.ruleId === rule.id);
 
     if (ruleSpecific.length === 0) {

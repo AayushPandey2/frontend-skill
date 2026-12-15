@@ -6,10 +6,11 @@
       "name": "initial-visible",
       "states": [
         "default",
+        "hover",
         "active",
         "focus-visible"
       ],
-      "expectVisible": ".ff-bad-removable",
+      "expectVisible": ".ff-chp-rem",
       "expectRoundedMinPx": 4,
       "keyboard": true
     }

@@ -4,11 +4,13 @@
   "version": "5.0.0",
   "category": "components",
   "family": "inputs",
-  "semanticRole": "inputs",
-  "summary": "Clearable Escape-Reset Search Input",
+  "semanticRole": "searchbox",
+  "summary": "Search Input With Clear Control, Escape Reset & Live Filter Output",
   "intentTags": [
     "inputs",
-    "search"
+    "search",
+    "filter",
+    "query"
   ],
   "domainTags": [
     "*"
@@ -30,6 +32,7 @@
   ],
   "requiredStates": [
     "default",
+    "hover",
     "active",
     "focus-visible"
   ],
@@ -39,11 +42,11 @@
   ],
   "motionClass": "state",
   "motionTriggers": [
-    "focus/input-validity"
+    "hover/active/click"
   ],
   "motionTiming": {
-    "durationMs": 216,
-    "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "durationMs": 180,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
     "interruptionSafe": true
   },
   "accessibilityContract": {
@@ -60,10 +63,10 @@
   "responsiveConstraints": {
     "minWidthPx": 320,
     "mobileSafe": true,
-    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
   },
   "resourceCost": {
-    "bytes": 2969,
+    "bytes": 2689,
     "webglContexts": 0,
     "tier": "low"
   },
@@ -76,19 +79,19 @@
   "demo": "demo/index.html",
   "testCases": "cases.json",
   "provenance": {
-    "type": "UPSTREAM_MIT_ADAPTED",
+    "type": "ORIGINAL_V5",
     "license": "MIT",
-    "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
-    "sourceUrl": "https://uiverse.io/Alanav29/tough-ape-65",
-    "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
-    "author": "Alanav29"
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/inputs/cmp-inputs-search",
+    "upstreamCommit": null,
+    "author": "Formforge"
   },
   "contentHashes": {
-    "sourceSha256": "d685d38cb9fd0cf5de1db351fb77eab87fc7f6ff1e50dfcf99c09d19e02c9ea5",
-    "adaptedSha256": "e9762d770bd35a7c1f026b3cb6404fc1f92fc35517dd3a7ad702418c9890d344"
+    "sourceSha256": "d9b7694b8ecea02edafc06e807d83afe5aff727370d80f9566ddba3d821d76f9",
+    "adaptedSha256": "d9b7694b8ecea02edafc06e807d83afe5aff727370d80f9566ddba3d821d76f9"
   },
   "authorPriors": {
-    "estimatedCraft": 0.78
+    "estimatedCraft": 0.88
   },
   "observedQuality": null,
   "validationStatus": "accepted",

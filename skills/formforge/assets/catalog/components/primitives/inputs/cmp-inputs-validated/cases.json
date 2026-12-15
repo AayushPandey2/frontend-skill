@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-inputs-validated",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-inp-val",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

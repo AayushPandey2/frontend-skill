@@ -12,9 +12,6 @@ const CLI = path.join(REPO_ROOT, "skills/formforge/scripts/formforge.mjs");
 const { rankPrototypes } = await import(
   pathToFileURL(path.join(REPO_ROOT, "skills/formforge/scripts/lib/experimentation/rank.mjs")).href
 );
-const { createQualityDiversityArchive } = await import(
-  pathToFileURL(path.join(REPO_ROOT, "skills/formforge/scripts/lib/experimentation/archive.mjs")).href
-);
 const { analyzeDensity } = await import(
   pathToFileURL(path.join(REPO_ROOT, "skills/formforge/scripts/lib/perception/density.mjs")).href
 );
@@ -122,16 +119,7 @@ describe("M10 Prototype Tournaments, Perception, Originality & Scoped Surgery", 
     }
   });
 
-  it("evaluates MAP-Elites, 7 perception analyzers, cohort diversity, anti-patterns, and rollback-safe surgery", () => {
-    // MAP-Elites QD Archive
-    const archive = createQualityDiversityArchive({ seed: "test-qd", bins: 4 });
-    archive.insert({ id: "a", densityDescriptor: 0.2, expressivenessDescriptor: 0.8, fitness: 0.7 });
-    archive.insert({ id: "b", densityDescriptor: 0.2, expressivenessDescriptor: 0.8, fitness: 0.9 });
-    archive.insert({ id: "c", densityDescriptor: 0.8, expressivenessDescriptor: 0.3, fitness: 0.85 });
-    assert.equal(archive.entries().length, 2);
-    assert.equal(archive.entries()[0].id, "b");
-    assert.ok(archive.coverage() > 0);
-
+  it("evaluates 7 perception analyzers, cohort diversity, anti-patterns, and rollback-safe surgery", () => {
     // 7 Perception analyzers
     const boxes = [
       { x: 40, y: 40, width: 520, height: 180, isHeading: true },

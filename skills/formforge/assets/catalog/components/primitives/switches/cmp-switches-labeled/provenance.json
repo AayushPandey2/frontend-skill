@@ -1,12 +1,11 @@
 {
   "id": "cmp-switches-labeled",
-  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "provenanceType": "ORIGINAL_V5",
   "license": "MIT",
-  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
-  "sourceUrl": "https://uiverse.io/AbanoubMagdy1/fluffy-octopus-90",
-  "author": "AbanoubMagdy1",
-  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
-  "rawSourceSha256": "9b6f5481f69b6e1cf4c771abe5ee9c9475a93ec8a34a1783008e1f8fb2b3c1c1",
-  "adaptedSha256": "65b497b1c6164f06302f8808ce646fe0e497c557cb63c6fe8885e62c56a41a1a",
-  "legacyVersionHash": "65b497b1c6164f06302f8808ce646fe0e497c557cb63c6fe8885e62c56a41a1a"
+  "notice": "Copyright (c) Formforge Contributors — MIT License",
+  "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/switches/cmp-switches-labeled",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "dc7e26e50d9972da88f1eb7bedc02d6c7e32880dfa9ae32ba428e976299df84f",
+  "adaptedSha256": "dc7e26e50d9972da88f1eb7bedc02d6c7e32880dfa9ae32ba428e976299df84f"
 }

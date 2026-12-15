@@ -23,9 +23,53 @@ function selectBriefs(manifest, quick = false) {
   ];
 }
 
+function collectDistByteBreakdown(distDir) {
+  const out = {
+    htmlBytes: 0,
+    tokensAndSystemCssBytes: 0,
+    componentCssBytes: 0,
+    componentJsBytes: 0,
+    sidecarRuntimeJsBytes: 0,
+  };
+  if (!fs.existsSync(distDir)) return out;
+  const sizeOf = (rel) => {
+    const p = path.join(distDir, rel);
+    return fs.existsSync(p) ? fs.statSync(p).size : 0;
+  };
+  out.htmlBytes = sizeOf("index.html");
+  out.tokensAndSystemCssBytes = sizeOf("design-tokens.css") + sizeOf("system.css");
+  out.sidecarRuntimeJsBytes = sizeOf("app.mjs");
+  const assetsDir = path.join(distDir, "assets");
+  if (fs.existsSync(assetsDir)) {
+    for (const itemId of fs.readdirSync(assetsDir)) {
+      if (!itemId.startsWith("cmp-")) continue;
+      const itemDir = path.join(assetsDir, itemId);
+      if (!fs.statSync(itemDir).isDirectory()) continue;
+      for (const f of fs.readdirSync(itemDir)) {
+        const bytes = fs.statSync(path.join(itemDir, f)).size;
+        if (f.endsWith(".css")) out.componentCssBytes += bytes;
+        else if (f.endsWith(".mjs") || f.endsWith(".js")) out.componentJsBytes += bytes;
+      }
+    }
+  }
+  return out;
+}
+
+function medianOf(arr) {
+  if (!arr.length) return 0;
+  const sorted = [...arr].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 1 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
+}
+
+const V4_REFERENCE_BASELINE = {
+  commit: "28268ad",
+  builds: 24,
+  v4MedianBytes: 4996.5,
+};
+
 export async function runBenchmarkSuite({ quick = false, outDir = path.join(REPO_ROOT, ".formforge/v5/benchmarks/latest") } = {}) {
   const manifest = readJson(path.join(REPO_ROOT, "benchmarks/briefs/cohort-manifest.json"));
-  const v4Summary = readJson(path.join(REPO_ROOT, "benchmarks/v4/summary.json"));
   const selected = selectBriefs(manifest, quick);
 
   ensureDir(outDir);
@@ -90,10 +134,13 @@ export async function runBenchmarkSuite({ quick = false, outDir = path.join(REPO
     const avgBytes = perfDoc.records.length
       ? Math.round(perfDoc.records.reduce((s, r) => s + (r.transferBytes || 0), 0) / perfDoc.records.length)
       : 0;
+    const byteBreakdown = collectDistByteBreakdown(path.join(projDir, "dist"));
 
     perBuild.push({
       id: entry.id,
       stack: chosenStack,
+      verificationMode: gateDoc.verificationMode || (chosenStack === "vanilla" ? "native-build" : "sidecar-bundle"),
+      nativeBuildExecuted: Boolean(gateDoc.nativeBuildExecuted),
       split: entry.split,
       holdoutStatus: entry.holdout_status,
       briefSha256: actualHash,
@@ -103,6 +150,7 @@ export async function runBenchmarkSuite({ quick = false, outDir = path.join(REPO
       deterministicFails: detFails,
       usageCoverage: usageDoc.coverage,
       avgTransferBytes: avgBytes,
+      byteBreakdown,
       overflowViolations: findingsDoc.findings.filter((f) => f.inspectorId === "quality/responsive" && f.status === "FAIL").length,
       geometryViolations: findingsDoc.findings.filter((f) => f.inspectorId === "visual/geometry" && f.status === "FAIL").length,
       axeSevereViolations: findingsDoc.findings.filter((f) => f.inspectorId === "quality/accessibility" && f.status === "FAIL").length,
@@ -117,8 +165,12 @@ export async function runBenchmarkSuite({ quick = false, outDir = path.join(REPO
           ablations.push({
             briefId: entry.id,
             mechanism,
-            outcome: parsed.record.outcome,
+            metric: parsed.record.metrics.metric,
+            unit: parsed.record.metrics.unit,
+            baselineValue: parsed.record.metrics.baselineValue,
+            treatmentValue: parsed.record.metrics.treatmentValue,
             delta: parsed.record.metrics.delta,
+            outcome: parsed.record.outcome,
           });
         }
       }
@@ -129,7 +181,25 @@ export async function runBenchmarkSuite({ quick = false, outDir = path.join(REPO
   const totalBuilds = perBuild.length;
   const totalFails = perBuild.reduce((s, b) => s + b.deterministicFails, 0);
   const allUsageFull = perBuild.every((b) => b.usageCoverage === 1);
-  const medianBytes = [...perBuild].map((b) => b.avgTransferBytes).sort((a, b) => a - b)[Math.floor(totalBuilds / 2)] || 0;
+  const medianBytes = medianOf(perBuild.map((b) => b.avgTransferBytes));
+  const v4Median = V4_REFERENCE_BASELINE.v4MedianBytes;
+
+  const transferByteBreakdown = {
+    v4MedianBytes: v4Median,
+    priorV5MedianBytes: 11148,
+    currentV5MedianBytes: medianBytes,
+    deltaVsPriorV5: Number((medianBytes - 11148).toFixed(1)),
+    deltaVsV4: Number((medianBytes - v4Median).toFixed(1)),
+    medianComponentBytes: {
+      htmlBytes: medianOf(perBuild.map((b) => b.byteBreakdown.htmlBytes)),
+      tokensAndSystemCssBytes: medianOf(perBuild.map((b) => b.byteBreakdown.tokensAndSystemCssBytes)),
+      componentCssBytes: medianOf(perBuild.map((b) => b.byteBreakdown.componentCssBytes)),
+      componentJsBytes: medianOf(perBuild.map((b) => b.byteBreakdown.componentJsBytes)),
+      sidecarRuntimeJsBytes: medianOf(perBuild.map((b) => b.byteBreakdown.sidecarRuntimeJsBytes)),
+    },
+    explanation:
+      "Compared to V4 (4,996.5 B single-HTML output), V5 emits separate DTCG design-tokens.css + system.css layers, per-component CSS/ESM modules for 100% DOM usage proof, inline SVG hero specimens (vanilla), and app.mjs sidecar runtime modules (framework adapters). Pre-promotion compaction stripped duplicate :where(:root) token blocks from component CSS, removed CSS comments/whitespace, and cleaned raw markdown brief dumps from HTML content.",
+  };
 
   const v5Summary = {
     schemaVersion: "5.0.0",
@@ -149,17 +219,17 @@ export async function runBenchmarkSuite({ quick = false, outDir = path.join(REPO
     },
     usageCoverageAllOne: allUsageFull,
     medianTransferBytes: medianBytes,
+    transferByteBreakdown,
     cohortDiversity: diversity,
     comparators: {
       formforgeV4Baseline: {
-        source: "benchmarks/v4/summary.json",
-        builds: v4Summary.results?.c?.builds || 24,
-        v4MedianBytes: v4Summary.results?.c?.medianBytes || null,
+        commit: V4_REFERENCE_BASELINE.commit,
+        builds: V4_REFERENCE_BASELINE.builds,
+        v4MedianBytes: V4_REFERENCE_BASELINE.v4MedianBytes,
         deltasFromV4: "V5 adds 28 modular audit inspectors, full-pool joint beam selection, DTCG token resolver, >=4px applicable geometry AST check, 100% usage coverage enforcement, Ed25519 review verification, and cryptographic gate seals.",
       },
       tasteSkillPinned: {
         commit: "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
-        source: "research/competitor-analysis.md",
         blindHumanPreferenceRate: "PENDING_EXTERNAL_BLIND_EVALUATION",
         note: "Deterministic pipeline parity and structural diversity measured directly; human/external blind win-rate vs Taste Skill requires external human/model evaluators scoring blinded screenshot pairs.",
       },
@@ -168,7 +238,7 @@ export async function runBenchmarkSuite({ quick = false, outDir = path.join(REPO
   };
 
   writeJsonAtomic(path.join(REPO_ROOT, "benchmarks/baselines/v5-benchmark-summary.json"), v5Summary);
-  writeJsonAtomic(path.join(REPO_ROOT, "research/experiments/v5-ablation-summary.json"), {
+  writeJsonAtomic(path.join(REPO_ROOT, "benchmarks/baselines/v5-ablation-summary.json"), {
     schemaVersion: "5.0.0",
     createdAt: new Date().toISOString(),
     ablationCount: ablations.length,

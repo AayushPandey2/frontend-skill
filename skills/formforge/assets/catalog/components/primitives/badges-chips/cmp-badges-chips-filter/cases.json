@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-badges-chips-filter",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-chp-filter",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

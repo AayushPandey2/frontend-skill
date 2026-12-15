@@ -4,18 +4,19 @@
   "version": "5.0.0",
   "category": "components",
   "family": "sliders-steppers",
-  "semanticRole": "sliders-steppers",
-  "summary": "Range (sliders-steppers)",
+  "semanticRole": "slider",
+  "summary": "Range Slider With Tabular-Nums Output & Step Markers",
   "intentTags": [
-    "sliders-steppers",
-    "range"
+    "slider",
+    "range",
+    "numeric"
   ],
   "domainTags": [
     "*"
   ],
   "styleDescriptors": {
     "density": 0.5,
-    "motionEnergy": 0.1
+    "motionEnergy": 0.55
   },
   "density": "balanced",
   "geometry": "rounded",
@@ -30,6 +31,7 @@
   ],
   "requiredStates": [
     "default",
+    "hover",
     "active",
     "focus-visible"
   ],
@@ -37,18 +39,18 @@
     "disabled",
     "loading"
   ],
-  "motionClass": "static",
+  "motionClass": "state",
   "motionTriggers": [
-    "click/keyboard-static"
+    "hover/active/click"
   ],
   "motionTiming": {
-    "durationMs": 0,
-    "easing": "none",
+    "durationMs": 180,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
     "interruptionSafe": true
   },
   "accessibilityContract": {
     "keyboard": true,
-    "reducedMotion": "native-static-baseline",
+    "reducedMotion": "static-instant-state",
     "aria": [
       "keyboard",
       "focus-visible",
@@ -60,10 +62,10 @@
   "responsiveConstraints": {
     "minWidthPx": 320,
     "mobileSafe": true,
-    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
   },
   "resourceCost": {
-    "bytes": 1846,
+    "bytes": 1845,
     "webglContexts": 0,
     "tier": "low"
   },
@@ -76,24 +78,24 @@
   "demo": "demo/index.html",
   "testCases": "cases.json",
   "provenance": {
-    "type": "ORIGINAL_ADAPTATION",
+    "type": "ORIGINAL_V5",
     "license": "MIT",
-    "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
-    "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/sliders-steppers/cmp-sliders-steppers-range",
     "upstreamCommit": null,
     "author": "Formforge"
   },
   "contentHashes": {
-    "sourceSha256": "ac8d71647fa91789731e61258949e99f9bcd77690da3b22f3328f3da6b656137",
-    "adaptedSha256": "b89ab3c2a806668127f7765a92416db875bdff09db41565a00bea98b7875c15f"
+    "sourceSha256": "6e2952972b022a423ac76ec09f2f83faa06c454c2367b59387b9a7f79353823a",
+    "adaptedSha256": "6e2952972b022a423ac76ec09f2f83faa06c454c2367b59387b9a7f79353823a"
   },
   "authorPriors": {
-    "estimatedCraft": 0.78
+    "estimatedCraft": 0.88
   },
   "observedQuality": null,
   "validationStatus": "accepted",
   "legacyId": "cmp-sliders-steppers-range",
   "signatureSelectors": [
-    ".ff-sli-range"
+    ".ff-sld-rng"
   ]
 }

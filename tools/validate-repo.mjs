@@ -58,16 +58,16 @@ const { INSPECTOR_REGISTRY } = await import(
 const { loadRuleRegistry } = await import(
   pathToFileURL(path.join(SKILL_ROOT, "scripts/lib/policy/registry.mjs")).href
 );
-const { bundle } = loadRuleRegistry();
+const { bundle, byId, legacyToV5 } = loadRuleRegistry();
 for (const r of bundle.rules) {
   check(Boolean(INSPECTOR_REGISTRY[r.inspector]), `Rule '${r.id}' references missing inspector '${r.inspector}'`);
+  check(byId.has(r.id), `Rule '${r.id}' missing from registry map`);
+  for (const field of ["positiveTest", "negativeTest"]) {
+    const testRef = String(r[field] || "").split("#")[0];
+    check(Boolean(testRef) && fs.existsSync(path.join(REPO_ROOT, testRef)), `Rule '${r.id}' ${field} points to missing file '${testRef}'`);
+  }
 }
-
-const parity = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "research/migration/parity.json"), "utf8"));
-check(parity.legacyRules.length === 44, `Expected 44 legacy rules in parity.json, found ${parity.legacyRules.length}`);
-for (const lr of parity.legacyRules) {
-  check(lr.migrated && lr.tested && lr.v5RuleId, `Unmigrated/untested legacy rule in parity.json: ${lr.legacyId}`);
-}
+check(legacyToV5.size === 44, `Expected 44 legacy rules mapped in rules.json, found ${legacyToV5.size}`);
 
 // 4. Sole numeric thresholds file check (no duplicate numeric thresholds keys in JSON files)
 const thresholds = JSON.parse(fs.readFileSync(path.join(SKILL_ROOT, "assets/policy/thresholds.json"), "utf8"));
@@ -194,7 +194,7 @@ console.log(JSON.stringify({
   checkedScripts: runtimeScripts.length,
   checkedMarkdownFiles: mdTargets.length,
   checkedRules: bundle.rules.length,
-  checkedLegacyRules: parity.legacyRules.length,
+  checkedLegacyRules: legacyToV5.size,
   errorCount: errors.length,
   errors,
   warnings,

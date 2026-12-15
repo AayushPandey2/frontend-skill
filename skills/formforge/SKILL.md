@@ -28,6 +28,7 @@ Run route resolution before creating, modifying, or reviewing any frontend inter
 5. Query catalog items via `formforge catalog list`; load implementation files only for selected assets.
 6. Compile or adapt into target source directories; keep rounded geometry on surfaced controls per `assets/policy/thresholds.json`.
 7. Verify rendered output across canonical viewports in a real browser via `formforge audit`.
+8. For existing repositories or CI checks without a browser, run `extract-design`, `critique`, and `detect --sarif`.
 
 ## VERIFICATION GATE
 - Execute `node <skill>/scripts/formforge.mjs gate --project <path> --run <id> --json`.

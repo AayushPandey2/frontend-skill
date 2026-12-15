@@ -4,6 +4,7 @@ import path from "node:path";
 import { SKILL_ROOT } from "../../../../scripts/lib/core/paths.mjs";
 import { writeAtomic } from "../../../../scripts/lib/core/io.mjs";
 import { readItemEntry } from "../../../../scripts/lib/catalog/load.mjs";
+import { compactEmittedCss } from "../_shared/bundle.mjs";
 
 const esc = (s) =>
   String(s || "")
@@ -19,7 +20,15 @@ export function detect(projectRoot) {
 }
 
 export function capabilities() {
-  return { name: "vanilla", status: "supported", buildRequired: false, supportsCssModules: false };
+  return {
+    name: "vanilla",
+    status: "supported",
+    build: false,
+    buildRequired: false,
+    verificationMode: "native-build",
+    nativeBuildSupported: false,
+    supportsCssModules: false,
+  };
 }
 
 export function planWrites({ ir, depsClosure }, projectRoot) {
@@ -45,7 +54,7 @@ export function emit({ ir, tokens, brief, content, depsClosure }, writePlan, pro
   const nodeMappings = [];
 
   const systemCss = fs.readFileSync(path.join(SKILL_ROOT, "assets/kit/system.css"), "utf8");
-  writeAtomic(path.join(distDir, "system.css"), systemCss);
+  writeAtomic(path.join(distDir, "system.css"), compactEmittedCss(systemCss));
   writtenFiles.push("dist/system.css");
 
   const bgItem = depsClosure.find((x) => x.category === "backgrounds") || null;
@@ -59,7 +68,7 @@ export function emit({ ir, tokens, brief, content, depsClosure }, writePlan, pro
     nodeMappings.push({ nodeId: "doc-body", assetId: bgItem.id, file: outBgPath });
   }
 
-  writeAtomic(path.join(distDir, "design-tokens.css"), `${tokens.css}\n${bgCss}\n`);
+  writeAtomic(path.join(distDir, "design-tokens.css"), compactEmittedCss(`${tokens.css}\n${bgCss}\n`));
   writtenFiles.push("dist/design-tokens.css");
 
   const allComponents = depsClosure.filter((x) => x.category === "components");
@@ -75,7 +84,7 @@ export function emit({ ir, tokens, brief, content, depsClosure }, writePlan, pro
     const jsEntry = (comp.implementationEntries || []).find((e) => e.endsWith(".mjs") || e.endsWith(".js"));
     if (cssEntry) {
       const rel = `assets/${comp.id}/${path.basename(cssEntry)}`;
-      writeAtomic(path.join(distDir, rel), readItemEntry(comp, cssEntry));
+      writeAtomic(path.join(distDir, rel), compactEmittedCss(readItemEntry(comp, cssEntry), { stripFallbackRoot: true }));
       writtenFiles.push(`dist/${rel}`);
       componentCssLinks.push(`<link rel="stylesheet" href="${rel}">`);
     }
@@ -113,7 +122,7 @@ export function emit({ ir, tokens, brief, content, depsClosure }, writePlan, pro
     .join("\n");
 
   const noticeText = [
-    "Formforge V5 Generated Build — Third-Party Notices",
+    "Formforge Generated Build — Third-Party Notices",
     "",
     ...depsClosure.map((x) => `- ${x.id} (${x.provenance?.license || "MIT"}): ${x.provenance?.notice || ""}`),
   ].join("\n") + "\n";
@@ -160,33 +169,7 @@ export function emit({ ir, tokens, brief, content, depsClosure }, writePlan, pro
   <link rel="stylesheet" href="design-tokens.css">
   <link rel="stylesheet" href="system.css">
   ${componentCssLinks.join("\n  ")}
-  <style>
-    .ff-header, .ff-footer {
-      max-width: var(--ff-max);
-      margin-inline: auto;
-      padding: 1rem var(--ff-space);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      font-family: var(--ff-mono);
-      font-size: 0.85rem;
-      border-bottom: 1px solid var(--ff-border);
-    }
-    .ff-footer { border-top: 1px solid var(--ff-border); border-bottom: none; color: var(--ff-muted); }
-    .ff-hero { display: grid; grid-template-columns: 7fr 5fr; gap: var(--ff-space); align-items: center; min-height: 60svh; }
-    .ff-hero > *, .ff-band > * { min-width: 0; }
-    .ff-eyebrow { font-family: var(--ff-mono); font-size: 0.8rem; color: var(--ff-muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 0.75rem; }
-    .ff-lead { max-width: 54ch; margin: 0 0 1.5rem; }
-    .ff-specimen-card, .ff-band { background: var(--ff-surface); border: 1px solid var(--ff-border); border-radius: var(--ff-card); padding: var(--ff-space); margin-block: 1.25rem; }
-    .ff-specimen-card svg { width: 100%; height: auto; display: block; color: var(--ff-text); }
-    .ff-specimen-card figcaption { margin-top: 0.75rem; font-size: 0.9rem; color: var(--ff-muted); }
-    .ff-cta-wrap button[data-ff-trigger] { border-radius: var(--ff-radius); min-height: 44px; padding: 0.7rem 1.25rem; background: var(--ff-accent); color: var(--ff-accent-on); border: 1px solid transparent; transition: transform var(--ff-duration) var(--ff-ease), opacity var(--ff-duration) var(--ff-ease); }
-    .ff-cta-wrap button[data-ff-trigger]:hover { transform: translateY(-2px); opacity: 0.94; }
-    .ff-result { display: block; margin-top: 1rem; padding: 0.75rem 1rem; border-radius: var(--ff-radius); background: var(--ff-raised); border: 1px solid var(--ff-border); font-weight: 600; }
-    .ff-result[hidden] { display: none; }
-    @media (max-width: 760px) { .ff-hero { grid-template-columns: 1fr; } }
-  </style>
+  <style>.ff-header,.ff-footer{max-width:var(--ff-max);margin-inline:auto;padding:1rem var(--ff-space);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem;font-family:var(--ff-mono);font-size:.85rem;border-bottom:1px solid var(--ff-border)}.ff-footer{border-top:1px solid var(--ff-border);border-bottom:none;color:var(--ff-muted)}.ff-hero{display:grid;grid-template-columns:7fr 5fr;gap:var(--ff-space);align-items:center;min-height:60svh}.ff-hero>*,.ff-band>*{min-width:0}.ff-eyebrow{font-family:var(--ff-mono);font-size:.8rem;color:var(--ff-muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 .75rem}.ff-lead{max-width:54ch;margin:0 0 1.5rem}.ff-specimen-card,.ff-band{background:var(--ff-surface);border:1px solid var(--ff-border);border-radius:var(--ff-card);padding:var(--ff-space);margin-block:1.25rem}.ff-specimen-card svg{width:100%;height:auto;display:block;color:var(--ff-text)}.ff-specimen-card figcaption{margin-top:.75rem;font-size:.9rem;color:var(--ff-muted)}.ff-cta-wrap button[data-ff-trigger]{border-radius:var(--ff-radius);min-height:44px;padding:.7rem 1.25rem;background:var(--ff-accent);color:var(--ff-accent-on);border:1px solid transparent;transition:transform var(--ff-duration) var(--ff-ease),opacity var(--ff-duration) var(--ff-ease)}.ff-cta-wrap button[data-ff-trigger]:hover{transform:translateY(-2px);opacity:.94}.ff-result{display:block;margin-top:1rem;padding:.75rem 1rem;border-radius:var(--ff-radius);background:var(--ff-raised);border:1px solid var(--ff-border);font-weight:600}.ff-result[hidden]{display:none}@media (max-width:760px){.ff-hero{grid-template-columns:1fr}}</style>
 </head>
 <body class="ff-bg-${esc(bgSlug)}">
   <header class="ff-header">
@@ -198,7 +181,7 @@ export function emit({ ir, tokens, brief, content, depsClosure }, writePlan, pro
     ${secondarySlotsMarkup ? `<section class="ff-sec ff-band" data-region="interactive-controls" data-surface="true"><h2>Interactive Controls</h2>${secondarySlotsMarkup}</section>` : ""}
   </main>
   <footer class="ff-footer">
-    <span>Formforge V5 Vanilla Adapter</span>
+    <span>Formforge Vanilla Adapter</span>
     <span><a href="NOTICE.txt">Notices</a></span>
   </footer>
   ${componentScripts.join("\n  ")}
@@ -231,7 +214,13 @@ export function emit({ ir, tokens, brief, content, depsClosure }, writePlan, pro
 }
 
 export function build() {
-  return { built: true, mode: "static-vanilla" };
+  return {
+    built: true,
+    mode: "static-vanilla",
+    verificationMode: "native-build",
+    nativeBuildExecuted: false,
+    compilerBinary: null,
+  };
 }
 
 export async function serve(projectRoot) {

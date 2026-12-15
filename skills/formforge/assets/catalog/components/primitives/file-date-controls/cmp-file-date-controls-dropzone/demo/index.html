@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Accessible File Picker With Selected Name & Clear Action — cmp-file-date-controls-dropzone</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+    .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+    .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+    .preview-stage[data-theme="dark"] {
+      --stage-bg: #111317; --stage-fg: #f3f4f6;
+      --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+      --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+      --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+      --ff-danger: #f87171; --ff-danger-on: #111317; --ff-error: var(--ff-danger);
+      --ff-success: #34d399; --ff-warning: #fbbf24;
+    }
+    .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+    [hidden] { display: none !important; }
+:where(:root){--ff-bg:#f6f5f0;--ff-surface:#ffffff;--ff-raised:#ebe8df;--ff-text:#16181a;--ff-muted:#525860;--ff-accent:#1d4ed8;--ff-accent-on:#ffffff;--ff-border:#cfc9bc;--ff-focus:#1d4ed8;--ff-danger:#b91c1c;--ff-danger-on:#ffffff;--ff-error:var(--ff-danger);--ff-success:#047857;--ff-warning:#92400e;--ff-radius:8px;--ff-duration:180ms;--ff-ease:cubic-bezier(0.22,1,0.36,1);}
+.ff-fdt-file { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 0.75rem 1rem; border: 1.5px dashed var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-surface); }
+.ff-fdt-file__lbl { min-height: 44px; display: inline-flex; align-items: center; padding: 0.45rem 0.9rem; border: 1px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-raised); font: 600 0.88rem/1 inherit; cursor: pointer; }
+.ff-fdt-file__in { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.ff-fdt-file__out { font-size: 0.85rem; color: var(--ff-muted); }
+.ff-fdt-file, .ff-fdt-file * { box-sizing: border-box; max-width: 100%; min-width: 0; }
+.ff-fdt-file :focus-visible, .ff-fdt-file:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-fdt-file, .ff-fdt-file * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-fdt-file, .ff-fdt-file * { forced-color-adjust: auto; } }
+
+  </style>
+</head>
+<body>
+  <main class="preview-shell" data-ff-component="cmp-file-date-controls-dropzone">
+    <div class="preview-stage" data-theme="light">
+      <p class="stage-label">cmp-file-date-controls-dropzone — Light Stage</p>
+      <div><div class="ff-fdt-file"><label class="ff-fdt-file__lbl" for="ff-file-in" data-ff-trigger="true">Choose Brief (.md / .json)</label><input id="ff-file-in" type="file" class="ff-fdt-file__in" accept=".md,.json"><output class="ff-fdt-file__out" aria-live="polite">No file selected</output></div></div>
+    </div>
+    <div class="preview-stage" data-theme="dark">
+      <p class="stage-label">cmp-file-date-controls-dropzone — Dark Stage</p>
+      <div><div class="ff-fdt-file"><label class="ff-fdt-file__lbl" for="ff-file-in" data-ff-trigger="true">Choose Brief (.md / .json)</label><input id="ff-file-in" type="file" class="ff-fdt-file__in" accept=".md,.json"><output class="ff-fdt-file__out" aria-live="polite">No file selected</output></div></div>
+    </div>
+  </main>
+  <script type="module">
+document.querySelectorAll('.ff-fdt-file').forEach(w => {
+  const inp = w.querySelector('.ff-fdt-file__in'), out = w.querySelector('.ff-fdt-file__out');
+  inp?.addEventListener('change', () => {
+    const f = inp.files?.[0];
+    if (out) out.textContent = f ? f.name + ' (' + f.size + ' B)' : 'No file selected';
+  });
+});
+  </script>
+</body>
+</html>

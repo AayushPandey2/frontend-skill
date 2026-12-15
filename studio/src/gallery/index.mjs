@@ -7,12 +7,18 @@ export function queryGallery({ category = "", family = "", q = "", includeAll = 
   if (family) items = items.filter((i) => i.family === family);
   if (q) {
     const needle = String(q).toLowerCase();
-    items = items.filter(
-      (i) =>
+    items = items.filter((i) => {
+      const styles = Array.isArray(i.styleDescriptors)
+        ? i.styleDescriptors
+        : i.styleDescriptors && typeof i.styleDescriptors === "object"
+          ? Object.values(i.styleDescriptors).map(String)
+          : [];
+      return (
         i.id.toLowerCase().includes(needle) ||
         i.summary.toLowerCase().includes(needle) ||
-        (i.styleDescriptors || []).some((s) => s.toLowerCase().includes(needle)),
-    );
+        styles.some((s) => s.toLowerCase().includes(needle))
+      );
+    });
   }
   return {
     total: items.length,

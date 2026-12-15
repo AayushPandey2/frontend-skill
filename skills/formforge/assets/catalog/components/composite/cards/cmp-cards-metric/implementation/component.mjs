@@ -1,1 +1,8 @@
-document.querySelectorAll(".ff-car-metric [data-ff-trigger]").forEach(b=>b.addEventListener("click",()=>{if(b.hasAttribute("aria-pressed"))b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));if(b.hasAttribute("aria-expanded")){const n=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(n));const x=b.parentElement.querySelector(".ff-car-metric__x");if(x)x.hidden=!n;}const l=document.getElementById("ff-log");if(l)l.textContent="Card triggered: "+b.textContent.trim();}));
+document.querySelectorAll('.ff-crd-kpi').forEach(k => {
+  const b = k.querySelector('.ff-crd-kpi__rng'), v = k.querySelector('.ff-crd-kpi__val');
+  b?.addEventListener('click', () => {
+    const is7d = b.textContent.trim() === '7d';
+    b.textContent = is7d ? '30d' : '7d';
+    if (v) v.textContent = is7d ? '99.4%' : '100.0%';
+  });
+});

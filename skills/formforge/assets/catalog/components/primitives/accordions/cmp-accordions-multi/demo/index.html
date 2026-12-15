@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Multi-Expand Accordion With Expand/Collapse All Control — cmp-accordions-multi</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+    .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+    .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+    .preview-stage[data-theme="dark"] {
+      --stage-bg: #111317; --stage-fg: #f3f4f6;
+      --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+      --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+      --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+      --ff-danger: #f87171; --ff-danger-on: #111317; --ff-error: var(--ff-danger);
+      --ff-success: #34d399; --ff-warning: #fbbf24;
+    }
+    .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+    [hidden] { display: none !important; }
+:where(:root){--ff-bg:#f6f5f0;--ff-surface:#ffffff;--ff-raised:#ebe8df;--ff-text:#16181a;--ff-muted:#525860;--ff-accent:#1d4ed8;--ff-accent-on:#ffffff;--ff-border:#cfc9bc;--ff-focus:#1d4ed8;--ff-danger:#b91c1c;--ff-danger-on:#ffffff;--ff-error:var(--ff-danger);--ff-success:#047857;--ff-warning:#92400e;--ff-radius:8px;--ff-duration:180ms;--ff-ease:cubic-bezier(0.22,1,0.36,1);}
+.ff-acc-multi { display: grid; gap: 8px; }
+.ff-acc-multi__all { justify-self: start; min-height: 44px; padding: 0.45rem 0.9rem; border: 1px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-raised); color: var(--ff-text); font: 600 0.85rem/1 inherit; cursor: pointer; }
+.ff-acc-multi__d { border: 1px solid var(--ff-border); border-radius: var(--ff-radius); background: var(--ff-surface); padding: 0.25rem 0.9rem; }
+.ff-acc-multi__s { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.ff-acc-multi__b { margin: 0 0 0.75rem; color: var(--ff-muted); font-size: 0.9rem; }
+.ff-acc-multi, .ff-acc-multi * { box-sizing: border-box; max-width: 100%; min-width: 0; }
+.ff-acc-multi :focus-visible, .ff-acc-multi:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-acc-multi, .ff-acc-multi * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-acc-multi, .ff-acc-multi * { forced-color-adjust: auto; } }
+
+  </style>
+</head>
+<body>
+  <main class="preview-shell" data-ff-component="cmp-accordions-multi">
+    <div class="preview-stage" data-theme="light">
+      <p class="stage-label">cmp-accordions-multi — Light Stage</p>
+      <div><div class="ff-acc-multi"><button type="button" class="ff-acc-multi__all" aria-pressed="false">Expand All</button><details class="ff-acc-multi__d"><summary class="ff-acc-multi__s" data-ff-trigger="true">Token Layering</summary><p class="ff-acc-multi__b">Primitive, semantic, and component tokens resolve via DTCG aliases.</p></details><details class="ff-acc-multi__d"><summary class="ff-acc-multi__s">Responsive Breakpoints</summary><p class="ff-acc-multi__b">Verified at 320, 390, 768, 1024, and 1440px.</p></details></div></div>
+    </div>
+    <div class="preview-stage" data-theme="dark">
+      <p class="stage-label">cmp-accordions-multi — Dark Stage</p>
+      <div><div class="ff-acc-multi"><button type="button" class="ff-acc-multi__all" aria-pressed="false">Expand All</button><details class="ff-acc-multi__d"><summary class="ff-acc-multi__s" data-ff-trigger="true">Token Layering</summary><p class="ff-acc-multi__b">Primitive, semantic, and component tokens resolve via DTCG aliases.</p></details><details class="ff-acc-multi__d"><summary class="ff-acc-multi__s">Responsive Breakpoints</summary><p class="ff-acc-multi__b">Verified at 320, 390, 768, 1024, and 1440px.</p></details></div></div>
+    </div>
+  </main>
+  <script type="module">
+document.querySelectorAll('.ff-acc-multi').forEach(w => {
+  const allBtn = w.querySelector('.ff-acc-multi__all');
+  const details = [...w.querySelectorAll('details')];
+  allBtn?.addEventListener('click', () => {
+    const expand = allBtn.getAttribute('aria-pressed') !== 'true';
+    details.forEach(d => { d.open = expand; });
+    allBtn.setAttribute('aria-pressed', String(expand));
+    allBtn.textContent = expand ? 'Collapse All' : 'Expand All';
+  });
+});
+  </script>
+</body>
+</html>

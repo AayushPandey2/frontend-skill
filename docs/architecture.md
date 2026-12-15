@@ -1,12 +1,12 @@
-# Formforge V5 Architecture
+# Formforge Architecture
 
 ## Layer Boundaries
 
-1. **CLI & Hooks (`skills/formforge/scripts/`):** Public entrypoint [`formforge.mjs`](../skills/formforge/scripts/formforge.mjs) and thin hook adapter [`hook.mjs`](../skills/formforge/scripts/hook.mjs). Domain modules never import the CLI.
+1. **CLI & Hooks (`skills/formforge/scripts/`):** Public entrypoint [`formforge.mjs`](../skills/formforge/scripts/formforge.mjs) and stdin-JSON-aware hook adapter [`hook.mjs`](../skills/formforge/scripts/hook.mjs) honoring `stop_hook_active` and relative/Windows entrypoints. Domain modules never import the CLI; all `136` `scripts/lib/*.mjs` modules are wired into production commands or validation.
 2. **Core (`scripts/lib/core/`):** Skill-root path resolution (`SKILL_ROOT`), traversal/symlink guards, typed exit codes (`0` OK, `1` Rule Failure, `2` Bad Args, `3` Blocked, `4` Internal), Ajv schema validation, deterministic hashing, and atomic I/O.
-3. **Policy & Routing (`scripts/lib/policy/`, `scripts/lib/routing/`):** Read-only central registries backed by 14 JSON Schemas and 27 rules covering all 44 migrated legacy rules.
-4. **Planning & Selection (`planning/`, `intelligence/`, `selection/`, `tokens/`):** Domain/archetype separation, Design DNA, style graph fusion, full non-truncated beam solver, and DTCG token resolution.
-5. **Composition & Compilation (`composition/`, `compiler/`, `assets/kit/`):** Architecture-neutral IR compiled cleanly into supported `vanilla` and `react` targets without exposing `.formforge/`.
-6. **Audit & Cryptographic Gate (`browser/`, `audit/`, `lifecycle/`, `review/`):** 28 modular inspectors across `[320, 390, 768, 1024, 1440]` widths, SHA-256 artifact sealing, Ed25519 review validation, and live hook freshness checks.
-7. **Exploration, Surgery & Learning (`experimentation/`, `perception/`, `originality/`, `surgery/`, `learning/`):** Multi-prototype tournaments, deterministic geometry/salience heuristics, cohort diversity fingerprinting, protected file patching, and isolated `<project>/.formforge/memory/` learning logs.
-8. **Optional Local Studio (`studio/`):** Consumes canonical catalog, token, and provenance APIs read-only without duplicating engine logic.
+3. **Policy & Routing (`scripts/lib/policy/`, `scripts/lib/routing/`):** Read-only central registries backed by 14 JSON Schemas and 27 rules covering all 44 migrated legacy rules, with `MED-001` icon/diagram/media aggregation and `LEARN-001` benchmark/skill-improvement gating.
+4. **Planning & Selection (`planning/`, `intelligence/`, `selection/`, `tokens/`):** Domain/archetype separation, `DESIGN.md` extraction (`design-doc.mjs`), Design DNA, style graph fusion, full non-truncated beam solver, and DTCG token resolution including `--ff-danger`/`--ff-danger-on`.
+5. **Composition & Compilation (`composition/`, `compiler/`, `assets/kit/`):** Architecture-neutral IR compiled cleanly into `vanilla` (`verificationMode: "native-build"` direct static output) and `react`, `next`, `vue`, `svelte`, and `astro` targets (`verificationMode: "sidecar-bundle"` framework scaffolds + Chromium-audited `dist/` bundle by default, or native `vite`/`next`/`astro` build via `--native-build` when installed) without exposing `.formforge/`.
+6. **Audit, Static Detection & Cryptographic Gate (`browser/`, `audit/`, `lifecycle/`, `review/`):** 28 modular inspectors across `[320, 390, 768, 1024, 1440]` widths, targeted `critique` + static `detect --sarif` (SARIF v2.1.0), SHA-256 artifact sealing with recorded `verificationMode` and `nativeBuildExecuted` provenance, Ed25519 review + `eval-pack` validation, and live hook freshness checks.
+7. **Exploration, Surgery & Learning (`experimentation/`, `perception/`, `originality/`, `surgery/`, `learning/`):** Multi-prototype tournaments, 7 deterministic perception analyzers, cohort diversity fingerprinting, rollback-safe `refine` file surgery, bounded `repair` rounds, and isolated `<project>/.formforge/memory/` learning logs.
+8. **Optional Local Studio (`studio/`):** Consumes canonical catalog, token, and provenance APIs read-only via npm workspaces without duplicating engine logic.

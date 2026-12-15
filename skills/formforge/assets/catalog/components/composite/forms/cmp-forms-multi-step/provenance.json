@@ -1,12 +1,11 @@
 {
   "id": "cmp-forms-multi-step",
-  "provenanceType": "UPSTREAM_MIT_ADAPTED",
+  "provenanceType": "ORIGINAL_V5",
   "license": "MIT",
-  "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
-  "sourceUrl": "https://uiverse.io/JkHuger/afraid-frog-82",
-  "author": "JkHuger",
-  "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
-  "rawSourceSha256": "b959e2522ff0b7a2a63520bf97b9d460676532b9428a4cdd34e9c50021afbd19",
-  "adaptedSha256": "dd2cf3fe81d4113445e136a02d47a4a812bd8ba4d4f7a8eee1df26c7b4f65c9b",
-  "legacyVersionHash": "dd2cf3fe81d4113445e136a02d47a4a812bd8ba4d4f7a8eee1df26c7b4f65c9b"
+  "notice": "Copyright (c) Formforge Contributors — MIT License",
+  "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/composite/forms/cmp-forms-multi-step",
+  "author": "Formforge",
+  "upstreamCommit": null,
+  "rawSourceSha256": "454c6c9c760d91ddaa1eb3aced1ddf3b0dcfd5a9d6e11738bc51f83ed6e9d912",
+  "adaptedSha256": "454c6c9c760d91ddaa1eb3aced1ddf3b0dcfd5a9d6e11738bc51f83ed6e9d912"
 }

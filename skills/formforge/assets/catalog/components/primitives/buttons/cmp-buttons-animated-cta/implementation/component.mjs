@@ -1,1 +1,11 @@
-document.querySelectorAll(".ff-but-animated-cta button").forEach(b=>b.addEventListener("click",()=>{const l=document.getElementById("ff-log");if(b.hasAttribute("aria-pressed"))b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));if(b.dataset.armed==="false"){b.dataset.armed="true";b.textContent="Confirm Delete";}else if(b.dataset.armed==="true"){b.dataset.armed="false";b.textContent="Deleted";}if(b.hasAttribute("aria-busy")){b.setAttribute("aria-busy","true");const t=b.querySelector(".ff-but-animated-cta__t");if(t)t.textContent="Running…";}if(b.classList.contains("ff-but-animated-cta__c")){const m=b.nextElementSibling;if(m){m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden));}}if(l)l.textContent="Button activated: "+b.textContent.trim();}));
+document.querySelectorAll('.ff-but-animated').forEach(root => {
+  const btn = root.querySelector('.ff-but-animated__btn');
+  const status = root.querySelector('.ff-but-animated__status');
+  let active = false;
+  btn?.addEventListener('click', () => {
+    active = !active;
+    btn.setAttribute('aria-pressed', String(active));
+    if (status) status.textContent = active ? 'Inspection armed' : '';
+    root.dispatchEvent(new CustomEvent('formforge:change', { bubbles: true, detail: { active } }));
+  });
+});

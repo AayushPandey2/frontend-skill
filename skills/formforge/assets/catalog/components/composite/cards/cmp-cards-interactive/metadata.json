@@ -4,11 +4,12 @@
   "version": "5.0.0",
   "category": "components",
   "family": "cards",
-  "semanticRole": "cards",
-  "summary": "Expandable Telemetry Card",
+  "semanticRole": "article",
+  "summary": "Expandable Specification Card With Bookmark Toggle",
   "intentTags": [
-    "cards",
-    "interactive"
+    "card",
+    "interactive",
+    "detail"
   ],
   "domainTags": [
     "*"
@@ -30,6 +31,7 @@
   ],
   "requiredStates": [
     "default",
+    "hover",
     "active",
     "focus-visible"
   ],
@@ -39,10 +41,10 @@
   ],
   "motionClass": "gesture",
   "motionTriggers": [
-    "hover/focus/expand"
+    "hover/active/click"
   ],
   "motionTiming": {
-    "durationMs": 234,
+    "durationMs": 180,
     "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
     "interruptionSafe": true
   },
@@ -60,10 +62,10 @@
   "responsiveConstraints": {
     "minWidthPx": 320,
     "mobileSafe": true,
-    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
   },
   "resourceCost": {
-    "bytes": 3080,
+    "bytes": 2856,
     "webglContexts": 0,
     "tier": "low"
   },
@@ -76,24 +78,24 @@
   "demo": "demo/index.html",
   "testCases": "cases.json",
   "provenance": {
-    "type": "UPSTREAM_MIT_ADAPTED",
+    "type": "ORIGINAL_V5",
     "license": "MIT",
-    "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
-    "sourceUrl": "https://uiverse.io/Bastiennnn/wicked-dog-68",
-    "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
-    "author": "Bastiennnn"
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/composite/cards/cmp-cards-interactive",
+    "upstreamCommit": null,
+    "author": "Formforge"
   },
   "contentHashes": {
-    "sourceSha256": "c836d8fc9b669594aa5a00751aefcc483488ccdefbcd413371702ff26d6eaf6b",
-    "adaptedSha256": "0532f139c6c273ab719b7a6cd54511b1f5efc25622108fde29c0872e849e6170"
+    "sourceSha256": "e2b56deddae5a2b89baceb8aa7c5ecab7f2ddcc2c14fc15933611146bb00700c",
+    "adaptedSha256": "e2b56deddae5a2b89baceb8aa7c5ecab7f2ddcc2c14fc15933611146bb00700c"
   },
   "authorPriors": {
-    "estimatedCraft": 0.78
+    "estimatedCraft": 0.88
   },
   "observedQuality": null,
   "validationStatus": "accepted",
   "legacyId": "cmp-cards-interactive",
   "signatureSelectors": [
-    ".ff-car-interactive"
+    ".ff-crd-int"
   ]
 }

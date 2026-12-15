@@ -1,7 +1,7 @@
 import path from "node:path";
 import { writeAtomic } from "../../../../scripts/lib/core/io.mjs";
 import * as vanillaAdapter from "../vanilla/adapter.mjs";
-import { esc, emitFrameworkDistBundle, planFrameworkBaseWrites, readPackageDeps } from "../_shared/bundle.mjs";
+import { esc, emitFrameworkDistBundle, planFrameworkBaseWrites, readPackageDeps, runFrameworkBuild } from "../_shared/bundle.mjs";
 
 export function detect(projectRoot) {
   const deps = readPackageDeps(projectRoot);
@@ -9,7 +9,16 @@ export function detect(projectRoot) {
 }
 
 export function capabilities() {
-  return { name: "astro", status: "supported", buildRequired: true, supportsIslands: true };
+  return {
+    name: "astro",
+    status: "supported",
+    build: false,
+    buildRequired: false,
+    verificationMode: "sidecar-bundle",
+    nativeBuildSupported: true,
+    nativeToolchain: "astro",
+    supportsIslands: true,
+  };
 }
 
 export function planWrites({ depsClosure }) {
@@ -29,7 +38,7 @@ export function planWrites({ depsClosure }) {
 export function emit(ctx, writePlan, projectRoot) {
   const { brief, content, depsClosure, tokens } = ctx;
   const bundle = emitFrameworkDistBundle({
-    adapterLabel: "Formforge V5 Astro Adapter",
+    adapterLabel: "Formforge Astro Adapter",
     primarySourceFile: "src/pages/index.astro",
     tokens,
     brief,
@@ -52,7 +61,9 @@ export function emit(ctx, writePlan, projectRoot) {
   };
 }
 
-export const build = vanillaAdapter.build;
+export function build(projectRoot, opts = {}) {
+  return runFrameworkBuild(projectRoot, { adapterName: "astro", binName: "astro", args: ["build"], modeName: "astro" }, opts);
+}
 export const serve = vanillaAdapter.serve;
 export const inspectRoutes = vanillaAdapter.inspectRoutes;
 export const cleanup = vanillaAdapter.cleanup;

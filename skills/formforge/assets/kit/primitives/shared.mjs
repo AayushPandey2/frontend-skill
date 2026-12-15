@@ -1,5 +1,5 @@
 /**
- * Shared Formforge V5 low-level browser & color primitives.
+ * Shared Formforge low-level browser & color primitives.
  * OKLab conversion math adapted from Taste Skill (MIT License, Copyright (c) 2026 Leonxlnx).
  */
 

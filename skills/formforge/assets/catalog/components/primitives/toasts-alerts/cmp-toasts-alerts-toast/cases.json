@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "5.0.0",
+  "id": "cmp-toasts-alerts-toast",
+  "cases": [
+    {
+      "name": "initial-visible",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "expectVisible": ".ff-tst-pop",
+      "expectRoundedMinPx": 4,
+      "keyboard": true
+    }
+  ]
+}

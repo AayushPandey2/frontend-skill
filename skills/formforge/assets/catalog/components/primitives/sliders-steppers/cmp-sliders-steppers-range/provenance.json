@@ -1,12 +1,11 @@
 {
   "id": "cmp-sliders-steppers-range",
-  "provenanceType": "ORIGINAL_ADAPTATION",
+  "provenanceType": "ORIGINAL_V5",
   "license": "MIT",
-  "notice": "Copyright (c) 2026 Formforge — MIT License (ORIGINAL_ADAPTATION)",
-  "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
+  "notice": "Copyright (c) Formforge Contributors — MIT License",
+  "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/sliders-steppers/cmp-sliders-steppers-range",
   "author": "Formforge",
   "upstreamCommit": null,
-  "rawSourceSha256": "ac8d71647fa91789731e61258949e99f9bcd77690da3b22f3328f3da6b656137",
-  "adaptedSha256": "b89ab3c2a806668127f7765a92416db875bdff09db41565a00bea98b7875c15f",
-  "legacyVersionHash": "b89ab3c2a806668127f7765a92416db875bdff09db41565a00bea98b7875c15f"
+  "rawSourceSha256": "6e2952972b022a423ac76ec09f2f83faa06c454c2367b59387b9a7f79353823a",
+  "adaptedSha256": "6e2952972b022a423ac76ec09f2f83faa06c454c2367b59387b9a7f79353823a"
 }

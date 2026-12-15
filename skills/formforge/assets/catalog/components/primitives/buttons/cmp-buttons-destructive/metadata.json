@@ -5,10 +5,12 @@
   "category": "components",
   "family": "buttons",
   "semanticRole": "button[data-armed]",
-  "summary": "Two-Step Guarded Destructive Action With Esc Cancel",
+  "summary": "Two-Step Guarded Destructive Action With Esc Cancel & WCAG AA Danger Contrast",
   "intentTags": [
     "buttons",
-    "destructive"
+    "destructive",
+    "danger",
+    "confirm"
   ],
   "domainTags": [
     "*"
@@ -43,7 +45,7 @@
     "hover/active/click"
   ],
   "motionTiming": {
-    "durationMs": 157,
+    "durationMs": 180,
     "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
     "interruptionSafe": true
   },
@@ -61,10 +63,10 @@
   "responsiveConstraints": {
     "minWidthPx": 320,
     "mobileSafe": true,
-    "notes": "Max-width 100%, min-width 0 flex/grid children, >=44px touch targets where applicable."
+    "notes": "Max-width 100%, min-width 0, >=44px interactive touch targets."
   },
   "resourceCost": {
-    "bytes": 3054,
+    "bytes": 2836,
     "webglContexts": 0,
     "tier": "low"
   },
@@ -77,19 +79,19 @@
   "demo": "demo/index.html",
   "testCases": "cases.json",
   "provenance": {
-    "type": "UPSTREAM_MIT_ADAPTED",
+    "type": "ORIGINAL_V5",
     "license": "MIT",
-    "notice": "Copyright (c) 2023 Uiverse.io — MIT License",
-    "sourceUrl": "https://uiverse.io/3bdel3ziz-T/brown-earwig-37",
-    "upstreamCommit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
-    "author": "3bdel3ziz-T"
+    "notice": "Copyright (c) Formforge Contributors — MIT License",
+    "sourceUrl": "https://github.com/aayushpandey2/frontend-skill/tree/main/skills/formforge/assets/catalog/components/primitives/buttons/cmp-buttons-destructive",
+    "upstreamCommit": null,
+    "author": "Formforge"
   },
   "contentHashes": {
-    "sourceSha256": "a97690d9b1531c14dc289ca01eac9288efa96376d22d78647c8f527708e767e1",
-    "adaptedSha256": "31157db8458d6e052498ab820fe1894e393563bae0ab5f668c377cbbcfc5f6bb"
+    "sourceSha256": "afad9ce4301bb4b6ed2c8d574b2e25dd45dbe36496ca14031dfd8d501bc36162",
+    "adaptedSha256": "afad9ce4301bb4b6ed2c8d574b2e25dd45dbe36496ca14031dfd8d501bc36162"
   },
   "authorPriors": {
-    "estimatedCraft": 0.78
+    "estimatedCraft": 0.88
   },
   "observedQuality": null,
   "validationStatus": "accepted",

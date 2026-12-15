@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Interactive Toggle Filter Chips With Pressed State & Count — cmp-badges-chips-filter</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #efede7; color: #16181a; padding: 16px; line-height: 1.5; }
+    .preview-shell { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+    .preview-stage { background: var(--stage-bg, #ffffff); color: var(--stage-fg, #16181a); border: 1px solid #d4cfc3; border-radius: 10px; padding: 20px; min-width: 0; }
+    .preview-stage[data-theme="dark"] {
+      --stage-bg: #111317; --stage-fg: #f3f4f6;
+      --ff-bg: #111317; --ff-surface: #1b1f26; --ff-raised: #252b35;
+      --ff-text: #f3f4f6; --ff-muted: #b8c0cc; --ff-accent: #7aa2ff;
+      --ff-accent-on: #0c1220; --ff-border: #4a5568; --ff-focus: #9bb8ff;
+      --ff-danger: #f87171; --ff-danger-on: #111317; --ff-error: var(--ff-danger);
+      --ff-success: #34d399; --ff-warning: #fbbf24;
+    }
+    .stage-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted, #525860); margin: 0 0 12px; }
+    [hidden] { display: none !important; }
+:where(:root){--ff-bg:#f6f5f0;--ff-surface:#ffffff;--ff-raised:#ebe8df;--ff-text:#16181a;--ff-muted:#525860;--ff-accent:#1d4ed8;--ff-accent-on:#ffffff;--ff-border:#cfc9bc;--ff-focus:#1d4ed8;--ff-danger:#b91c1c;--ff-danger-on:#ffffff;--ff-error:var(--ff-danger);--ff-success:#047857;--ff-warning:#92400e;--ff-radius:8px;--ff-duration:180ms;--ff-ease:cubic-bezier(0.22,1,0.36,1);}
+.ff-chp-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ff-chp-filter__c { min-height: 44px; padding: 0.45rem 0.95rem; border: 1px solid var(--ff-border); border-radius: 999px; background: var(--ff-surface); color: var(--ff-text); font: 600 0.85rem/1 inherit; cursor: pointer; transition: background-color var(--ff-duration) ease, transform var(--ff-duration) var(--ff-ease); }
+.ff-chp-filter__c[aria-pressed="true"] { background: var(--ff-accent); color: var(--ff-accent-on); border-color: var(--ff-accent); }
+.ff-chp-filter__n { font-size: 0.82rem; color: var(--ff-muted); font-family: ui-monospace, monospace; }
+.ff-chp-filter, .ff-chp-filter * { box-sizing: border-box; max-width: 100%; min-width: 0; }
+.ff-chp-filter :focus-visible, .ff-chp-filter:focus-visible { outline: 3px solid var(--ff-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ff-chp-filter, .ff-chp-filter * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .ff-chp-filter, .ff-chp-filter * { forced-color-adjust: auto; } }
+
+  </style>
+</head>
+<body>
+  <main class="preview-shell" data-ff-component="cmp-badges-chips-filter">
+    <div class="preview-stage" data-theme="light">
+      <p class="stage-label">cmp-badges-chips-filter — Light Stage</p>
+      <div><div class="ff-chp-filter" role="group" aria-label="Category Filters"><button type="button" class="ff-chp-filter__c" aria-pressed="true" data-ff-trigger="true">All</button><button type="button" class="ff-chp-filter__c" aria-pressed="false">Telemetry</button><button type="button" class="ff-chp-filter__c" aria-pressed="false">Audit</button><output class="ff-chp-filter__n" aria-live="polite">1 active</output></div></div>
+    </div>
+    <div class="preview-stage" data-theme="dark">
+      <p class="stage-label">cmp-badges-chips-filter — Dark Stage</p>
+      <div><div class="ff-chp-filter" role="group" aria-label="Category Filters"><button type="button" class="ff-chp-filter__c" aria-pressed="true" data-ff-trigger="true">All</button><button type="button" class="ff-chp-filter__c" aria-pressed="false">Telemetry</button><button type="button" class="ff-chp-filter__c" aria-pressed="false">Audit</button><output class="ff-chp-filter__n" aria-live="polite">1 active</output></div></div>
+    </div>
+  </main>
+  <script type="module">
+document.querySelectorAll('.ff-chp-filter').forEach(w => {
+  const chips = [...w.querySelectorAll('.ff-chp-filter__c')], out = w.querySelector('.ff-chp-filter__n');
+  const sync = () => {
+    const n = chips.filter(c => c.getAttribute('aria-pressed') === 'true').length;
+    if (out) out.textContent = n + ' active';
+  };
+  chips.forEach(c => c.addEventListener('click', () => {
+    c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'));
+    sync();
+  }));
+});
+  </script>
+</body>
+</html>
