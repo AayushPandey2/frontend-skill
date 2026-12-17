@@ -68,16 +68,5 @@ export function buildCatalogIndexes() {
 
   writeJsonAtomic(path.join(CATALOG_ROOT, "index.json"), indexData);
 
-  const shardsDir = path.join(CATALOG_ROOT, "indexes");
-  fs.mkdirSync(shardsDir, { recursive: true });
-  for (const [cat, rows] of Object.entries(byCategory)) {
-    writeJsonAtomic(path.join(shardsDir, `${cat}.json`), {
-      schemaVersion: "5.0.0",
-      category: cat,
-      count: rows.length,
-      items: rows,
-    });
-  }
-
   return indexData;
 }

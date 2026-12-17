@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "6.0.0",
+  "id": "pat-reading-focused-documentation",
+  "category": "patterns",
+  "family": "compositional-pattern",
+  "title": "Reading-Focused Documentation",
+  "summary": "Three-zone documentation shell with calm navigation rail, optimal 62-72ch reading column, and contextual outline.",
+  "problemSolved": "Sustains comprehension across long technical guides, API references, and handbooks while keeping navigation effortless.",
+  "whenAppropriate": [
+    "Developer documentation, API manuals, design system guidelines, and knowledge bases.",
+    "Structured reference material with hierarchical sections, code blocks, and cross-references."
+  ],
+  "whenInappropriate": [
+    "Cinematic brand showcases or image-heavy portfolios.",
+    "Multi-pane operational queues that require simultaneous live data feeds."
+  ],
+  "supportedDimensions": {
+    "density": "balanced",
+    "editorialCharacter": "medium",
+    "immersion": "functional",
+    "expressiveness": "restrained",
+    "operationalEfficiency": "standard",
+    "geometryRegime": "crisp",
+    "mediaProminence": "text-first",
+    "motionIntensity": "tier-0"
+  },
+  "surfaceRegisters": [
+    "documentation",
+    "editorial"
+  ],
+  "purposes": [
+    "DESIGN_PRINCIPLE",
+    "INSPIRATION"
+  ],
+  "tags": [
+    "documentation",
+    "reading",
+    "prose",
+    "toc",
+    "sidebar-nav",
+    "api-reference",
+    "technical-writing",
+    "code-blocks"
+  ],
+  "frameworkSupport": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro"
+  ],
+  "dependencies": [],
+  "constraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "accessibilityNotes": "Include skip-to-content link, landmark regions (<nav>, <main>, <aside>), logical heading levels, and accessible code copy controls.",
+    "performanceNotes": "Render static HTML first with zero blocking client JS required to read core content."
+  },
+  "adaptationGuidance": [
+    "Lock the central prose measure to 62-72ch with generous paragraph and heading rhythm.",
+    "Hide the right-hand 'On this page' outline below 1200px and move the left navigation tree into a drawer below 900px.",
+    "Style code blocks, callouts, and parameter tables with consistent monospace metrics and subtle border hierarchy."
+  ],
+  "provenance": {
+    "type": "ORIGINAL_V6",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "validationStatus": "accepted"
+}

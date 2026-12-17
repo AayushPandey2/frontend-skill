@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "6.0.0",
+  "id": "pat-layered-imagery",
+  "category": "patterns",
+  "family": "compositional-pattern",
+  "title": "Layered Imagery",
+  "summary": "Intentional foreground/midground/background depth composition using overlap, framing, and tonal separation.",
+  "problemSolved": "Creates tactile dimensionality and focal depth in visual showcases without relying on gratuitous 3D gimmicks or unreadable overlays.",
+  "whenAppropriate": [
+    "Editorial lookbooks, architectural studios, creative agencies, and product feature spotlights.",
+    "Compositions pairing a primary hero plate with secondary detail insets or typographic labels."
+  ],
+  "whenInappropriate": [
+    "Dense data tables, forms, or documentation pages where overlapping elements obscure information.",
+    "Layouts with unpredictable user-generated text lengths that risk collision with overlapping layers."
+  ],
+  "supportedDimensions": {
+    "density": "airy",
+    "editorialCharacter": "high",
+    "immersion": "atmospheric",
+    "expressiveness": "experimental",
+    "operationalEfficiency": "low",
+    "geometryRegime": "soft",
+    "mediaProminence": "media-first",
+    "motionIntensity": "tier-2"
+  },
+  "surfaceRegisters": [
+    "immersive",
+    "editorial",
+    "product-led"
+  ],
+  "purposes": [
+    "DESIGN_PRINCIPLE",
+    "INSPIRATION"
+  ],
+  "tags": [
+    "layered",
+    "depth",
+    "overlap",
+    "collage",
+    "editorial-photography",
+    "framing",
+    "visual-hierarchy",
+    "inset"
+  ],
+  "frameworkSupport": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro"
+  ],
+  "dependencies": [],
+  "constraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "accessibilityNotes": "Verify that overlapping elements never clip or obscure interactive controls or text at 200% zoom.",
+    "performanceNotes": "Prefer CSS Grid overlapping tracks over fragile absolute pixel offsets; animate transform/opacity only."
+  },
+  "adaptationGuidance": [
+    "Build overlaps using explicit CSS Grid track placement so layers scale proportionally across breakpoints.",
+    "Limit to two or three distinct depth planes with a clear tonal or border separation between overlapping frames.",
+    "Unstack overlapping layers into sequential blocks on small viewports to guarantee legibility."
+  ],
+  "provenance": {
+    "type": "ORIGINAL_V6",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "validationStatus": "accepted"
+}

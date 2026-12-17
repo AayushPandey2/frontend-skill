@@ -1,287 +1,777 @@
 {
-  "schemaVersion": "5.0.0",
-  "defaultContextBudgetTokens": 8000,
-  "roadmaps": {
-    "marketing": {
-      "id": "marketing",
-      "ref": "references/roadmaps/marketing.md",
-      "keywords": ["landing", "saas", "marketing", "product launch", "company", "platform", "waitlist", "clinic", "hospitality", "restaurant"],
-      "defaultMotionProfile": "expressive"
+  "schemaVersion": "6.0.0-alpha.2",
+  "canonicalReferences": [
+    "references/INDEX.md",
+    "references/registers/persuasive-marketing.md",
+    "references/registers/operational-dense.md",
+    "references/registers/editorial-read.md",
+    "references/registers/expressive-showcase.md",
+    "references/registers/transactional-commerce.md",
+    "references/craft/visual-system.md",
+    "references/craft/interaction-motion.md",
+    "references/craft/engineering-quality.md",
+    "references/workflows/build.md",
+    "references/workflows/redesign.md",
+    "references/workflows/refine-verbs.md",
+    "references/workflows/audit.md",
+    "references/runtime/runtime-contract.md",
+    "references/runtime/builder-critic.md"
+  ],
+  "fallbackTokensPerGuide": {
+    "references/INDEX.md": 380,
+    "references/registers/persuasive-marketing.md": 540,
+    "references/registers/operational-dense.md": 560,
+    "references/registers/editorial-read.md": 520,
+    "references/registers/expressive-showcase.md": 540,
+    "references/registers/transactional-commerce.md": 560,
+    "references/craft/visual-system.md": 620,
+    "references/craft/interaction-motion.md": 540,
+    "references/craft/engineering-quality.md": 600,
+    "references/workflows/build.md": 580,
+    "references/workflows/redesign.md": 560,
+    "references/workflows/refine-verbs.md": 520,
+    "references/workflows/audit.md": 500,
+    "references/runtime/runtime-contract.md": 540,
+    "references/runtime/builder-critic.md": 520
+  },
+  "thresholds": {
+    "confidentThreshold": 2.4,
+    "ambiguityMargin": 0.75,
+    "secondaryIntentThreshold": 2.0,
+    "registerPrimaryThreshold": 1.2,
+    "registerSecondaryThreshold": 1.5
+  },
+  "slashVerbMap": {
+    "build": "build",
+    "craft": "build",
+    "create": "build",
+    "init": "build",
+    "scaffold": "build",
+    "redesign": "redesign",
+    "reskin": "redesign",
+    "overhaul": "redesign",
+    "revamp": "redesign",
+    "refine": "refine",
+    "polish": "refine",
+    "fix": "refine",
+    "elevate": "refine",
+    "bolder": "refine",
+    "quieter": "refine",
+    "colorize": "refine",
+    "typeset": "refine",
+    "harden": "refine",
+    "animate": "refine",
+    "distill": "refine",
+    "harmonize": "refine",
+    "optimize": "refine",
+    "component": "component",
+    "primitive": "component",
+    "widget": "component",
+    "audit": "audit",
+    "verify": "audit",
+    "critique": "audit",
+    "diagnose": "audit",
+    "review": "audit",
+    "inspect": "audit",
+    "clarify": "refine",
+    "adapt": "refine"
+  },
+  "intents": {
+    "build": {
+      "id": "build",
+      "description": "Create a new page, site, application, or greenfield UI surface from scratch.",
+      "workflowRef": "references/workflows/build.md",
+      "defaultReadOnly": false,
+      "defaultScope": "greenfield",
+      "signals": [
+        {
+          "kind": "phrase",
+          "weight": 4.5,
+          "pattern": "\\b(?:from\\s+scratch|brand\\s+new|greenfield|new\\s+(?:website|web\\s+app|webapp|app|application|site|landing\\s+page|homepage|dashboard|storefront|portfolio|blog|portal|platform|saas))\\b"
+        },
+        {
+          "kind": "phrase",
+          "weight": 3.8,
+          "pattern": "\\b(?:design\\s+and\\s+build|build\\s+(?:a|an|me|us)|create\\s+(?:a|an|me|us)|scaffold\\s+(?:a|an)|bootstrap\\s+(?:a|an)|launch\\s+(?:a|an)|spin\\s+up\\s+(?:a|an))\\b"
+        },
+        {
+          "kind": "verb",
+          "weight": 2.6,
+          "pattern": "\\b(?:build|create|scaffold|bootstrap|generate|implement|develop|launch)\\b"
+        },
+        {
+          "kind": "scope",
+          "weight": 1.2,
+          "pattern": "\\b(?:landing\\s+page|website|storefront|portfolio|marketing\\s+site|web\\s+app|application|dashboard|documentation\\s+site|blog\\s+site)\\b"
+        }
+      ]
     },
-    "application": {
-      "id": "application",
-      "ref": "references/roadmaps/application.md",
-      "keywords": ["dashboard", "app", "console", "workbench", "operations", "telemetry", "admin", "analytics", "ledger", "finance"],
-      "defaultMotionProfile": "quiet"
+    "redesign": {
+      "id": "redesign",
+      "description": "Visually or structurally overhaul an existing page, section, or full product while honoring brand and logic constraints.",
+      "workflowRef": "references/workflows/redesign.md",
+      "defaultReadOnly": false,
+      "defaultScope": "major-redesign",
+      "signals": [
+        {
+          "kind": "phrase",
+          "weight": 5.2,
+          "pattern": "\\b(?:full\\s+redesign|complete\\s+redesign|visual\\s+overhaul|complete\\s+overhaul|major\\s+redesign|brand\\s+refresh|visual\\s+refresh|rethink\\s+the\\s+(?:layout|design|ui|ux)|rebuild\\s+the\\s+(?:ui|frontend|interface))\\b"
+        },
+        {
+          "kind": "phrase",
+          "weight": 4.8,
+          "pattern": "\\b(?:redesign|overhaul|revamp|rebrand|reimagine|reskin|modernize|transform)\\s+(?:only\\s+|just\\s+)?(?:the|our|this|my|existing)\\b"
+        },
+        {
+          "kind": "verb",
+          "weight": 3.8,
+          "pattern": "\\b(?:redesign|overhaul|revamp|rebrand|reimagine|reskin|modernize|re-architect|redo)\\b"
+        },
+        {
+          "kind": "phrase",
+          "weight": 2.4,
+          "pattern": "\\b(?:looks?\\s+(?:dated|outdated|old|cluttered)|needs?\\s+a\\s+(?:fresh|modern|new)\\s+look|give\\s+.{0,30}\\s+a\\s+new\\s+look)\\b"
+        }
+      ]
     },
-    "commerce": {
-      "id": "commerce",
-      "ref": "references/roadmaps/commerce.md",
-      "keywords": ["shop", "store", "ecommerce", "checkout", "cart", "catalog", "merchandise", "luxury", "atelier"],
-      "defaultMotionProfile": "product"
+    "refine": {
+      "id": "refine",
+      "description": "Apply targeted fixes, polish, accessibility/responsive improvements, or incremental feature additions to existing UI.",
+      "workflowRef": "references/workflows/refine-verbs.md",
+      "defaultReadOnly": false,
+      "defaultScope": "incremental",
+      "signals": [
+        {
+          "kind": "phrase",
+          "weight": 4.6,
+          "pattern": "\\b(?:fix\\s+the|repair\\s+the|resolve\\s+the|patch\\s+the|debug\\s+the|polish\\s+the|tighten\\s+the|refine\\s+the|tweak\\s+the|clean\\s+up\\s+the|adjust\\s+the|accessibility\\s+pass|responsive\\s+pass|performance\\s+pass|a11y\\s+pass)\\b"
+        },
+        {
+          "kind": "phrase",
+          "weight": 4.0,
+          "pattern": "\\b(?:improve\\s+(?:the\\s+)?(?:contrast|spacing|typography|alignment|hierarchy|accessibility|responsiveness|performance|readability|hover|focus|padding|margins?|layout|mobile|navigation|keyboard\\s+navigation)|make\\s+(?:the\\s+)?.{0,30}\\s+(?:more\\s+accessible|responsive|faster|cleaner|sharper|tighter|quieter|bolder))\\b"
+        },
+        {
+          "kind": "phrase",
+          "weight": 3.8,
+          "pattern": "\\b(?:add\\s+(?:a\\s+|an\\s+)?(?:dark\\s+mode|theme\\s+toggle|filter|search|sorting|pagination|keyboard\\s+shortcuts?|empty\\s+states?|loading\\s+states?|pricing\\s+section|faq\\s+section|testimonial|banner|footer\\s+links?))\\b"
+        },
+        {
+          "kind": "verb",
+          "weight": 2.8,
+          "pattern": "\\b(?:fix|repair|patch|debug|resolve|polish|refine|tweak|tighten|adjust|harden|harmonize|distill|typeset|colorize|elevate|optimize|clarify|adapt)\\b"
+        },
+        {
+          "kind": "scope",
+          "weight": 2.4,
+          "pattern": "\\b(?:broken|bug|glitch|overflow(?:ing)?|overlap(?:ping)?|misaligned|clipped|janky|flicker(?:ing)?|unresponsive|not\\s+working|doesn't\\s+work|won't\\s+open|won't\\s+close)\\b"
+        }
+      ]
     },
-    "editorial": {
-      "id": "editorial",
-      "ref": "references/roadmaps/editorial.md",
-      "keywords": ["portfolio", "editorial", "magazine", "monograph", "architecture", "fashion", "culture", "exhibition", "journal"],
-      "defaultMotionProfile": "expressive"
+    "component": {
+      "id": "component",
+      "description": "Design and build a reusable, accessible UI component or primitive.",
+      "workflowRef": "references/workflows/build.md",
+      "defaultReadOnly": false,
+      "defaultScope": "feature-addition",
+      "signals": [
+        {
+          "kind": "phrase",
+          "weight": 5.0,
+          "pattern": "\\b(?:reusable\\s+(?:ui\\s+)?component|ui\\s+component|design\\s+system\\s+component|build\\s+(?:a|an)\\s+(?:reusable\\s+|accessible\\s+|custom\\s+)?(?:component|primitive|widget)|create\\s+(?:a|an)\\s+(?:reusable\\s+|accessible\\s+|custom\\s+)?(?:component|primitive|widget))\\b"
+        },
+        {
+          "kind": "phrase",
+          "weight": 4.4,
+          "pattern": "\\b(?:(?:accessible|reusable|custom|headless|interactive)\\s+(?:modal|dialog|drawer|dropdown|combobox|select|date\\s*picker|data\\s*table|tabs|accordion|tooltip|popover|toast|command\\s+palette|carousel|stepper|autocomplete|slider|menu|button))\\b"
+        },
+        {
+          "kind": "phrase",
+          "weight": 4.0,
+          "pattern": "\\b(?:(?:modal|dialog|drawer|dropdown|combobox|date\\s*picker|data\\s*table|tabs|accordion|tooltip|popover|toast|command\\s+palette|card|button|navbar|sidebar)\\s+(?:component|primitive|widget))\\b"
+        },
+        {
+          "kind": "noun",
+          "weight": 2.4,
+          "pattern": "\\b(?:component|primitive|widget|combobox|datepicker|date\\s*picker|command\\s+palette|popover|accordion|storybook|ui\\s+kit)\\b"
+        }
+      ]
     },
-    "documentation": {
-      "id": "documentation",
-      "ref": "references/roadmaps/documentation.md",
-      "keywords": ["docs", "documentation", "manual", "api reference", "guide", "handbook", "sdk", "cli", "education"],
-      "defaultMotionProfile": "quiet"
-    },
-    "mobile": {
-      "id": "mobile",
-      "ref": "references/roadmaps/mobile.md",
-      "keywords": ["mobile", "settings", "onboarding", "ios", "android", "preferences", "sheet", "tab bar"],
-      "defaultMotionProfile": "product"
-    },
-    "immersive": {
-      "id": "immersive",
-      "ref": "references/roadmaps/immersive.md",
-      "keywords": ["immersive", "3d", "webgl", "shader", "game", "gaming", "music", "festival", "interactive story", "experimental"],
-      "defaultMotionProfile": "immersive"
+    "audit": {
+      "id": "audit",
+      "description": "Inspect, evaluate, critique, or diagnose an existing interface and report findings without modifying source files.",
+      "workflowRef": "references/workflows/audit.md",
+      "defaultReadOnly": true,
+      "defaultScope": "incremental",
+      "signals": [
+        {
+          "kind": "phrase",
+          "weight": 4.4,
+          "pattern": "\\b(?:accessibility\\s+audit|a11y\\s+audit|design\\s+audit|ui\\s+audit|ux\\s+audit|performance\\s+audit|visual\\s+audit|heuristic\\s+evaluation|design\\s+review|ux\\s+review|ui\\s+review|findings\\s+report|audit\\s+report)\\b"
+        },
+        {
+          "kind": "phrase",
+          "weight": 4.0,
+          "pattern": "\\b(?:audit\\s+(?:the|our|this|my)|critique\\s+(?:the|our|this|my)|review\\s+(?:the|our|this|my)|evaluate\\s+(?:the|our|this|my)|inspect\\s+(?:the|our|this|my)|diagnose\\s+(?:the|our|this|my)|check\\s+(?:the|our|this|my)\\s+.{0,25}\\s+(?:accessibility|contrast|wcag|performance|usability|issues?|quality))\\b"
+        },
+        {
+          "kind": "verb",
+          "weight": 3.0,
+          "pattern": "\\b(?:audit|critique|evaluate|assess|diagnose|inspect|benchmark|score)\\b"
+        },
+        {
+          "kind": "phrase",
+          "weight": 2.0,
+          "pattern": "\\b(?:wcag\\s*(?:2\\.[012])?\\s*(?:a|aa|aaa)?|core\\s+web\\s+vitals|lighthouse\\s+score|tell\\s+me\\s+what(?:'s|\\s+is)\\s+wrong|list\\s+(?:all\\s+)?(?:issues|problems|defects|violations))\\b"
+        }
+      ]
     }
   },
-  "commands": [
+  "negationRules": [
     {
-      "id": "build",
-      "aliases": ["build", "craft", "init", "onboard"],
-      "intent": "Plan, select, compile, and verify a new website or initial project foundation",
-      "workflow": "build",
-      "allowed_modes": ["fast", "standard", "deep", "init-only", "onboard"],
-      "required_inputs": ["brief", "projectRoot"],
-      "roadmap_strategy": "classify-from-brief-and-profile",
-      "required_capabilities": ["filesystem-write", "browser-chromium"],
-      "allowed_writes": ["target-project", "project-formforge-workspace"],
-      "read_refs": [
-        "references/commands/build.md",
-        "references/roles/director.md",
-        "references/roles/builder.md",
-        "references/runtime/contract.md"
+      "id": "negate-redesign",
+      "pattern": "\\b(?:do\\s+not|don't|dont|never|avoid|skip|without|no)\\s+(?:a\\s+|any\\s+)?(?:full\\s+|complete\\s+|major\\s+)?(?:(?:re)?build(?:ing)?\\s+from\\s+scratch\\s+or\\s+)?(?:redesign(?:ing)?|overhaul(?:ing)?|revamp(?:ing)?|rebrand(?:ing)?|rebuild(?:ing)?|reskin(?:ning)?|rewrit(?:e|ing))\\b[^.!?;\u2014-]*",
+      "suppressIntents": [
+        "redesign"
       ],
-      "optional_refs": [
-        "references/craft/art-direction.md",
-        "references/craft/composition.md",
-        "references/craft/typography.md",
-        "references/craft/color-and-materials.md",
-        "references/craft/components-and-states.md",
-        "references/craft/motion-and-scenes.md",
-        "references/craft/media-and-icons.md",
-        "references/craft/copy-and-content.md",
-        "references/craft/responsive-and-i18n.md",
-        "references/craft/accessibility.md",
-        "references/craft/performance.md",
-        "references/craft/originality.md"
-      ],
-      "required_artifacts": [
-        "plan/brief.json",
-        "plan/design-dna.json",
-        "plan/concepts.json",
-        "plan/inventory.json",
-        "selection/scores.json",
-        "plan/design-ir.json",
-        "build/manifest.json",
-        "gate.json"
-      ],
-      "gate_profile": "full-build",
-      "context_budget_tokens": 8000
+      "penalty": 8.0,
+      "constraint": "no-redesign",
+      "description": "Explicitly prohibits redesigning or overhauling existing UI."
     },
     {
-      "id": "redesign",
-      "aliases": ["redesign", "reskin"],
-      "intent": "Replace visual system of an existing project while protecting functionality and brand pins",
-      "workflow": "redesign",
-      "allowed_modes": ["standard", "deep", "reskin"],
-      "required_inputs": ["projectRoot", "targetRoutes"],
-      "roadmap_strategy": "detect-from-existing-project",
-      "required_capabilities": ["filesystem-write", "browser-chromium"],
-      "allowed_writes": ["target-project-scoped", "project-formforge-workspace"],
-      "read_refs": [
-        "references/commands/redesign.md",
-        "references/roles/director.md",
-        "references/roles/builder.md",
-        "references/runtime/contract.md"
+      "id": "negate-source-modifications",
+      "pattern": "\\b(?:without\\s+(?:modifying|editing|changing|touching|altering)|do\\s+not\\s+(?:modify|edit|change|touch|alter)|don't\\s+(?:modify|edit|change|touch|alter)|never\\s+(?:modify|edit|change|touch))\\s+(?:any\\s+)?(?:source\\s+)?(?:files?|code|codebase|components?|markup|styles?|anything)\\b",
+      "suppressIntents": [
+        "build",
+        "redesign",
+        "refine",
+        "component"
       ],
-      "optional_refs": [
-        "references/craft/art-direction.md",
-        "references/craft/color-and-materials.md",
-        "references/craft/typography.md",
-        "references/craft/components-and-states.md"
+      "boostIntent": "audit",
+      "boostWeight": 5.5,
+      "penalty": 6.0,
+      "forceReadOnly": true,
+      "constraint": "read-only-no-source-modifications",
+      "description": "Read-only constraint: must not modify project source files."
+    },
+    {
+      "id": "explicit-read-only",
+      "pattern": "\\b(?:read[\\s-]only|report[\\s-]only|no\\s+code\\s+changes|do\\s+not\\s+edit|don't\\s+edit|only\\s+(?:report|audit|review|inspect|list|document))\\b",
+      "suppressIntents": [
+        "build",
+        "redesign",
+        "refine",
+        "component"
       ],
-      "required_artifacts": [
-        "plan/brief.json",
-        "plan/design-dna.json",
-        "build/manifest.json",
-        "reports/findings.json",
-        "gate.json"
+      "boostIntent": "audit",
+      "boostWeight": 5.0,
+      "penalty": 5.0,
+      "forceReadOnly": true,
+      "constraint": "read-only-no-source-modifications",
+      "description": "Explicitly requests read-only inspection or reporting."
+    },
+    {
+      "id": "negate-greenfield-build",
+      "pattern": "\\b(?:do\\s+not|don't|dont|never|avoid)\\s+(?:(?:re)?build(?:ing)?|creat(?:e|ing)|start(?:ing)?)\\s+(?:(?:the|this|our|my|a|an)\\s+(?:entire\\s+|whole\\s+)?(?:site|website|app|application|page|ui|project|interface)\\s+)?(?:from\\s+scratch|a\\s+new\\s+(?:app|site|page|project))\\b",
+      "suppressIntents": [
+        "build"
       ],
-      "gate_profile": "scoped-surgery",
-      "context_budget_tokens": 6500
+      "penalty": 6.5,
+      "constraint": "no-greenfield-rebuild",
+      "description": "Must work within existing project rather than building from scratch."
+    },
+    {
+      "id": "preserve-application-logic",
+      "pattern": "\\b(?:without\\s+changing|do\\s+not\\s+change|don't\\s+change|do\\s+not\\s+break|don't\\s+break|preserv(?:e|ing)|keep(?:ing)?)\\s+(?:(?:the|our|my|any|all)\\s+)?(?:existing\\s+)?(?:application\\s+logic|business\\s+logic|logic|state\\s+management|api|endpoints?|routing|behavior|functionality|data\\s+flow|tests?)\\b",
+      "suppressIntents": [],
+      "penalty": 0,
+      "constraint": "preserve-application-logic",
+      "description": "Preserve existing application logic, state, routing, and behavior."
+    },
+    {
+      "id": "preserve-visual-tokens",
+      "pattern": "\\b(?:(?:keep(?:ing)?|preserv(?:e|ing)|maintain(?:ing)?|don't\\s+change|do\\s+not\\s+change|without\\s+(?:changing|altering)|stick(?:ing)?\\s+to|leave(?:ing)?|hands\\s+off)\\s+(?:(?:the|our|my|current|existing|all)\\s+){0,3}(?:colors?|color\\s+palette|palette|brand\\s+colors?|typography|fonts?|typeface|tokens?|design\\s+tokens?|design\\s+system|layout|structure|spacing|visual\\s+theme|theme|header))\\b",
+      "suppressIntents": [],
+      "penalty": 0,
+      "constraint": "preserve-visual-tokens",
+      "description": "Preserve existing brand colors, typography, tokens, or layout structure."
+    },
+    {
+      "id": "no-new-dependencies",
+      "pattern": "\\b(?:do\\s+not|don't|dont|without|never|no)\\s+(?:add(?:ing)?|introduc(?:e|ing)|install(?:ing)?)\\s+(?:any\\s+)?(?:new\\s+)?(?:dependencies|packages|libraries|frameworks|tailwind|npm\\s+packages)\\b",
+      "suppressIntents": [],
+      "penalty": 0,
+      "constraint": "no-new-dependencies",
+      "description": "Do not install or introduce new third-party dependencies."
+    }
+  ],
+  "secondaryRequirements": [
+    {
+      "id": "accessibility",
+      "pattern": "\\b(?:accessibility|a11y|wcag|screen\\s+readers?|keyboard\\s+(?:nav(?:igation)?|accessible|support|shortcuts?)|aria|focus\\s+(?:rings?|trap|management|visible)|(?:color\\s+)?contrast(?:\\s+ratio)?)\\b"
+    },
+    {
+      "id": "responsive",
+      "pattern": "\\b(?:responsive(?:ness)?|mobile|tablets?|breakpoints?|viewports?|small\\s+screens?|touch\\s+targets?|phones?|desktop\\s+and\\s+mobile)\\b"
+    },
+    {
+      "id": "performance",
+      "pattern": "\\b(?:performance|lcp|cls|inp|core\\s+web\\s+vitals|lighthouse|bundle\\s+(?:size|performance)|lazy\\s+load(?:ing)?|fast\\s+load|optimize\\s+(?:speed|image)|render\\s+blocking)\\b"
+    },
+    {
+      "id": "motion",
+      "pattern": "\\b(?:animations?|animate|motion|transitions?|scroll[\\s-]driven|parallax|micro[\\s-]interactions?|choreograph|reduced[\\s-]motion|hover\\s+effects?|stagger(?:ed)?)\\b"
     },
     {
       "id": "audit",
-      "aliases": ["audit", "verify", "critique", "diagnose"],
-      "intent": "Inspect rendered site, artifacts, coverage, accessibility, and review readiness without modifying site code",
-      "workflow": "audit",
-      "allowed_modes": ["verify", "critique", "diagnose", "full"],
-      "required_inputs": ["projectRoot"],
-      "roadmap_strategy": "optional-context-only",
-      "required_capabilities": ["browser-chromium"],
-      "allowed_writes": ["project-formforge-workspace"],
-      "read_refs": [
-        "references/commands/audit.md",
-        "references/roles/critic.md",
-        "references/runtime/evidence.md",
-        "references/runtime/release-gates.md"
-      ],
-      "optional_refs": [
-        "references/roles/arbiter.md",
-        "references/craft/accessibility.md",
-        "references/craft/performance.md"
-      ],
-      "required_artifacts": [
-        "reports/findings.json",
-        "reports/coverage.json",
-        "gate.json"
-      ],
-      "gate_profile": "audit-only",
-      "context_budget_tokens": 4500
+      "pattern": "\\b(?:audit|review|critique|check\\s+for\\s+issues|inspect|verify|diagnose|report\\s+findings|wcag\\s+check)\\b"
     },
     {
-      "id": "refine",
-      "aliases": [
-        "refine", "polish", "elevate", "bolder", "quieter", "colorize",
-        "typeset", "shape", "harden", "animate", "choreograph", "distill",
-        "harmonize", "differentiate", "reconstruct", "recompose", "transplant", "optimize"
-      ],
-      "intent": "Apply a scoped craft improvement to an existing surface while preserving working behavior",
-      "workflow": "refine",
-      "allowed_modes": [
-        "polish", "elevate", "bolder", "quieter", "colorize", "typeset",
-        "shape", "harden", "animate", "choreograph", "distill", "harmonize",
-        "differentiate", "reconstruct", "recompose", "transplant", "optimize"
-      ],
-      "required_inputs": ["projectRoot", "targetScope"],
-      "roadmap_strategy": "preserve-existing-roadmap",
-      "required_capabilities": ["filesystem-write", "browser-chromium"],
-      "allowed_writes": ["target-project-scoped", "project-formforge-workspace"],
-      "read_refs": [
-        "references/commands/refine.md",
-        "references/roles/builder.md",
-        "references/runtime/contract.md"
-      ],
-      "optional_refs": [
-        "references/craft/typography.md",
-        "references/craft/color-and-materials.md",
-        "references/craft/motion-and-scenes.md",
-        "references/craft/composition.md",
-        "references/craft/accessibility.md",
-        "references/craft/performance.md",
-        "references/craft/originality.md"
-      ],
-      "required_artifacts": [
-        "build/manifest.json",
-        "reports/findings.json",
-        "gate.json"
-      ],
-      "gate_profile": "scoped-surgery",
-      "context_budget_tokens": 5500
+      "id": "read-only",
+      "pattern": "\\b(?:read[\\s-]only|without\\s+(?:modifying|touching)|do\\s+not\\s+(?:modify|edit)|don't\\s+(?:modify|edit)|no\\s+code\\s+changes|report[\\s-]only)\\b"
     },
     {
-      "id": "research",
-      "aliases": ["research"],
-      "intent": "Acquire external references, decompose visual mechanisms, and verify source licenses",
-      "workflow": "research",
-      "allowed_modes": ["plan", "decompose", "ingest"],
-      "required_inputs": ["briefOrSourceUrl"],
-      "roadmap_strategy": "optional-context-only",
-      "required_capabilities": ["network-optional"],
-      "allowed_writes": ["project-formforge-workspace"],
-      "read_refs": [
-        "references/commands/research.md",
-        "references/roles/researcher.md",
-        "references/runtime/evidence.md"
-      ],
-      "optional_refs": [
-        "references/craft/originality.md",
-        "references/craft/media-and-icons.md"
-      ],
-      "required_artifacts": [
-        "plan/reference-plan.json"
-      ],
-      "gate_profile": "research-only",
-      "context_budget_tokens": 4000
+      "id": "dark-mode",
+      "pattern": "\\b(?:dark\\s+mode|dark\\s+theme|light\\s+and\\s+dark|theme\\s+toggle|color\\s+scheme)\\b"
     },
     {
-      "id": "system",
-      "aliases": ["system", "extract"],
-      "intent": "Extract, inspect, or export DTCG tokens, brand rules, and reusable component contracts",
-      "workflow": "system",
-      "allowed_modes": ["extract", "export", "inspect"],
-      "required_inputs": ["projectRoot"],
-      "roadmap_strategy": "preserve-existing-roadmap",
-      "required_capabilities": [],
-      "allowed_writes": ["project-formforge-workspace", "explicit-export-out"],
-      "read_refs": [
-        "references/commands/system.md",
-        "references/craft/color-and-materials.md",
-        "references/craft/typography.md"
-      ],
-      "optional_refs": [
-        "references/craft/components-and-states.md"
-      ],
-      "required_artifacts": [
-        "plan/tokens.json"
-      ],
-      "gate_profile": "token-system",
-      "context_budget_tokens": 4000
+      "id": "i18n",
+      "pattern": "\\b(?:i18n|internationalization|localization|rtl|right[\\s-]to[\\s-]left|multilingual|translations?)\\b"
     },
     {
-      "id": "improve",
-      "aliases": ["improve", "evolve"],
-      "intent": "Run bounded Formforge skill-development experiments, ablations, and catalog promotion",
-      "workflow": "improve",
-      "allowed_modes": ["ablate", "compare", "promote", "retire"],
-      "required_inputs": ["skillRepoRoot"],
-      "roadmap_strategy": "skill-development-only",
-      "required_capabilities": ["skill-repo-write", "browser-chromium"],
-      "allowed_writes": ["skill-repo-authorized"],
-      "read_refs": [
-        "references/commands/improve.md",
-        "references/roles/arbiter.md",
-        "references/runtime/release-gates.md"
-      ],
-      "optional_refs": [
-        "references/runtime/portability.md"
-      ],
-      "required_artifacts": [
-        "experiments/ledger.jsonl"
-      ],
-      "gate_profile": "skill-release",
-      "context_budget_tokens": 5000
-    },
-    {
-      "id": "studio",
-      "aliases": ["studio", "catalog"],
-      "intent": "Browse, list, validate, or preview catalog items without implicitly building a target site",
-      "workflow": "studio",
-      "allowed_modes": ["list", "get", "validate", "preview"],
-      "required_inputs": [],
-      "roadmap_strategy": "none",
-      "required_capabilities": [],
-      "allowed_writes": [],
-      "read_refs": [
-        "references/INDEX.md"
-      ],
-      "optional_refs": [
-        "references/runtime/portability.md"
-      ],
-      "required_artifacts": [],
-      "gate_profile": "read-only",
-      "context_budget_tokens": 2500
+      "id": "preservation",
+      "pattern": "\\b(?:without\\s+changing|keep(?:ing)?\\s+(?:the\\s+|our\\s+)?existing|preserv(?:e|ing)|do\\s+not\\s+break|don't\\s+break|backwards?[\\s-]compatible|minimal\\s+changes)\\b"
     }
-  ]
+  ],
+  "scopes": {
+    "greenfield": {
+      "id": "greenfield",
+      "description": "Building a brand-new site, app, or page from scratch.",
+      "recommendedExploration": "Explore 2-3 distinct aesthetic directions and establish foundational typography, color tokens, and layout architecture before implementation."
+    },
+    "major-redesign": {
+      "id": "major-redesign",
+      "description": "Comprehensive visual or structural overhaul across an entire product or multi-page site.",
+      "recommendedExploration": "Audit existing routes, preserved brand pins, and application logic first, then explore 2-3 cohesive redesign directions before staged migration."
+    },
+    "section-redesign": {
+      "id": "section-redesign",
+      "description": "Redesigning a specific section, view, or single page while keeping surrounding site identity intact.",
+      "recommendedExploration": "Inspect adjacent sections and existing tokens first, then explore 1-2 targeted structural variations that harmonize with the surrounding site."
+    },
+    "feature-addition": {
+      "id": "feature-addition",
+      "description": "Adding a new section, view, workflow, or reusable component into an existing project.",
+      "recommendedExploration": "Extract existing project tokens and component primitives first, then compose the new feature or component seamlessly within the established system."
+    },
+    "incremental": {
+      "id": "incremental",
+      "description": "Targeted multi-attribute refinement, hardening, or read-only audit across existing UI.",
+      "recommendedExploration": "Inspect affected surfaces and tokens, scope changes tightly with minimal blast radius, and verify no regressions in existing behavior."
+    },
+    "polish": {
+      "id": "polish",
+      "description": "Focused visual craft refinement (spacing, typography, contrast, alignment, micro-interactions).",
+      "recommendedExploration": "Preserve existing layout and logic; apply surgical craft refinements and verify contrast, rhythm, and interactive states."
+    },
+    "bugfix": {
+      "id": "bugfix",
+      "description": "Diagnosing and fixing a specific broken UI behavior, layout defect, or visual regression.",
+      "recommendedExploration": "Reproduce and isolate the defect directly; apply the minimal reversible fix without altering unrelated layout, styling, or application logic."
+    }
+  },
+  "scopeSignals": {
+    "bugfix": [
+      {
+        "weight": 4.5,
+        "pattern": "\\b(?:fix|repair|patch|debug|resolve)\\b"
+      },
+      {
+        "weight": 3.5,
+        "pattern": "\\b(?:broken|bug|glitch|overflow(?:ing)?|overlap(?:ping)?|misaligned|clipped|not\\s+working|doesn't\\s+work|won't\\s+open|won't\\s+close|regression|crash(?:ing)?)\\b"
+      }
+    ],
+    "polish": [
+      {
+        "weight": 4.2,
+        "pattern": "\\b(?:polish|tighten|tweak|refine\\s+the\\s+(?:spacing|typography|contrast|hierarchy|alignment)|clean\\s+up|visual\\s+polish|micro[\\s-]interactions?|elevate|quieter|bolder|typeset|colorize)\\b"
+      },
+      {
+        "weight": 2.4,
+        "pattern": "\\b(?:spacing|padding|margin|alignment|contrast|typography|font\\s+hierarchy|hover\\s+states?|focus\\s+rings?|shadows?|borders?)\\b"
+      }
+    ],
+    "section-redesign": [
+      {
+        "weight": 4.8,
+        "pattern": "\\b(?:redesign|overhaul|revamp|reimagine|modernize)\\s+(?:only\\s+|just\\s+)?(?:the\\s+|our\\s+|this\\s+)?(?:hero|header|navbar|footer|pricing|checkout|sidebar|login|signup|onboarding|settings|profile|card|banner|cta|faq|contact|navigation|product\\s+detail\\s+page|pdp)\\b"
+      },
+      {
+        "weight": 3.8,
+        "pattern": "\\b(?:just\\s+the|only\\s+the|single\\s+section|hero\\s+section|pricing\\s+section|checkout\\s+page|product\\s+detail\\s+page|header\\s+and\\s+footer)\\b"
+      }
+    ],
+    "major-redesign": [
+      {
+        "weight": 4.6,
+        "pattern": "\\b(?:full\\s+redesign|complete\\s+redesign|entire\\s+(?:site|app|website|product|dashboard|storefront)|whole\\s+(?:site|app|website|product)|major\\s+redesign|visual\\s+overhaul|rebrand|across\\s+all\\s+pages|multi[\\s-]page\\s+redesign)\\b"
+      },
+      {
+        "weight": 2.8,
+        "pattern": "\\b(?:redesign|overhaul|revamp|modernize|reskin)\\s+(?:the\\s+|our\\s+)?(?:existing\\s+)?(?:app|application|site|website|dashboard|product|platform|storefront|portal)\\b"
+      }
+    ],
+    "feature-addition": [
+      {
+        "weight": 4.6,
+        "pattern": "\\b(?:add\\s+(?:a\\s+|an\\s+|new\\s+)?(?:pagination|filter|search|sorting|dark\\s+mode|theme\\s+toggle|empty\\s+states?|loading\\s+states?|keyboard\\s+shortcuts?|section|feature|component|widget|view|tab|panel|modal|drawer)|introduce\\s+(?:a|an)|build\\s+(?:a|an)\\s+(?:reusable\\s+|accessible\\s+|custom\\s+)?(?:component|modal|dialog|table|picker|palette|drawer|section|view|widget)|create\\s+(?:a|an)\\s+(?:reusable\\s+|accessible\\s+|custom\\s+)?(?:component|modal|dialog|table|picker|palette|drawer))\\b"
+      },
+      {
+        "weight": 2.8,
+        "pattern": "\\b(?:new\\s+(?:section|feature|component|widget|view|tab|panel|modal|drawer|filter|dark\\s+mode))\\b"
+      }
+    ],
+    "greenfield": [
+      {
+        "weight": 4.8,
+        "pattern": "\\b(?:from\\s+scratch|brand\\s+new|greenfield|new\\s+(?:website|web\\s+app|app|site|landing\\s+page|dashboard|storefront|portfolio|blog|platform|saas))\\b"
+      },
+      {
+        "weight": 2.4,
+        "pattern": "\\b(?:scaffold|bootstrap|start\\s+a\\s+new|launch\\s+a\\s+new)\\b"
+      }
+    ],
+    "incremental": [
+      {
+        "weight": 3.8,
+        "pattern": "\\b(?:accessibility\\s+pass|responsive\\s+pass|performance\\s+pass|improve\\s+(?:accessibility|performance|responsiveness)|optimize|harden|audit|review|critique|inspect|evaluate|diagnose|dark\\s+mode\\s+support|i18n|rtl)\\b"
+      }
+    ]
+  },
+  "budgetProfiles": {
+    "small-edit": {
+      "id": "small-edit",
+      "maxSteps": 4,
+      "maxFileEdits": 3,
+      "maxDurationMs": 180000,
+      "description": "Bounded budget for targeted bugfixes, single-component edits, visual polish passes, and read-only audits."
+    },
+    "standard-site": {
+      "id": "standard-site",
+      "maxSteps": 12,
+      "maxFileEdits": 8,
+      "maxDurationMs": 600000,
+      "description": "Balanced budget for single-page sites, landing pages, section redesigns, and moderate feature additions."
+    },
+    "multi-page-app": {
+      "id": "multi-page-app",
+      "maxSteps": 24,
+      "maxFileEdits": 14,
+      "maxDurationMs": 1200000,
+      "description": "Extended budget for multi-page web applications, dashboards, storefronts, and design-system builds."
+    },
+    "complex-redesign": {
+      "id": "complex-redesign",
+      "maxSteps": 30,
+      "maxFileEdits": 16,
+      "maxDurationMs": 1500000,
+      "description": "Maximum budget for full-product visual overhauls, multi-route redesigns, and monorepo migrations."
+    }
+  },
+  "multiPageSignals": [
+    "\\b(?:multi[\\s-]page|full\\s+(?:app|application|web\\s+app|platform|storefront|ecommerce|e-commerce|saas|portal|dashboard)|multiple\\s+(?:pages|routes|views)|design\\s+system|component\\s+library|admin\\s+panel|checkout\\s+flow|with\\s+docs\\s+and|storefront\\s+with\\s+cart)\\b"
+  ],
+  "registers": {
+    "persuasive-marketing": {
+      "id": "persuasive-marketing",
+      "ref": "references/registers/persuasive-marketing.md",
+      "description": "Conversion-oriented product, launch, SaaS, and service marketing surfaces.",
+      "signals": [
+        {
+          "weight": 3.0,
+          "pattern": "\\b(?:landing\\s+page|marketing\\s+site|product\\s+launch|saas|waitlist|signup|sign[\\s-]up|conversion|lead\\s+gen|campaign|startup|hero\\s+section|pricing\\s+page)\\b"
+        },
+        {
+          "weight": 1.8,
+          "pattern": "\\b(?:company\\s+site|agency\\s+site|clinic|restaurant|hospitality|service\\s+business|homepage|cta|testimonials?)\\b"
+        }
+      ]
+    },
+    "operational-dense": {
+      "id": "operational-dense",
+      "ref": "references/registers/operational-dense.md",
+      "description": "High-information-density dashboards, consoles, admin tools, and telemetry workbenches.",
+      "signals": [
+        {
+          "weight": 3.2,
+          "pattern": "\\b(?:dashboard|admin\\s+panel|admin\\s+console|console|workbench|telemetry|observability|analytics|monitoring|crm|erp|ledger|trading|billing\\s+console|data\\s+table|internal\\s+tool)\\b"
+        },
+        {
+          "weight": 2.0,
+          "pattern": "\\b(?:operations|ops|metrics|logs|kpi|inventory|settings\\s+page|filters?|spreadsheet|table\\s+view|workflow\\s+manager|back[\\s-]office)\\b"
+        }
+      ]
+    },
+    "editorial-read": {
+      "id": "editorial-read",
+      "ref": "references/registers/editorial-read.md",
+      "description": "Reading-first publications, documentation, journals, essays, and knowledge bases.",
+      "signals": [
+        {
+          "weight": 3.2,
+          "pattern": "\\b(?:documentation|docs\\s+site|api\\s+docs|api\\s+reference|magazine|editorial|journal|publication|blog|newsletter|monograph|knowledge\\s+base|handbook|wiki|essay|newsroom)\\b"
+        },
+        {
+          "weight": 2.0,
+          "pattern": "\\b(?:article|reading|long[\\s-]form|case\\s+study|guide|manual|sdk\\s+docs|typography[\\s-]led|changelog)\\b"
+        }
+      ]
+    },
+    "expressive-showcase": {
+      "id": "expressive-showcase",
+      "ref": "references/registers/expressive-showcase.md",
+      "description": "Art-directed portfolios, studios, exhibitions, lookbooks, and interactive showcases.",
+      "signals": [
+        {
+          "weight": 3.2,
+          "pattern": "\\b(?:portfolio|showcase|creative\\s+studio|exhibition|lookbook|gallery|3d|webgl|shader|interactive\\s+story|experimental|festival|architecture\\s+studio|design\\s+studio)\\b"
+        },
+        {
+          "weight": 2.0,
+          "pattern": "\\b(?:art[\\s-]directed|brand\\s+experience|film|music|fashion|culture|agency\\s+reel|immersive|award[\\s-]style)\\b"
+        }
+      ]
+    },
+    "transactional-commerce": {
+      "id": "transactional-commerce",
+      "ref": "references/registers/transactional-commerce.md",
+      "description": "Storefronts, product detail pages, carts, checkout flows, and booking/ticketing.",
+      "signals": [
+        {
+          "weight": 3.4,
+          "pattern": "\\b(?:e[\\s-]?commerce|storefront|online\\s+store|shop|checkout|shopping\\s+cart|cart|product\\s+page|pdp|plp|marketplace|merchandise|boutique|retail)\\b"
+        },
+        {
+          "weight": 2.0,
+          "pattern": "\\b(?:catalog|booking|reservation|ticketing|buy|add\\s+to\\s+cart|sku|order\\s+summary|pricing\\s+checkout|atelier)\\b"
+        }
+      ]
+    }
+  },
+  "designDimensions": {
+    "density": {
+      "allowedValues": [
+        "airy",
+        "balanced",
+        "compact",
+        "dense"
+      ],
+      "default": "balanced",
+      "rules": [
+        {
+          "value": "dense",
+          "weight": 3.0,
+          "pattern": "\\b(?:telemetry|trading|observability|logs|spreadsheet|erp|high[\\s-]density|data[\\s-]dense|dense|terminal|cockpit)\\b"
+        },
+        {
+          "value": "compact",
+          "weight": 2.4,
+          "pattern": "\\b(?:dashboard|admin|console|crm|workbench|table|analytics|compact|tighter)\\b"
+        },
+        {
+          "value": "airy",
+          "weight": 2.6,
+          "pattern": "\\b(?:luxury|editorial|magazine|gallery|minimalist|airy|generous\\s+whitespace|breathable|monograph|atelier|calm)\\b"
+        }
+      ]
+    },
+    "editorialCharacter": {
+      "allowedValues": [
+        "utilitarian",
+        "structured",
+        "editorial",
+        "literary"
+      ],
+      "default": "structured",
+      "rules": [
+        {
+          "value": "literary",
+          "weight": 3.0,
+          "pattern": "\\b(?:essay|monograph|literary|book|poetry|journal|long[\\s-]form\\s+reading)\\b"
+        },
+        {
+          "value": "editorial",
+          "weight": 2.8,
+          "pattern": "\\b(?:magazine|editorial|publication|lookbook|fashion|architecture|newsroom|case\\s+study|blog)\\b"
+        },
+        {
+          "value": "utilitarian",
+          "weight": 2.6,
+          "pattern": "\\b(?:admin|console|telemetry|cli|internal\\s+tool|utilitarian|crud|operations|monitoring|bugfix)\\b"
+        }
+      ]
+    },
+    "immersion": {
+      "allowedValues": [
+        "low",
+        "moderate",
+        "high",
+        "full-bleed"
+      ],
+      "default": "moderate",
+      "rules": [
+        {
+          "value": "full-bleed",
+          "weight": 3.2,
+          "pattern": "\\b(?:webgl|3d|full[\\s-]bleed|immersive|interactive\\s+story|exhibition|cinematic|canvas\\s+experience)\\b"
+        },
+        {
+          "value": "high",
+          "weight": 2.4,
+          "pattern": "\\b(?:portfolio|showcase|lookbook|gallery|festival|film|music|luxury|brand\\s+experience)\\b"
+        },
+        {
+          "value": "low",
+          "weight": 2.4,
+          "pattern": "\\b(?:dashboard|admin|docs|documentation|form|settings|table|internal\\s+tool|checkout)\\b"
+        }
+      ]
+    },
+    "expressiveness": {
+      "allowedValues": [
+        "restrained",
+        "measured",
+        "expressive",
+        "avant-garde"
+      ],
+      "default": "measured",
+      "rules": [
+        {
+          "value": "avant-garde",
+          "weight": 3.2,
+          "pattern": "\\b(?:experimental|avant[\\s-]garde|brutalist|kinetic|webgl|shader|art\\s+installation)\\b"
+        },
+        {
+          "value": "expressive",
+          "weight": 2.6,
+          "pattern": "\\b(?:bold|bolder|expressive|creative\\s+studio|portfolio|festival|music|fashion|brand\\s+launch|playful)\\b"
+        },
+        {
+          "value": "restrained",
+          "weight": 2.6,
+          "pattern": "\\b(?:quieter|restrained|minimal|enterprise|finance|healthcare|clinic|legal|docs|documentation|admin|banking)\\b"
+        }
+      ]
+    },
+    "operationalEfficiency": {
+      "allowedValues": [
+        "low",
+        "moderate",
+        "high",
+        "mission-critical"
+      ],
+      "default": "moderate",
+      "rules": [
+        {
+          "value": "mission-critical",
+          "weight": 3.2,
+          "pattern": "\\b(?:telemetry|observability|trading|incident|monitoring|mission[\\s-]critical|real[\\s-]time\\s+ops|medical\\s+console)\\b"
+        },
+        {
+          "value": "high",
+          "weight": 2.6,
+          "pattern": "\\b(?:dashboard|admin|console|crm|erp|workbench|checkout|data\\s+table|keyboard\\s+shortcuts?|command\\s+palette|billing)\\b"
+        },
+        {
+          "value": "low",
+          "weight": 2.2,
+          "pattern": "\\b(?:exhibition|lookbook|monograph|interactive\\s+story|art\\s+gallery|portfolio)\\b"
+        }
+      ]
+    },
+    "geometryRegime": {
+      "allowedValues": [
+        "sharp",
+        "crisp",
+        "soft",
+        "organic"
+      ],
+      "default": "crisp",
+      "rules": [
+        {
+          "value": "sharp",
+          "weight": 2.8,
+          "pattern": "\\b(?:brutalist|swiss|architectural|editorial|industrial|sharp|hairline|grid[\\s-]strict|terminal)\\b"
+        },
+        {
+          "value": "soft",
+          "weight": 2.6,
+          "pattern": "\\b(?:friendly|playful|wellness|clinic|consumer|rounded|soft|pill|warm|hospitality)\\b"
+        },
+        {
+          "value": "organic",
+          "weight": 2.8,
+          "pattern": "\\b(?:organic|botanical|handcrafted|artisanal|fluid|blob|nature|ceramic)\\b"
+        }
+      ]
+    },
+    "mediaProminence": {
+      "allowedValues": [
+        "minimal",
+        "supporting",
+        "prominent",
+        "hero-dominant"
+      ],
+      "default": "supporting",
+      "rules": [
+        {
+          "value": "hero-dominant",
+          "weight": 3.0,
+          "pattern": "\\b(?:lookbook|photography|gallery|film|exhibition|portfolio|fashion|restaurant|hospitality|real\\s+estate)\\b"
+        },
+        {
+          "value": "prominent",
+          "weight": 2.5,
+          "pattern": "\\b(?:storefront|e[\\s-]?commerce|shop|product\\s+page|landing\\s+page|magazine|travel|showcase)\\b"
+        },
+        {
+          "value": "minimal",
+          "weight": 2.6,
+          "pattern": "\\b(?:docs|documentation|api\\s+reference|dashboard|admin|console|telemetry|table|settings|cli|ledger)\\b"
+        }
+      ]
+    },
+    "motionIntensity": {
+      "allowedValues": [
+        "none",
+        "subtle",
+        "moderate",
+        "choreographed"
+      ],
+      "default": "subtle",
+      "rules": [
+        {
+          "value": "choreographed",
+          "weight": 3.2,
+          "pattern": "\\b(?:choreograph|scroll[\\s-]driven|parallax|webgl|3d|cinematic|staggered\\s+reveal|interactive\\s+story|gsap)\\b"
+        },
+        {
+          "value": "moderate",
+          "weight": 2.4,
+          "pattern": "\\b(?:animate|animations?|motion|micro[\\s-]interactions?|transitions?|hover\\s+effects?|portfolio|product\\s+launch)\\b"
+        },
+        {
+          "value": "none",
+          "weight": 3.0,
+          "pattern": "\\b(?:no\\s+animation|reduced\\s+motion|static\\s+only|zero\\s+motion)\\b"
+        },
+        {
+          "value": "subtle",
+          "weight": 2.0,
+          "pattern": "\\b(?:dashboard|admin|docs|documentation|checkout|enterprise|accessibility|bugfix)\\b"
+        }
+      ]
+    }
+  }
 }

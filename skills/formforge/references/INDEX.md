@@ -1,57 +1,29 @@
-<!-- Generated from assets/policy/routing.json. Do not edit manually. -->
-
 # Formforge References Index
 
-## Commands
+Progressive-disclosure map for Formforge `v6.0.0-alpha.4`. Always run `ff route --intent "<request>" --project <dir>` first and read only the returned `initialReads` (typically 1 workflow + 1 register) before expanding to `conditionalReads`.
 
-| Command | Aliases | Workflow | Budget (tokens) | Guide |
-| --- | --- | --- | ---: | --- |
-| `build` | `build`, `craft`, `init`, `onboard` | `build` | 8000 | [guide](commands/build.md) |
-| `redesign` | `redesign`, `reskin` | `redesign` | 6500 | [guide](commands/redesign.md) |
-| `audit` | `audit`, `verify`, `critique`, `diagnose` | `audit` | 4500 | [guide](commands/audit.md) |
-| `refine` | `refine`, `polish`, `elevate`, `bolder`, `quieter`, `colorize`, `typeset`, `shape`, `harden`, `animate`, `choreograph`, `distill`, `harmonize`, `differentiate`, `reconstruct`, `recompose`, `transplant`, `optimize` | `refine` | 5500 | [guide](commands/refine.md) |
-| `research` | `research` | `research` | 4000 | [guide](commands/research.md) |
-| `system` | `system`, `extract` | `system` | 4000 | [guide](commands/system.md) |
-| `improve` | `improve`, `evolve` | `improve` | 5000 | [guide](commands/improve.md) |
-| `studio` | `studio`, `catalog` | `studio` | 2500 | [guide](INDEX.md) |
+## Workflows (`references/workflows/`)
 
-## Roadmaps
+- [Build Workflow](workflows/build.md) — Greenfield sites, web apps, and reusable UI components with discovery, direction, tokens, and visual asset auditing.
+- [Redesign Workflow](workflows/redesign.md) — Full-product or section visual/structural overhauls with extraction, brand preservation, direction, and asset auditing.
+- [Refine Verbs](workflows/refine-verbs.md) — Targeted refinement passes using the 6 canonical verbs (`bolder`, `quieter`, `distill`, `harden`, `clarify`, `adapt`).
+- [Audit Workflow](workflows/audit.md) — Read-only inspection, design critique, accessibility, and local asset manifest auditing without modifying source files.
 
-| Archetype | Default Motion | Guide |
-| --- | --- | --- |
-| `marketing` | `expressive` | [marketing](roadmaps/marketing.md) |
-| `application` | `quiet` | [application](roadmaps/application.md) |
-| `commerce` | `product` | [commerce](roadmaps/commerce.md) |
-| `editorial` | `expressive` | [editorial](roadmaps/editorial.md) |
-| `documentation` | `quiet` | [documentation](roadmaps/documentation.md) |
-| `mobile` | `product` | [mobile](roadmaps/mobile.md) |
-| `immersive` | `immersive` | [immersive](roadmaps/immersive.md) |
+## Surface Registers (`references/registers/`)
 
-## Craft, Roles & Runtime
+- [Persuasive Marketing](registers/persuasive-marketing.md) — Landing pages, launches, SaaS marketing, and conversion surfaces.
+- [Operational Dense](registers/operational-dense.md) — Dashboards, admin consoles, telemetry, and high-density workbenches.
+- [Editorial Read](registers/editorial-read.md) — Documentation, articles, journals, magazines, and long-form knowledge bases.
+- [Expressive Showcase](registers/expressive-showcase.md) — Portfolios, studios, exhibitions, lookbooks, and art-directed interactive stories.
+- [Transactional Commerce](registers/transactional-commerce.md) — Storefronts, product detail pages, carts, checkout, and booking flows.
 
-### Craft
-- [accessibility](craft/accessibility.md)
-- [art-direction](craft/art-direction.md)
-- [color-and-materials](craft/color-and-materials.md)
-- [components-and-states](craft/components-and-states.md)
-- [composition](craft/composition.md)
-- [copy-and-content](craft/copy-and-content.md)
-- [media-and-icons](craft/media-and-icons.md)
-- [motion-and-scenes](craft/motion-and-scenes.md)
-- [originality](craft/originality.md)
-- [performance](craft/performance.md)
-- [responsive-and-i18n](craft/responsive-and-i18n.md)
-- [typography](craft/typography.md)
+## Craft Foundations (`references/craft/`)
 
-### Roles
-- [arbiter](roles/arbiter.md)
-- [builder](roles/builder.md)
-- [critic](roles/critic.md)
-- [director](roles/director.md)
-- [researcher](roles/researcher.md)
+- [Visual System](craft/visual-system.md) — Art direction, OKLCH/DTCG tokens, WCAG/APCA contrast, typography, background classes, wallpapers, and bundled fonts.
+- [Interaction & Motion](craft/interaction-motion.md) — Component taxonomy (8 categories), semantic controls, state coverage, motion tiers (`tier-0`–`tier-3`), and reduced-motion contracts.
+- [Engineering Quality](craft/engineering-quality.md) — WCAG 2.2 AA accessibility, responsive/mobile/RTL resilience, asset integrity, and transfer performance.
 
-### Runtime
-- [contract](runtime/contract.md)
-- [evidence](runtime/evidence.md)
-- [portability](runtime/portability.md)
-- [release-gates](runtime/release-gates.md)
+## Runtime & Governance (`references/runtime/`)
+
+- [Runtime Contract](runtime/runtime-contract.md) — Envelope v1.1.0, exit codes (`0`–`4`), 7 implemented / 2 planned commands, and skill immutability.
+- [Builder & Critic Separation](runtime/builder-critic.md) — Role boundaries between Builder, Critic, and Arbiter; honest verification limits.

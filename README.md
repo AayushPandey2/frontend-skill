@@ -1,72 +1,49 @@
-# Formforge
+# Formforge (`v6.0.0-alpha.4`)
 
-Formforge is a portable frontend engineering skill, catalog system, and browser-verified quality harness for planning, compiling, auditing, and gating web interfaces.
+Formforge is a portable, zero-dependency frontend design architecture, routing, extraction, creative direction, token generation, discovery, and visual asset auditing runtime.
 
-## Canonical Architecture
+> **Milestone Status (`v6.0.0-alpha.4`):** Extends the `alpha.1`–`alpha.3` foundation with **7 implemented CLI commands** (adding `ff assets audit`), **22 canonical zero-dependency runtime modules across 8 domains**, pure-ESM magic-byte inspection (`PNG`, `JPEG`, `WebP`, `AVIF`, `WOFF2`, `SVG`), deterministic license & provenance gating (`license-policy.json`), 8-category component taxonomy (`component-taxonomy.json`) with 16 v6 patterns, 5 bundled SIL OFL-1.1 WOFF2 fonts (`105,228` bytes total `<= 400,000`-byte cap, zero Fontshare), optional media provider detection in `ff doctor` (`sharp`, `cwebp`, `avifenc`, `vite-imagetools`, `next/image`, `astro:assets`, `ffmpeg`, `fonttools`), a 30-source registry, and a lightweight `SKILL.md` (`33` lines, `585` estimated tokens; max L2 initial read `1,399` estimated tokens across all 10 benchmark tasks). Remaining future commands (`verify`, `handoff`) remain honestly marked `UNAVAILABLE_IN_MILESTONE` (exit `3`) until `v6.0.0-alpha.5` and `v6.0.0-alpha.6`.
 
-- **Portable Distribution Root:** All runtime code, schemas, central policies, catalog assets, kit adapters, templates, and documentation live inside [`skills/formforge/`](skills/formforge/SKILL.md).
-- **Single Policy Authority:** Numeric thresholds live exclusively in [`skills/formforge/assets/policy/thresholds.json`](skills/formforge/assets/policy/thresholds.json), rules in [`rules.json`](skills/formforge/assets/policy/rules.json), and intent routing in [`routing.json`](skills/formforge/assets/policy/routing.json).
-- **Catalog:** `169` validated asset packages across `23` categories (including `42` zero-harness-glue components across `20` UI families + `2` creative components, `25` design languages, and executable creative/motion/procedural modules).
-- **Browser Audit & Persistent Gate:** `28` modular inspectors executed across `[320, 390, 768, 1024, 1440]` in Chromium + `axe-core`, backed by a SHA-256 cryptographic seal (`gate.json`) recording exact `verificationMode` and `nativeBuildExecuted` provenance, plus Chromium-less `extract-design`, `critique`, and `detect --sarif` CI scanning.
+## Requirements
 
-## Quick Install & Environment Requirements
+- **Node.js:** `>=18.18.0` (verified on `v18.20.4`)
+- **Runtime Dependencies:** Zero third-party runtime dependencies in [`skills/formforge/package.json`](skills/formforge/package.json) (`dependencies: {}`). Optional browser audit peers (`playwright-core`, `axe-core`) are declared via `peerDependencies` and `peerDependenciesMeta`.
 
-- **Runtime:** Node.js `>= 22.0.0`, npm workspaces (`skills/formforge`, `studio`) with `5` skill dependencies (`ajv`, `ajv-formats`, `axe-core`, `playwright`, `postcss`), and local Chromium via Playwright for browser audits.
-- **Recommended Install (Avoid ~`167 MiB` `.git` History):** Use a shallow clone (`git clone --depth 1 https://github.com/aayushpandey2/frontend-skill.git`) or install the standalone skill tarball (`formforge-skill-5.0.0.tgz`) built by `npm run build:distribution` (see [Distribution & Size Audit](docs/distribution.md)).
+## Implemented in `v6.0.0-alpha.4`
 
-```bash
-# Option A: Standalone skill tarball (recommended for agent sandboxes)
-tar -xzf formforge-skill-5.0.0.tgz
-npm ci --prefix formforge-skill --ignore-scripts --no-audit --no-fund
-npx --prefix formforge-skill playwright install chromium
+- **Portable CLI & Root Forwarder:** [`skills/formforge/scripts/ff.mjs`](skills/formforge/scripts/ff.mjs) and [`scripts/formforge.mjs`](scripts/formforge.mjs) supporting `--help`, `--version`, and `--json` (default `true`; `--json=false` for human-readable output), emitting a single validated Envelope `v1.1.0` JSON object per invocation.
+- **7 Implemented Domain Commands:**
+  - `ff doctor --project <dir>` — Checks Node.js runtime compatibility, skill bundle integrity, command availability, optional browser/audit peers, and 8 optional media providers (`sharp`, `cwebp`, `avifenc`, `vite-imagetools`, `next/image`, `astro:assets`, `ffmpeg`, `fonttools`) with honest runtime-compatibility reporting and zero auto-installation or external network calls.
+  - `ff route --intent "<request>" --project <dir>` — Statically inspects the project and classifies primary/secondary intents, exploration scope, budget profile, surface registers, design dimensions, recommended commands (including `ff assets audit` for build/redesign/audit workflows), and progressive L2 reference reads using [`routing.json`](skills/formforge/assets/policy/routing.json).
+  - `ff extract --project <dir>` — Statically extracts existing frameworks, CSS/Tailwind tokens, typography, and components with line-level provenance into `<project>/.formforge/extracted-design/DESIGN.md` and `<project>/.formforge/artifacts/extracted-design.json` without executing target project code.
+  - `ff direction <compose|validate|diverge>` — Composes and validates `<project>/.formforge/design-direction.json` against [`design-direction.schema.json`](skills/formforge/assets/schemas/design-direction.schema.json) across 8 composable design dimensions and 7 exploration scopes, enforcing non-color structural divergence (`>= 0.35`, flagging palette-only clones with `SHALLOW_COLOR_CLONE`, exit `1`).
+  - `ff tokens <generate|verify>` — Generates three-layer OKLCH color systems into W3C DTCG (`2025.10`), CSS custom properties, and Tailwind v4 `@theme` under `<project>/.formforge/generated-tokens/`, tracks project-local hue-collision advisories (`< 15 deg`) in `<project>/.formforge/history.json`, and verifies **normative WCAG 2.2 AA/AAA** contrast while reporting **APCA (`0.0.98G-4g`) strictly as advisory telemetry** (never a normative gate).
+  - `ff discover <list|get|search>` — Performs offline-first BM25 lexical search across 16 v6 compositional patterns and 169 legacy catalog items with automatic `6,144`-byte artifact offloading; opt-in `--live` fetches strictly approved endpoints governed by [`source-registry.json`](skills/formforge/assets/policy/source-registry.json) (30 honestly classified sources, zero embedded credentials, `lastVerifiedAt: null` on unverified endpoints, and clean offline fallback telemetry).
+  - `ff assets audit --manifest <path> --project <dir>` — Locally audits a [`visual-manifest.schema.json`](skills/formforge/assets/schemas/visual-manifest.schema.json) document with zero remote fetches and zero source mutations: header-only magic-byte inspection (`PNG`, `JPEG`, `WebP`, `AVIF`, `WOFF2`, `SVG`), extension-mismatch detection, responsive variant & crop-intention verification, decimal KB size budgets (`maxBundledFontsKb <= 400`), streaming SHA-256 duplicate detection, and deterministic license/provenance gating via [`license-policy.json`](skills/formforge/assets/policy/license-policy.json).
+- **Bundled Offline-Safe Typography & Component Taxonomy:** 5 SIL OFL-1.1 WOFF2 font files (`Inter`, `Fraunces`, `JetBrains Mono`) under [`skills/formforge/assets/fonts/inventory.json`](skills/formforge/assets/fonts/inventory.json) (`105,228` bytes total, `26.31%` of the `400,000`-byte cap; license in [`SIL-OFL-1.1.txt`](skills/formforge/assets/licenses/SIL-OFL-1.1.txt)) and an 8-category interaction taxonomy in [`component-taxonomy.json`](skills/formforge/assets/catalog/component-taxonomy.json).
+- **Consolidated 15-Guide Reference Architecture:** 15 crisp, non-duplicative guides under [`skills/formforge/references/INDEX.md`](skills/formforge/references/INDEX.md) keeping L1 `SKILL.md` at `33` lines / `585` estimated tokens (`<= 650`) and L2 initial reads at `1,014`–`1,399` estimated tokens (`<= 2,500`, avg `1,123`).
+- **Validation, Testing & Distribution:**
+  - `npm run validate` (`node tools/validate-repo.mjs`)
+  - `npm run test:alpha1`, `npm run test:alpha2`, `npm run test:alpha3`, & `npm run test:alpha4`
+  - `npm run build:distribution` (`node tools/build-distribution.mjs`)
+  - `npm run smoke:install` (`node tools/install-smoke.mjs`)
 
-# Option B: Shallow repository checkout (npm workspaces)
-git clone --depth 1 https://github.com/aayushpandey2/frontend-skill.git
-cd frontend-skill && npm ci
-```
+## Command Availability Matrix
 
-- **Measured Cold Install Footprint:** `389,110` B (`380 KiB`) tarball (`1,191` files) extracts in `43 ms` (`5.4 MiB` source); `npm ci --ignore-scripts --no-audit --no-fund` (`PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`) finishes in `955 ms` (`25.6 MiB` `node_modules/`, `31.0 MiB` total before Chromium).
-- **Hosted-Agent Sandbox Compatibility:**
-  - **Without Chromium (lightweight mode):** `doctor`, `route`, `status`, `catalog *`, `init`, `plan`, `select`, `export tokens`, `compile` (default `vanilla` or `sidecar-bundle`), `extract-design`, `critique`, `detect --sarif`, `refine`, `repair`, `learn *`, `experiment ablate`, and `eval-pack sign|import` run cleanly without Chromium.
-  - **Fail-Closed Operations:** `audit`, `prototype`, `eval-pack export`, `gate` without prior audit evidence, and `compile --native-build` without the target framework CLI in `node_modules/.bin` fail closed with `BLOCKED` (exit `3`). Full matrix in [Distribution & Size Audit](docs/distribution.md).
-
-## Quick Start
-
-```bash
-node skills/formforge/scripts/formforge.mjs doctor --json
-node skills/formforge/scripts/formforge.mjs route --intent "build a finance ledger" --json
-node skills/formforge/scripts/formforge.mjs extract-design --project . --json
-node skills/formforge/scripts/formforge.mjs detect --target src --sarif
-```
-
-Run repository validation and tests from checkout:
-
-```bash
-npm run validate
-npm test
-```
-
-## Framework Adapter Verification Matrix & Limitations
-
-| Adapter | Default `verificationMode` | Native Toolchain (`--native-build`) | What Runs by Default |
-| :--- | :--- | :--- | :--- |
-| `vanilla` | `native-build` | None required | Emits static HTML/CSS/ESM into `dist/` and audits directly in Chromium (`nativeBuildExecuted: false`). |
-| `react` | `sidecar-bundle` | `vite` (`node_modules/.bin/vite`) | Emits `src/App.jsx` + sidecar `dist/` ESM bundle audited in Chromium; runs `vite build` when installed or fails closed (`BLOCKED`, exit `3`) with `--native-build`. |
-| `next` | `sidecar-bundle` | `next` (`node_modules/.bin/next`) | Emits `app/*.jsx` App Router scaffold + sidecar `dist/` bundle audited in Chromium; runs `next build` when installed or fails closed (`BLOCKED`, exit `3`) with `--native-build`. |
-| `vue` | `sidecar-bundle` | `vite` (`node_modules/.bin/vite`) | Emits `src/App.vue` SFC scaffold + sidecar `dist/` bundle audited in Chromium; runs `vite build` when installed or fails closed (`BLOCKED`, exit `3`) with `--native-build`. |
-| `svelte` | `sidecar-bundle` | `vite` (`node_modules/.bin/vite`) | Emits `src/App.svelte` SFC scaffold + sidecar `dist/` bundle audited in Chromium; runs `vite build` when installed or fails closed (`BLOCKED`, exit `3`) with `--native-build`. |
-| `astro` | `sidecar-bundle` | `astro` (`node_modules/.bin/astro`) | Emits `src/pages/index.astro` scaffold + sidecar `dist/` bundle audited in Chromium; runs `astro build` when installed or fails closed (`BLOCKED`, exit `3`) with `--native-build`. |
-
-- **Unsupported Frameworks:** Unlisted frameworks fail closed with `BLOCKED` (exit `3`) in [`capabilities.json`](skills/formforge/assets/policy/capabilities.json).
-- **Browsers:** `chromium` is supported locally; `firefox` and `webkit` are optional and fail closed with `BLOCKED` (exit `3`) unless locally installed.
-- **Independent Review & Blind Evaluation:** Supports blinded single-run packets (`review request`), blind A/B comparator packets (`eval-pack export|sign|import`), Ed25519 signature verification, and honest `ACCEPTED_WITH_LIMITATIONS` until external blind evaluation criteria in [Evaluation Protocol](docs/evaluation-protocol.md) are met.
+| Milestone | Status in `alpha.4` | Commands |
+| --- | --- | --- |
+| `v6.0.0-alpha.2` | `IMPLEMENTED` | `doctor`, `route`, `extract` |
+| `v6.0.0-alpha.3` | `IMPLEMENTED` | `direction` (`compose\|validate\|diverge`), `tokens` (`generate\|verify`), `discover` (`list\|get\|search`) |
+| `v6.0.0-alpha.4` | `IMPLEMENTED` | `assets` (`audit`) |
+| `v6.0.0-alpha.5` | `UNAVAILABLE_IN_MILESTONE` (exit `3`) | `verify` |
+| `v6.0.0-alpha.6` | `UNAVAILABLE_IN_MILESTONE` (exit `3`) | `handoff` |
 
 ## Documentation
 
 - [Architecture](docs/architecture.md)
-- [Distribution & Size Audit](docs/distribution.md)
-- [Evaluation Protocol](docs/evaluation-protocol.md)
-- [Migration Guide](docs/migration.md)
-- [Development Guide](docs/development.md)
-- [Release & Benchmarks](docs/release.md)
-- [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+- [Distribution](docs/distribution.md)
+- [Development](docs/development.md)
+- [Skill Entrypoint (`SKILL.md`)](skills/formforge/SKILL.md)
+- [References Index](skills/formforge/references/INDEX.md)
+- [Changelog](CHANGELOG.md)
+- [License](LICENSE) & [Third-Party Notices](skills/formforge/THIRD_PARTY_NOTICES.md)

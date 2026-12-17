@@ -1,0 +1,312 @@
+{
+  "schemaVersion": "1.0.0",
+  "milestone": "6.0.0-alpha.4",
+  "capabilityPolicy": {
+    "defaultStatus": "UNKNOWN",
+    "defaultSource": "not-declared",
+    "defaultVerified": false,
+    "allowFabricatedCapabilities": false,
+    "distinctionRule": "Documented host conventions describe vendor-published adapter or CLI surfaces and MUST NOT be treated as runtime-observed capabilities unless explicitly declared or verified at runtime.",
+    "hostCapabilityKeys": [
+      "nativeSubagents",
+      "independentContexts",
+      "concurrentExecution",
+      "multimodalVision",
+      "browserTools",
+      "webDiscovery",
+      "terminalExecution",
+      "fileEditing",
+      "hooks",
+      "persistentState"
+    ],
+    "allowedStatuses": [
+      "AVAILABLE",
+      "NOT_FOUND",
+      "FOUND_BUT_UNVERIFIED",
+      "UNSUPPORTED",
+      "ENVIRONMENT_BLOCKED",
+      "UNKNOWN"
+    ]
+  },
+  "envDeclarations": {
+    "FORMFORGE_HOST_CAPABILITIES": {
+      "type": "json",
+      "required": false,
+      "description": "Optional JSON object explicitly declaring host capability statuses keyed by canonical hostCapabilityKeys."
+    },
+    "FORMFORGE_HOST_PROVIDER": {
+      "type": "string",
+      "required": false,
+      "description": "Optional explicit host provider identifier (codex, claude, gemini, copilot, generic). Informational only; does not auto-verify runtime capabilities."
+    },
+    "CHROME_PATH": {
+      "type": "path",
+      "required": false,
+      "description": "Optional explicit path to a Chromium or Chrome executable for bounded browser detection."
+    },
+    "PLAYWRIGHT_BROWSERS_PATH": {
+      "type": "path",
+      "required": false,
+      "description": "Optional Playwright browser cache root checked via bounded directory inspection."
+    }
+  },
+  "hosts": {
+    "codex": {
+      "id": "codex",
+      "name": "OpenAI Codex",
+      "documentedConventions": {
+        "event": "Stop",
+        "capability": "Optional continuation request",
+        "source": "https://developers.openai.com/codex/hooks/",
+        "adapterMode": "hook-or-cli"
+      },
+      "runtimeObservation": {
+        "autoDetectSupported": false,
+        "defaultCapabilityStatus": "UNKNOWN",
+        "notes": "Documented hook convention does not imply runtime availability without explicit declaration or verification."
+      }
+    },
+    "claude": {
+      "id": "claude",
+      "name": "Anthropic Claude Code",
+      "documentedConventions": {
+        "event": "Stop",
+        "capability": "Optional continuation request",
+        "source": "https://code.claude.com/docs/en/hooks",
+        "adapterMode": "hook-or-cli"
+      },
+      "runtimeObservation": {
+        "autoDetectSupported": false,
+        "defaultCapabilityStatus": "UNKNOWN",
+        "notes": "Documented hook convention does not imply runtime availability without explicit declaration or verification."
+      }
+    },
+    "gemini": {
+      "id": "gemini",
+      "name": "Google Gemini CLI",
+      "documentedConventions": {
+        "event": null,
+        "capability": "Manual CLI or CI only in this adapter",
+        "source": "https://geminicli.com/docs/hooks/reference/",
+        "adapterMode": "manual-cli-or-ci"
+      },
+      "runtimeObservation": {
+        "autoDetectSupported": false,
+        "defaultCapabilityStatus": "UNKNOWN",
+        "notes": "Documented convention only; runtime capabilities remain UNKNOWN unless declared."
+      }
+    },
+    "copilot": {
+      "id": "copilot",
+      "name": "GitHub Copilot",
+      "documentedConventions": {
+        "event": null,
+        "capability": "Manual CLI or CI only in this adapter",
+        "source": "https://docs.github.com/en/copilot/reference/hooks-reference",
+        "adapterMode": "manual-cli-or-ci"
+      },
+      "runtimeObservation": {
+        "autoDetectSupported": false,
+        "defaultCapabilityStatus": "UNKNOWN",
+        "notes": "Documented convention only; runtime capabilities remain UNKNOWN unless declared."
+      }
+    },
+    "generic": {
+      "id": "generic",
+      "name": "Generic Agent Skills Host",
+      "documentedConventions": {
+        "event": null,
+        "capability": "Manual CLI or CI",
+        "source": "https://agentskills.io/specification",
+        "adapterMode": "manual-cli-or-ci"
+      },
+      "runtimeObservation": {
+        "autoDetectSupported": false,
+        "defaultCapabilityStatus": "UNKNOWN",
+        "notes": "Baseline host profile; assumes zero undeclared runtime capabilities."
+      }
+    }
+  },
+  "browserProviders": {
+    "chromium": {
+      "requiredForCore": false,
+      "requiredForMilestones": [
+        "v6.0.0-alpha.5"
+      ],
+      "envVars": [
+        "CHROME_PATH"
+      ],
+      "platformPaths": {
+        "linux": [
+          "/usr/bin/chromium",
+          "/usr/bin/chromium-browser",
+          "/usr/bin/google-chrome",
+          "/usr/bin/google-chrome-stable",
+          "/snap/bin/chromium"
+        ],
+        "darwin": [
+          "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+          "/Applications/Chromium.app/Contents/MacOS/Chromium"
+        ],
+        "win32": [
+          "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+          "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe"
+        ]
+      },
+      "playwrightCacheSubdirs": [
+        "chromium",
+        "chromium_headless_shell"
+      ],
+      "launchVerificationMode": "unverified-in-alpha.2"
+    }
+  },
+  "assetProviders": {
+    "browserAutomation": {
+      "requiredForCore": false,
+      "requiredForMilestones": [
+        "v6.0.0-alpha.5"
+      ],
+      "packages": [
+        "playwright-core",
+        "playwright",
+        "axe-core"
+      ]
+    },
+    "imageLibraries": {
+      "requiredForCore": false,
+      "requiredForMilestones": [
+        "v6.0.0-alpha.4"
+      ],
+      "packages": [
+        "sharp",
+        "jimp"
+      ]
+    },
+    "cliEncoders": {
+      "requiredForCore": false,
+      "requiredForMilestones": [
+        "v6.0.0-alpha.4"
+      ],
+      "binaries": [
+        "cwebp",
+        "avifenc"
+      ]
+    }
+  },
+  "optionalMediaProviders": {
+    "autoInstallAllowed": false,
+    "allowedStatuses": [
+      "AVAILABLE_VERIFIED",
+      "AVAILABLE_UNVERIFIED",
+      "NOT_INSTALLED",
+      "VERSION_INCOMPATIBLE",
+      "UNSUPPORTED",
+      "ENVIRONMENT_BLOCKED",
+      "UNKNOWN"
+    ],
+    "providers": {
+      "sharp": {
+        "providerId": "sharp",
+        "kind": "npm-package",
+        "packageName": "sharp",
+        "requiredForCore": false,
+        "capabilities": [
+          "resize",
+          "webp",
+          "avif",
+          "metadata"
+        ],
+        "nodeCompatibility": [
+          {
+            "minPackageVersion": "0.34.0",
+            "minNodeVersion": "20.12.0",
+            "note": "sharp >=0.34 requires Node.js >=20.12.0"
+          }
+        ]
+      },
+      "cwebp": {
+        "providerId": "cwebp",
+        "kind": "cli-binary",
+        "binaryName": "cwebp",
+        "versionArgs": [
+          "-version"
+        ],
+        "requiredForCore": false,
+        "capabilities": [
+          "webp"
+        ]
+      },
+      "avifenc": {
+        "providerId": "avifenc",
+        "kind": "cli-binary",
+        "binaryName": "avifenc",
+        "versionArgs": [
+          "--version"
+        ],
+        "requiredForCore": false,
+        "capabilities": [
+          "avif"
+        ]
+      },
+      "vite-imagetools": {
+        "providerId": "vite-imagetools",
+        "kind": "npm-package",
+        "packageName": "vite-imagetools",
+        "requiredForCore": false,
+        "capabilities": [
+          "srcset",
+          "transform"
+        ]
+      },
+      "next/image": {
+        "providerId": "next/image",
+        "kind": "framework-native",
+        "packageName": "next",
+        "requiredForCore": false,
+        "capabilities": [
+          "srcset",
+          "lazy"
+        ]
+      },
+      "astro:assets": {
+        "providerId": "astro:assets",
+        "kind": "framework-native",
+        "packageName": "astro",
+        "requiredForCore": false,
+        "capabilities": [
+          "srcset",
+          "optimize"
+        ]
+      },
+      "ffmpeg": {
+        "providerId": "ffmpeg",
+        "kind": "cli-binary",
+        "binaryName": "ffmpeg",
+        "versionArgs": [
+          "-version"
+        ],
+        "requiredForCore": false,
+        "capabilities": [
+          "video",
+          "poster"
+        ]
+      },
+      "fonttools": {
+        "providerId": "fonttools",
+        "kind": "cli-binary",
+        "binaryName": "pyftsubset",
+        "fallbackBinaries": [
+          "fonttools"
+        ],
+        "versionArgs": [
+          "--help"
+        ],
+        "requiredForCore": false,
+        "capabilities": [
+          "subset",
+          "woff2"
+        ]
+      }
+    }
+  }
+}

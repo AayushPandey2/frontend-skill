@@ -13,6 +13,13 @@ Formforge includes and adapts open-source mechanisms and assets under permissive
 - **Impeccable** (https://github.com/pbakaus/impeccable, commit `f62fb69834780a3794a15656a1121ed51e915c05`, Apache-2.0): workflow mode routing, critique structure, and visual overlay presentation concepts.
 - **Anthropic frontend-design** (https://github.com/anthropics/skills/tree/main/skills/frontend-design, commit `c82f95bc9d46711013adb11f692bcd915f559ce0`, Apache-2.0): two-pass art direction and active-voice microcopy concepts.
 
+## Bundled Web Fonts (SIL Open Font License 1.1)
+Original license text preserved in `skills/formforge/assets/licenses/SIL-OFL-1.1.txt` (relative `assets/licenses/SIL-OFL-1.1.txt` inside the portable skill package). Inventory and SHA-256 digests recorded in `skills/formforge/assets/fonts/inventory.json`.
+
+- **Inter** (`inter-latin-400-normal.woff2`, `inter-latin-600-normal.woff2`, SIL OFL-1.1, Copyright 2020 The Inter Project Authors — https://github.com/rsms/inter): sourced from `@fontsource/inter@5.2.5` (https://cdn.jsdelivr.net/npm/@fontsource/inter@5.2.5/files/inter-latin-400-normal.woff2, https://cdn.jsdelivr.net/npm/@fontsource/inter@5.2.5/files/inter-latin-600-normal.woff2).
+- **Fraunces** (`fraunces-latin-400-normal.woff2`, `fraunces-latin-600-normal.woff2`, SIL OFL-1.1, Copyright 2020 The Fraunces Project Authors — https://github.com/undercasetype/Fraunces): sourced from `@fontsource/fraunces@5.2.5` (https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5.2.5/files/fraunces-latin-400-normal.woff2, https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5.2.5/files/fraunces-latin-600-normal.woff2).
+- **JetBrains Mono** (`jetbrains-mono-latin-400-normal.woff2`, SIL OFL-1.1, Copyright 2020 The JetBrains Mono Project Authors — https://github.com/JetBrains/JetBrainsMono): sourced from `@fontsource/jetbrains-mono@5.2.5` (https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.2.5/files/jetbrains-mono-latin-400-normal.woff2).
+
 ## Uiverse Galaxy Community Component Adaptations (MIT License)
 Original license text preserved in `assets/licenses/uiverse-galaxy-MIT-LICENSE.txt`.
 

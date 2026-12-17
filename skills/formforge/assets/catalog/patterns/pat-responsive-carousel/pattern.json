@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "6.0.0",
+  "id": "pat-responsive-carousel",
+  "category": "patterns",
+  "family": "compositional-pattern",
+  "title": "Accessible Responsive Carousel",
+  "summary": "CSS scroll-snap responsive carousel with explicit previous/next controls, pagination indicators, keyboard arrow support, and reduced-motion instant snapping.",
+  "problemSolved": "Allows browsing sequential media or cards across viewports without hijacking page scroll, hiding content, or triggering vestibular discomfort.",
+  "whenAppropriate": [
+    "Photography showcases, product media strips, or curated editorial highlights where sequential browsing is natural.",
+    "Mobile-friendly horizontal shelves that adapt cleanly to multi-column desktop grids."
+  ],
+  "whenInappropriate": [
+    "Critical primary CTAs, legal notices, or mission-critical dashboard controls that must stay simultaneously visible.",
+    "Dense financial or operational comparison workflows where side-by-side scanning beats paging."
+  ],
+  "supportedDimensions": {
+    "density": "balanced",
+    "editorialCharacter": "medium",
+    "immersion": "atmospheric",
+    "expressiveness": "editorial",
+    "operationalEfficiency": "standard",
+    "geometryRegime": "crisp",
+    "mediaProminence": "media-first",
+    "motionIntensity": "tier-1"
+  },
+  "surfaceRegisters": [
+    "editorial",
+    "immersive",
+    "product-led"
+  ],
+  "purposes": [
+    "DESIGN_PRINCIPLE",
+    "INSPIRATION",
+    "CODE_REUSE"
+  ],
+  "tags": [
+    "carousel",
+    "slider",
+    "scroll-snap",
+    "responsive",
+    "gallery",
+    "media-strip",
+    "keyboard-navigation",
+    "reduced-motion"
+  ],
+  "frameworkSupport": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro"
+  ],
+  "dependencies": [],
+  "constraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "accessibilityNotes": "Use aria-roledescription='carousel', visible prev/next <button> controls, keyboard Left/Right navigation, and never auto-advance without a visible pause control.",
+    "performanceNotes": "Prefer native CSS scroll-snap-type over JS physics loops; lazy-load offscreen slides and honor prefers-reduced-motion with scroll-behavior: auto."
+  },
+  "adaptationGuidance": [
+    "Use native CSS scroll-snap with visible peek of the next slide to communicate scrollability without decorative arrows-only cues.",
+    "Disable auto-advance by default; if explicitly requested, pause on hover, focus-within, and prefers-reduced-motion: reduce.",
+    "Match card aspect ratios, border radii, and indicator tokens strictly to the project Brand Spine."
+  ],
+  "provenance": {
+    "type": "ORIGINAL_V6",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "validationStatus": "accepted"
+}

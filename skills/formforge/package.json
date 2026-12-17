@@ -1,25 +1,39 @@
 {
   "name": "formforge-skill",
-  "version": "5.0.0",
-  "description": "Portable executable frontend design architecture, selection, compilation, and browser-verified audit runtime.",
+  "version": "6.0.0-alpha.4",
+  "description": "Portable zero-dependency frontend design architecture, selection, compilation, and browser-verified audit runtime.",
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=18.18.0"
   },
   "bin": {
-    "formforge": "./scripts/formforge.mjs"
+    "formforge": "./scripts/ff.mjs",
+    "ff": "./scripts/ff.mjs"
   },
   "scripts": {
-    "doctor": "node ./scripts/formforge.mjs doctor",
-    "route": "node ./scripts/formforge.mjs route",
-    "catalog:validate": "node ./scripts/formforge.mjs catalog validate"
+    "help": "node ./scripts/ff.mjs --help",
+    "version": "node ./scripts/ff.mjs --version",
+    "doctor": "node ./scripts/ff.mjs doctor",
+    "route": "node ./scripts/ff.mjs route",
+    "extract": "node ./scripts/ff.mjs extract",
+    "direction": "node ./scripts/ff.mjs direction",
+    "tokens": "node ./scripts/ff.mjs tokens",
+    "discover": "node ./scripts/ff.mjs discover",
+    "assets": "node ./scripts/ff.mjs assets",
+    "verify": "node ./scripts/ff.mjs verify"
   },
-  "dependencies": {
-    "ajv": "8.20.0",
-    "ajv-formats": "3.0.1",
-    "axe-core": "4.14.1",
-    "playwright": "1.66.0",
-    "postcss": "8.5.6"
+  "dependencies": {},
+  "peerDependencies": {
+    "playwright-core": ">=1.40.0",
+    "axe-core": ">=4.8.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright-core": {
+      "optional": true
+    },
+    "axe-core": {
+      "optional": true
+    }
   }
 }

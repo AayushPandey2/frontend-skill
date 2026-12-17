@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "6.0.0",
+  "id": "pat-split-view-application",
+  "category": "patterns",
+  "family": "compositional-pattern",
+  "title": "Split-View Application",
+  "summary": "Master-detail or dual-pane interactive application shell with independent scrolling and contextual inspector.",
+  "problemSolved": "Lets users browse, filter, and inspect records or edit code/content side by side without losing list context on every click.",
+  "whenAppropriate": [
+    "Inbox clients, issue trackers, CMS editors, code/preview workbenches, and record triage interfaces.",
+    "Desktop and tablet applications where rapid switching between items in a list is the core loop."
+  ],
+  "whenInappropriate": [
+    "Marketing landing pages or linear storytelling sites.",
+    "Simple single-task forms where a second pane adds noise."
+  ],
+  "supportedDimensions": {
+    "density": "dense",
+    "editorialCharacter": "low",
+    "immersion": "functional",
+    "expressiveness": "restrained",
+    "operationalEfficiency": "mission-critical",
+    "geometryRegime": "sharp",
+    "mediaProminence": "text-first",
+    "motionIntensity": "tier-0"
+  },
+  "surfaceRegisters": [
+    "operational",
+    "product-led"
+  ],
+  "purposes": [
+    "DESIGN_PRINCIPLE",
+    "INSPIRATION"
+  ],
+  "tags": [
+    "split-view",
+    "master-detail",
+    "dual-pane",
+    "inspector",
+    "workbench",
+    "inbox-layout",
+    "app-shell"
+  ],
+  "frameworkSupport": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro"
+  ],
+  "dependencies": [],
+  "constraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "accessibilityNotes": "Manage focus when opening detail views on mobile; ensure keyboard navigation between list and detail panes is predictable.",
+    "performanceNotes": "Isolate pane scroll containers cleanly and avoid full-tree re-renders on list selection changes."
+  },
+  "adaptationGuidance": [
+    "Give the list pane a stable min/max width (e.g., 280px-380px) and let the detail pane take remaining space.",
+    "Highlight the active selection clearly with both surface tint and a structural indicator bar.",
+    "On narrow viewports (< 768px), convert the split view into a navigable list-to-detail stack with a clear back control."
+  ],
+  "provenance": {
+    "type": "ORIGINAL_V6",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "validationStatus": "accepted"
+}

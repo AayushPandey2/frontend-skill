@@ -1,83 +1,275 @@
 #!/usr/bin/env node
+/**
+ * Formforge v6.0.0-alpha.4 portable skill distribution builder.
+ *
+ * - Node.js >=18.18.0 compatible (uses fileURLToPath, zero import.meta.dirname).
+ * - Packages skills/formforge/ into dist/formforge-skill/, dist/formforge-skill-6.0.0-alpha.4.tgz,
+ *   and dist/manifest.json (schemaVersion: "6.0.0-alpha.4").
+ */
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
-const REPO_ROOT = path.resolve(import.meta.dirname, "..");
+const TOOL_DIR = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(TOOL_DIR, "..");
 const SKILL_SRC = path.join(REPO_ROOT, "skills/formforge");
 const DIST_ROOT = path.join(REPO_ROOT, "dist");
-const DIST_SKILL = path.join(DIST_ROOT, "formforge-skill");
 
-function shaFile(p) {
-  return createHash("sha256").update(fs.readFileSync(p)).digest("hex");
+export const DIST_SCHEMA_VERSION = "6.0.0-alpha.4";
+
+export const EXCLUDED_NAMES = new Set([
+  "node_modules",
+  "package-lock.json",
+  ".DS_Store",
+  "__pycache__",
+  ".formforge",
+  ".alpha1-evidence",
+  ".alpha2-evidence",
+  ".alpha3-evidence",
+  ".alpha4-evidence",
+  "dist",
+  "gallery.html",
+  "tests",
+]);
+
+export const REQUIRED_PORTABLE_FILES = Object.freeze([
+  "SKILL.md",
+  "LICENSE",
+  "THIRD_PARTY_NOTICES.md",
+  "package.json",
+  "scripts/ff.mjs",
+  "scripts/lib/core/paths.mjs",
+  "scripts/lib/core/io.mjs",
+  "scripts/lib/core/contract.mjs",
+  "scripts/lib/core/args.mjs",
+  "scripts/lib/core/schema.mjs",
+  "scripts/lib/doctor/env-check.mjs",
+  "scripts/lib/route/project-inspector.mjs",
+  "scripts/lib/route/classifier.mjs",
+  "scripts/lib/extract/design-doc.mjs",
+  "scripts/lib/direction/diverger.mjs",
+  "scripts/lib/direction/composer.mjs",
+  "scripts/lib/tokens/oklch.mjs",
+  "scripts/lib/tokens/contrast.mjs",
+  "scripts/lib/tokens/typography.mjs",
+  "scripts/lib/tokens/history.mjs",
+  "scripts/lib/tokens/dtcg.mjs",
+  "scripts/lib/discover/local-bm25.mjs",
+  "scripts/lib/discover/live-fetch.mjs",
+  "scripts/lib/discover/principle-record.mjs",
+  "scripts/lib/assets/magic-bytes.mjs",
+  "scripts/lib/assets/license-gate.mjs",
+  "scripts/lib/assets/media-audit.mjs",
+  "assets/schemas/tool-envelope.schema.json",
+  "assets/schemas/design-direction.schema.json",
+  "assets/schemas/design-principle.schema.json",
+  "assets/schemas/visual-manifest.schema.json",
+  "assets/policy/providers.json",
+  "assets/policy/routing.json",
+  "assets/policy/source-registry.json",
+  "assets/policy/license-policy.json",
+  "assets/catalog/index.json",
+  "assets/catalog/component-taxonomy.json",
+  "assets/fonts/inventory.json",
+  "assets/fonts/inter-latin-400-normal.woff2",
+  "assets/fonts/inter-latin-600-normal.woff2",
+  "assets/fonts/fraunces-latin-400-normal.woff2",
+  "assets/fonts/fraunces-latin-600-normal.woff2",
+  "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
+  "assets/licenses/SIL-OFL-1.1.txt",
+  "assets/catalog/patterns/pat-editorial-hero-composition/pattern.json",
+  "assets/catalog/patterns/pat-asymmetric-information-hierarchy/pattern.json",
+  "assets/catalog/patterns/pat-media-led-storytelling/pattern.json",
+  "assets/catalog/patterns/pat-product-centered-presentation/pattern.json",
+  "assets/catalog/patterns/pat-dense-operational-workspace/pattern.json",
+  "assets/catalog/patterns/pat-reading-focused-documentation/pattern.json",
+  "assets/catalog/patterns/pat-layered-imagery/pattern.json",
+  "assets/catalog/patterns/pat-structured-negative-space/pattern.json",
+  "assets/catalog/patterns/pat-adaptive-card-arrangement/pattern.json",
+  "assets/catalog/patterns/pat-split-view-application/pattern.json",
+  "assets/catalog/patterns/pat-navigation-composition/pattern.json",
+  "assets/catalog/patterns/pat-responsive-layout-transformation/pattern.json",
+  "references/INDEX.md",
+  "references/registers/persuasive-marketing.md",
+  "references/registers/operational-dense.md",
+  "references/registers/editorial-read.md",
+  "references/registers/expressive-showcase.md",
+  "references/registers/transactional-commerce.md",
+  "references/craft/visual-system.md",
+  "references/craft/interaction-motion.md",
+  "references/craft/engineering-quality.md",
+  "references/workflows/build.md",
+  "references/workflows/redesign.md",
+  "references/workflows/refine-verbs.md",
+  "references/workflows/audit.md",
+  "references/runtime/runtime-contract.md",
+  "references/runtime/builder-critic.md",
+]);
+
+function shaFile(filePath) {
+  return createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
 }
 
-function copyTreeFiltered(srcDir, dstDir, relBase = "", manifest = []) {
+function isExcludedEntry(name) {
+  if (EXCLUDED_NAMES.has(name)) return true;
+  if (name.endsWith(".tmp") || name.endsWith(".test.mjs")) return true;
+  return false;
+}
+
+function copyTreeFiltered(srcDir, dstDir, relBase = "", manifest = [], excluded = []) {
   fs.mkdirSync(dstDir, { recursive: true });
   for (const entry of fs.readdirSync(srcDir).sort()) {
-    if (["node_modules", ".DS_Store", "__pycache__"].includes(entry)) continue;
     const srcPath = path.join(srcDir, entry);
     const dstPath = path.join(dstDir, entry);
     const rel = relBase ? `${relBase}/${entry}` : entry;
+
+    if (isExcludedEntry(entry)) {
+      excluded.push({ path: rel, reason: "excluded_pattern" });
+      continue;
+    }
+
     const st = fs.lstatSync(srcPath);
     if (st.isSymbolicLink()) {
-      throw Error(`Symlink forbidden in distributable skill package: ${rel}`);
+      excluded.push({ path: rel, reason: "symlink_excluded" });
+      continue;
     }
+
     if (st.isDirectory()) {
-      copyTreeFiltered(srcPath, dstPath, rel, manifest);
+      copyTreeFiltered(srcPath, dstPath, rel, manifest, excluded);
     } else if (st.isFile()) {
       fs.copyFileSync(srcPath, dstPath);
-      manifest.push({ path: rel, sha256: shaFile(dstPath), bytes: fs.statSync(dstPath).size });
+      if ((st.mode & 0o111) !== 0) {
+        fs.chmodSync(dstPath, st.mode & 0o777);
+      }
+      manifest.push({
+        path: rel,
+        sha256: shaFile(dstPath),
+        bytes: fs.statSync(dstPath).size,
+      });
     }
   }
-  return manifest;
+  return { manifest, excluded };
 }
 
 export function buildDistribution({ outDir = DIST_ROOT, createTarball = true } = {}) {
   const skillMdPath = path.join(SKILL_SRC, "SKILL.md");
-  const skillLines = fs.readFileSync(skillMdPath, "utf8").split(/\r?\n/).length;
+  const skillLines = fs.readFileSync(skillMdPath, "utf8").trimEnd().split(/\r?\n/).length;
   if (skillLines > 60) {
-    throw Error(`SKILL.md exceeds 60 lines (${skillLines})`);
+    throw new Error(`SKILL.md exceeds 60 lines (${skillLines})`);
+  }
+
+  const pkg = JSON.parse(fs.readFileSync(path.join(SKILL_SRC, "package.json"), "utf8"));
+  if (pkg.dependencies && Object.keys(pkg.dependencies).length > 0) {
+    throw new Error(`Portable skill package must have zero runtime dependencies (found: ${Object.keys(pkg.dependencies).join(", ")})`);
   }
 
   const resolvedOut = path.resolve(outDir);
+  fs.mkdirSync(resolvedOut, { recursive: true });
   const targetSkillDir = path.join(resolvedOut, "formforge-skill");
   fs.rmSync(targetSkillDir, { recursive: true, force: true });
-  const files = copyTreeFiltered(SKILL_SRC, targetSkillDir);
 
-  const pkg = JSON.parse(fs.readFileSync(path.join(SKILL_SRC, "package.json"), "utf8"));
+  const { manifest: files, excluded } = copyTreeFiltered(SKILL_SRC, targetSkillDir);
+
+  const includedSet = new Set(files.map((f) => f.path));
+  const missingRequired = REQUIRED_PORTABLE_FILES.filter((req) => !includedSet.has(req));
+  if (missingRequired.length > 0) {
+    throw new Error(`Missing required portable files in distribution: ${missingRequired.join(", ")}`);
+  }
+
+  // Assert zero forbidden or test/evidence leaks in built bundle
+  const leaked = files
+    .map((f) => f.path)
+    .filter(
+      (p) =>
+        p.includes("node_modules") ||
+        p.endsWith("package-lock.json") ||
+        p.endsWith("gallery.html") ||
+        p.includes(".alpha1-evidence") ||
+        p.includes(".alpha2-evidence") ||
+        p.includes(".alpha3-evidence") ||
+        p.includes(".alpha4-evidence") ||
+        p.includes(".formforge/") ||
+        p.endsWith(".test.mjs"),
+    );
+  if (leaked.length > 0) {
+    throw new Error(`Forbidden or test/evidence files leaked into distribution: ${leaked.join(", ")}`);
+  }
+
   let tarball = null;
   if (createTarball) {
     const tarballName = `${pkg.name}-${pkg.version}.tgz`;
     const tarballPath = path.join(resolvedOut, tarballName);
     fs.rmSync(tarballPath, { force: true });
-    const tarRes = spawnSync("tar", ["-czf", tarballPath, "-C", resolvedOut, "formforge-skill"], { encoding: "utf8" });
+    const tarRes = spawnSync("tar", ["-czf", tarballPath, "-C", resolvedOut, "formforge-skill"], {
+      encoding: "utf8",
+    });
     if (tarRes.status !== 0) {
-      throw Error(`Failed to create distribution tarball ${tarballName}: ${tarRes.stderr || tarRes.stdout}`);
+      throw new Error(`Failed to create distribution tarball ${tarballName}: ${tarRes.stderr || tarRes.stdout}`);
     }
     tarball = {
       filename: tarballName,
+      path: tarballPath,
       bytes: fs.statSync(tarballPath).size,
       sha256: shaFile(tarballPath),
     };
   }
 
   const distManifest = {
-    schemaVersion: "5.0.0",
+    schemaVersion: DIST_SCHEMA_VERSION,
+    milestone: `v${pkg.version}`,
     name: pkg.name,
     version: pkg.version,
     createdAt: new Date().toISOString(),
     skillMdLines: skillLines,
     totalFiles: files.length,
-    tarball,
+    excludedCount: excluded.length,
+    requiredFilesVerified: REQUIRED_PORTABLE_FILES,
+    tarball: tarball
+      ? {
+          filename: tarball.filename,
+          bytes: tarball.bytes,
+          sha256: tarball.sha256,
+        }
+      : null,
     files,
   };
-  fs.writeFileSync(path.join(resolvedOut, "manifest.json"), JSON.stringify(distManifest, null, 2) + "\n");
+
+  fs.writeFileSync(
+    path.join(resolvedOut, "manifest.json"),
+    `${JSON.stringify(distManifest, null, 2)}\n`,
+    "utf8",
+  );
+
   return distManifest;
 }
 
-if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith("build-distribution.mjs")) {
+function isDirectExecution() {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+if (isDirectExecution()) {
   const m = buildDistribution();
-  console.log(JSON.stringify({ ok: true, name: m.name, version: m.version, totalFiles: m.totalFiles, skillMdLines: m.skillMdLines, tarball: m.tarball }, null, 2));
+  console.log(
+    JSON.stringify(
+      {
+        ok: true,
+        schemaVersion: m.schemaVersion,
+        name: m.name,
+        version: m.version,
+        totalFiles: m.totalFiles,
+        excludedCount: m.excludedCount,
+        skillMdLines: m.skillMdLines,
+        tarball: m.tarball,
+      },
+      null,
+      2,
+    ),
+  );
 }

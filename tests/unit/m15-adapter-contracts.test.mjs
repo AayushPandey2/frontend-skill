@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
 import { getCapabilities } from "../../skills/formforge/scripts/lib/core/config.mjs";
@@ -10,7 +11,8 @@ import { getAdapter } from "../../skills/formforge/scripts/lib/compiler/adapters
 import * as vanillaAdapter from "../../skills/formforge/assets/kit/adapters/vanilla/adapter.mjs";
 import { EXIT_CODES } from "../../skills/formforge/scripts/lib/core/errors.mjs";
 
-const REPO_ROOT = path.resolve(import.meta.dirname, "../..");
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "../..");
 const CLI = path.join(REPO_ROOT, "skills/formforge/scripts/formforge.mjs");
 
 function runCli(args) {

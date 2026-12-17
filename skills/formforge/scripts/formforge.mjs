@@ -11,7 +11,7 @@ import { normalizeBrief } from "./lib/planning/brief.mjs";
 import { extractBrandIdentity } from "./lib/planning/brand.mjs";
 import { buildContentPlan } from "./lib/planning/content.mjs";
 import { buildInventory } from "./lib/planning/inventory.mjs";
-import { extractDesignDoc } from "./lib/planning/design-doc.mjs";
+import { extractDesignDoc } from "./lib/extract/design-doc.mjs";
 import { generateDesignDna } from "./lib/intelligence/dna.mjs";
 import { solveJointSelection } from "./lib/selection/solve.mjs";
 import { buildTokenSystem } from "./lib/tokens/export.mjs";

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "6.0.0",
+  "id": "pat-dense-data-table",
+  "category": "patterns",
+  "family": "compositional-pattern",
+  "title": "Dense Financial & Operational Data Table",
+  "summary": "High-density tabular grid with sticky headers, tabular-nums alignment, keyboard row navigation, inline sort controls, and mobile horizontal scroll or card reflow.",
+  "problemSolved": "Presents multi-column financial, telemetry, or ledger datasets with rapid numeric scanning, predictable alignment, and zero visual clutter.",
+  "whenAppropriate": [
+    "Financial dashboards, portfolio ledgers, trading monitors, and operational consoles comparing 5+ numeric attributes.",
+    "High-frequency workflows requiring sorting, column pinning, row selection, and keyboard traversal."
+  ],
+  "whenInappropriate": [
+    "Editorial storytelling or marketing comparisons with fewer than 4 items where cards or prose scan better.",
+    "Media-first galleries where visual thumbnails dominate over numeric columns."
+  ],
+  "supportedDimensions": {
+    "density": "dense",
+    "editorialCharacter": "low",
+    "immersion": "functional",
+    "expressiveness": "restrained",
+    "operationalEfficiency": "mission-critical",
+    "geometryRegime": "crisp",
+    "mediaProminence": "text-first",
+    "motionIntensity": "tier-0"
+  },
+  "surfaceRegisters": [
+    "operational",
+    "product-led"
+  ],
+  "purposes": [
+    "DESIGN_PRINCIPLE",
+    "INSPIRATION",
+    "CODE_REUSE"
+  ],
+  "tags": [
+    "table",
+    "data-table",
+    "financial",
+    "dense",
+    "tabular-nums",
+    "sorting",
+    "ledger",
+    "operational",
+    "sticky-header",
+    "keyboard-navigation"
+  ],
+  "frameworkSupport": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro"
+  ],
+  "dependencies": [],
+  "constraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "accessibilityNotes": "Use semantic <table>, <th scope='col'>, aria-sort on sortable headers, keyboard arrow/tab focus visibility, and explicit empty/loading/error row states.",
+    "performanceNotes": "Virtualize beyond 500 visible rows; avoid row hover shadows or layout-thrashing animations."
+  },
+  "adaptationGuidance": [
+    "Enforce font-variant-numeric: tabular-nums and right-align numeric/currency columns; left-align text labels.",
+    "Limit row height to 36-44px in dense mode and use 1px hairline borders instead of heavy zebra striping or drop shadows.",
+    "Preserve sticky headers with opaque surface tokens matching the Brand Spine and provide a horizontal scroll shadow or mobile summary stack."
+  ],
+  "provenance": {
+    "type": "ORIGINAL_V6",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "validationStatus": "accepted"
+}

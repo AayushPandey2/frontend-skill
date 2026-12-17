@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "6.0.0",
+  "id": "pat-navigation-composition",
+  "category": "patterns",
+  "family": "compositional-pattern",
+  "title": "Navigation Composition",
+  "summary": "Context-calibrated navigation architecture choosing between minimal top bar, structured rail, or command-assisted shell.",
+  "problemSolved": "Matches navigation chrome weight to information architecture depth so users orient effortlessly without bloated headers or hidden critical paths.",
+  "whenAppropriate": [
+    "Any multi-page website, documentation portal, or web application needing clear wayfinding.",
+    "Redesigns replacing overcrowded mega-menus or redundant double-header bars."
+  ],
+  "whenInappropriate": [
+    "Single-step distraction-free checkout or authentication flows where external navigation causes drop-off.",
+    "Embedded single-purpose widgets inside a host application."
+  ],
+  "supportedDimensions": {
+    "density": "balanced",
+    "editorialCharacter": "low",
+    "immersion": "functional",
+    "expressiveness": "restrained",
+    "operationalEfficiency": "standard",
+    "geometryRegime": "crisp",
+    "mediaProminence": "text-first",
+    "motionIntensity": "tier-1"
+  },
+  "surfaceRegisters": [
+    "editorial",
+    "operational",
+    "product-led",
+    "documentation"
+  ],
+  "purposes": [
+    "DESIGN_PRINCIPLE",
+    "INSPIRATION"
+  ],
+  "tags": [
+    "navigation",
+    "header",
+    "sidebar",
+    "wayfinding",
+    "information-architecture",
+    "command-bar",
+    "drawer",
+    "breadcrumbs"
+  ],
+  "frameworkSupport": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro"
+  ],
+  "dependencies": [],
+  "constraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "accessibilityNotes": "Use semantic <nav aria-label>, aria-current='page', keyboard Escape to close drawers/menus, and visible focus states.",
+    "performanceNotes": "Keep header height stable to prevent layout shift; avoid heavy scroll-linked blur animations."
+  },
+  "adaptationGuidance": [
+    "Cap top-level marketing navigation to 4-6 links plus 1 clear primary action.",
+    "Use a persistent left rail for applications with 6+ workspaces or deep nested documentation trees.",
+    "Pair deep app navigation with breadcrumbs and an optional keyboard command palette rather than multi-row headers."
+  ],
+  "provenance": {
+    "type": "ORIGINAL_V6",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "validationStatus": "accepted"
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "6.0.0",
+  "id": "pat-product-centered-presentation",
+  "category": "patterns",
+  "family": "compositional-pattern",
+  "title": "Product-Centered Presentation",
+  "summary": "Real product interface or interactive live specimen positioned as the central proof point.",
+  "problemSolved": "Demonstrates software or physical product value through direct visual evidence rather than abstract marketing illustrations.",
+  "whenAppropriate": [
+    "SaaS landing pages, developer tools, and hardware showcases where users want to see the actual product immediately.",
+    "Feature sections pairing concise value statements with annotated UI states or interactive previews."
+  ],
+  "whenInappropriate": [
+    "Abstract brand campaigns or essays where no concrete product UI exists to display.",
+    "Ultra-dense internal admin tools where users are already inside the application."
+  ],
+  "supportedDimensions": {
+    "density": "balanced",
+    "editorialCharacter": "medium",
+    "immersion": "functional",
+    "expressiveness": "restrained",
+    "operationalEfficiency": "standard",
+    "geometryRegime": "crisp",
+    "mediaProminence": "media-first",
+    "motionIntensity": "tier-1"
+  },
+  "surfaceRegisters": [
+    "product-led",
+    "editorial"
+  ],
+  "purposes": [
+    "DESIGN_PRINCIPLE",
+    "INSPIRATION"
+  ],
+  "tags": [
+    "product-led",
+    "live-preview",
+    "ui-specimen",
+    "saas-showcase",
+    "annotated-interface",
+    "feature-proof",
+    "demo-stage"
+  ],
+  "frameworkSupport": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro"
+  ],
+  "dependencies": [],
+  "constraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "accessibilityNotes": "Interactive specimens must be keyboard operable; static screenshots must include concise descriptive alt text.",
+    "performanceNotes": "Avoid shipping heavy live app bundles on marketing pages; use lightweight mock state or crisp static captures."
+  },
+  "adaptationGuidance": [
+    "Frame the product specimen on a subtle contrasting surface stage with clean edge contrast.",
+    "Highlight at most 2-3 key workflows via stateful tabs or focused callouts instead of cramming every feature into one screenshot.",
+    "On mobile, present a cropped vertical view or focused single-panel preview rather than shrinking a desktop screenshot unreadable."
+  ],
+  "provenance": {
+    "type": "ORIGINAL_V6",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "validationStatus": "accepted"
+}

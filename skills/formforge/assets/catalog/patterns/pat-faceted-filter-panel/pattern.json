@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "6.0.0",
+  "id": "pat-faceted-filter-panel",
+  "category": "patterns",
+  "family": "compositional-pattern",
+  "title": "Faceted Filter Panel & Mobile Drawer",
+  "summary": "Composable multi-facet filter panel with live result counts, removable active filter chips, clear-all reset, and responsive mobile bottom-sheet or drawer transformation.",
+  "problemSolved": "Enables fast narrowing of catalogs, dashboards, or search results across desktop and mobile without overwhelming the primary content viewport.",
+  "whenAppropriate": [
+    "E-commerce catalogs, operational tables, documentation search, and directory views with 3+ orthogonal filter facets.",
+    "Responsive apps needing a persistent desktop filter rail that collapses into an accessible mobile drawer."
+  ],
+  "whenInappropriate": [
+    "Simple 2-3 option toggles where segmented controls or inline pill tabs are faster.",
+    "Linear editorial articles or focused checkout flows."
+  ],
+  "supportedDimensions": {
+    "density": "dense",
+    "editorialCharacter": "low",
+    "immersion": "functional",
+    "expressiveness": "restrained",
+    "operationalEfficiency": "mission-critical",
+    "geometryRegime": "crisp",
+    "mediaProminence": "text-first",
+    "motionIntensity": "tier-1"
+  },
+  "surfaceRegisters": [
+    "operational",
+    "product-led",
+    "documentation"
+  ],
+  "purposes": [
+    "DESIGN_PRINCIPLE",
+    "INSPIRATION",
+    "CODE_REUSE"
+  ],
+  "tags": [
+    "filter",
+    "filter-panel",
+    "facets",
+    "chips",
+    "search-filters",
+    "drawer",
+    "sidebar",
+    "reset",
+    "catalog"
+  ],
+  "frameworkSupport": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro"
+  ],
+  "dependencies": [],
+  "constraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "accessibilityNotes": "Group each facet in <fieldset>/<legend> or collapsible disclosure controls, announce updated result counts via aria-live='polite', and return focus to the filter trigger when closing the mobile drawer.",
+    "performanceNotes": "Debounce text/range filter inputs and avoid full-panel re-mounts on single facet toggles."
+  },
+  "adaptationGuidance": [
+    "Render active filters as removable chips above the result set alongside an always-reachable Clear All control.",
+    "Provide a dedicated zero-match empty state that offers one-click filter reset rather than a blank canvas.",
+    "Adapt facet density, border hairlines, and chip geometry to the project Brand Spine tokens."
+  ],
+  "provenance": {
+    "type": "ORIGINAL_V6",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "validationStatus": "accepted"
+}

@@ -1,15 +1,26 @@
 import fs from "node:fs";
 import path from "node:path";
-import { CATALOG_ROOT } from "../core/paths.mjs";
+import { CATALOG_ROOT, SKILL_ROOT } from "../core/paths.mjs";
 import { writeAtomic } from "../core/io.mjs";
 import { loadAllCatalogItems } from "./load.mjs";
 
 const esc = (s) => String(s || "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
-export function generateCatalogPreviewHtml(outFile = path.join(CATALOG_ROOT, "gallery.html")) {
+function defaultGalleryOutFile() {
+  const studioGalleryDir = path.resolve(SKILL_ROOT, "../../studio/src/gallery");
+  if (fs.existsSync(studioGalleryDir)) {
+    return path.join(studioGalleryDir, "gallery.html");
+  }
+  return path.join(process.cwd(), "gallery.html");
+}
+
+export function generateCatalogPreviewHtml(outFile = defaultGalleryOutFile()) {
   const items = loadAllCatalogItems({ includeAllStatuses: true });
+  const outDir = path.dirname(path.resolve(outFile));
   const cards = items.map((x) => {
-    const demoLink = x.demo ? `${x._dir}/${x.demo}` : null;
+    const demoLink = x.demo
+      ? path.relative(outDir, path.join(CATALOG_ROOT, x._dir, x.demo)).split(path.sep).join("/")
+      : null;
     return `<article class="ff-gal-card" data-category="${esc(x.category)}" data-status="${esc(x.validationStatus)}">
   <header><strong>${esc(x.id)}</strong> <span>${esc(x.category)} / ${esc(x.family)}</span></header>
   <p>${esc(x.summary)}</p>

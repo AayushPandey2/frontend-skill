@@ -1,0 +1,1000 @@
+{
+  "schemaVersion": "1.0.0",
+  "milestone": "6.0.0-alpha.4",
+  "policyNote": "Conservative, honest source registry. Endpoints are marked LIVE_SUPPORTED only where a public JSON, RSS, or sitemap format is publicly documented; lastVerifiedAt remains null until live-probed. Zero credentials are embedded.",
+  "categories": [
+    "website-inspiration",
+    "components-interactions",
+    "typography",
+    "visual-assets-backgrounds"
+  ],
+  "capabilityStates": [
+    "LIVE_SUPPORTED",
+    "MANUAL_REFERENCE_ONLY",
+    "HOST_PROVIDER_REQUIRED",
+    "AUTHENTICATION_REQUIRED",
+    "OFFLINE_CATALOG_ONLY",
+    "TEMPORARILY_UNAVAILABLE",
+    "RESTRICTED",
+    "UNVERIFIED"
+  ],
+  "defaultCacheTtlDays": {
+    "frequent": 7,
+    "slow": 30
+  },
+  "sources": [
+    {
+      "id": "formforge-local-catalog",
+      "name": "Formforge Local Curated Catalog",
+      "category": "components-interactions",
+      "purposes": [
+        "INSPIRATION",
+        "CODE_REUSE",
+        "ASSET_REUSE",
+        "DESIGN_PRINCIPLE"
+      ],
+      "capabilityStatus": "OFFLINE_CATALOG_ONLY",
+      "lastVerifiedAt": null,
+      "format": "local-catalog",
+      "approvedEndpoints": [],
+      "allowedDomains": [],
+      "license": {
+        "spdx": "MIT",
+        "redistributable": true,
+        "runtimeDiscoveryOnly": false,
+        "attributionRequired": false,
+        "policyNote": "Bundled Formforge catalog assets and compositional patterns."
+      },
+      "cachePolicy": "standard",
+      "ttlTier": "slow",
+      "notes": "Always available offline via Tier-1 local BM25 retrieval."
+    },
+    {
+      "id": "codrops-rss",
+      "name": "Codrops (Tympanus) Editorial & Demos RSS",
+      "category": "website-inspiration",
+      "purposes": [
+        "INSPIRATION",
+        "DESIGN_PRINCIPLE"
+      ],
+      "capabilityStatus": "LIVE_SUPPORTED",
+      "lastVerifiedAt": "2026-12-17",
+      "format": "rss",
+      "approvedEndpoints": [
+        {
+          "url": "https://tympanus.net/codrops/feed/",
+          "method": "GET",
+          "format": "rss",
+          "description": "Public RSS feed of web design articles, layout experiments, and interaction demos."
+        }
+      ],
+      "allowedDomains": [
+        "tympanus.net"
+      ],
+      "license": {
+        "spdx": "PROPRIETARY-EDITORIAL",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": true,
+        "policyNote": "Metadata and inspiration references only; do not redistribute article or demo code without checking per-demo license."
+      },
+      "cachePolicy": "metadata-only",
+      "ttlTier": "frequent",
+      "notes": "RSS feed provides titles, summaries, and links only; no rendered visual inspection."
+    },
+    {
+      "id": "smashing-magazine-rss",
+      "name": "Smashing Magazine RSS Feed",
+      "category": "website-inspiration",
+      "purposes": [
+        "INSPIRATION",
+        "DESIGN_PRINCIPLE"
+      ],
+      "capabilityStatus": "MANUAL_REFERENCE_ONLY",
+      "lastVerifiedAt": "2026-12-17",
+      "format": "rss",
+      "approvedEndpoints": [
+        {
+          "url": "https://www.smashingmagazine.com/feed/",
+          "method": "GET",
+          "format": "rss",
+          "description": "Public RSS feed of frontend architecture, UX, accessibility, and design systems articles."
+        }
+      ],
+      "allowedDomains": [
+        "www.smashingmagazine.com",
+        "smashingmagazine.com"
+      ],
+      "license": {
+        "spdx": "PROPRIETARY-EDITORIAL",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": true,
+        "policyNote": "Editorial reference metadata only; not redistributable."
+      },
+      "cachePolicy": "metadata-only",
+      "ttlTier": "frequent",
+      "notes": "RSS items supply metadata and links; full design analysis requires manual or host inspection. Live verification on 2026-12-17 exceeded the 256 KB safety cap (RESPONSE_TOO_LARGE); use manual or host-assisted research."
+    },
+    {
+      "id": "awwwards",
+      "name": "Awwwards",
+      "category": "website-inspiration",
+      "purposes": [
+        "INSPIRATION",
+        "DESIGN_PRINCIPLE"
+      ],
+      "capabilityStatus": "HOST_PROVIDER_REQUIRED",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [
+        {
+          "url": "https://www.awwwards.com/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "Web design showcase requiring visual browsing or host web provider."
+        }
+      ],
+      "allowedDomains": [
+        "www.awwwards.com",
+        "awwwards.com"
+      ],
+      "license": {
+        "spdx": "PROPRIETARY-SHOWCASE",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": true,
+        "policyNote": "Showcase inspiration only; sites are owned by their respective creators."
+      },
+      "cachePolicy": "never-cache",
+      "ttlTier": "frequent",
+      "notes": "No public JSON/RSS API; requires Tier-3 host provider or manual browser inspection."
+    },
+    {
+      "id": "godly-website",
+      "name": "Godly Website Inspiration",
+      "category": "website-inspiration",
+      "purposes": [
+        "INSPIRATION",
+        "DESIGN_PRINCIPLE"
+      ],
+      "capabilityStatus": "HOST_PROVIDER_REQUIRED",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [
+        {
+          "url": "https://godly.website/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "Curated web design showcase."
+        }
+      ],
+      "allowedDomains": [
+        "godly.website"
+      ],
+      "license": {
+        "spdx": "PROPRIETARY-SHOWCASE",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": true,
+        "policyNote": "Inspiration reference only; not redistributable."
+      },
+      "cachePolicy": "never-cache",
+      "ttlTier": "frequent",
+      "notes": "Client-rendered gallery without documented public JSON feed; use Tier-3 host provider or manual review."
+    },
+    {
+      "id": "siteinspire",
+      "name": "siteInspire",
+      "category": "website-inspiration",
+      "purposes": [
+        "INSPIRATION",
+        "DESIGN_PRINCIPLE"
+      ],
+      "capabilityStatus": "MANUAL_REFERENCE_ONLY",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [
+        {
+          "url": "https://www.siteinspire.com/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "Curated interactive design directory."
+        }
+      ],
+      "allowedDomains": [
+        "www.siteinspire.com",
+        "siteinspire.com"
+      ],
+      "license": {
+        "spdx": "PROPRIETARY-SHOWCASE",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": true,
+        "policyNote": "Manual visual reference only."
+      },
+      "cachePolicy": "never-cache",
+      "ttlTier": "slow",
+      "notes": "Manual reference directory; not scraped automatically."
+    },
+    {
+      "id": "mobbin",
+      "name": "Mobbin UI & UX Flows",
+      "category": "website-inspiration",
+      "purposes": [
+        "INSPIRATION",
+        "DESIGN_PRINCIPLE"
+      ],
+      "capabilityStatus": "AUTHENTICATION_REQUIRED",
+      "lastVerifiedAt": null,
+      "format": "api-authenticated",
+      "approvedEndpoints": [
+        {
+          "url": "https://mobbin.com/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "Authenticated product UI pattern library."
+        }
+      ],
+      "allowedDomains": [
+        "mobbin.com"
+      ],
+      "license": {
+        "spdx": "PROPRIETARY-SUBSCRIPTION",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": true,
+        "policyNote": "Requires user account; never cached or redistributed."
+      },
+      "cachePolicy": "never-cache",
+      "ttlTier": "slow",
+      "notes": "Account-gated product flow library; Formforge never stores credentials or caches gated content."
+    },
+    {
+      "id": "shadcn-ui-registry",
+      "name": "shadcn/ui Component Registry",
+      "category": "components-interactions",
+      "purposes": [
+        "INSPIRATION",
+        "CODE_REUSE",
+        "DESIGN_PRINCIPLE"
+      ],
+      "capabilityStatus": "LIVE_SUPPORTED",
+      "lastVerifiedAt": "2026-12-17",
+      "format": "json",
+      "approvedEndpoints": [
+        {
+          "url": "https://ui.shadcn.com/r/index.json",
+          "method": "GET",
+          "format": "json",
+          "description": "Public JSON index of shadcn/ui component registry items."
+        }
+      ],
+      "allowedDomains": [
+        "ui.shadcn.com"
+      ],
+      "license": {
+        "spdx": "MIT",
+        "redistributable": true,
+        "runtimeDiscoveryOnly": false,
+        "attributionRequired": false,
+        "policyNote": "MIT-licensed open-source React/Tailwind component definitions."
+      },
+      "cachePolicy": "standard",
+      "ttlTier": "frequent",
+      "notes": "Public JSON registry; framework-specific to React + Tailwind unless used for DESIGN_PRINCIPLE or INSPIRATION."
+    },
+    {
+      "id": "radix-primitives-sitemap",
+      "name": "Radix UI Primitives Sitemap",
+      "category": "components-interactions",
+      "purposes": [
+        "INSPIRATION",
+        "CODE_REUSE",
+        "DESIGN_PRINCIPLE"
+      ],
+      "capabilityStatus": "TEMPORARILY_UNAVAILABLE",
+      "lastVerifiedAt": "2026-12-17",
+      "format": "sitemap",
+      "approvedEndpoints": [
+        {
+          "url": "https://www.radix-ui.com/sitemap.xml",
+          "method": "GET",
+          "format": "sitemap",
+          "description": "Public XML sitemap of Radix UI documentation and primitive pages."
+        }
+      ],
+      "allowedDomains": [
+        "www.radix-ui.com",
+        "radix-ui.com"
+      ],
+      "license": {
+        "spdx": "MIT",
+        "redistributable": true,
+        "runtimeDiscoveryOnly": false,
+        "attributionRequired": false,
+        "policyNote": "Radix Primitives are MIT-licensed; sitemap discovery returns URL slugs only."
+      },
+      "cachePolicy": "metadata-only",
+      "ttlTier": "slow",
+      "notes": "Sitemap parser extracts documentation URLs only; does not perform full semantic page search. Live verification on 2026-12-17 returned HTTP_404 on /sitemap.xml."
+    },
+    {
+      "id": "base-ui-docs",
+      "name": "Base UI Primitives Documentation",
+      "category": "components-interactions",
+      "purposes": [
+        "INSPIRATION",
+        "CODE_REUSE",
+        "DESIGN_PRINCIPLE"
+      ],
+      "capabilityStatus": "MANUAL_REFERENCE_ONLY",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [
+        {
+          "url": "https://base-ui.com/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "Unstyled accessible React UI components documentation."
+        }
+      ],
+      "allowedDomains": [
+        "base-ui.com"
+      ],
+      "license": {
+        "spdx": "MIT",
+        "redistributable": true,
+        "runtimeDiscoveryOnly": false,
+        "attributionRequired": false,
+        "policyNote": "MIT-licensed React primitives; documentation reviewed manually or via host provider."
+      },
+      "cachePolicy": "metadata-only",
+      "ttlTier": "slow",
+      "notes": "Unverified live JSON feed; kept as manual reference."
+    },
+    {
+      "id": "ark-ui-docs",
+      "name": "Ark UI Multi-Framework Primitives",
+      "category": "components-interactions",
+      "purposes": [
+        "INSPIRATION",
+        "CODE_REUSE",
+        "DESIGN_PRINCIPLE"
+      ],
+      "capabilityStatus": "UNVERIFIED",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [
+        {
+          "url": "https://ark-ui.com/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "Headless UI components for React, Solid, Vue, and Svelte."
+        }
+      ],
+      "allowedDomains": [
+        "ark-ui.com"
+      ],
+      "license": {
+        "spdx": "MIT",
+        "redistributable": true,
+        "runtimeDiscoveryOnly": false,
+        "attributionRequired": false,
+        "policyNote": "MIT-licensed headless component library."
+      },
+      "cachePolicy": "metadata-only",
+      "ttlTier": "slow",
+      "notes": "No verified live registry endpoint in this milestone."
+    },
+    {
+      "id": "reka-ui",
+      "name": "Reka UI (Vue Headless Primitives)",
+      "category": "components-interactions",
+      "purposes": [
+        "INSPIRATION",
+        "CODE_REUSE",
+        "DESIGN_PRINCIPLE"
+      ],
+      "capabilityStatus": "MANUAL_REFERENCE_ONLY",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [
+        {
+          "url": "https://reka-ui.com/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "Unstyled accessible Vue component primitives (formerly Radix Vue)."
+        }
+      ],
+      "allowedDomains": [
+        "reka-ui.com"
+      ],
+      "license": {
+        "spdx": "MIT",
+        "redistributable": true,
+        "runtimeDiscoveryOnly": false,
+        "attributionRequired": false,
+        "policyNote": "MIT-licensed accessible Vue headless primitives; review documentation manually or via host provider."
+      },
+      "cachePolicy": "metadata-only",
+      "ttlTier": "slow",
+      "notes": "No public JSON registry endpoint verified; use as manual reference for Vue projects."
+    },
+    {
+      "id": "headless-ui",
+      "name": "Headless UI (Tailwind Labs)",
+      "category": "components-interactions",
+      "purposes": [
+        "INSPIRATION",
+        "CODE_REUSE",
+        "DESIGN_PRINCIPLE"
+      ],
+      "capabilityStatus": "MANUAL_REFERENCE_ONLY",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [
+        {
+          "url": "https://headlessui.com/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "Unstyled accessible React and Vue UI primitives by Tailwind Labs."
+        }
+      ],
+      "allowedDomains": [
+        "headlessui.com"
+      ],
+      "license": {
+        "spdx": "MIT",
+        "redistributable": true,
+        "runtimeDiscoveryOnly": false,
+        "attributionRequired": false,
+        "policyNote": "MIT-licensed React and Vue accessible primitives."
+      },
+      "cachePolicy": "metadata-only",
+      "ttlTier": "slow",
+      "notes": "No live JSON feed verified; manual reference for React and Vue headless components."
+    },
+    {
+      "id": "react-bits",
+      "name": "React Bits Expressive Components",
+      "category": "components-interactions",
+      "purposes": [
+        "INSPIRATION",
+        "DESIGN_PRINCIPLE",
+        "CODE_REUSE"
+      ],
+      "capabilityStatus": "MANUAL_REFERENCE_ONLY",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [
+        {
+          "url": "https://www.reactbits.dev/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "Animated and expressive React UI components and text effects."
+        }
+      ],
+      "allowedDomains": [
+        "www.reactbits.dev",
+        "reactbits.dev"
+      ],
+      "license": {
+        "spdx": "MIT-WITH-COMMONS-CLAUSE",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": true,
+        "policyNote": "Verify per-component license (MIT with Commons Clause restriction on resale/competing libraries) before code reuse; never bundle in Formforge."
+      },
+      "cachePolicy": "metadata-only",
+      "ttlTier": "slow",
+      "notes": "Manual reference for expressive motion/text effects; verify accessibility and reduced-motion support before adoption."
+    },
+    {
+      "id": "magic-ui",
+      "name": "Magic UI Component Library",
+      "category": "components-interactions",
+      "purposes": [
+        "INSPIRATION",
+        "DESIGN_PRINCIPLE",
+        "CODE_REUSE"
+      ],
+      "capabilityStatus": "MANUAL_REFERENCE_ONLY",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [
+        {
+          "url": "https://magicui.design/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "Animated React and Tailwind CSS landing-page components."
+        }
+      ],
+      "allowedDomains": [
+        "magicui.design"
+      ],
+      "license": {
+        "spdx": "MIXED-MIT-AND-PROPRIETARY",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": false,
+        "policyNote": "Open-source Magic UI components are MIT-licensed; Magic UI Pro templates are proprietary. Verify per-component license before reuse."
+      },
+      "cachePolicy": "metadata-only",
+      "ttlTier": "slow",
+      "notes": "Manual reference only; check reduced-motion fallbacks and avoid cliché glow/marquee overuse."
+    },
+    {
+      "id": "aceternity-ui",
+      "name": "Aceternity UI",
+      "category": "components-interactions",
+      "purposes": [
+        "INSPIRATION",
+        "DESIGN_PRINCIPLE"
+      ],
+      "capabilityStatus": "MANUAL_REFERENCE_ONLY",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [
+        {
+          "url": "https://ui.aceternity.com/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "Motion-forward React and Tailwind UI showcase and component blocks."
+        }
+      ],
+      "allowedDomains": [
+        "ui.aceternity.com",
+        "aceternity.com"
+      ],
+      "license": {
+        "spdx": "MIXED-FREE-AND-PROPRIETARY",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": false,
+        "policyNote": "Free blocks allow project use while Pro blocks are proprietary; verify per-component terms and treat primarily as inspiration/design reference."
+      },
+      "cachePolicy": "metadata-only",
+      "ttlTier": "slow",
+      "notes": "Manual reference only; never bundle or redistribute into Formforge packages."
+    },
+    {
+      "id": "21st-dev",
+      "name": "21st.dev Community Component Registry",
+      "category": "components-interactions",
+      "purposes": [
+        "INSPIRATION",
+        "DESIGN_PRINCIPLE"
+      ],
+      "capabilityStatus": "MANUAL_REFERENCE_ONLY",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [
+        {
+          "url": "https://21st.dev/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "Community-contributed React and Tailwind UI component directory."
+        }
+      ],
+      "allowedDomains": [
+        "21st.dev"
+      ],
+      "license": {
+        "spdx": "MIXED-COMMUNITY-LICENSES",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": true,
+        "policyNote": "Community-submitted components carry per-author licenses; verify individual component license before any code reuse."
+      },
+      "cachePolicy": "metadata-only",
+      "ttlTier": "frequent",
+      "notes": "Manual reference only; no unauthenticated public JSON index verified."
+    },
+    {
+      "id": "uiverse",
+      "name": "Uiverse Open-Source UI Elements",
+      "category": "components-interactions",
+      "purposes": [
+        "INSPIRATION",
+        "CODE_REUSE",
+        "DESIGN_PRINCIPLE"
+      ],
+      "capabilityStatus": "MANUAL_REFERENCE_ONLY",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [
+        {
+          "url": "https://uiverse.io/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "Community-contributed HTML, CSS, and Tailwind UI elements."
+        }
+      ],
+      "allowedDomains": [
+        "uiverse.io"
+      ],
+      "license": {
+        "spdx": "MIT",
+        "redistributable": true,
+        "runtimeDiscoveryOnly": false,
+        "attributionRequired": true,
+        "policyNote": "Uiverse Galaxy community elements are MIT-licensed; preserve author attribution and audit keyboard/reduced-motion accessibility before adoption."
+      },
+      "cachePolicy": "metadata-only",
+      "ttlTier": "slow",
+      "notes": "Manual web reference; verified MIT adaptations are already curated in the offline local catalog."
+    },
+    {
+      "id": "hover-dev",
+      "name": "Hover.dev Animated Components",
+      "category": "components-interactions",
+      "purposes": [
+        "INSPIRATION"
+      ],
+      "capabilityStatus": "RESTRICTED",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [],
+      "allowedDomains": [],
+      "license": {
+        "spdx": "PROPRIETARY-ALL-RIGHTS-RESERVED",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": true,
+        "policyNote": "Formforge policy explicitly blocks code reuse, copying, and redistribution from hover.dev."
+      },
+      "cachePolicy": "never-cache",
+      "ttlTier": "slow",
+      "notes": "Explicitly restricted by Formforge license policy; never copy code or automate fetching."
+    },
+    {
+      "id": "fontsource-api",
+      "name": "Fontsource Open-Source Font Registry",
+      "category": "typography",
+      "purposes": [
+        "TYPOGRAPHY_DISCOVERY",
+        "ASSET_REUSE"
+      ],
+      "capabilityStatus": "MANUAL_REFERENCE_ONLY",
+      "lastVerifiedAt": "2026-12-17",
+      "format": "json",
+      "approvedEndpoints": [
+        {
+          "url": "https://api.fontsource.org/v1/fonts",
+          "method": "GET",
+          "format": "json",
+          "description": "Public JSON catalog of self-hostable open-source web fonts."
+        }
+      ],
+      "allowedDomains": [
+        "api.fontsource.org"
+      ],
+      "license": {
+        "spdx": "OFL-1.1",
+        "redistributable": true,
+        "runtimeDiscoveryOnly": false,
+        "attributionRequired": false,
+        "policyNote": "Open-source font packages (predominantly OFL-1.1 / Apache-2.0 / MIT; verify per-family license)."
+      },
+      "cachePolicy": "standard",
+      "ttlTier": "slow",
+      "notes": "Public JSON registry of font metadata; supports self-hosting via npm packages. Live verification on 2026-12-17 exceeded the 256 KB safety cap (RESPONSE_TOO_LARGE); use manual or host-assisted research."
+    },
+    {
+      "id": "fontshare",
+      "name": "Fontshare (Indian Type Foundry)",
+      "category": "typography",
+      "purposes": [
+        "TYPOGRAPHY_DISCOVERY",
+        "INSPIRATION"
+      ],
+      "capabilityStatus": "MANUAL_REFERENCE_ONLY",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [
+        {
+          "url": "https://www.fontshare.com/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "Fontshare free-to-use font service."
+        }
+      ],
+      "allowedDomains": [
+        "www.fontshare.com",
+        "fontshare.com"
+      ],
+      "license": {
+        "spdx": "ITF-FREE-FONT-LICENSE",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": false,
+        "policyNote": "Fontshare fonts are runtime discovery only and MUST NOT be bundled or redistributed in Formforge packages."
+      },
+      "cachePolicy": "metadata-only",
+      "ttlTier": "slow",
+      "notes": "Runtime discovery and CDN/direct user download only; never redistributed."
+    },
+    {
+      "id": "google-fonts-api",
+      "name": "Google Fonts Developer API",
+      "category": "typography",
+      "purposes": [
+        "TYPOGRAPHY_DISCOVERY",
+        "ASSET_REUSE"
+      ],
+      "capabilityStatus": "AUTHENTICATION_REQUIRED",
+      "lastVerifiedAt": null,
+      "format": "api-authenticated",
+      "approvedEndpoints": [
+        {
+          "url": "https://www.googleapis.com/webfonts/v1/webfonts",
+          "method": "GET",
+          "format": "json",
+          "description": "Google Fonts metadata API (requires user-supplied API key)."
+        }
+      ],
+      "allowedDomains": [
+        "www.googleapis.com"
+      ],
+      "license": {
+        "spdx": "OFL-1.1",
+        "redistributable": true,
+        "runtimeDiscoveryOnly": false,
+        "attributionRequired": false,
+        "policyNote": "Fonts are generally OFL-1.1 or Apache-2.0; API access requires user credentials."
+      },
+      "cachePolicy": "never-cache",
+      "ttlTier": "slow",
+      "notes": "Requires API key; zero credentials are embedded in Formforge."
+    },
+    {
+      "id": "typewolf",
+      "name": "Typewolf Typography Inspiration",
+      "category": "typography",
+      "purposes": [
+        "TYPOGRAPHY_DISCOVERY",
+        "INSPIRATION"
+      ],
+      "capabilityStatus": "MANUAL_REFERENCE_ONLY",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [
+        {
+          "url": "https://www.typewolf.com/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "Curated typography pairings and font usage showcase."
+        }
+      ],
+      "allowedDomains": [
+        "www.typewolf.com",
+        "typewolf.com"
+      ],
+      "license": {
+        "spdx": "PROPRIETARY-EDITORIAL",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": true,
+        "policyNote": "Editorial typography reference only; not redistributable."
+      },
+      "cachePolicy": "never-cache",
+      "ttlTier": "slow",
+      "notes": "Manual editorial reference for font pairings."
+    },
+    {
+      "id": "iconify-collections",
+      "name": "Iconify Open-Source Icon Collections",
+      "category": "visual-assets-backgrounds",
+      "purposes": [
+        "ASSET_REUSE",
+        "CODE_REUSE",
+        "INSPIRATION"
+      ],
+      "capabilityStatus": "LIVE_SUPPORTED",
+      "lastVerifiedAt": "2026-12-17",
+      "format": "json",
+      "approvedEndpoints": [
+        {
+          "url": "https://api.iconify.design/collections",
+          "method": "GET",
+          "format": "json",
+          "description": "Public JSON index of open-source icon sets with per-set SPDX licenses."
+        }
+      ],
+      "allowedDomains": [
+        "api.iconify.design"
+      ],
+      "license": {
+        "spdx": "MIXED-OPEN-SOURCE",
+        "redistributable": true,
+        "runtimeDiscoveryOnly": false,
+        "attributionRequired": false,
+        "policyNote": "Each icon collection declares its own SPDX license (MIT, ISC, Apache-2.0, CC-BY); verify per collection."
+      },
+      "cachePolicy": "standard",
+      "ttlTier": "slow",
+      "notes": "Public JSON catalog of icon set metadata."
+    },
+    {
+      "id": "wikimedia-commons",
+      "name": "Wikimedia Commons Open Media Repository",
+      "category": "visual-assets-backgrounds",
+      "purposes": [
+        "ASSET_REUSE",
+        "INSPIRATION"
+      ],
+      "capabilityStatus": "MANUAL_REFERENCE_ONLY",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [
+        {
+          "url": "https://commons.wikimedia.org/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "Openly licensed photographs, architectural imagery, diagrams, and archival media."
+        }
+      ],
+      "allowedDomains": [
+        "commons.wikimedia.org",
+        "upload.wikimedia.org"
+      ],
+      "license": {
+        "spdx": "MIXED-CC-AND-PD",
+        "redistributable": true,
+        "runtimeDiscoveryOnly": false,
+        "attributionRequired": true,
+        "policyNote": "Per-asset license verification is mandatory (CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0, or Public Domain); preserve author attribution and ShareAlike obligations when applicable."
+      },
+      "cachePolicy": "metadata-only",
+      "ttlTier": "slow",
+      "notes": "Every Wikimedia Commons asset must be individually verified for SPDX license, attribution text, and resolution before project use."
+    },
+    {
+      "id": "nasa-images",
+      "name": "NASA Image and Video Library",
+      "category": "visual-assets-backgrounds",
+      "purposes": [
+        "ASSET_REUSE",
+        "INSPIRATION"
+      ],
+      "capabilityStatus": "MANUAL_REFERENCE_ONLY",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [
+        {
+          "url": "https://images.nasa.gov/",
+          "method": "GET",
+          "format": "html-manual",
+          "description": "NASA public space, Earth observation, and aerospace imagery catalog."
+        }
+      ],
+      "allowedDomains": [
+        "images.nasa.gov",
+        "images-api.nasa.gov"
+      ],
+      "license": {
+        "spdx": "NASA-PUBLIC-DOMAIN-GUIDELINES",
+        "redistributable": true,
+        "runtimeDiscoveryOnly": false,
+        "attributionRequired": true,
+        "policyNote": "NASA-authored imagery is generally public domain in the US, but co-authored/third-party assets and NASA logos/insignia carry usage restrictions; credit NASA and verify per-asset guidelines."
+      },
+      "cachePolicy": "metadata-only",
+      "ttlTier": "slow",
+      "notes": "Verify per-asset credit line and confirm no implied NASA endorsement before commercial or editorial use."
+    },
+    {
+      "id": "unsplash-api",
+      "name": "Unsplash Photography API",
+      "category": "visual-assets-backgrounds",
+      "purposes": [
+        "ASSET_REUSE",
+        "INSPIRATION"
+      ],
+      "capabilityStatus": "AUTHENTICATION_REQUIRED",
+      "lastVerifiedAt": null,
+      "format": "api-authenticated",
+      "approvedEndpoints": [
+        {
+          "url": "https://api.unsplash.com/search/photos",
+          "method": "GET",
+          "format": "json",
+          "description": "Unsplash photo search API (requires user access key)."
+        }
+      ],
+      "allowedDomains": [
+        "api.unsplash.com"
+      ],
+      "license": {
+        "spdx": "UNSPLASH-LICENSE",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": true,
+        "policyNote": "Requires Unsplash API credentials and attribution/hotlink compliance; never redistributed in skill bundle."
+      },
+      "cachePolicy": "never-cache",
+      "ttlTier": "frequent",
+      "notes": "Requires API key; no credentials stored in Formforge."
+    },
+    {
+      "id": "pexels-api",
+      "name": "Pexels Stock Media API",
+      "category": "visual-assets-backgrounds",
+      "purposes": [
+        "ASSET_REUSE",
+        "INSPIRATION"
+      ],
+      "capabilityStatus": "AUTHENTICATION_REQUIRED",
+      "lastVerifiedAt": null,
+      "format": "api-authenticated",
+      "approvedEndpoints": [
+        {
+          "url": "https://api.pexels.com/v1/search",
+          "method": "GET",
+          "format": "json",
+          "description": "Pexels photo search API (requires user API key)."
+        }
+      ],
+      "allowedDomains": [
+        "api.pexels.com"
+      ],
+      "license": {
+        "spdx": "PEXELS-LICENSE",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": true,
+        "policyNote": "Requires Pexels API credentials; runtime discovery only."
+      },
+      "cachePolicy": "never-cache",
+      "ttlTier": "frequent",
+      "notes": "Requires API key; no credentials stored in Formforge."
+    },
+    {
+      "id": "undraw",
+      "name": "unDraw Illustrations",
+      "category": "visual-assets-backgrounds",
+      "purposes": [
+        "INSPIRATION"
+      ],
+      "capabilityStatus": "RESTRICTED",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [],
+      "allowedDomains": [],
+      "license": {
+        "spdx": "UNDRAW-CUSTOM",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": false,
+        "policyNote": "Formforge policy explicitly blocks redistribution and bundling of unDraw illustrations."
+      },
+      "cachePolicy": "never-cache",
+      "ttlTier": "slow",
+      "notes": "Explicitly restricted from bundling or redistribution by Formforge asset policy."
+    },
+    {
+      "id": "dribbble-restricted",
+      "name": "Dribbble Shots",
+      "category": "visual-assets-backgrounds",
+      "purposes": [
+        "INSPIRATION"
+      ],
+      "capabilityStatus": "RESTRICTED",
+      "lastVerifiedAt": null,
+      "format": "html-manual",
+      "approvedEndpoints": [],
+      "allowedDomains": [],
+      "license": {
+        "spdx": "ALL-RIGHTS-RESERVED",
+        "redistributable": false,
+        "runtimeDiscoveryOnly": true,
+        "attributionRequired": true,
+        "policyNote": "Automated scraping and redistribution are restricted by terms of service."
+      },
+      "cachePolicy": "never-cache",
+      "ttlTier": "slow",
+      "notes": "Explicitly restricted from automated fetching."
+    }
+  ]
+}

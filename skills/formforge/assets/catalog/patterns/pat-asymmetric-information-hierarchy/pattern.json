@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "6.0.0",
+  "id": "pat-asymmetric-information-hierarchy",
+  "category": "patterns",
+  "family": "compositional-pattern",
+  "title": "Asymmetric Information Hierarchy",
+  "summary": "Deliberately weighted 4/8 or 5/7 split grid that pairs sticky contextual framing with flowing detail.",
+  "problemSolved": "Clarifies primary vs. secondary information without repetitive symmetrical card grids, guiding eye flow from summary anchors to deep content.",
+  "whenAppropriate": [
+    "Case studies, feature breakdowns, and comparative narratives with a stable thesis and multi-step supporting evidence.",
+    "Desktop viewports where a sticky index or thesis rail improves orientation while scrolling."
+  ],
+  "whenInappropriate": [
+    "Equal-weight catalogs or directories where items must be compared side by side on identical footing.",
+    "Narrow mobile viewports without a clean single-column reflow plan."
+  ],
+  "supportedDimensions": {
+    "density": "balanced",
+    "editorialCharacter": "high",
+    "immersion": "functional",
+    "expressiveness": "editorial",
+    "operationalEfficiency": "standard",
+    "geometryRegime": "crisp",
+    "mediaProminence": "balanced",
+    "motionIntensity": "tier-1"
+  },
+  "surfaceRegisters": [
+    "editorial",
+    "product-led",
+    "documentation"
+  ],
+  "purposes": [
+    "DESIGN_PRINCIPLE",
+    "INSPIRATION"
+  ],
+  "tags": [
+    "asymmetric",
+    "hierarchy",
+    "split-grid",
+    "sticky-rail",
+    "editorial-grid",
+    "weighted-columns",
+    "narrative-structure"
+  ],
+  "frameworkSupport": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro"
+  ],
+  "dependencies": [],
+  "constraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "accessibilityNotes": "Ensure DOM reading order matches logical hierarchy (thesis/heading before supporting detail) when collapsing to single column.",
+    "performanceNotes": "Use native CSS position: sticky rather than scroll-event listeners."
+  },
+  "adaptationGuidance": [
+    "Use a 12-column CSS grid (e.g., 4/8 or 5/7 split) with a generous column gap rather than hairline boxes everywhere.",
+    "Keep the narrow anchor column concise so sticky behavior never clips on short viewports.",
+    "Disable sticky positioning below 900px and transition cleanly into vertical flow."
+  ],
+  "provenance": {
+    "type": "ORIGINAL_V6",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "validationStatus": "accepted"
+}

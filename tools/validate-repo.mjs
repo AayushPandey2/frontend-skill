@@ -1,162 +1,529 @@
 #!/usr/bin/env node
+/**
+ * Milestone-aware repository validator for Formforge v6.0.0-alpha.4.
+ *
+ * - Node.js >=18.18.0 compatible (uses fileURLToPath, zero import.meta.dirname).
+ * - Covers Architecture (22 canonical runtime modules across 8 domains), Migration,
+ *   Portability, References (15 guides), Policy/Schemas, Distribution, and Envelope v1.1.0.
+ * - Prints machine-readable JSON summary and exits 1 if errors.length > 0.
+ */
 import fs from "node:fs";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-const REPO_ROOT = path.resolve(import.meta.dirname, "..");
+const TOOL_DIR = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(TOOL_DIR, "..");
 const SKILL_ROOT = path.join(REPO_ROOT, "skills/formforge");
+
+const MILESTONE = "v6.0.0-alpha.4";
+const EXPECTED_VERSION = "6.0.0-alpha.4";
+
+const CORE_MODULES = [
+  "skills/formforge/scripts/lib/core/paths.mjs",
+  "skills/formforge/scripts/lib/core/io.mjs",
+  "skills/formforge/scripts/lib/core/contract.mjs",
+  "skills/formforge/scripts/lib/core/args.mjs",
+  "skills/formforge/scripts/lib/core/schema.mjs",
+];
+
+const ALPHA2_MODULES = [
+  "skills/formforge/scripts/lib/doctor/env-check.mjs",
+  "skills/formforge/scripts/lib/route/project-inspector.mjs",
+  "skills/formforge/scripts/lib/route/classifier.mjs",
+  "skills/formforge/scripts/lib/extract/design-doc.mjs",
+];
+
+const ALPHA3_MODULES = [
+  "skills/formforge/scripts/lib/direction/diverger.mjs",
+  "skills/formforge/scripts/lib/direction/composer.mjs",
+  "skills/formforge/scripts/lib/tokens/oklch.mjs",
+  "skills/formforge/scripts/lib/tokens/contrast.mjs",
+  "skills/formforge/scripts/lib/tokens/typography.mjs",
+  "skills/formforge/scripts/lib/tokens/history.mjs",
+  "skills/formforge/scripts/lib/tokens/dtcg.mjs",
+  "skills/formforge/scripts/lib/discover/local-bm25.mjs",
+  "skills/formforge/scripts/lib/discover/live-fetch.mjs",
+  "skills/formforge/scripts/lib/discover/principle-record.mjs",
+];
+
+const ALPHA4_MODULES = [
+  "skills/formforge/scripts/lib/assets/magic-bytes.mjs",
+  "skills/formforge/scripts/lib/assets/license-gate.mjs",
+  "skills/formforge/scripts/lib/assets/media-audit.mjs",
+];
+
+const CANONICAL_22_MODULES = [...CORE_MODULES, ...ALPHA2_MODULES, ...ALPHA3_MODULES, ...ALPHA4_MODULES];
+
+const CANONICAL_15_REFERENCES = [
+  "references/INDEX.md",
+  "references/registers/persuasive-marketing.md",
+  "references/registers/operational-dense.md",
+  "references/registers/editorial-read.md",
+  "references/registers/expressive-showcase.md",
+  "references/registers/transactional-commerce.md",
+  "references/craft/visual-system.md",
+  "references/craft/interaction-motion.md",
+  "references/craft/engineering-quality.md",
+  "references/workflows/build.md",
+  "references/workflows/redesign.md",
+  "references/workflows/refine-verbs.md",
+  "references/workflows/audit.md",
+  "references/runtime/runtime-contract.md",
+  "references/runtime/builder-critic.md",
+];
+
+const IMPLEMENTED_COMMANDS = ["doctor", "route", "extract", "direction", "tokens", "discover", "assets"];
+const UNAVAILABLE_COMMANDS = ["verify", "handoff"];
+const EXPECTED_COMMANDS = [...IMPLEMENTED_COMMANDS, ...UNAVAILABLE_COMMANDS];
+
+const VERIFIED_DELETIONS = [
+  "skills/formforge/package-lock.json",
+  "skills/formforge/assets/catalog/indexes",
+  "skills/formforge/assets/kit/starters/vanilla.html",
+  "tools/migrate.mjs",
+  "tools/seed-v5-catalog.mjs",
+  "skills/formforge/assets/catalog/gallery.html",
+  "skills/formforge/references/commands",
+  "skills/formforge/references/roadmaps",
+  "skills/formforge/references/roles",
+];
+
+const OBSOLETE_ROOT_DIRS = ["engine", "policy", "kit", "catalog"];
+const OBSOLETE_SKILL_PATHS = ["commands", "knowledge", "roadmaps", "runtime", "scripts/inspect.js"];
 
 const errors = [];
 const warnings = [];
+let checksPassed = 0;
+let checksFailed = 0;
+let checksBlocked = 0;
+let deferredMigrations = 0;
 
-const check = (cond, msg) => {
-  if (!cond) errors.push(msg);
-};
-
-// 1. SKILL.md <= 60 lines & obsolete directory removal checks
-const skillMd = fs.readFileSync(path.join(SKILL_ROOT, "SKILL.md"), "utf8");
-const skillLines = skillMd.trimEnd().split(/\r?\n/).length;
-check(skillLines <= 60, `skills/formforge/SKILL.md has ${skillLines} lines (max 60)`);
-
-for (const obsRoot of ["engine", "policy", "kit", "catalog"]) {
-  check(!fs.existsSync(path.join(REPO_ROOT, obsRoot)), `Duplicate root directory still exists: ${obsRoot}/`);
-}
-for (const obsSkill of ["commands", "knowledge", "roadmaps", "runtime", "scripts/inspect.js"]) {
-  check(!fs.existsSync(path.join(SKILL_ROOT, obsSkill)), `Obsolete skill path still exists: skills/formforge/${obsSkill}`);
+function check(cond, msg) {
+  if (cond) {
+    checksPassed += 1;
+  } else {
+    checksFailed += 1;
+    errors.push(msg);
+  }
 }
 
-// 2. No __pycache__ or .pyc artifacts
-function scanBadArtifacts(dir) {
-  for (const name of fs.readdirSync(dir)) {
-    if ([".git", "node_modules", ".formforge", "dist"].includes(name)) continue;
-    const full = path.join(dir, name);
-    const st = fs.lstatSync(full);
-    if (name === "__pycache__" || name.endsWith(".pyc")) {
-      errors.push(`Forbidden Python cache artifact in tree: ${path.relative(REPO_ROOT, full)}`);
+/**
+ * Strip JS comments and string/template literals so executable identifier scans
+ * (such as import.meta.dirname) do not trigger on comments, strings, or test fixtures.
+ */
+function stripCommentsAndStrings(src) {
+  let out = "";
+  let i = 0;
+  const len = src.length;
+  while (i < len) {
+    const ch = src[i];
+    const next = src[i + 1];
+
+    if (ch === "/" && next === "/") {
+      i += 2;
+      while (i < len && src[i] !== "\n") i += 1;
       continue;
     }
-    if (st.isDirectory()) scanBadArtifacts(full);
-  }
-}
-scanBadArtifacts(REPO_ROOT);
-
-// 3. Schemas, policy, rules -> INSPECTOR_REGISTRY & 44-rule parity completeness
-const { listSchemaFiles, getValidator } = await import(
-  pathToFileURL(path.join(SKILL_ROOT, "scripts/lib/core/schema.mjs")).href
-);
-for (const sf of listSchemaFiles()) {
-  try {
-    getValidator(sf.replace(".schema.json", ""));
-  } catch (e) {
-    errors.push(`Schema failed compilation (${sf}): ${e.message}`);
-  }
-}
-
-const { INSPECTOR_REGISTRY } = await import(
-  pathToFileURL(path.join(SKILL_ROOT, "scripts/lib/audit/registry.mjs")).href
-);
-const { loadRuleRegistry } = await import(
-  pathToFileURL(path.join(SKILL_ROOT, "scripts/lib/policy/registry.mjs")).href
-);
-const { bundle, byId, legacyToV5 } = loadRuleRegistry();
-for (const r of bundle.rules) {
-  check(Boolean(INSPECTOR_REGISTRY[r.inspector]), `Rule '${r.id}' references missing inspector '${r.inspector}'`);
-  check(byId.has(r.id), `Rule '${r.id}' missing from registry map`);
-  for (const field of ["positiveTest", "negativeTest"]) {
-    const testRef = String(r[field] || "").split("#")[0];
-    check(Boolean(testRef) && fs.existsSync(path.join(REPO_ROOT, testRef)), `Rule '${r.id}' ${field} points to missing file '${testRef}'`);
-  }
-}
-check(legacyToV5.size === 44, `Expected 44 legacy rules mapped in rules.json, found ${legacyToV5.size}`);
-
-// 4. Sole numeric thresholds file check (no duplicate numeric thresholds keys in JSON files)
-const thresholds = JSON.parse(fs.readFileSync(path.join(SKILL_ROOT, "assets/policy/thresholds.json"), "utf8"));
-const thresholdKeys = Object.keys(thresholds).filter((k) => k !== "schemaVersion" && typeof thresholds[k] === "number");
-for (const policyFile of fs.readdirSync(path.join(SKILL_ROOT, "assets/policy"))) {
-  if (!policyFile.endsWith(".json") || policyFile === "thresholds.json") continue;
-  const raw = JSON.parse(fs.readFileSync(path.join(SKILL_ROOT, "assets/policy", policyFile), "utf8"));
-  for (const k of thresholdKeys) {
-    if (Object.hasOwn(raw, k) && typeof raw[k] === "number") {
-      errors.push(`Duplicate numeric threshold '${k}' defined inside assets/policy/${policyFile}`);
+    if (ch === "/" && next === "*") {
+      i += 2;
+      while (i < len && !(src[i] === "*" && src[i + 1] === "/")) i += 1;
+      i += 2;
+      out += " ";
+      continue;
     }
+    if (ch === "'" || ch === '"') {
+      const quote = ch;
+      i += 1;
+      while (i < len && src[i] !== quote) {
+        if (src[i] === "\\") i += 2;
+        else i += 1;
+      }
+      i += 1;
+      out += '""';
+      continue;
+    }
+    if (ch === "`") {
+      i += 1;
+      while (i < len && src[i] !== "`") {
+        if (src[i] === "\\") i += 2;
+        else i += 1;
+      }
+      i += 1;
+      out += '""';
+      continue;
+    }
+    out += ch;
+    i += 1;
   }
+  return out;
 }
 
-// 5. ES module import-cycle check & runtime isolation check across skills/formforge/scripts
-const graph = new Map();
-function collectMjs(dir) {
-  const files = [];
-  for (const name of fs.readdirSync(dir)) {
-    if (name === "node_modules") continue;
+function collectFilesByExt(dir, ext, ignoreDirs = new Set(["node_modules", ".git", "dist", ".formforge"])) {
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  for (const name of fs.readdirSync(dir).sort()) {
+    if (ignoreDirs.has(name)) continue;
     const full = path.join(dir, name);
-    if (fs.statSync(full).isDirectory()) files.push(...collectMjs(full));
-    else if (full.endsWith(".mjs")) files.push(full);
-  }
-  return files;
-}
-const runtimeScripts = collectMjs(path.join(SKILL_ROOT, "scripts"));
-for (const f of runtimeScripts) {
-  const src = fs.readFileSync(f, "utf8");
-  const deps = [];
-  for (const m of src.matchAll(/(?:import|export)\s+[^'"]*from\s+["'](\.[^"']+)["']|import\s*\(\s*["'](\.[^"']+)["']\s*\)/g)) {
-    const spec = m[1] || m[2];
-    const resolved = path.resolve(path.dirname(f), spec);
-    if (!resolved.startsWith(SKILL_ROOT + path.sep)) {
-      errors.push(`Runtime import escapes SKILL_ROOT: ${path.relative(REPO_ROOT, f)} -> ${spec}`);
+    const st = fs.lstatSync(full);
+    if (st.isSymbolicLink()) continue;
+    if (st.isDirectory()) {
+      out.push(...collectFilesByExt(full, ext, ignoreDirs));
+    } else if (st.isFile() && name.endsWith(ext)) {
+      out.push(full);
     }
-    if (!fs.existsSync(resolved)) {
-      errors.push(`Broken runtime relative import: ${path.relative(REPO_ROOT, f)} -> ${spec}`);
-    } else if (resolved.endsWith(".mjs")) {
+  }
+  return out;
+}
+
+// ============================================================================
+// 1. ARCHITECTURE CHECKS
+// ============================================================================
+const rootForwarderPath = path.join(REPO_ROOT, "scripts/formforge.mjs");
+const portableCliPath = path.join(SKILL_ROOT, "scripts/ff.mjs");
+const envelopeSchemaPath = path.join(SKILL_ROOT, "assets/schemas/tool-envelope.schema.json");
+const directionSchemaPath = path.join(SKILL_ROOT, "assets/schemas/design-direction.schema.json");
+const principleSchemaPath = path.join(SKILL_ROOT, "assets/schemas/design-principle.schema.json");
+const visualManifestSchemaPath = path.join(SKILL_ROOT, "assets/schemas/visual-manifest.schema.json");
+const providersPolicyPath = path.join(SKILL_ROOT, "assets/policy/providers.json");
+const routingPolicyPath = path.join(SKILL_ROOT, "assets/policy/routing.json");
+const sourceRegistryPath = path.join(SKILL_ROOT, "assets/policy/source-registry.json");
+const licensePolicyPath = path.join(SKILL_ROOT, "assets/policy/license-policy.json");
+const componentTaxonomyPath = path.join(SKILL_ROOT, "assets/catalog/component-taxonomy.json");
+
+check(fs.existsSync(rootForwarderPath), "Missing root CLI forwarder: scripts/formforge.mjs");
+check(fs.existsSync(portableCliPath), "Missing portable CLI entrypoint: skills/formforge/scripts/ff.mjs");
+check(fs.existsSync(envelopeSchemaPath), "Missing envelope schema: skills/formforge/assets/schemas/tool-envelope.schema.json");
+check(fs.existsSync(directionSchemaPath), "Missing direction schema: skills/formforge/assets/schemas/design-direction.schema.json");
+check(fs.existsSync(principleSchemaPath), "Missing principle schema: skills/formforge/assets/schemas/design-principle.schema.json");
+check(fs.existsSync(visualManifestSchemaPath), "Missing visual manifest schema: skills/formforge/assets/schemas/visual-manifest.schema.json");
+check(fs.existsSync(providersPolicyPath), "Missing providers policy: skills/formforge/assets/policy/providers.json");
+check(fs.existsSync(routingPolicyPath), "Missing routing policy: skills/formforge/assets/policy/routing.json");
+check(fs.existsSync(sourceRegistryPath), "Missing source registry: skills/formforge/assets/policy/source-registry.json");
+check(fs.existsSync(licensePolicyPath), "Missing license policy: skills/formforge/assets/policy/license-policy.json");
+check(fs.existsSync(componentTaxonomyPath), "Missing component taxonomy: skills/formforge/assets/catalog/component-taxonomy.json");
+
+check(CANONICAL_22_MODULES.length === 22, `Expected 22 canonical runtime modules, configured ${CANONICAL_22_MODULES.length}`);
+for (const modRel of CANONICAL_22_MODULES) {
+  check(fs.existsSync(path.join(REPO_ROOT, modRel)), `Missing required canonical module: ${modRel}`);
+}
+
+// Ensure no empty future domain directories exist for alpha.5-alpha.6 (verify, handoff)
+for (const futureDomain of ["verify", "handoff"]) {
+  check(
+    !fs.existsSync(path.join(SKILL_ROOT, "scripts/lib", futureDomain)),
+    `Premature future domain directory found under scripts/lib/: ${futureDomain}`,
+  );
+}
+
+// Verify CLI exports and 9 registered commands (6 IMPLEMENTED + 3 UNAVAILABLE_IN_MILESTONE)
+let ffMod = null;
+try {
+  ffMod = await import(pathToFileURL(portableCliPath).href);
+  check(ffMod.CLI_VERSION === EXPECTED_VERSION, `ff.mjs CLI_VERSION expected ${EXPECTED_VERSION}, got ${ffMod.CLI_VERSION}`);
+  const regKeys = Object.keys(ffMod.COMMAND_REGISTRY || {});
+  check(
+    regKeys.length === EXPECTED_COMMANDS.length && EXPECTED_COMMANDS.every((c) => regKeys.includes(c)),
+    `Expected exactly 9 registered commands (${EXPECTED_COMMANDS.join(", ")}), got (${regKeys.join(", ")})`,
+  );
+  check(typeof ffMod.runCli === "function", "ff.mjs must export runCli function");
+
+  for (const cmd of IMPLEMENTED_COMMANDS) {
+    const entry = ffMod.COMMAND_REGISTRY?.[cmd];
+    check(
+      entry?.availability === "IMPLEMENTED" && typeof entry?.loader === "function",
+      `Command "${cmd}" must be IMPLEMENTED with a lazy loader function in ${MILESTONE}`,
+    );
+  }
+  for (const cmd of UNAVAILABLE_COMMANDS) {
+    const entry = ffMod.COMMAND_REGISTRY?.[cmd];
+    check(
+      entry?.availability === "UNAVAILABLE_IN_MILESTONE",
+      `Command "${cmd}" must be UNAVAILABLE_IN_MILESTONE in ${MILESTONE}, got ${entry?.availability}`,
+    );
+  }
+} catch (err) {
+  check(false, `Failed to import skills/formforge/scripts/ff.mjs: ${err.message}`);
+}
+
+// All 22 canonical modules + ff.mjs import graph: acyclic, inside SKILL_ROOT, zero third-party deps
+const zeroDepFiles = [
+  portableCliPath,
+  ...CANONICAL_22_MODULES.map((m) => path.join(REPO_ROOT, m)),
+].filter((p) => fs.existsSync(p));
+
+const canonicalGraph = new Map();
+for (const filePath of zeroDepFiles) {
+  const src = fs.readFileSync(filePath, "utf8");
+  const noComments = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  const deps = [];
+  for (const m of noComments.matchAll(/(?:import|export)\s+[^'"]*from\s+["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)/g)) {
+    const spec = m[1] || m[2];
+    if (spec.startsWith("node:")) continue;
+    if (spec.startsWith(".")) {
+      const resolved = path.resolve(path.dirname(filePath), spec);
+      const insideSkill = resolved.startsWith(SKILL_ROOT + path.sep);
+      check(insideSkill, `Canonical import escapes SKILL_ROOT: ${path.relative(REPO_ROOT, filePath)} -> ${spec}`);
+      check(fs.existsSync(resolved), `Broken canonical relative import: ${path.relative(REPO_ROOT, filePath)} -> ${spec}`);
+      if (insideSkill && fs.existsSync(resolved) && resolved.endsWith(".mjs")) {
+        deps.push(resolved);
+      }
+    } else {
+      check(false, `Forbidden third-party import in zero-dep module (${path.relative(REPO_ROOT, filePath)}): ${spec}`);
+    }
+  }
+  canonicalGraph.set(filePath, deps);
+}
+
+// Full runtime scripts import isolation and cycle detection across skills/formforge/scripts
+const allRuntimeScripts = collectFilesByExt(path.join(SKILL_ROOT, "scripts"), ".mjs");
+const runtimeGraph = new Map();
+for (const filePath of allRuntimeScripts) {
+  const src = fs.readFileSync(filePath, "utf8");
+  const noComments = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  const deps = [];
+  for (const m of noComments.matchAll(/(?:import|export)\s+[^'"]*from\s+["'](\.[^"']+)["']|import\s*\(\s*["'](\.[^"']+)["']\s*\)/g)) {
+    const spec = m[1] || m[2];
+    const resolved = path.resolve(path.dirname(filePath), spec);
+    check(
+      resolved.startsWith(SKILL_ROOT + path.sep),
+      `Runtime import escapes SKILL_ROOT: ${path.relative(REPO_ROOT, filePath)} -> ${spec}`,
+    );
+    check(
+      fs.existsSync(resolved),
+      `Broken runtime relative import: ${path.relative(REPO_ROOT, filePath)} -> ${spec}`,
+    );
+    if (fs.existsSync(resolved) && resolved.endsWith(".mjs")) {
       deps.push(resolved);
     }
   }
-  graph.set(f, deps);
+  runtimeGraph.set(filePath, deps);
 }
 
-const visiting = new Set();
-const visited = new Set();
-function detectCycle(node, trail = []) {
-  if (visiting.has(node)) {
-    const start = trail.indexOf(node);
-    errors.push(`Circular ESM import detected: ${trail.slice(start).concat(node).map((p) => path.relative(SKILL_ROOT, p)).join(" -> ")}`);
-    return;
-  }
-  if (visited.has(node)) return;
-  visiting.add(node);
-  for (const dep of graph.get(node) || []) {
-    detectCycle(dep, [...trail, node]);
-  }
-  visiting.delete(node);
-  visited.add(node);
-}
-for (const node of graph.keys()) detectCycle(node);
+function checkAcyclic(graph, label) {
+  const visiting = new Set();
+  const visited = new Set();
+  let cycleFound = false;
 
-// 6. Relative Markdown link check & ASD-STE100 procedural heading lint
+  function dfs(node, trail) {
+    if (visiting.has(node)) {
+      cycleFound = true;
+      const start = trail.indexOf(node);
+      const chain = trail.slice(start).concat(node).map((p) => path.relative(SKILL_ROOT, p)).join(" -> ");
+      check(false, `Circular ESM import detected (${label}): ${chain}`);
+      return;
+    }
+    if (visited.has(node)) return;
+    visiting.add(node);
+    for (const dep of graph.get(node) || []) {
+      dfs(dep, [...trail, node]);
+    }
+    visiting.delete(node);
+    visited.add(node);
+  }
+
+  for (const node of graph.keys()) {
+    dfs(node, []);
+  }
+  if (!cycleFound) {
+    check(true, `${label} import graph is acyclic`);
+  }
+}
+
+checkAcyclic(canonicalGraph, "canonical-22");
+checkAcyclic(runtimeGraph, "runtime");
+
+// ============================================================================
+// 2. PORTABILITY CHECKS
+// ============================================================================
+const allMjsFiles = collectFilesByExt(REPO_ROOT, ".mjs");
+const dirnameViolations = [];
+for (const filePath of allMjsFiles) {
+  const raw = fs.readFileSync(filePath, "utf8");
+  const codeOnly = stripCommentsAndStrings(raw);
+  if (/\bimport\s*\.\s*meta\s*\.\s*dirname\b/.test(codeOnly)) {
+    dirnameViolations.push(path.relative(REPO_ROOT, filePath));
+  }
+}
+check(
+  dirnameViolations.length === 0,
+  `Executable import.meta.dirname found (breaks Node 18.18+): ${dirnameViolations.join(", ")}`,
+);
+
+// Root package.json checks
+const rootPkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "package.json"), "utf8"));
+check(rootPkg.version === EXPECTED_VERSION, `Root package.json version must be ${EXPECTED_VERSION}, got ${rootPkg.version}`);
+check(rootPkg.engines?.node === ">=18.18.0", `Root package.json engines.node must be ">=18.18.0", got ${rootPkg.engines?.node}`);
+for (const scriptKey of [
+  "validate",
+  "test",
+  "test:alpha1",
+  "test:alpha2",
+  "test:alpha3",
+  "test:alpha4",
+  "smoke:install",
+  "build:distribution",
+]) {
+  check(Boolean(rootPkg.scripts?.[scriptKey]), `Missing required root package.json script: '${scriptKey}'`);
+}
+
+// Skill package.json checks
+const skillPkg = JSON.parse(fs.readFileSync(path.join(SKILL_ROOT, "package.json"), "utf8"));
+check(skillPkg.name === "formforge-skill", `Skill package.json name must be "formforge-skill", got ${skillPkg.name}`);
+check(skillPkg.version === EXPECTED_VERSION, `Skill package.json version must be ${EXPECTED_VERSION}, got ${skillPkg.version}`);
+check(skillPkg.type === "module", `Skill package.json type must be "module", got ${skillPkg.type}`);
+check(skillPkg.engines?.node === ">=18.18.0", `Skill package.json engines.node must be ">=18.18.0", got ${skillPkg.engines?.node}`);
+check(
+  skillPkg.dependencies !== undefined &&
+    typeof skillPkg.dependencies === "object" &&
+    !Array.isArray(skillPkg.dependencies) &&
+    Object.keys(skillPkg.dependencies).length === 0,
+  `Skill package.json must have dependencies: {} (zero third-party deps)`,
+);
+check(skillPkg.bin?.formforge === "./scripts/ff.mjs", `Skill package.json bin.formforge must point to "./scripts/ff.mjs"`);
+check(skillPkg.bin?.ff === "./scripts/ff.mjs", `Skill package.json bin.ff must point to "./scripts/ff.mjs"`);
+check(!Object.prototype.hasOwnProperty.call(skillPkg, "optionalPeerDependencies"), "Skill package.json must NOT use non-standard optionalPeerDependencies");
+check(
+  skillPkg.peerDependencies?.["playwright-core"] === ">=1.40.0" &&
+    skillPkg.peerDependencies?.["axe-core"] === ">=4.8.0" &&
+    skillPkg.peerDependenciesMeta?.["playwright-core"]?.optional === true &&
+    skillPkg.peerDependenciesMeta?.["axe-core"]?.optional === true,
+  "Skill package.json must declare optional playwright-core and axe-core via peerDependencies + peerDependenciesMeta",
+);
+
+// SKILL.md <= 60 lines and <= 650 estimated tokens
+const skillMdPath = path.join(SKILL_ROOT, "SKILL.md");
+check(fs.existsSync(skillMdPath), "Missing skills/formforge/SKILL.md");
+if (fs.existsSync(skillMdPath)) {
+  const skillText = fs.readFileSync(skillMdPath, "utf8");
+  const skillLines = skillText.trimEnd().split(/\r?\n/).length;
+  check(skillLines <= 60, `skills/formforge/SKILL.md has ${skillLines} lines (max 60)`);
+  try {
+    const { estimateTokens } = await import(
+      pathToFileURL(path.join(SKILL_ROOT, "scripts/lib/route/classifier.mjs")).href
+    );
+    const est = estimateTokens(skillText).estimatedTokens;
+    check(est <= 650, `skills/formforge/SKILL.md has ${est} estimated tokens (max 650)`);
+  } catch (err) {
+    check(false, `Failed to estimate SKILL.md tokens via classifier.mjs: ${err.message}`);
+  }
+}
+
+// ============================================================================
+// 3. MIGRATION CHECKS
+// ============================================================================
+for (const delRel of VERIFIED_DELETIONS) {
+  check(!fs.existsSync(path.join(REPO_ROOT, delRel)), `Verified deletion still exists: ${delRel}`);
+}
+for (const obsRoot of OBSOLETE_ROOT_DIRS) {
+  check(!fs.existsSync(path.join(REPO_ROOT, obsRoot)), `Obsolete root directory still exists: ${obsRoot}/`);
+}
+for (const obsSkill of OBSOLETE_SKILL_PATHS) {
+  check(!fs.existsSync(path.join(SKILL_ROOT, obsSkill)), `Obsolete skill path still exists: skills/formforge/${obsSkill}`);
+}
+
+const movedGalleryPath = path.join(REPO_ROOT, "studio/src/gallery/gallery.html");
+check(fs.existsSync(movedGalleryPath), "Moved gallery missing at studio/src/gallery/gallery.html");
+
+// Alpha.1 migration manifest 100% coverage (when present)
+const migrationManifestPath = path.join(REPO_ROOT, ".alpha1-evidence/migration-manifest.json");
+if (fs.existsSync(migrationManifestPath)) {
+  try {
+    const manifest = JSON.parse(fs.readFileSync(migrationManifestPath, "utf8"));
+    check(manifest.coveragePercent === 100, `migration-manifest.json coveragePercent expected 100, got ${manifest.coveragePercent}`);
+    check(
+      manifest.totalAccountedFiles === manifest.totalBaselineFiles && manifest.totalBaselineFiles > 0,
+      `migration-manifest.json accounted (${manifest.totalAccountedFiles}) != baseline (${manifest.totalBaselineFiles})`,
+    );
+    const entries = Array.isArray(manifest.entries) ? manifest.entries : [];
+    check(entries.length === manifest.totalBaselineFiles, `migration-manifest.json entries (${entries.length}) != totalBaselineFiles (${manifest.totalBaselineFiles})`);
+    deferredMigrations = Number(manifest.countsByAction?.DEFER || 0);
+
+    for (const entry of entries) {
+      if (entry.action === "DELETE") {
+        check(!fs.existsSync(path.join(REPO_ROOT, entry.sourcePath)), `Manifest DELETE entry still exists: ${entry.sourcePath}`);
+      } else if (entry.action === "MOVE" && entry.destinationPath) {
+        check(fs.existsSync(path.join(REPO_ROOT, entry.destinationPath)), `Manifest MOVE destination missing: ${entry.destinationPath}`);
+      }
+    }
+  } catch (err) {
+    check(false, `Failed to parse .alpha1-evidence/migration-manifest.json: ${err.message}`);
+  }
+} else {
+  warnings.push(".alpha1-evidence/migration-manifest.json not present; skipped manifest coverage check");
+}
+
+// ============================================================================
+// 4. REFERENCES, POLICY & CATALOG CHECKS
+// ============================================================================
+const actualRefFiles = collectFilesByExt(path.join(SKILL_ROOT, "references"), ".md").map((p) =>
+  path.relative(SKILL_ROOT, p).split(path.sep).join("/"),
+);
+const expectedRefSorted = [...CANONICAL_15_REFERENCES].sort();
+check(
+  actualRefFiles.length === 15 &&
+    expectedRefSorted.every((ref, idx) => actualRefFiles[idx] === ref),
+  `Expected exact 15 canonical reference guides, got ${actualRefFiles.length}: [${actualRefFiles.join(", ")}]`,
+);
+
+// Validate providers.json, routing.json, and source-registry.json
+if (fs.existsSync(providersPolicyPath)) {
+  try {
+    const providers = JSON.parse(fs.readFileSync(providersPolicyPath, "utf8"));
+    check(providers && typeof providers === "object", "providers.json must be a JSON object");
+  } catch (err) {
+    check(false, `Invalid JSON in assets/policy/providers.json: ${err.message}`);
+  }
+}
+
+if (fs.existsSync(routingPolicyPath)) {
+  try {
+    const routing = JSON.parse(fs.readFileSync(routingPolicyPath, "utf8"));
+    check(routing && typeof routing === "object", "routing.json must be a JSON object");
+    const refsToCheck = new Set();
+    for (const r of routing.canonicalReferences || []) refsToCheck.add(r);
+    for (const r of Object.keys(routing.fallbackTokensPerGuide || {})) refsToCheck.add(r);
+    for (const intentObj of Object.values(routing.intents || {})) {
+      if (intentObj?.workflowRef) refsToCheck.add(intentObj.workflowRef);
+    }
+    for (const regObj of Object.values(routing.registers || {})) {
+      if (regObj?.ref) refsToCheck.add(regObj.ref);
+    }
+    for (const refRel of refsToCheck) {
+      check(
+        fs.existsSync(path.join(SKILL_ROOT, refRel)),
+        `Reference path in routing.json does not exist: skills/formforge/${refRel}`,
+      );
+    }
+  } catch (err) {
+    check(false, `Invalid JSON in assets/policy/routing.json: ${err.message}`);
+  }
+}
+
+if (fs.existsSync(sourceRegistryPath)) {
+  try {
+    const { loadSourceRegistry, validateSourceRegistry } = await import(
+      pathToFileURL(path.join(SKILL_ROOT, "scripts/lib/discover/live-fetch.mjs")).href
+    );
+    const registry = loadSourceRegistry();
+    const regCheck = validateSourceRegistry(registry);
+    check(regCheck.valid === true, `source-registry.json validation failed: ${JSON.stringify(regCheck.errors)}`);
+    check(Array.isArray(registry.sources) && registry.sources.length >= 10, `source-registry.json must list documented sources`);
+  } catch (err) {
+    check(false, `Failed validating source-registry.json: ${err.message}`);
+  }
+}
+
+// Relative Markdown link validation
 const mdTargets = [
   path.join(REPO_ROOT, "README.md"),
   path.join(REPO_ROOT, "CHANGELOG.md"),
   path.join(REPO_ROOT, "CONTRIBUTING.md"),
-  path.join(SKILL_ROOT, "SKILL.md"),
-  ...fs.readdirSync(path.join(REPO_ROOT, "docs")).filter((f) => f.endsWith(".md")).map((f) => path.join(REPO_ROOT, "docs", f)),
-];
-function walkRefs(dir) {
-  for (const name of fs.readdirSync(dir)) {
-    const full = path.join(dir, name);
-    if (fs.statSync(full).isDirectory()) walkRefs(full);
-    else if (full.endsWith(".md")) mdTargets.push(full);
-  }
-}
-walkRefs(path.join(SKILL_ROOT, "references"));
-
-const REQUIRED_PROC_HEADINGS = [
-  "TRIGGER ALARM",
-  "USE THIS WHEN",
-  "DO NOT USE THIS WHEN",
-  "REQUIRED INPUTS",
-  "PROCEDURE",
-  "VERIFICATION GATE",
+  skillMdPath,
+  ...collectFilesByExt(path.join(REPO_ROOT, "docs"), ".md"),
+  ...collectFilesByExt(path.join(SKILL_ROOT, "references"), ".md"),
 ];
 
+let brokenLinks = 0;
 for (const mdPath of mdTargets) {
   check(fs.existsSync(mdPath), `Missing documentation file: ${path.relative(REPO_ROOT, mdPath)}`);
   if (!fs.existsSync(mdPath)) continue;
@@ -164,40 +531,223 @@ for (const mdPath of mdTargets) {
   const strippedCode = text.replace(/```[\s\S]*?```/g, "");
   for (const m of strippedCode.matchAll(/\[[^\]]+\]\(([^)#]+)(?:#[^)]+)?\)/g)) {
     const href = m[1].trim();
-    if (/^(?:https?:|mailto:|file:|#)/.test(href)) continue;
+    if (!href || /^(?:https?:|mailto:|file:|#)/.test(href)) continue;
     const resolved = path.resolve(path.dirname(mdPath), href);
     if (!fs.existsSync(resolved)) {
-      errors.push(`Broken Markdown link in ${path.relative(REPO_ROOT, mdPath)}: ${href}`);
-    }
-  }
-  const relSkill = path.relative(path.join(SKILL_ROOT, "references"), mdPath).split(path.sep).join("/");
-  if (relSkill.startsWith("commands/") || relSkill.startsWith("roadmaps/")) {
-    for (const h of REQUIRED_PROC_HEADINGS) {
-      if (!text.includes(h)) {
-        errors.push(`Missing procedural heading '${h}' in ${path.relative(REPO_ROOT, mdPath)}`);
-      }
+      brokenLinks += 1;
+      check(false, `Broken relative Markdown link in ${path.relative(REPO_ROOT, mdPath)}: ${href}`);
     }
   }
 }
-
-// 7. Root package.json scripts check
-const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "package.json"), "utf8"));
-for (const scriptKey of [
-  "validate", "test", "test:unit", "test:routing", "test:catalog",
-  "test:browser", "test:mutation", "test:install", "build:distribution", "benchmark", "studio",
-]) {
-  check(Boolean(pkg.scripts?.[scriptKey]), `Missing required root package.json script: '${scriptKey}'`);
+if (brokenLinks === 0) {
+  check(true, `All relative Markdown links valid across ${mdTargets.length} files`);
 }
 
-console.log(JSON.stringify({
+// Canonical catalog/index.json and v6 compositional patterns
+const catalogIndexPath = path.join(SKILL_ROOT, "assets/catalog/index.json");
+check(fs.existsSync(catalogIndexPath), "Missing canonical catalog index: skills/formforge/assets/catalog/index.json");
+if (fs.existsSync(catalogIndexPath)) {
+  try {
+    const catalogData = JSON.parse(fs.readFileSync(catalogIndexPath, "utf8"));
+    check(catalogData && typeof catalogData === "object", "Canonical catalog/index.json must be a JSON object");
+  } catch (err) {
+    check(false, `Invalid JSON in skills/formforge/assets/catalog/index.json: ${err.message}`);
+  }
+}
+
+const patternsDir = path.join(SKILL_ROOT, "assets/catalog/patterns");
+const patternFiles = collectFilesByExt(patternsDir, "pattern.json");
+check(patternFiles.length >= 12, `Expected at least 12 v6 compositional pattern.json files, found ${patternFiles.length}`);
+
+// ============================================================================
+// 5. DISTRIBUTION HYGIENE & LICENSES CHECKS
+// ============================================================================
+const forbiddenSkillArtifacts = [];
+function scanSkillHygiene(dir) {
+  for (const name of fs.readdirSync(dir)) {
+    const full = path.join(dir, name);
+    const rel = path.relative(REPO_ROOT, full);
+    if (
+      name === "node_modules" ||
+      name === "package-lock.json" ||
+      name === "gallery.html" ||
+      name === ".formforge" ||
+      name === "__pycache__" ||
+      name.endsWith(".pyc")
+    ) {
+      forbiddenSkillArtifacts.push(rel);
+      continue;
+    }
+    const st = fs.lstatSync(full);
+    if (st.isSymbolicLink()) {
+      forbiddenSkillArtifacts.push(`symlink:${rel}`);
+      continue;
+    }
+    if (st.isDirectory()) scanSkillHygiene(full);
+  }
+}
+scanSkillHygiene(SKILL_ROOT);
+check(
+  forbiddenSkillArtifacts.length === 0,
+  `Forbidden files/artifacts inside skills/formforge/: ${forbiddenSkillArtifacts.join(", ")}`,
+);
+
+check(fs.existsSync(path.join(REPO_ROOT, "LICENSE")), "Missing root LICENSE file");
+check(fs.existsSync(path.join(SKILL_ROOT, "LICENSE")), "Missing skills/formforge/LICENSE file");
+const rootNoticesPath = path.join(REPO_ROOT, "THIRD_PARTY_NOTICES.md");
+const skillNoticesPath = path.join(SKILL_ROOT, "THIRD_PARTY_NOTICES.md");
+check(fs.existsSync(rootNoticesPath), "Missing root THIRD_PARTY_NOTICES.md file");
+check(fs.existsSync(skillNoticesPath), "Missing skills/formforge/THIRD_PARTY_NOTICES.md file");
+if (fs.existsSync(rootNoticesPath) && fs.existsSync(skillNoticesPath)) {
+  check(
+    fs.readFileSync(rootNoticesPath, "utf8") === fs.readFileSync(skillNoticesPath, "utf8"),
+    "THIRD_PARTY_NOTICES.md and skills/formforge/THIRD_PARTY_NOTICES.md are out of sync",
+  );
+}
+
+// Alpha.4 license-policy.json, component-taxonomy.json, bundled WOFF2 fonts (<= 400,000 bytes), and SIL-OFL-1.1.txt
+if (fs.existsSync(licensePolicyPath)) {
+  try {
+    const lp = JSON.parse(fs.readFileSync(licensePolicyPath, "utf8"));
+    check(lp && typeof lp === "object", "license-policy.json must be a JSON object");
+  } catch (err) {
+    check(false, `Invalid JSON in assets/policy/license-policy.json: ${err.message}`);
+  }
+}
+
+if (fs.existsSync(componentTaxonomyPath)) {
+  try {
+    const tax = JSON.parse(fs.readFileSync(componentTaxonomyPath, "utf8"));
+    const cats = Array.isArray(tax?.categories) ? tax.categories : [];
+    check(cats.length === 8, `component-taxonomy.json must define 8 canonical categories, found ${cats.length}`);
+  } catch (err) {
+    check(false, `Invalid JSON in assets/catalog/component-taxonomy.json: ${err.message}`);
+  }
+}
+
+const fontsDir = path.join(SKILL_ROOT, "assets/fonts");
+const fontInventoryPath = path.join(fontsDir, "inventory.json");
+const oflLicensePath = path.join(SKILL_ROOT, "assets/licenses/SIL-OFL-1.1.txt");
+check(fs.existsSync(fontInventoryPath), "Missing bundled font inventory: skills/formforge/assets/fonts/inventory.json");
+check(fs.existsSync(oflLicensePath), "Missing SIL OFL 1.1 license text: skills/formforge/assets/licenses/SIL-OFL-1.1.txt");
+if (fs.existsSync(fontInventoryPath)) {
+  try {
+    const inv = JSON.parse(fs.readFileSync(fontInventoryPath, "utf8"));
+    const woff2Files = collectFilesByExt(fontsDir, ".woff2");
+    const totalWoff2Bytes = woff2Files.reduce((sum, f) => sum + fs.statSync(f).size, 0);
+    check(woff2Files.length > 0, "Expected bundled .woff2 font files under skills/formforge/assets/fonts/");
+    check(
+      totalWoff2Bytes <= 400000,
+      `Bundled WOFF2 font total (${totalWoff2Bytes} bytes) exceeds 400,000-byte limit`,
+    );
+    check(
+      inv.totalBytes === totalWoff2Bytes,
+      `Font inventory totalBytes (${inv.totalBytes}) does not match actual WOFF2 total (${totalWoff2Bytes})`,
+    );
+    check(inv.policy?.fontshareBundled === false, "Font inventory must confirm fontshareBundled === false");
+  } catch (err) {
+    check(false, `Invalid bundled font inventory: ${err.message}`);
+  }
+}
+
+// ============================================================================
+// 6. SCHEMA VALIDATION CHECKS
+// ============================================================================
+try {
+  const { validateEnvelope, loadSchema } = await import(
+    pathToFileURL(path.join(SKILL_ROOT, "scripts/lib/core/schema.mjs")).href
+  );
+  const envSchema = loadSchema("tool-envelope");
+  check(envSchema?.title === "FormforgeToolEnvelope", "tool-envelope.schema.json must have title FormforgeToolEnvelope");
+
+  const dirSchema = loadSchema("design-direction");
+  check(dirSchema && dirSchema.type === "object", "design-direction.schema.json must load cleanly as an object schema");
+
+  const princSchema = loadSchema("design-principle");
+  check(princSchema && princSchema.type === "object", "design-principle.schema.json must load cleanly as an object schema");
+
+  const visualSchema = loadSchema("visual-manifest");
+  check(visualSchema && visualSchema.type === "object", "visual-manifest.schema.json must load cleanly as an object schema");
+
+  const validOk = validateEnvelope({
+    schemaVersion: "1.1.0",
+    command: "version",
+    ok: true,
+    exitCode: 0,
+    durationMs: 1.5,
+    offloaded: false,
+    artifactPath: null,
+    warnings: [],
+    data: { version: EXPECTED_VERSION },
+  });
+  check(validOk.valid === true, `Valid ok envelope failed validation: ${JSON.stringify(validOk.errors)}`);
+
+  const validOffloaded = validateEnvelope({
+    schemaVersion: "1.1.0",
+    command: "discover",
+    ok: true,
+    exitCode: 0,
+    durationMs: 12,
+    offloaded: true,
+    artifactPath: ".formforge/artifacts/discover-1.json",
+    warnings: [],
+    data: { summary: true, command: "discover" },
+  });
+  check(validOffloaded.valid === true, `Valid offloaded envelope failed validation: ${JSON.stringify(validOffloaded.errors)}`);
+
+  const invalidMismatch = validateEnvelope({
+    schemaVersion: "1.1.0",
+    command: "doctor",
+    ok: true,
+    exitCode: 3,
+    durationMs: 1,
+    offloaded: false,
+    artifactPath: null,
+    warnings: [],
+    data: {},
+  });
+  check(invalidMismatch.valid === false, "Invalid envelope (ok=true, exitCode=3) unexpectedly passed validation");
+
+  const invalidOffload = validateEnvelope({
+    schemaVersion: "1.1.0",
+    command: "discover",
+    ok: true,
+    exitCode: 0,
+    durationMs: 1,
+    offloaded: true,
+    artifactPath: null,
+    warnings: [],
+    data: {},
+  });
+  check(invalidOffload.valid === false, "Invalid envelope (offloaded=true, artifactPath=null) unexpectedly passed validation");
+
+  const invalidSchemaVer = validateEnvelope({
+    schemaVersion: "1.0.0",
+    command: "version",
+    ok: true,
+    exitCode: 0,
+    durationMs: 0,
+    offloaded: false,
+    artifactPath: null,
+    warnings: [],
+    data: {},
+  });
+  check(invalidSchemaVer.valid === false, "Invalid envelope (schemaVersion=1.0.0) unexpectedly passed validation");
+} catch (err) {
+  check(false, `Schema validation check failed: ${err.message}`);
+}
+
+const report = {
   ok: errors.length === 0,
-  checkedScripts: runtimeScripts.length,
-  checkedMarkdownFiles: mdTargets.length,
-  checkedRules: bundle.rules.length,
-  checkedLegacyRules: legacyToV5.size,
+  milestone: MILESTONE,
+  checksPassed,
+  checksFailed,
+  checksBlocked,
+  deferredMigrations,
   errorCount: errors.length,
   errors,
   warnings,
-}, null, 2));
+};
 
+console.log(JSON.stringify(report, null, 2));
 if (errors.length > 0) process.exit(1);

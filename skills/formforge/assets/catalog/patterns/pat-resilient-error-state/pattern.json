@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "6.0.0",
+  "id": "pat-resilient-error-state",
+  "category": "patterns",
+  "family": "compositional-pattern",
+  "title": "Resilient Error-State & Recovery Pattern",
+  "summary": "Contextual inline, section, and full-surface error-state component with clear cause diagnosis, non-destructive retry action, and preserved user input.",
+  "problemSolved": "Turns failed network calls, validation rejections, or broken data widgets into recoverable states without dead ends or lost user work.",
+  "whenAppropriate": [
+    "API fetch failures, form submission errors, permission denials, or broken chart/table panels across any web app.",
+    "Replacing raw technical stack traces or blank white panels with actionable recovery guidance."
+  ],
+  "whenInappropriate": [
+    "Transient informational confirmations where a non-blocking toast or subtle inline status badge suffices.",
+    "Empty first-run states where no failure occurred (use an empty-state onboarding pattern instead)."
+  ],
+  "supportedDimensions": {
+    "density": "balanced",
+    "editorialCharacter": "low",
+    "immersion": "functional",
+    "expressiveness": "restrained",
+    "operationalEfficiency": "mission-critical",
+    "geometryRegime": "crisp",
+    "mediaProminence": "text-first",
+    "motionIntensity": "tier-0"
+  },
+  "surfaceRegisters": [
+    "operational",
+    "product-led",
+    "editorial",
+    "documentation"
+  ],
+  "purposes": [
+    "DESIGN_PRINCIPLE",
+    "INSPIRATION",
+    "CODE_REUSE"
+  ],
+  "tags": [
+    "error",
+    "error-state",
+    "recovery",
+    "retry",
+    "fallback",
+    "alert",
+    "feedback",
+    "validation",
+    "resilience"
+  ],
+  "frameworkSupport": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro"
+  ],
+  "dependencies": [],
+  "constraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "accessibilityNotes": "Announce critical failures with role='alert' (or aria-live='assertive' for immediate blocking errors), never rely on color alone (pair icon + clear text), and focus the recovery summary or retry control when appropriate.",
+    "performanceNotes": "Zero animations required; keep fallback markup dependency-free so it renders even when feature chunks fail."
+  },
+  "adaptationGuidance": [
+    "State what failed in plain language, what was preserved (e.g., draft input), and provide one primary recovery action (Retry, Reload Section, or Edit Input).",
+    "Scope the error boundary to the failing widget or section rather than crashing the entire page shell.",
+    "Bind semantic danger/error surface and text tokens to the Brand Spine while maintaining >= 4.5:1 WCAG AA contrast."
+  ],
+  "provenance": {
+    "type": "ORIGINAL_V6",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "validationStatus": "accepted"
+}

@@ -1,11 +1,11 @@
 {
   "name": "formforge",
-  "version": "5.0.0",
+  "version": "6.0.0-alpha.4",
   "private": true,
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=18.18.0"
   },
   "workspaces": [
     "skills/formforge",
@@ -14,6 +14,10 @@
   "scripts": {
     "validate": "node tools/validate-repo.mjs",
     "test": "node --test tests/unit/*.test.mjs tests/routing/*.test.mjs tests/catalog/*.test.mjs tests/browser/*.test.mjs tests/mutation/*.test.mjs tests/installation/*.test.mjs tests/integration/*.test.mjs tests/regression/*.test.mjs",
+    "test:alpha1": "node --test tests/unit/core-contract.test.mjs tests/unit/core-paths.test.mjs tests/unit/core-io.test.mjs tests/unit/core-args.test.mjs tests/unit/core-schema.test.mjs tests/unit/cli-dispatch.test.mjs tests/integration/alpha1-cli.test.mjs tests/integration/alpha1-migration.test.mjs tests/installation/alpha1-smoke.test.mjs",
+    "test:alpha2": "node --test tests/unit/doctor.test.mjs tests/unit/project-inspector.test.mjs tests/unit/classifier.test.mjs tests/routing/router.test.mjs tests/unit/extract.test.mjs tests/unit/reference-routing.test.mjs tests/integration/alpha2-cli.test.mjs tests/integration/alpha2-context.test.mjs tests/integration/alpha2-migration.test.mjs tests/installation/alpha2-smoke.test.mjs",
+    "test:alpha3": "node --test tests/unit/direction-composer.test.mjs tests/unit/direction-diverger.test.mjs tests/unit/tokens-oklch.test.mjs tests/unit/tokens-contrast.test.mjs tests/unit/tokens-dtcg.test.mjs tests/unit/tokens-typography.test.mjs tests/unit/tokens-history.test.mjs tests/unit/discover-bm25.test.mjs tests/unit/discover-live-fetch.test.mjs tests/unit/discover-principles.test.mjs tests/unit/source-registry.test.mjs tests/integration/alpha3-creative-workflow.test.mjs tests/integration/alpha3-token-export.test.mjs tests/integration/alpha3-discovery.test.mjs tests/integration/alpha3-context.test.mjs tests/installation/alpha3-smoke.test.mjs",
+    "test:alpha4": "node --test tests/unit/assets-magic-bytes.test.mjs tests/unit/assets-license-gate.test.mjs tests/unit/assets-manifest.test.mjs tests/unit/assets-deduplication.test.mjs tests/unit/assets-media-audit.test.mjs tests/unit/assets-font-bundle.test.mjs tests/unit/assets-provider-detection.test.mjs tests/integration/alpha4-component-selection.test.mjs tests/integration/alpha4-wallpaper-selection.test.mjs tests/integration/alpha4-asset-workflow.test.mjs tests/integration/alpha4-responsive-media.test.mjs tests/integration/alpha4-context.test.mjs tests/installation/alpha4-smoke.test.mjs",
     "test:unit": "node --test tests/unit/*.test.mjs tests/regression/*.test.mjs tests/integration/*.test.mjs",
     "test:routing": "node --test tests/routing/*.test.mjs",
     "test:catalog": "node --test tests/catalog/*.test.mjs",
@@ -21,6 +25,7 @@
     "test:mutation": "node --test tests/mutation/*.test.mjs",
     "test:install": "node --test tests/installation/*.test.mjs",
     "build:distribution": "node tools/build-distribution.mjs",
+    "smoke:install": "node tools/install-smoke.mjs",
     "benchmark": "node tools/benchmark.mjs --quick",
     "studio": "npm --prefix studio start"
   }

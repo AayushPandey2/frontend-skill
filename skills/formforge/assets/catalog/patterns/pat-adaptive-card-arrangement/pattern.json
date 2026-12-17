@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "6.0.0",
+  "id": "pat-adaptive-card-arrangement",
+  "category": "patterns",
+  "family": "compositional-pattern",
+  "title": "Adaptive Card Arrangement",
+  "summary": "Purpose-built, varied-proportion content grid with container-aware reflow instead of uniform generic bento boxes.",
+  "problemSolved": "Organizes heterogeneous summaries, media items, or product modules cleanly across viewports while preserving content priority and scannability.",
+  "whenAppropriate": [
+    "Product catalogs, resource libraries, portfolio indices, and summary dashboards with distinct item types.",
+    "Responsive grids where card internal layout adapts to its container width via CSS Container Queries."
+  ],
+  "whenInappropriate": [
+    "Linear prose essays or step-by-step tutorials that read better as continuous flow.",
+    "Comparisons of uniform tabular attributes where a structured table is far easier to scan."
+  ],
+  "supportedDimensions": {
+    "density": "balanced",
+    "editorialCharacter": "medium",
+    "immersion": "functional",
+    "expressiveness": "restrained",
+    "operationalEfficiency": "standard",
+    "geometryRegime": "crisp",
+    "mediaProminence": "balanced",
+    "motionIntensity": "tier-1"
+  },
+  "surfaceRegisters": [
+    "product-led",
+    "editorial",
+    "operational"
+  ],
+  "purposes": [
+    "DESIGN_PRINCIPLE",
+    "INSPIRATION"
+  ],
+  "tags": [
+    "cards",
+    "adaptive-grid",
+    "container-queries",
+    "catalog-grid",
+    "modular-layout",
+    "responsive-cards",
+    "content-grid"
+  ],
+  "frameworkSupport": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro"
+  ],
+  "dependencies": [],
+  "constraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "accessibilityNotes": "Keep one clear interactive link/action per card or distinct labeled buttons; avoid nesting interactive elements inside clickable cards.",
+    "performanceNotes": "Use CSS Grid auto-fill/minmax and @container queries rather than JS ResizeObserver masonry loops."
+  },
+  "adaptationGuidance": [
+    "Differentiate lead/featured cards through proportion and content depth rather than arbitrary neon borders.",
+    "Constrain each card to 3-4 scannable fields (media/icon, title, concise summary, single metadata line).",
+    "Use CSS container queries so featured horizontal cards gracefully switch to vertical stacking in narrow columns."
+  ],
+  "provenance": {
+    "type": "ORIGINAL_V6",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "validationStatus": "accepted"
+}

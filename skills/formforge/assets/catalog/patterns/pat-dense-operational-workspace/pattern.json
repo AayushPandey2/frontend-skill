@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "6.0.0",
+  "id": "pat-dense-operational-workspace",
+  "category": "patterns",
+  "family": "compositional-pattern",
+  "title": "Dense Operational Workspace",
+  "summary": "Compact, high-signal multi-pane workspace engineered for rapid triage, scanning, and keyboard-driven workflows.",
+  "problemSolved": "Maximizes actionable information density and situational awareness for power users without visual clutter or wasted viewport chrome.",
+  "whenAppropriate": [
+    "Monitoring consoles, incident triage queues, trading or financial terminals, and internal operations dashboards.",
+    "Repeat-use tools where compact spacing, tabular numerals, and clear status hierarchy outperform decorative whitespace."
+  ],
+  "whenInappropriate": [
+    "First-time consumer onboarding or persuasive marketing pages.",
+    "Long-form reading articles where tight line height and dense tables cause eye strain."
+  ],
+  "supportedDimensions": {
+    "density": "dense",
+    "editorialCharacter": "low",
+    "immersion": "functional",
+    "expressiveness": "restrained",
+    "operationalEfficiency": "mission-critical",
+    "geometryRegime": "sharp",
+    "mediaProminence": "text-first",
+    "motionIntensity": "tier-0"
+  },
+  "surfaceRegisters": [
+    "operational"
+  ],
+  "purposes": [
+    "DESIGN_PRINCIPLE",
+    "INSPIRATION"
+  ],
+  "tags": [
+    "operational",
+    "dashboard",
+    "dense",
+    "data-table",
+    "triage",
+    "telemetry",
+    "workspace",
+    "tabular-nums",
+    "monitoring"
+  ],
+  "frameworkSupport": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro"
+  ],
+  "dependencies": [],
+  "constraints": {
+    "minWidthPx": 360,
+    "mobileSafe": true,
+    "accessibilityNotes": "Preserve >= 4.5:1 contrast, visible focus rings, keyboard shortcuts that do not hijack assistive tech, and never rely on color alone for status.",
+    "performanceNotes": "Virtualize tables exceeding 200 rows and avoid expensive backdrop-filter blur on scrolling panes."
+  },
+  "adaptationGuidance": [
+    "Use tabular-nums (font-variant-numeric: tabular-nums) across all numeric columns, timestamps, and KPI deltas.",
+    "Replace heavy card shadows with 1px structural hairlines and subtle tonal surface steps.",
+    "Provide a single top filter/command bar and collapse secondary inspector panels into drawers on narrow viewports."
+  ],
+  "provenance": {
+    "type": "ORIGINAL_V6",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "validationStatus": "accepted"
+}

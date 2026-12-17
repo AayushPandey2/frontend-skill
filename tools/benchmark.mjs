@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { sha256 } from "../skills/formforge/scripts/lib/core/hash.mjs";
 import { ensureDir, readJson, writeJsonAtomic } from "../skills/formforge/scripts/lib/core/io.mjs";
 import { evaluateCohortDiversity } from "../skills/formforge/scripts/lib/originality/diversity.mjs";
 
-const REPO_ROOT = path.resolve(import.meta.dirname, "..");
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "..");
 const CLI = path.join(REPO_ROOT, "skills/formforge/scripts/formforge.mjs");
 
 function runCli(args) {

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "6.0.0",
+  "id": "pat-editorial-hero-composition",
+  "category": "patterns",
+  "family": "compositional-pattern",
+  "title": "Editorial Hero Composition",
+  "summary": "High-contrast typographic lead paired with disciplined column measure and a grounded focal visual.",
+  "problemSolved": "Establishes immediate narrative authority and scannable hierarchy on publication, brand, or manifesto landing pages without resorting to cluttered hero banners.",
+  "whenAppropriate": [
+    "Editorial publications, studio showcases, and narrative product launches where voice and typography lead.",
+    "Above-the-fold introductions that need a clear headline, brief dek, and one primary focal media frame."
+  ],
+  "whenInappropriate": [
+    "Dense operational dashboards where users need immediate task execution rather than narrative framing.",
+    "Transactional checkout or form-first screens where vertical space must prioritize inputs."
+  ],
+  "supportedDimensions": {
+    "density": "airy",
+    "editorialCharacter": "high",
+    "immersion": "atmospheric",
+    "expressiveness": "editorial",
+    "operationalEfficiency": "low",
+    "geometryRegime": "crisp",
+    "mediaProminence": "balanced",
+    "motionIntensity": "tier-1"
+  },
+  "surfaceRegisters": [
+    "editorial",
+    "immersive"
+  ],
+  "purposes": [
+    "DESIGN_PRINCIPLE",
+    "INSPIRATION"
+  ],
+  "tags": [
+    "editorial",
+    "hero",
+    "typography",
+    "headline",
+    "publication",
+    "above-the-fold",
+    "masthead",
+    "storytelling"
+  ],
+  "frameworkSupport": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro"
+  ],
+  "dependencies": [],
+  "constraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "accessibilityNotes": "Maintain >= 4.5:1 body contrast and >= 3:1 large display contrast; never place low-contrast text over busy photography without a scrim.",
+    "performanceNotes": "Preload LCP hero media and reserve explicit aspect-ratio to prevent cumulative layout shift."
+  },
+  "adaptationGuidance": [
+    "Constrain headline measure to 12-20ch and supporting dek to 48-65ch so typography breathes.",
+    "Swap the secondary visual slot between photography, editorial illustration, or a live typographic specimen depending on brand assets.",
+    "Collapse multi-column hero framing into a single stacked column below 768px with headline first."
+  ],
+  "provenance": {
+    "type": "ORIGINAL_V6",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "validationStatus": "accepted"
+}

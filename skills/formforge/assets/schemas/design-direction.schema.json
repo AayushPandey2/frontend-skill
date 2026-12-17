@@ -1,0 +1,452 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://formforge.dev/schemas/design-direction.schema.json",
+  "title": "Formforge Design Direction Manifest",
+  "description": "Validated creative direction, brand spine, composable dimensions, exploration concepts, and preservation constraints for Formforge v6.0.0-alpha.3.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "projectIdentity",
+    "explorationScope",
+    "budgetMode",
+    "brandSpine",
+    "baseDimensions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version of the design direction manifest schema."
+    },
+    "projectIdentity": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "productType": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "primaryRegister": {
+          "type": "string",
+          "enum": [
+            "editorial",
+            "operational",
+            "immersive",
+            "product-led",
+            "documentation",
+            "persuasive-marketing",
+            "operational-dense",
+            "editorial-read",
+            "expressive-showcase",
+            "transactional-commerce"
+          ]
+        },
+        "secondaryRegisters": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "editorial",
+              "operational",
+              "immersive",
+              "product-led",
+              "documentation",
+              "persuasive-marketing",
+              "operational-dense",
+              "editorial-read",
+              "expressive-showcase",
+              "transactional-commerce"
+            ]
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "explorationScope": {
+      "type": "string",
+      "enum": [
+        "greenfield",
+        "major-redesign",
+        "section-redesign",
+        "feature-addition",
+        "incremental",
+        "polish",
+        "bugfix"
+      ]
+    },
+    "budgetMode": {
+      "type": "string",
+      "enum": ["standard", "tight"]
+    },
+    "tightBudgetReason": {
+      "type": ["string", "null"]
+    },
+    "userConstraints": {
+      "type": "object",
+      "properties": {
+        "prohibitMotion": {
+          "type": "boolean"
+        },
+        "noMotion": {
+          "type": "boolean"
+        },
+        "allowBrandRedesign": {
+          "type": "boolean"
+        },
+        "requiredDimensions": {
+          "type": "object",
+          "properties": {
+            "density": { "type": "string", "enum": ["airy", "balanced", "dense"] },
+            "editorialCharacter": { "type": "string", "enum": ["low", "medium", "high"] },
+            "immersion": { "type": "string", "enum": ["functional", "atmospheric", "cinematic"] },
+            "expressiveness": { "type": "string", "enum": ["restrained", "editorial", "experimental"] },
+            "operationalEfficiency": { "type": "string", "enum": ["low", "standard", "mission-critical"] },
+            "geometryRegime": { "type": "string", "enum": ["sharp", "crisp", "soft", "organic"] },
+            "mediaProminence": { "type": "string", "enum": ["text-first", "balanced", "media-first"] },
+            "motionIntensity": { "type": "string", "enum": ["tier-0", "tier-1", "tier-2", "tier-3"] }
+          },
+          "additionalProperties": false
+        },
+        "accessibilityDimensions": {
+          "type": "object",
+          "properties": {
+            "density": { "type": "string", "enum": ["airy", "balanced", "dense"] },
+            "editorialCharacter": { "type": "string", "enum": ["low", "medium", "high"] },
+            "immersion": { "type": "string", "enum": ["functional", "atmospheric", "cinematic"] },
+            "expressiveness": { "type": "string", "enum": ["restrained", "editorial", "experimental"] },
+            "operationalEfficiency": { "type": "string", "enum": ["low", "standard", "mission-critical"] },
+            "geometryRegime": { "type": "string", "enum": ["sharp", "crisp", "soft", "organic"] },
+            "mediaProminence": { "type": "string", "enum": ["text-first", "balanced", "media-first"] },
+            "motionIntensity": { "type": "string", "enum": ["tier-0", "tier-1", "tier-2", "tier-3"] }
+          },
+          "additionalProperties": false
+        },
+        "accessibilityConstraints": {
+          "type": "array",
+          "items": { "type": ["string", "object"] }
+        },
+        "functionalConstraints": {
+          "type": "array",
+          "items": { "type": ["string", "object"] }
+        },
+        "nonNegotiables": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "prohibitedPatterns": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "brandSpine": {
+      "type": "object",
+      "required": [
+        "identity",
+        "audience",
+        "attributes",
+        "creativeConcept",
+        "visualPrinciples",
+        "typography",
+        "color",
+        "geometry",
+        "imagery",
+        "motion"
+      ],
+      "properties": {
+        "identity": { "type": ["string", "object"] },
+        "audience": { "type": ["string", "object", "array"] },
+        "attributes": { "type": ["array", "object", "string"] },
+        "creativeConcept": { "type": ["string", "object"] },
+        "visualPrinciples": { "type": ["array", "object", "string"] },
+        "typography": { "type": ["string", "object"] },
+        "color": {
+          "type": "object",
+          "properties": {
+            "strategy": { "type": "string" },
+            "primary": { "type": "string" },
+            "secondary": { "type": "string" },
+            "accent": { "type": "string" },
+            "neutral": { "type": "string" },
+            "surface": { "type": "string" },
+            "existingBrandColors": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "preserveExisting": { "type": "boolean" },
+            "redesignAuthorized": { "type": "boolean" },
+            "replacesExisting": { "type": "boolean" },
+            "rationale": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "geometry": { "type": ["string", "object"] },
+        "imagery": { "type": ["string", "object"] },
+        "motion": { "type": ["string", "object"] },
+        "materiality": { "type": ["string", "object"] },
+        "spatialRhythm": { "type": ["string", "object"] },
+        "iconography": { "type": ["string", "object"] },
+        "interactionPersonality": { "type": ["string", "object"] },
+        "existingBrandConstraints": { "type": ["array", "object", "string"] },
+        "userRestrictions": { "type": ["array", "object", "string"] }
+      },
+      "additionalProperties": true
+    },
+    "routerDefaults": {
+      "type": "object",
+      "properties": {
+        "density": { "type": "string", "enum": ["airy", "balanced", "dense"] },
+        "editorialCharacter": { "type": "string", "enum": ["low", "medium", "high"] },
+        "immersion": { "type": "string", "enum": ["functional", "atmospheric", "cinematic"] },
+        "expressiveness": { "type": "string", "enum": ["restrained", "editorial", "experimental"] },
+        "operationalEfficiency": { "type": "string", "enum": ["low", "standard", "mission-critical"] },
+        "geometryRegime": { "type": "string", "enum": ["sharp", "crisp", "soft", "organic"] },
+        "mediaProminence": { "type": "string", "enum": ["text-first", "balanced", "media-first"] },
+        "motionIntensity": { "type": "string", "enum": ["tier-0", "tier-1", "tier-2", "tier-3"] }
+      },
+      "additionalProperties": false
+    },
+    "baseDimensions": {
+      "type": "object",
+      "required": [
+        "density",
+        "editorialCharacter",
+        "immersion",
+        "expressiveness",
+        "operationalEfficiency",
+        "geometryRegime",
+        "mediaProminence",
+        "motionIntensity"
+      ],
+      "properties": {
+        "density": { "type": "string", "enum": ["airy", "balanced", "dense"] },
+        "editorialCharacter": { "type": "string", "enum": ["low", "medium", "high"] },
+        "immersion": { "type": "string", "enum": ["functional", "atmospheric", "cinematic"] },
+        "expressiveness": { "type": "string", "enum": ["restrained", "editorial", "experimental"] },
+        "operationalEfficiency": { "type": "string", "enum": ["low", "standard", "mission-critical"] },
+        "geometryRegime": { "type": "string", "enum": ["sharp", "crisp", "soft", "organic"] },
+        "mediaProminence": { "type": "string", "enum": ["text-first", "balanced", "media-first"] },
+        "motionIntensity": { "type": "string", "enum": ["tier-0", "tier-1", "tier-2", "tier-3"] }
+      },
+      "additionalProperties": false
+    },
+    "routeOverrides": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "register": {
+            "type": "string",
+            "enum": [
+              "editorial",
+              "operational",
+              "immersive",
+              "product-led",
+              "documentation",
+              "persuasive-marketing",
+              "operational-dense",
+              "editorial-read",
+              "expressive-showcase",
+              "transactional-commerce"
+            ]
+          },
+          "rationale": { "type": "string" },
+          "dimensions": {
+            "type": "object",
+            "properties": {
+              "density": { "type": "string", "enum": ["airy", "balanced", "dense"] },
+              "editorialCharacter": { "type": "string", "enum": ["low", "medium", "high"] },
+              "immersion": { "type": "string", "enum": ["functional", "atmospheric", "cinematic"] },
+              "expressiveness": { "type": "string", "enum": ["restrained", "editorial", "experimental"] },
+              "operationalEfficiency": { "type": "string", "enum": ["low", "standard", "mission-critical"] },
+              "geometryRegime": { "type": "string", "enum": ["sharp", "crisp", "soft", "organic"] },
+              "mediaProminence": { "type": "string", "enum": ["text-first", "balanced", "media-first"] },
+              "motionIntensity": { "type": "string", "enum": ["tier-0", "tier-1", "tier-2", "tier-3"] }
+            },
+            "additionalProperties": false
+          },
+          "accessibilityDimensions": {
+            "type": "object",
+            "properties": {
+              "density": { "type": "string", "enum": ["airy", "balanced", "dense"] },
+              "editorialCharacter": { "type": "string", "enum": ["low", "medium", "high"] },
+              "immersion": { "type": "string", "enum": ["functional", "atmospheric", "cinematic"] },
+              "expressiveness": { "type": "string", "enum": ["restrained", "editorial", "experimental"] },
+              "operationalEfficiency": { "type": "string", "enum": ["low", "standard", "mission-critical"] },
+              "geometryRegime": { "type": "string", "enum": ["sharp", "crisp", "soft", "organic"] },
+              "mediaProminence": { "type": "string", "enum": ["text-first", "balanced", "media-first"] },
+              "motionIntensity": { "type": "string", "enum": ["tier-0", "tier-1", "tier-2", "tier-3"] }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "sectionOverrides": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "register": {
+            "type": "string",
+            "enum": [
+              "editorial",
+              "operational",
+              "immersive",
+              "product-led",
+              "documentation",
+              "persuasive-marketing",
+              "operational-dense",
+              "editorial-read",
+              "expressive-showcase",
+              "transactional-commerce"
+            ]
+          },
+          "rationale": { "type": "string" },
+          "dimensions": {
+            "type": "object",
+            "properties": {
+              "density": { "type": "string", "enum": ["airy", "balanced", "dense"] },
+              "editorialCharacter": { "type": "string", "enum": ["low", "medium", "high"] },
+              "immersion": { "type": "string", "enum": ["functional", "atmospheric", "cinematic"] },
+              "expressiveness": { "type": "string", "enum": ["restrained", "editorial", "experimental"] },
+              "operationalEfficiency": { "type": "string", "enum": ["low", "standard", "mission-critical"] },
+              "geometryRegime": { "type": "string", "enum": ["sharp", "crisp", "soft", "organic"] },
+              "mediaProminence": { "type": "string", "enum": ["text-first", "balanced", "media-first"] },
+              "motionIntensity": { "type": "string", "enum": ["tier-0", "tier-1", "tier-2", "tier-3"] }
+            },
+            "additionalProperties": false
+          },
+          "accessibilityDimensions": {
+            "type": "object",
+            "properties": {
+              "density": { "type": "string", "enum": ["airy", "balanced", "dense"] },
+              "editorialCharacter": { "type": "string", "enum": ["low", "medium", "high"] },
+              "immersion": { "type": "string", "enum": ["functional", "atmospheric", "cinematic"] },
+              "expressiveness": { "type": "string", "enum": ["restrained", "editorial", "experimental"] },
+              "operationalEfficiency": { "type": "string", "enum": ["low", "standard", "mission-critical"] },
+              "geometryRegime": { "type": "string", "enum": ["sharp", "crisp", "soft", "organic"] },
+              "mediaProminence": { "type": "string", "enum": ["text-first", "balanced", "media-first"] },
+              "motionIntensity": { "type": "string", "enum": ["tier-0", "tier-1", "tier-2", "tier-3"] }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "candidateConcepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "pattern": "\\S" },
+          "name": { "type": "string", "pattern": "\\S" },
+          "summary": { "type": "string" },
+          "creativeRationale": { "type": "string" },
+          "structuralProfile": { "type": "object" },
+          "structure": { "type": "object" },
+          "dimensions": { "type": "object" },
+          "palette": { "type": ["object", "array", "string"] }
+        },
+        "additionalProperties": true
+      }
+    },
+    "selectedConceptId": {
+      "type": ["string", "null"]
+    },
+    "selectionRationale": {
+      "type": ["string", "null"]
+    },
+    "rejectedDirections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["conceptId"],
+        "properties": {
+          "conceptId": { "type": "string", "pattern": "\\S" },
+          "reason": { "type": "string" },
+          "rationale": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "selectedReferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "url": { "type": "string" },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "INSPIRATION",
+              "CODE_REUSE",
+              "ASSET_REUSE",
+              "TYPOGRAPHY_DISCOVERY",
+              "DESIGN_PRINCIPLE"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "DISCOVERED",
+              "SELECTED",
+              "ADAPTATION_PLANNED",
+              "NOT_SELECTED"
+            ]
+          },
+          "adaptationNotes": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "existingDesignProvenance": {
+      "type": ["object", "null"],
+      "properties": {
+        "source": { "type": "string" },
+        "extractedAt": { "type": "string" },
+        "projectRoot": { "type": "string" },
+        "observedColors": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "observedFonts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "preservedObservedFacts": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "preservationConstraints": {
+      "type": "array",
+      "items": { "type": ["string", "object"] }
+    },
+    "verificationIntentions": {
+      "type": "array",
+      "items": { "type": ["string", "object"] }
+    },
+    "divergenceSummary": {
+      "type": ["object", "null"]
+    },
+    "composedAt": {
+      "type": ["string", "null"]
+    }
+  },
+  "additionalProperties": true
+}

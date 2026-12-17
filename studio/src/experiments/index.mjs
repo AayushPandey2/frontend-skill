@@ -1,8 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { readExperimentLedger } from "../../../skills/formforge/scripts/lib/learning/ledger.mjs";
 
-const REPO_ROOT = path.resolve(import.meta.dirname, "../../..");
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "../../..");
 
 export function loadStudioExperiments() {
   const summaryPath = path.join(REPO_ROOT, "benchmarks/baselines/v5-benchmark-summary.json");

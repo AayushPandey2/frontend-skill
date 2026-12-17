@@ -1,0 +1,604 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://formforge.dev/schemas/visual-manifest.schema.json",
+  "title": "Formforge Visual Asset Manifest",
+  "description": "Constrained JSON Schema for Formforge v6.0.0-alpha.4 visual asset manifests (compatible with lib/core/schema.mjs).",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "assets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Visual manifest contract version."
+    },
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$",
+      "description": "Unique project identifier."
+    },
+    "designDirectionPath": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional project-relative path to the active design direction artifact."
+    },
+    "assets": {
+      "type": "array",
+      "description": "Audited local or referenced visual/font asset entries.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "role",
+          "localPath",
+          "source",
+          "license"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$",
+            "description": "Unique asset identifier within the manifest."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "image",
+              "background",
+              "font",
+              "icon",
+              "illustration",
+              "video",
+              "other"
+            ],
+            "description": "Canonical asset category."
+          },
+          "role": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Functional role of the asset (e.g. hero-background, product-photo, display-font, ui-icon)."
+          },
+          "localPath": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Project-relative path to the local asset file; audited locally without remote fetches."
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "external",
+                  "user-owned",
+                  "agent-created",
+                  "generated",
+                  "bundled"
+                ]
+              },
+              "sourceId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "assetUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "retrievedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "provider": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "license": {
+            "type": "object",
+            "required": [
+              "identifier",
+              "status",
+              "attributionRequired",
+              "attributionText"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "identifier": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tier": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "PERMISSIVE_OSS",
+                  "CONDITIONAL_FREE",
+                  "ATTRIBUTION_REQUIRED",
+                  "BLOCKED",
+                  "LICENSE_UNVERIFIED",
+                  null
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "VERIFIED",
+                  "UNVERIFIED",
+                  "CONDITIONAL",
+                  "BLOCKED"
+                ]
+              },
+              "attributionRequired": {
+                "type": "boolean"
+              },
+              "attributionText": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "intendedUsage": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "INSPIRATION",
+                  "CODE_REUSE",
+                  "CODE_MODIFY",
+                  "REDISTRIBUTE",
+                  "WEBSITE_ASSET",
+                  "FONT_REDISTRIBUTION",
+                  "BUNDLE_IN_FORMFORGE",
+                  null
+                ]
+              }
+            }
+          },
+          "declaredMetadata": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Optional declared format/dimension/byte/font metadata. Image width/height are NOT required for fonts.",
+            "additionalProperties": false,
+            "properties": {
+              "format": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "width": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "height": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "bytes": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "aspectRatio": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "subset": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "weights": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                }
+              },
+              "styles": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "usage": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "routes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "sections": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "decorative": {
+                "type": "boolean"
+              },
+              "altText": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "backgroundClass": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "photographic-editorial",
+              "procedural-textured",
+              "light-field-atmospheric",
+              "architectural-solid",
+              null
+            ]
+          },
+          "focalPoint": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "x",
+              "y",
+              "method"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "USER_DECLARED",
+                  "SOURCE_METADATA",
+                  "AGENT_OBSERVED",
+                  "OPTIONAL_PROVIDER_ESTIMATED",
+                  "UNKNOWN"
+                ]
+              },
+              "confidence": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "low",
+                  "medium",
+                  "high",
+                  null
+                ]
+              }
+            }
+          },
+          "cropIntentions": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "desktop": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": true
+              },
+              "tablet": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": true
+              },
+              "mobile": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": true
+              }
+            }
+          },
+          "paletteCompatibility": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "status",
+              "method",
+              "observations",
+              "surfacePolarity",
+              "requiresVisualReview"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "type": "string",
+                "const": "ADVISORY"
+              },
+              "method": {
+                "type": "string"
+              },
+              "observations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "surfacePolarity": {
+                "type": "string",
+                "enum": [
+                  "LIGHT",
+                  "DARK",
+                  "MIXED",
+                  "UNKNOWN"
+                ]
+              },
+              "requiresVisualReview": {
+                "type": "boolean"
+              }
+            }
+          },
+          "responsiveVariants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "path",
+                "width",
+                "format",
+                "purpose",
+                "verificationStatus"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "height": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1
+                },
+                "format": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "bytes": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "purpose": {
+                  "type": "string",
+                  "enum": [
+                    "responsive-width",
+                    "art-direction",
+                    "format-fallback"
+                  ]
+                },
+                "sourceAssetId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "generationProvider": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "verificationStatus": {
+                  "type": "string",
+                  "enum": [
+                    "PLANNED",
+                    "GENERATED",
+                    "VERIFIED"
+                  ]
+                }
+              }
+            }
+          },
+          "visualInspectionStatus": {
+            "type": "string",
+            "enum": [
+              "NOT_INSPECTED",
+              "METADATA_ONLY",
+              "SOURCE_INSPECTED",
+              "VISUALLY_INSPECTED",
+              "INTERACTION_OBSERVED",
+              "IMPLEMENTED",
+              "RENDERED_VERIFIED"
+            ]
+          },
+          "verificationIntentions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "componentReferences": {
+      "type": "array",
+      "description": "Optional list of ComponentCandidateRecord entries associated with the project.",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "candidateComparisons": {
+      "type": "array",
+      "description": "Optional list of VisualCandidateComparisonRecord entries.",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "budgets": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Configurable asset budgets. Unit convention: decimal KB = 1000 bytes; bundled font policy max = 400 KB (400,000 bytes).",
+      "additionalProperties": false,
+      "properties": {
+        "unitConvention": {
+          "type": "string",
+          "const": "decimal-kb-1000-bytes"
+        },
+        "maxImageKb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "maxHeroImageKb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "maxFontKb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "maxBundledFontsKb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 400
+        },
+        "maxRouteAssetsKb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "maxTotalAuditedAssets": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "mandatoryLimits": {
+          "type": [
+            "boolean",
+            "array"
+          ],
+          "items": {
+            "type": "string",
+            "enum": [
+              "maxImageKb",
+              "maxHeroImageKb",
+              "maxFontKb",
+              "maxBundledFontsKb",
+              "maxRouteAssetsKb",
+              "maxTotalAuditedAssets"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

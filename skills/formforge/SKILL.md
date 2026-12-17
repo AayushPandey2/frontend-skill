@@ -1,37 +1,33 @@
 ---
 name: formforge
-description: Design, build, redesign, refine, or audit responsive websites and frontend systems with verified browser evidence. Use for /formforge commands or frontend UI briefs. Skip unrelated backend work.
+version: "6.0.0-alpha.4"
+description: Design, build, redesign, refine, or audit responsive websites, web apps, and UI components with progressive context loading and verifiable craft. Skip unrelated backend work.
 license: MIT
-compatibility: Requires Node.js >=22 and local Chromium for browser verification.
-metadata:
-  version: "5.0.0"
+compatibility: Node.js >=18.18.0
 ---
 
-# Formforge
+# Formforge (`v6.0.0-alpha.4`)
 
-## TRIGGER ALARM
-Run route resolution before creating, modifying, or reviewing any frontend interface.
+## First Action
+Run `node <skill>/scripts/ff.mjs route --intent "<request>" --project <dir>` before designing, editing, or reviewing frontend UI.
 
-## USE THIS WHEN
-- Build, redesign, or refine websites, web applications, or reusable UI components.
-- Audit rendered pages, accessibility, motion, provenance, and design tokens.
+## Progressive Disclosure
+1. Read ONLY `contextPlan.initialReads` from `ff route` (1 workflow + 1 register under `references/`).
+2. Load `contextPlan.conditionalReads` (`references/craft/*`, `references/runtime/*`) only when triggered.
+3. Browse [References Index](references/INDEX.md) only for manual lookup.
 
-## DO NOT USE THIS WHEN
-- Do not run on backend-only, infrastructure, or non-UI tasks.
-- Do not modify the installed skill during ordinary website generation.
+## Available CLI Commands (`v6.0.0-alpha.4`)
+- **Implemented (7):**
+  - `ff doctor --project <dir>` — Check Node.js runtime, skill integrity, and optional browser/media providers.
+  - `ff route --intent "<request>" --project <dir>` — Classify intent, scope, budget, register, and L2 reads.
+  - `ff extract --project <dir>` — Statically extract tokens, typography, and components into `.formforge/extracted-design/DESIGN.md`.
+  - `ff direction <compose|validate|diverge>` — Compose/validate design directions and check structural divergence.
+  - `ff tokens <generate|verify>` — Generate OKLCH/DTCG/CSS/Tailwind v4 tokens and verify WCAG 2.2 AA/AAA + advisory APCA contrast.
+  - `ff discover <list|get|search>` — Search local catalog patterns (BM25) and opt-in (`--live`) approved sources.
+  - `ff assets audit --manifest <path> --project <dir>` — Audit binary formats, licenses, budgets, duplicates, and responsive variants.
+- **Planned (exit `3`, `UNAVAILABLE_IN_MILESTONE`):** `verify` (`alpha.5`), `handoff` (`alpha.6`).
 
-## PROCEDURE
-1. Resolve intent and load budget via `node <skill>/scripts/formforge.mjs route --intent "<request>" --json`.
-2. Read the single returned command guide and selected roadmap under `references/`.
-3. Initialize or load `<project>/.formforge/` state; never store target artifacts inside the skill directory.
-4. For new sites, generate Design DNA, distinct concepts, frozen inventory, and joint catalog selection before coding.
-5. Query catalog items via `formforge catalog list`; load implementation files only for selected assets.
-6. Compile or adapt into target source directories; keep rounded geometry on surfaced controls per `assets/policy/thresholds.json`.
-7. Verify rendered output across canonical viewports in a real browser via `formforge audit`.
-8. For existing repositories or CI checks without a browser, run `extract-design`, `critique`, and `detect --sarif`.
-
-## VERIFICATION GATE
-- Execute `node <skill>/scripts/formforge.mjs gate --project <path> --run <id> --json`.
-- Require deterministic audit pass, complete usage proof, and review verification before acceptance.
-- Report `BLOCKED` honestly when required browser or independent review evidence is unavailable.
-- Read [contract](references/runtime/contract.md), [evidence](references/runtime/evidence.md), and [index](references/INDEX.md) as directed.
+## Core Invariants
+- **Skill Immutability:** Never write into `skills/formforge/`; store runtime state under `<project>/.formforge/`.
+- **Read-Only Audits:** When `readOnly: true` or `primaryIntent: "audit"`, inspect and report without modifying source files.
+- **Honest Verification:** Never claim unexecuted browser, visual, or provider passes. See [Runtime Contract](references/runtime/runtime-contract.md).

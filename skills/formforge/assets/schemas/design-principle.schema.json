@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://formforge.dev/schemas/design-principle.schema.json",
+  "title": "FormforgeDesignPrincipleRecord",
+  "description": "Structured design principle and discovery reference record with explicit provenance separation and visual inspection honesty.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "purpose",
+    "utilizationStatus",
+    "source",
+    "provenanceSeparation",
+    "visualInspectionPerformed",
+    "visualInspectionLimitation",
+    "problemSolved",
+    "applicableRegisters",
+    "whenAppropriate",
+    "whenInappropriate",
+    "adaptationNotes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "INSPIRATION",
+        "CODE_REUSE",
+        "ASSET_REUSE",
+        "TYPOGRAPHY_DISCOVERY",
+        "DESIGN_PRINCIPLE"
+      ]
+    },
+    "utilizationStatus": {
+      "type": "string",
+      "enum": [
+        "DISCOVERED",
+        "SELECTED",
+        "ADAPTATION_PLANNED",
+        "NOT_SELECTED"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "sourceName",
+        "category",
+        "canonicalUrl",
+        "license",
+        "retrievedAt"
+      ],
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "sourceName": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "category": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "canonicalUrl": {
+          "type": ["string", "null"]
+        },
+        "license": {
+          "type": ["string", "null"]
+        },
+        "retrievedAt": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "provenanceSeparation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "directlyObserved",
+        "retrievedMetadata",
+        "agentInterpretation"
+      ],
+      "properties": {
+        "directlyObserved": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "retrievedMetadata": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "agentInterpretation": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "visualInspectionPerformed": {
+      "type": "boolean"
+    },
+    "visualInspectionLimitation": {
+      "type": ["string", "null"]
+    },
+    "problemSolved": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "applicableRegisters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "editorial",
+          "operational",
+          "immersive",
+          "product-led",
+          "documentation"
+        ]
+      }
+    },
+    "designDimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "density": {
+          "type": "string",
+          "enum": ["airy", "balanced", "dense"]
+        },
+        "editorialCharacter": {
+          "type": "string",
+          "enum": ["low", "medium", "high"]
+        },
+        "immersion": {
+          "type": "string",
+          "enum": ["functional", "atmospheric", "cinematic"]
+        },
+        "expressiveness": {
+          "type": "string",
+          "enum": ["restrained", "editorial", "experimental"]
+        },
+        "operationalEfficiency": {
+          "type": "string",
+          "enum": ["low", "standard", "mission-critical"]
+        },
+        "geometryRegime": {
+          "type": "string",
+          "enum": ["sharp", "crisp", "soft", "organic"]
+        },
+        "mediaProminence": {
+          "type": "string",
+          "enum": ["text-first", "balanced", "media-first"]
+        },
+        "motionIntensity": {
+          "type": "string",
+          "enum": ["tier-0", "tier-1", "tier-2", "tier-3"]
+        }
+      }
+    },
+    "whenAppropriate": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "whenInappropriate": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "adaptationNotes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "selectionRationale": {
+      "type": ["string", "null"]
+    }
+  }
+}

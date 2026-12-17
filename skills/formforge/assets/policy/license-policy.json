@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "1.0.0",
+  "milestone": "6.0.0-alpha.4",
+  "disclaimer": "Engineering policy classification for Formforge asset governance. This policy is operational guidance, not legal advice.",
+  "canonicalTiers": [
+    "PERMISSIVE_OSS",
+    "CONDITIONAL_FREE",
+    "ATTRIBUTION_REQUIRED",
+    "BLOCKED"
+  ],
+  "unverifiedStatus": "LICENSE_UNVERIFIED",
+  "activities": [
+    "INSPIRATION",
+    "CODE_REUSE",
+    "CODE_MODIFY",
+    "REDISTRIBUTE",
+    "WEBSITE_ASSET",
+    "FONT_REDISTRIBUTION",
+    "BUNDLE_IN_FORMFORGE"
+  ],
+  "tiers": {
+    "PERMISSIVE_OSS": {
+      "description": "Permissive open-source software, public domain, and open font licenses allowing reuse, modification, and redistribution with standard license notice preservation.",
+      "identifiers": [
+        "MIT",
+        "Apache-2.0",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "ISC",
+        "CC0-1.0",
+        "Unlicense",
+        "0BSD",
+        "Zlib",
+        "SIL OFL-1.1",
+        "OFL-1.1",
+        "Public-Domain",
+        "NASA-Public-Domain",
+        "NASA-PUBLIC-DOMAIN-GUIDELINES"
+      ],
+      "requiresAttributionByDefault": false
+    },
+    "CONDITIONAL_FREE": {
+      "description": "Free-to-use runtime or website media/font licenses that restrict redistribution, bundling, or repackaging (e.g., Unsplash, Pexels, Fontshare ITF Free Font License).",
+      "identifiers": [
+        "UNSPLASH-LICENSE",
+        "PEXELS-LICENSE",
+        "PIXABAY-LICENSE",
+        "ITF-FREE-FONT-LICENSE",
+        "FONTSHARE-ITF-FREE"
+      ],
+      "requiresAttributionByDefault": false
+    },
+    "ATTRIBUTION_REQUIRED": {
+      "description": "Licenses requiring explicit creator/source attribution whenever used or redistributed (e.g., CC-BY-4.0, CC-BY-SA-4.0, Wikimedia Commons attributed media).",
+      "identifiers": [
+        "CC-BY-4.0",
+        "CC-BY-3.0",
+        "CC-BY-SA-4.0",
+        "CC-BY-SA-3.0",
+        "WIKIMEDIA-ATTRIBUTED"
+      ],
+      "requiresAttributionByDefault": true
+    },
+    "BLOCKED": {
+      "description": "Explicitly blocked by Formforge policy or proprietary/all-rights-reserved terms prohibiting reuse, copying, redistribution, or bundling.",
+      "identifiers": [
+        "ALL-RIGHTS-RESERVED",
+        "PROPRIETARY",
+        "PROPRIETARY-EDITORIAL",
+        "PROPRIETARY-SHOWCASE",
+        "PROPRIETARY-SUBSCRIPTION",
+        "UNDRAW-CUSTOM",
+        "HOVER-DEV-PROPRIETARY"
+      ],
+      "requiresAttributionByDefault": true
+    }
+  },
+  "activityMatrix": {
+    "PERMISSIVE_OSS": {
+      "INSPIRATION": "ALLOW",
+      "CODE_REUSE": "ALLOW",
+      "CODE_MODIFY": "ALLOW",
+      "REDISTRIBUTE": "ALLOW",
+      "WEBSITE_ASSET": "ALLOW",
+      "FONT_REDISTRIBUTION": "ALLOW",
+      "BUNDLE_IN_FORMFORGE": "ALLOW"
+    },
+    "CONDITIONAL_FREE": {
+      "INSPIRATION": "ALLOW",
+      "CODE_REUSE": "BLOCK",
+      "CODE_MODIFY": "BLOCK",
+      "REDISTRIBUTE": "BLOCK",
+      "WEBSITE_ASSET": "ALLOW_CONDITIONAL",
+      "FONT_REDISTRIBUTION": "BLOCK",
+      "BUNDLE_IN_FORMFORGE": "BLOCK"
+    },
+    "ATTRIBUTION_REQUIRED": {
+      "INSPIRATION": "ALLOW",
+      "CODE_REUSE": "ALLOW_WITH_ATTRIBUTION",
+      "CODE_MODIFY": "ALLOW_WITH_ATTRIBUTION",
+      "REDISTRIBUTE": "ALLOW_WITH_ATTRIBUTION",
+      "WEBSITE_ASSET": "ALLOW_WITH_ATTRIBUTION",
+      "FONT_REDISTRIBUTION": "ALLOW_WITH_ATTRIBUTION",
+      "BUNDLE_IN_FORMFORGE": "ALLOW_WITH_ATTRIBUTION"
+    },
+    "BLOCKED": {
+      "INSPIRATION": "ALLOW_CONDITIONAL",
+      "CODE_REUSE": "BLOCK",
+      "CODE_MODIFY": "BLOCK",
+      "REDISTRIBUTE": "BLOCK",
+      "WEBSITE_ASSET": "BLOCK",
+      "FONT_REDISTRIBUTION": "BLOCK",
+      "BUNDLE_IN_FORMFORGE": "BLOCK"
+    },
+    "LICENSE_UNVERIFIED": {
+      "INSPIRATION": "ALLOW_CONDITIONAL",
+      "CODE_REUSE": "BLOCK",
+      "CODE_MODIFY": "BLOCK",
+      "REDISTRIBUTE": "BLOCK",
+      "WEBSITE_ASSET": "BLOCK",
+      "FONT_REDISTRIBUTION": "BLOCK",
+      "BUNDLE_IN_FORMFORGE": "BLOCK"
+    }
+  },
+  "explicitSourcePolicies": [
+    {
+      "id": "undraw-policy-block",
+      "sourceIds": [
+        "undraw",
+        "undraw-co"
+      ],
+      "domains": [
+        "undraw.co",
+        "www.undraw.co"
+      ],
+      "tier": "BLOCKED",
+      "blockedActivities": [
+        "REDISTRIBUTE",
+        "BUNDLE_IN_FORMFORGE",
+        "WEBSITE_ASSET",
+        "CODE_REUSE",
+        "CODE_MODIFY"
+      ],
+      "allowedActivities": [
+        "INSPIRATION"
+      ],
+      "reason": "Explicit Formforge policy block: undraw.co illustrations must not be redistributed, bundled, or automatically reused as assets."
+    },
+    {
+      "id": "hover-dev-policy-block",
+      "sourceIds": [
+        "hover-dev",
+        "hover.dev"
+      ],
+      "domains": [
+        "hover.dev",
+        "www.hover.dev"
+      ],
+      "tier": "BLOCKED",
+      "blockedActivities": [
+        "CODE_REUSE",
+        "CODE_MODIFY",
+        "REDISTRIBUTE",
+        "BUNDLE_IN_FORMFORGE",
+        "WEBSITE_ASSET"
+      ],
+      "allowedActivities": [
+        "INSPIRATION"
+      ],
+      "reason": "Explicit Formforge policy block: hover.dev components must not be copied, reused, modified, or redistributed; inspiration reference only."
+    },
+    {
+      "id": "fontshare-conditional-free",
+      "sourceIds": [
+        "fontshare",
+        "fontshare-itf"
+      ],
+      "domains": [
+        "fontshare.com",
+        "www.fontshare.com",
+        "api.fontshare.com"
+      ],
+      "tier": "CONDITIONAL_FREE",
+      "licenseIdentifier": "ITF-FREE-FONT-LICENSE",
+      "blockedActivities": [
+        "BUNDLE_IN_FORMFORGE",
+        "FONT_REDISTRIBUTION",
+        "REDISTRIBUTE",
+        "CODE_REUSE",
+        "CODE_MODIFY"
+      ],
+      "allowedActivities": [
+        "INSPIRATION",
+        "WEBSITE_ASSET"
+      ],
+      "reason": "Fontshare (ITF Free Font License) is CONDITIONAL_FREE for runtime website linking/direct user download only and MUST NEVER be bundled in Formforge or redistributed."
+    }
+  ],
+  "bundledFontPolicy": {
+    "unitConvention": "decimal-kb-1000-bytes",
+    "kbDivisor": 1000,
+    "maxTotalKb": 400,
+    "maxTotalBytes": 400000,
+    "allowedLicenses": [
+      "SIL OFL-1.1",
+      "OFL-1.1",
+      "Apache-2.0"
+    ],
+    "allowedFormats": [
+      "woff2"
+    ],
+    "disallowedSources": [
+      "fontshare",
+      "fontshare.com",
+      "www.fontshare.com",
+      "api.fontshare.com"
+    ],
+    "requireRedistributableFlag": true,
+    "notes": "Bundled fonts inside Formforge must total <= 400 KB (400,000 bytes, decimal KB convention), use WOFF2 format, and carry verified SIL OFL-1.1 (OFL-1.1) or Apache-2.0 licenses."
+  }
+}

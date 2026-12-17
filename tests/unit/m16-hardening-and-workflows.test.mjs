@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
 import { evaluateHook } from "../../skills/formforge/scripts/hook.mjs";
@@ -12,7 +13,8 @@ import { buildTokenSystem } from "../../skills/formforge/scripts/lib/tokens/expo
 import { contrastRatio } from "../../skills/formforge/assets/kit/primitives/shared.mjs";
 import { EXIT_CODES } from "../../skills/formforge/scripts/lib/core/errors.mjs";
 
-const REPO_ROOT = path.resolve(import.meta.dirname, "../..");
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "../..");
 const CLI = path.join(REPO_ROOT, "skills/formforge/scripts/formforge.mjs");
 
 function runCli(args, opts = {}) {

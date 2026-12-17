@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "6.0.0",
+  "id": "pat-media-led-storytelling",
+  "category": "patterns",
+  "family": "compositional-pattern",
+  "title": "Media-Led Storytelling",
+  "summary": "Full-bleed or wide-format visual sequences punctuated by restrained captions and chapter pacing.",
+  "problemSolved": "Lets photography, product film, or architectural visuals carry emotional and evidentiary weight without competing chrome or text walls.",
+  "whenAppropriate": [
+    "Portfolios, brand campaigns, museum or cultural exhibitions, and hardware launches with strong visual assets.",
+    "Sequential narratives where each chapter centers on one high-resolution visual artifact."
+  ],
+  "whenInappropriate": [
+    "Projects lacking authentic high-resolution photography or visual media.",
+    "Data-heavy operational consoles or reference documentation where scanning text and tables is primary."
+  ],
+  "supportedDimensions": {
+    "density": "airy",
+    "editorialCharacter": "medium",
+    "immersion": "cinematic",
+    "expressiveness": "experimental",
+    "operationalEfficiency": "low",
+    "geometryRegime": "sharp",
+    "mediaProminence": "media-first",
+    "motionIntensity": "tier-2"
+  },
+  "surfaceRegisters": [
+    "immersive",
+    "editorial"
+  ],
+  "purposes": [
+    "DESIGN_PRINCIPLE",
+    "INSPIRATION"
+  ],
+  "tags": [
+    "media-led",
+    "storytelling",
+    "cinematic",
+    "full-bleed",
+    "visual-narrative",
+    "chapters",
+    "gallery",
+    "photography"
+  ],
+  "frameworkSupport": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro"
+  ],
+  "dependencies": [],
+  "constraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "accessibilityNotes": "Provide descriptive alt text, captions for video, pause controls for looping media, and static layout under prefers-reduced-motion: reduce.",
+    "performanceNotes": "Use responsive srcset/sizes, lazy-load below-the-fold chapters, and cap video bitrate."
+  },
+  "adaptationGuidance": [
+    "Alternate full-bleed plates with framed diptychs and quiet typographic breathing bands to avoid visual fatigue.",
+    "Keep chapter copy under 45 words per beat so media remains the primary focal plane.",
+    "Provide a reduced-motion static chapter layout that preserves the exact narrative order."
+  ],
+  "provenance": {
+    "type": "ORIGINAL_V6",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "validationStatus": "accepted"
+}

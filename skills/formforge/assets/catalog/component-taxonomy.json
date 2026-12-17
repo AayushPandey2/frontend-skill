@@ -1,0 +1,1593 @@
+{
+  "schemaVersion": "1.0.0",
+  "milestone": "6.0.0-alpha.4",
+  "updatedAt": "2026-12-17",
+  "policyNote": "Canonical 8-category interaction-purpose component taxonomy for Formforge. Reuses local-bm25.mjs and assets/catalog/ without a second discovery engine. External component URLs are limited to verified documentation/registry roots; visualInspectionStatus is strictly honest (never fabricated).",
+  "canonicalStates": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "selected",
+    "disabled",
+    "loading",
+    "empty",
+    "error",
+    "success",
+    "expanded",
+    "collapsed",
+    "mobile",
+    "keyboard",
+    "reduced-motion"
+  ],
+  "inspectionStates": {
+    "METADATA_ONLY": "Only catalog, registry, or documentation metadata was read; source code and rendered visuals were not inspected.",
+    "SOURCE_INSPECTED": "Local source or structured pattern specification was read directly; no rendered browser visual inspection occurred.",
+    "VISUALLY_INSPECTED": "Static rendered output was visually inspected in a browser or screenshot.",
+    "INTERACTION_OBSERVED": "Live interactive states (hover, keyboard, transitions) were observed in a running browser.",
+    "IMPLEMENTED": "Component was adapted and implemented inside the target project codebase.",
+    "RENDERED_VERIFIED": "Implemented component was rendered and verified across breakpoints and interaction states."
+  },
+  "licenseReusePolicy": {
+    "tiers": [
+      "PERMISSIVE_OSS",
+      "CONDITIONAL_FREE",
+      "ATTRIBUTION_REQUIRED",
+      "BLOCKED",
+      "LICENSE_UNVERIFIED"
+    ],
+    "intendedActivities": [
+      "INSPIRATION",
+      "CODE_REUSE",
+      "CODE_MODIFY",
+      "REDISTRIBUTE",
+      "WEBSITE_ASSET",
+      "FONT_REDISTRIBUTION",
+      "BUNDLE_IN_FORMFORGE"
+    ],
+    "rules": [
+      "PERMISSIVE_OSS (MIT, Apache-2.0, BSD, ISC, CC0-1.0) is eligible for INSPIRATION, CODE_REUSE, and CODE_MODIFY subject to license notices.",
+      "BLOCKED sources (e.g., hover.dev for code reuse, proprietary all-rights-reserved) are strictly prohibited for CODE_REUSE, CODE_MODIFY, REDISTRIBUTE, or BUNDLE_IN_FORMFORGE; only high-level INSPIRATION reference is permitted where lawful.",
+      "LICENSE_UNVERIFIED candidates MUST NOT silently pass mandatory license gates for CODE_REUSE or REDISTRIBUTE; treat as INSPIRATION-only until verified."
+    ]
+  },
+  "categories": [
+    {
+      "id": "basic-controls",
+      "name": "Basic Controls",
+      "interactionPurpose": "Atomic direct-manipulation controls that trigger actions, toggle binary/discrete states, or adjust scalar values.",
+      "subCategories": [
+        "buttons",
+        "icon-buttons",
+        "toggle-switches",
+        "segmented-controls",
+        "checkboxes",
+        "radio-groups",
+        "badges-and-chips",
+        "sliders-and-steppers"
+      ],
+      "requiredInteractionStates": [
+        "default",
+        "hover",
+        "focus-visible",
+        "active",
+        "selected",
+        "disabled",
+        "loading",
+        "keyboard",
+        "reduced-motion"
+      ],
+      "defaultMotionStrategy": "micro-feedback",
+      "preferredRegisters": [
+        "editorial",
+        "operational",
+        "immersive",
+        "product-led",
+        "documentation"
+      ],
+      "accessibilityBaseline": "Native <button>, <input type='checkbox'|'radio'|'range'>, or role='switch' with aria-checked; minimum 44x44px touch target on mobile (or dense 32px with hit-slop in operational-dense).",
+      "localCatalogCoverage": [
+        "cmp-buttons-animated-cta",
+        "cmp-buttons-destructive",
+        "cmp-switches-dense",
+        "cmp-switches-labeled",
+        "cmp-checkboxes-tri",
+        "cmp-checkboxes-card",
+        "cmp-radio-buttons-segmented",
+        "cmp-radio-buttons-plan",
+        "cmp-badges-chips-filter",
+        "cmp-badges-chips-removable",
+        "cmp-sliders-steppers-range",
+        "cmp-sliders-steppers-stepper",
+        "mot-button-press",
+        "mot-toggle-thumb",
+        "mot-checkbox-draw"
+      ]
+    },
+    {
+      "id": "navigation",
+      "name": "Navigation",
+      "interactionPurpose": "Wayfinding, view switching, hierarchy orientation, and rapid command/route traversal across viewports.",
+      "subCategories": [
+        "top-nav-header",
+        "sidebar-rail",
+        "mobile-navigation-drawer",
+        "tabs",
+        "breadcrumbs",
+        "pagination",
+        "command-palette",
+        "animated-navigation"
+      ],
+      "requiredInteractionStates": [
+        "default",
+        "hover",
+        "focus-visible",
+        "active",
+        "selected",
+        "expanded",
+        "collapsed",
+        "mobile",
+        "keyboard",
+        "reduced-motion"
+      ],
+      "defaultMotionStrategy": "register-dependent",
+      "preferredRegisters": [
+        "editorial",
+        "operational",
+        "immersive",
+        "product-led",
+        "documentation"
+      ],
+      "accessibilityBaseline": "Semantic <nav aria-label>, aria-current='page', roving tabindex for tablists, Escape to close drawers/palettes, focus restoration on close, and skip-to-content link.",
+      "localCatalogCoverage": [
+        "pat-navigation-composition",
+        "pat-responsive-layout-transformation",
+        "cmp-navigation-primitives-breadcrumb",
+        "cmp-navigation-primitives-drawer",
+        "cmp-tabs-segments-pill",
+        "cmp-tabs-segments-underline",
+        "cmp-command-palette",
+        "mot-tab-indicator"
+      ]
+    },
+    {
+      "id": "forms",
+      "name": "Forms",
+      "interactionPurpose": "Structured data entry, validation, selection, multi-step progression, and transactional submission.",
+      "subCategories": [
+        "text-inputs-and-validation",
+        "selects-and-comboboxes",
+        "date-and-file-controls",
+        "multi-step-wizard",
+        "checkout-and-payment-forms",
+        "inline-and-auth-forms",
+        "search-inputs"
+      ],
+      "requiredInteractionStates": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "loading",
+        "error",
+        "success",
+        "mobile",
+        "keyboard",
+        "reduced-motion"
+      ],
+      "defaultMotionStrategy": "static-first",
+      "preferredRegisters": [
+        "product-led",
+        "operational",
+        "editorial",
+        "documentation"
+      ],
+      "accessibilityBaseline": "Explicit <label for>, aria-invalid and aria-describedby linking inline error messages, appropriate autocomplete/inputmode attributes, preserved user input on validation failure.",
+      "localCatalogCoverage": [
+        "cmp-inputs-validated",
+        "cmp-inputs-search",
+        "cmp-selects-comboboxes-native",
+        "cmp-selects-comboboxes-listbox",
+        "cmp-file-date-controls-date-range",
+        "cmp-file-date-controls-dropzone",
+        "cmp-forms-inline-signup",
+        "cmp-forms-multi-step"
+      ]
+    },
+    {
+      "id": "content-presentation",
+      "name": "Content Presentation",
+      "interactionPurpose": "Structured grouping, progressive disclosure, sequential media browsing, and narrative/product showcase.",
+      "subCategories": [
+        "cards",
+        "accordions-and-disclosure",
+        "galleries-and-lightboxes",
+        "carousels-and-sliders",
+        "media-and-hero-stages",
+        "pricing-and-comparison",
+        "editorial-lists-and-timelines"
+      ],
+      "requiredInteractionStates": [
+        "default",
+        "hover",
+        "focus-visible",
+        "expanded",
+        "collapsed",
+        "empty",
+        "mobile",
+        "keyboard",
+        "reduced-motion"
+      ],
+      "defaultMotionStrategy": "register-dependent",
+      "preferredRegisters": [
+        "editorial",
+        "immersive",
+        "product-led"
+      ],
+      "accessibilityBaseline": "Meaningful alt text for non-decorative imagery, semantic headings, keyboard-accessible disclosure/carousel controls, and no forced auto-advance without pause.",
+      "localCatalogCoverage": [
+        "cmp-cards-interactive",
+        "cmp-cards-metric",
+        "cmp-accordions-single",
+        "cmp-accordions-multi",
+        "cmp-pricing-configurator",
+        "pat-responsive-carousel",
+        "pat-media-led-storytelling",
+        "pat-layered-imagery",
+        "pat-adaptive-card-arrangement",
+        "pat-editorial-hero-composition",
+        "mot-scroll-reveal"
+      ]
+    },
+    {
+      "id": "feedback-and-state",
+      "name": "Feedback & State",
+      "interactionPurpose": "Communicating asynchronous progress, system outcomes, empty collections, and recoverable failure states.",
+      "subCategories": [
+        "toasts-and-notifications",
+        "alerts-and-banners",
+        "loading-skeletons-and-progress",
+        "empty-states",
+        "error-states",
+        "status-meters-and-indicators"
+      ],
+      "requiredInteractionStates": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "success",
+        "mobile",
+        "keyboard",
+        "reduced-motion"
+      ],
+      "defaultMotionStrategy": "micro-feedback",
+      "preferredRegisters": [
+        "operational",
+        "product-led",
+        "editorial",
+        "documentation"
+      ],
+      "accessibilityBaseline": "Appropriate ARIA live regions (role='status' / aria-live='polite' for toasts/loading; role='alert' for blocking errors), non-color-only state cues, and static reduced-motion skeleton/spinner fallbacks.",
+      "localCatalogCoverage": [
+        "cmp-loaders-skeleton",
+        "cmp-loaders-progress",
+        "cmp-toasts-alerts-toast",
+        "cmp-toasts-alerts-banner",
+        "cmp-feedback-identity-meter",
+        "pat-resilient-error-state",
+        "mot-loading-progress"
+      ]
+    },
+    {
+      "id": "overlays",
+      "name": "Overlays",
+      "interactionPurpose": "Temporary elevated surfaces for focused decisions, contextual menus, supplementary disclosures, and micro-explanations.",
+      "subCategories": [
+        "modal-dialogs",
+        "destructive-alert-dialogs",
+        "drawers-and-sheets",
+        "popovers",
+        "dropdown-and-action-menus",
+        "tooltips",
+        "context-menus"
+      ],
+      "requiredInteractionStates": [
+        "default",
+        "hover",
+        "focus-visible",
+        "expanded",
+        "collapsed",
+        "disabled",
+        "mobile",
+        "keyboard",
+        "reduced-motion"
+      ],
+      "defaultMotionStrategy": "state-transition",
+      "preferredRegisters": [
+        "operational",
+        "product-led",
+        "editorial",
+        "documentation"
+      ],
+      "accessibilityBaseline": "Focus trap for modal dialogs, Escape dismissal, focus restoration to trigger, collision-aware positioning, keyboard focus + touch fallback for tooltips (never hover-only for essential info).",
+      "localCatalogCoverage": [
+        "cmp-dialogs-drawers-modal",
+        "cmp-dialogs-drawers-destructive",
+        "cmp-menus-popovers-action",
+        "cmp-menus-popovers-popover",
+        "cmp-tooltips-hover",
+        "cmp-tooltips-glossary",
+        "mot-dialog-enter",
+        "mot-menu-popover",
+        "mot-tooltip-reveal"
+      ]
+    },
+    {
+      "id": "data-and-operational",
+      "name": "Data & Operational",
+      "interactionPurpose": "High-density data inspection, sorting, multi-facet filtering, quantitative charting, and master-detail triage.",
+      "subCategories": [
+        "dense-data-tables",
+        "filter-and-facet-panels",
+        "data-visualization-charts",
+        "metric-and-kpi-cards",
+        "split-view-and-inspectors",
+        "tree-and-log-views"
+      ],
+      "requiredInteractionStates": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "loading",
+        "empty",
+        "error",
+        "mobile",
+        "keyboard",
+        "reduced-motion"
+      ],
+      "defaultMotionStrategy": "static-first",
+      "preferredRegisters": [
+        "operational",
+        "product-led",
+        "documentation"
+      ],
+      "accessibilityBaseline": "Semantic <table>/<th scope>/aria-sort, tabular-nums alignment, color-independent chart legends and text/table alternatives, live result count announcements on filter changes.",
+      "localCatalogCoverage": [
+        "pat-dense-data-table",
+        "pat-faceted-filter-panel",
+        "pat-dense-operational-workspace",
+        "pat-split-view-application",
+        "dv-accessible-bar-metric",
+        "cmp-cards-metric",
+        "cmp-badges-chips-filter"
+      ]
+    },
+    {
+      "id": "advanced-interactive",
+      "name": "Advanced Interactive",
+      "interactionPurpose": "Rich product demonstrations, instant documentation search surfaces, interactive configurators, and motion-adaptive choreography.",
+      "subCategories": [
+        "interactive-product-demos",
+        "search-interfaces",
+        "command-surfaces",
+        "drag-and-drop-reorder",
+        "canvases-and-configurators",
+        "reduced-motion-adaptive-interactions"
+      ],
+      "requiredInteractionStates": [
+        "default",
+        "hover",
+        "focus-visible",
+        "active",
+        "selected",
+        "loading",
+        "empty",
+        "error",
+        "mobile",
+        "keyboard",
+        "reduced-motion"
+      ],
+      "defaultMotionStrategy": "register-dependent",
+      "preferredRegisters": [
+        "product-led",
+        "immersive",
+        "documentation",
+        "operational"
+      ],
+      "accessibilityBaseline": "Full keyboard equivalent for pointer/drag interactions, explicit lifecycle teardown (mount/pause/resume/destroy), crisp static/instant fallback under prefers-reduced-motion: reduce.",
+      "localCatalogCoverage": [
+        "pat-product-centered-presentation",
+        "pat-reading-focused-documentation",
+        "cmp-command-palette",
+        "cmp-inputs-search",
+        "cmp-pricing-configurator",
+        "mot-hover-feedback",
+        "mot-scroll-reveal"
+      ]
+    }
+  ],
+  "frameworkCompatibility": {
+    "policy": "Inspect the project first via project-inspector.mjs. Reuse existing project components and already-installed primitive libraries before adding any new dependency. Enforce strict framework compatibility for CODE_REUSE; allow cross-framework references for INSPIRATION and DESIGN_PRINCIPLE.",
+    "ecosystems": {
+      "react": {
+        "compatibleFrameworks": ["react", "nextjs", "astro"],
+        "preferredHeadlessPrimitives": ["@radix-ui/react-*", "@base-ui/react", "@headlessui/react", "@ark-ui/react"],
+        "avoidDuplicationRule": "Do not install Base UI or Headless UI alongside an existing Radix UI / shadcn setup unless explicitly migrating."
+      },
+      "vue": {
+        "compatibleFrameworks": ["vue", "nuxt", "astro"],
+        "preferredHeadlessPrimitives": ["reka-ui", "@headlessui/vue", "@ark-ui/vue"],
+        "avoidDuplicationRule": "Do not mix reka-ui and @headlessui/vue for identical overlay primitives in the same app."
+      },
+      "svelte": {
+        "compatibleFrameworks": ["svelte", "sveltekit", "astro"],
+        "preferredHeadlessPrimitives": ["@ark-ui/svelte", "native-html"],
+        "avoidDuplicationRule": "Prefer native Svelte reactivity + HTML <dialog>/<details>/popover before adding external runtime packages."
+      },
+      "vanilla": {
+        "compatibleFrameworks": ["vanilla", "plain-html", "astro", "react", "vue", "svelte"],
+        "preferredHeadlessPrimitives": ["native-html"],
+        "avoidDuplicationRule": "Zero runtime dependencies; rely on native <dialog>, <details>, Popover API, CSS scroll-snap, and ARIA patterns."
+      }
+    }
+  },
+  "staticVsAnimatedPolicy": {
+    "principle": "Default to static or micro-feedback components for high-frequency operational, financial, and reading workflows; reserve expressive motion for purposeful spatial transitions and showcase moments where motion clarifies state or brand craft.",
+    "byRegister": {
+      "operational-dense": {
+        "defaultClass": "static-first",
+        "allowedTiers": ["tier-0", "tier-1"],
+        "guidance": "Prefer instant state changes and crisp 100-150ms micro-feedback; avoid entrance staggers, looping ambient motion, or spring overshoot."
+      },
+      "editorial-read": {
+        "defaultClass": "static-first",
+        "allowedTiers": ["tier-0", "tier-1", "tier-2"],
+        "guidance": "Keep navigation and reading surfaces calm; allow subtle disclosure/drawer transitions with strict reduced-motion instant fallbacks."
+      },
+      "transactional-commerce": {
+        "defaultClass": "micro-feedback",
+        "allowedTiers": ["tier-0", "tier-1", "tier-2"],
+        "guidance": "Keep checkout and form inputs instant and predictable; allow restrained gallery/carousel transitions and clear submission feedback."
+      },
+      "product-led": {
+        "defaultClass": "state-transition",
+        "allowedTiers": ["tier-1", "tier-2"],
+        "guidance": "Use purposeful transitions for interactive demos, tabs, and command overlays; keep dense settings and forms crisp."
+      },
+      "expressive-showcase": {
+        "defaultClass": "choreographed-optional",
+        "allowedTiers": ["tier-1", "tier-2", "tier-3"],
+        "guidance": "Permit signature animated navigation, gallery transitions, and hover choreography when compositor-friendly, interruptible, and fully degraded under prefers-reduced-motion."
+      }
+    },
+    "animationMetadataContract": {
+      "requiredFields": [
+        "purpose",
+        "trigger",
+        "properties",
+        "durationMs",
+        "interruption",
+        "reducedMotionFallback",
+        "expectedFunctionalOutcome"
+      ],
+      "compositorOnlyPreferred": ["transform", "opacity", "clip-path"],
+      "disallowedLayoutThrash": ["width", "height", "top", "left", "margin", "padding"]
+    }
+  },
+  "brandSpineAdaptationChecklist": [
+    {
+      "id": "adapt-tokens",
+      "requirement": "Map every surface, ink, border, accent, and semantic status color to project design tokens (never hardcode donor library hex/Tailwind slate defaults)."
+    },
+    {
+      "id": "adapt-typography",
+      "requirement": "Apply project display/body/mono font families, type scale, and font-variant-numeric: tabular-nums on numeric controls and tables."
+    },
+    {
+      "id": "adapt-geometry",
+      "requirement": "Align border radii, border weights, and elevation shadows with design-direction.json geometryRegime (sharp, crisp, soft, organic)."
+    },
+    {
+      "id": "adapt-density",
+      "requirement": "Calibrate padding, row heights, and hit targets to the active density (airy, balanced, dense) without shrinking mobile touch targets below safe minimums."
+    },
+    {
+      "id": "adapt-motion",
+      "requirement": "Bind durations, easings, and reduced-motion fallbacks to motionIntensity (tier-0..tier-3); strip unrequested donor bounce or ambient loops."
+    },
+    {
+      "id": "adapt-strip-donor-artifacts",
+      "requirement": "Remove donor brand classes, demo placeholder copy, unused variant props, and redundant wrapper dependencies."
+    }
+  ],
+  "antiGenericReviewSignals": [
+    {
+      "id": "sig-existing-component-first",
+      "classification": "HARD_REQUIREMENT",
+      "signal": "Adding a duplicate external component or new primitive library when a matching component already exists in the project.",
+      "remediation": "Inspect project components via project-inspector.mjs and extend or refine the existing component in place."
+    },
+    {
+      "id": "sig-keyboard-and-semantics",
+      "classification": "HARD_REQUIREMENT",
+      "signal": "Clickable <div>/<span> controls, missing :focus-visible ring, missing Escape/focus-trap on modal overlays, or unreachable keyboard actions.",
+      "remediation": "Use native semantic elements or verified accessible headless primitives with complete keyboard and focus management."
+    },
+    {
+      "id": "sig-reduced-motion-contract",
+      "classification": "HARD_REQUIREMENT",
+      "signal": "Animated component lacks @media (prefers-reduced-motion: reduce) fallback or breaks task completion when motion is disabled.",
+      "remediation": "Provide instant state transitions and preserve full operability under prefers-reduced-motion: reduce."
+    },
+    {
+      "id": "sig-license-gate-code-reuse",
+      "classification": "HARD_REQUIREMENT",
+      "signal": "Attempting CODE_REUSE from a BLOCKED or LICENSE_UNVERIFIED component source (such as hover.dev).",
+      "remediation": "Restrict BLOCKED/unverified sources to high-level INSPIRATION only, or switch to a verified PERMISSIVE_OSS candidate."
+    },
+    {
+      "id": "sig-honest-visual-inspection",
+      "classification": "HARD_REQUIREMENT",
+      "signal": "Claiming VISUALLY_INSPECTED, INTERACTION_OBSERVED, or RENDERED_VERIFIED without actual browser/visual observation.",
+      "remediation": "Record METADATA_ONLY or SOURCE_INSPECTED accurately with an explicit limitation note."
+    },
+    {
+      "id": "sig-unadapted-donor-defaults",
+      "classification": "CONTEXTUAL_WARNING",
+      "signal": "Raw unadapted library defaults (generic slate borders, default blue focus rings, boilerplate shadows) colliding with the project Brand Spine.",
+      "remediation": "Run the Brand Spine Adaptation Checklist to re-skin tokens, geometry, typography, and motion."
+    },
+    {
+      "id": "sig-hover-only-tooltip",
+      "classification": "CONTEXTUAL_WARNING",
+      "signal": "Tooltip hides essential instructions behind pointer hover only without keyboard focus trigger or mobile/touch alternative.",
+      "remediation": "Trigger tooltips on both hover and :focus-visible, keep text concise, and move essential guidance inline."
+    },
+    {
+      "id": "sig-motion-in-dense-ops",
+      "classification": "CONTEXTUAL_WARNING",
+      "signal": "Expressive entrance staggers, spring overshoot, or looping animations inside operational-dense or financial dashboards.",
+      "remediation": "Downgrade to tier-0/tier-1 micro-feedback and prioritize instant scanning."
+    },
+    {
+      "id": "sig-carousel-auto-advance",
+      "classification": "CONTEXTUAL_WARNING",
+      "signal": "Carousel auto-advances without pause control or hijacks vertical page scroll.",
+      "remediation": "Use CSS scroll-snap with explicit prev/next buttons and disable auto-advance by default."
+    },
+    {
+      "id": "sig-choreography-taste",
+      "classification": "CREATIVE_REVIEW",
+      "signal": "Choosing between static architectural navigation and choreographed animated navigation for an expressive portfolio or showcase.",
+      "remediation": "Evaluate motion payoff against brand character, interruptibility, and mobile performance."
+    },
+    {
+      "id": "sig-gallery-rhythm",
+      "classification": "CREATIVE_REVIEW",
+      "signal": "Uniform equal-height card grids flattening photographic or editorial storytelling cadence.",
+      "remediation": "Consider asymmetric editorial rhythm, deliberate negative space, and preserved native image aspect ratios."
+    },
+    {
+      "id": "sig-micro-interaction-personality",
+      "classification": "CREATIVE_REVIEW",
+      "signal": "Tuning easing curves, tactile press depth, or hover choreography to differentiate product character.",
+      "remediation": "Calibrate easing and duration within the active motionIntensity tier and verify feel in rendered review."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "cand-ff-switches-dense",
+      "category": "basic-controls",
+      "subCategory": "toggle-switches",
+      "name": "Formforge Dense Toggle Switch",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/components/switches/dense",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["vanilla", "react"],
+      "dependencies": [],
+      "compatibleRegisters": ["operational", "product-led", "documentation"],
+      "designDimensions": {
+        "density": "dense",
+        "editorialCharacter": "low",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "mission-critical",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-1"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "active", "selected", "disabled", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "micro-feedback",
+        "purpose": "Confirm binary state flip via thumb translation",
+        "trigger": "click-or-space-enter",
+        "properties": ["transform", "background-color"],
+        "durationMs": 140,
+        "interruption": "immediate-reverse",
+        "reducedMotionFallback": "instant-thumb-position",
+        "expectedFunctionalOutcome": "Immediate visual confirmation of on/off toggle state"
+      },
+      "accessibilityRequirements": ["role='switch'", "aria-checked", "visible :focus-visible ring", "associated label"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["Always inspect existing project switch component first; align thumb/track contrast >= 3:1 non-text contrast and Brand Spine accent token."],
+      "limitations": ["No browser rendering performed in taxonomy registration; verify live contrast and touch target in project context."]
+    },
+    {
+      "id": "cand-ff-navigation-composition",
+      "category": "navigation",
+      "subCategory": "top-nav-header",
+      "name": "Formforge Navigation Composition Pattern",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/patterns/pat-navigation-composition",
+      "previewUrl": null,
+      "retrievalPurpose": ["DESIGN_PRINCIPLE", "INSPIRATION", "CODE_REUSE"],
+      "frameworks": ["vanilla", "react", "vue", "svelte", "astro"],
+      "dependencies": [],
+      "compatibleRegisters": ["editorial", "operational", "product-led", "documentation", "immersive"],
+      "designDimensions": {
+        "density": "balanced",
+        "editorialCharacter": "medium",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "standard",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-1"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "active", "selected", "expanded", "collapsed", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "register-dependent",
+        "purpose": "Orient active indicator and mobile drawer reveal",
+        "trigger": "route-change-or-menu-toggle",
+        "properties": ["transform", "opacity"],
+        "durationMs": 180,
+        "interruption": "cancel-and-settle",
+        "reducedMotionFallback": "instant-open-close",
+        "expectedFunctionalOutcome": "Clear spatial orientation without header layout shift"
+      },
+      "accessibilityRequirements": ["semantic <nav aria-label>", "aria-current='page'", "Escape closes mobile drawer", "focus returns to trigger"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["Cap top-level links to 4-6 items; pair with drawer primitive for mobile editorial sites or subtle hover indicator for creative portfolios."],
+      "limitations": ["Pattern guidance only; rendered layout must be verified across mobile and desktop viewports."]
+    },
+    {
+      "id": "cand-ff-mobile-drawer",
+      "category": "navigation",
+      "subCategory": "mobile-navigation-drawer",
+      "name": "Formforge Navigation Drawer Primitive",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/components/navigation-primitives/drawer",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["vanilla", "react"],
+      "dependencies": [],
+      "compatibleRegisters": ["editorial", "product-led", "documentation", "immersive"],
+      "designDimensions": {
+        "density": "balanced",
+        "editorialCharacter": "medium",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "standard",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-1"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "expanded", "collapsed", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "state-transition",
+        "purpose": "Slide-in mobile navigation sheet from viewport edge",
+        "trigger": "menu-button-click",
+        "properties": ["transform", "opacity"],
+        "durationMs": 220,
+        "interruption": "reversible-dismiss",
+        "reducedMotionFallback": "instant-show-hide",
+        "expectedFunctionalOutcome": "Unobstructed mobile wayfinding with backdrop separation"
+      },
+      "accessibilityRequirements": ["aria-expanded on trigger", "focus trap while open", "Escape key closes", "body scroll lock"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["Keep editorial typography generous in mobile drawer; avoid cramming marketing widgets into the nav sheet."],
+      "limitations": ["No rendered mobile viewport inspection performed during catalog registration."]
+    },
+    {
+      "id": "cand-ff-command-palette",
+      "category": "navigation",
+      "subCategory": "command-palette",
+      "name": "Formforge Command Palette",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/components/command-palette",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["vanilla", "react"],
+      "dependencies": [],
+      "compatibleRegisters": ["operational", "documentation", "product-led"],
+      "designDimensions": {
+        "density": "dense",
+        "editorialCharacter": "low",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "mission-critical",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-1"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "selected", "loading", "empty", "expanded", "collapsed", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "state-transition",
+        "purpose": "Fast modal command surface entrance",
+        "trigger": "cmd-k-or-search-button",
+        "properties": ["opacity", "transform"],
+        "durationMs": 140,
+        "interruption": "instant-dismiss-on-escape",
+        "reducedMotionFallback": "instant-mount",
+        "expectedFunctionalOutcome": "Sub-second keyboard navigation and command execution"
+      },
+      "accessibilityRequirements": ["role='dialog' with combobox/listbox semantics", "aria-activedescendant", "ArrowUp/ArrowDown/Enter/Escape", "empty result announcement"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["Pair Cmd/Ctrl+K shortcut with a visible trigger button for mouse/touch users and include a clear empty-search state."],
+      "limitations": ["No live keyboard session observed in browser during registration."]
+    },
+    {
+      "id": "cand-ff-forms-multi-step",
+      "category": "forms",
+      "subCategory": "multi-step-wizard",
+      "name": "Formforge Multi-Step Form & Checkout Flow",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/components/forms/multi-step",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["vanilla", "react"],
+      "dependencies": [],
+      "compatibleRegisters": ["product-led", "operational"],
+      "designDimensions": {
+        "density": "balanced",
+        "editorialCharacter": "low",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "standard",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-1"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "disabled", "loading", "error", "success", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "static-first",
+        "purpose": "Subtle step progression indicator without blocking input focus",
+        "trigger": "step-advance-or-back",
+        "properties": ["opacity"],
+        "durationMs": 150,
+        "interruption": "immediate-step-switch",
+        "reducedMotionFallback": "instant-step-swap",
+        "expectedFunctionalOutcome": "Low-friction multi-step completion with preserved field state"
+      },
+      "accessibilityRequirements": ["step progress indicator with aria-current='step'", "per-step validation summary", "focus moved to step heading or first invalid field", "proper autocomplete attributes"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["Strip distracting global navigation during checkout; keep order summary visible and preserve entered values across step navigation."],
+      "limitations": ["Payment tokenization and server validation are application-specific and not included."]
+    },
+    {
+      "id": "cand-ff-responsive-carousel",
+      "category": "content-presentation",
+      "subCategory": "carousels-and-sliders",
+      "name": "Formforge Accessible Responsive Carousel",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/patterns/pat-responsive-carousel",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["vanilla", "react", "vue", "svelte", "astro"],
+      "dependencies": [],
+      "compatibleRegisters": ["editorial", "immersive", "product-led"],
+      "designDimensions": {
+        "density": "balanced",
+        "editorialCharacter": "medium",
+        "immersion": "atmospheric",
+        "expressiveness": "editorial",
+        "operationalEfficiency": "standard",
+        "geometryRegime": "crisp",
+        "mediaProminence": "media-first",
+        "motionIntensity": "tier-1"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "active", "selected", "empty", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "state-transition",
+        "purpose": "Smooth horizontal slide alignment via native CSS scroll-snap",
+        "trigger": "prev-next-button-or-horizontal-swipe",
+        "properties": ["transform", "scroll-position"],
+        "durationMs": 260,
+        "interruption": "native-touch-momentum",
+        "reducedMotionFallback": "scroll-behavior-auto-instant-jump",
+        "expectedFunctionalOutcome": "Predictable sequential browsing without forced auto-play"
+      },
+      "accessibilityRequirements": ["aria-roledescription='carousel'", "explicit prev/next <button>", "keyboard Left/Right arrows", "no auto-advance without pause"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["Preserve native image aspect ratios and show a subtle edge peek so users recognize horizontal scrollability."],
+      "limitations": ["No live touch swipe test run during taxonomy registration."]
+    },
+    {
+      "id": "cand-ff-media-gallery",
+      "category": "content-presentation",
+      "subCategory": "galleries-and-lightboxes",
+      "name": "Formforge Media-Led Storytelling Gallery",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/patterns/pat-media-led-storytelling",
+      "previewUrl": null,
+      "retrievalPurpose": ["DESIGN_PRINCIPLE", "INSPIRATION", "CODE_REUSE"],
+      "frameworks": ["vanilla", "react", "vue", "svelte", "astro"],
+      "dependencies": [],
+      "compatibleRegisters": ["immersive", "editorial"],
+      "designDimensions": {
+        "density": "airy",
+        "editorialCharacter": "high",
+        "immersion": "cinematic",
+        "expressiveness": "editorial",
+        "operationalEfficiency": "low",
+        "geometryRegime": "sharp",
+        "mediaProminence": "media-first",
+        "motionIntensity": "tier-2"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "expanded", "collapsed", "empty", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "register-dependent",
+        "purpose": "Restrained image reveal and lightbox focus transition",
+        "trigger": "item-select-or-scroll-entry",
+        "properties": ["opacity", "transform"],
+        "durationMs": 280,
+        "interruption": "instant-close-on-escape",
+        "reducedMotionFallback": "instant-opacity-swap-no-parallax",
+        "expectedFunctionalOutcome": "Uncluttered photography presentation preserving natural framing"
+      },
+      "accessibilityRequirements": ["descriptive alt attributes", "keyboard lightbox navigation and Escape close", "explicit width/height to prevent CLS"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["Avoid heavy card borders or drop shadows around photography; let generous negative space and crisp captions frame the work."],
+      "limitations": ["Requires real verified photography assets and responsive srcset variants."]
+    },
+    {
+      "id": "cand-ff-loaders-skeleton",
+      "category": "feedback-and-state",
+      "subCategory": "loading-skeletons-and-progress",
+      "name": "Formforge Skeleton & Progress Loading Suite",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/components/loaders/skeleton",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["vanilla", "react"],
+      "dependencies": [],
+      "compatibleRegisters": ["operational", "product-led", "editorial", "documentation"],
+      "designDimensions": {
+        "density": "balanced",
+        "editorialCharacter": "low",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "mission-critical",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-1"
+      },
+      "interactionStates": ["default", "loading", "error", "success", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "micro-feedback",
+        "purpose": "Signal active content fetch while holding layout geometry stable",
+        "trigger": "async-fetch-pending",
+        "properties": ["opacity"],
+        "durationMs": 1400,
+        "interruption": "immediate-replace-on-resolve",
+        "reducedMotionFallback": "static-muted-placeholder-no-shimmer",
+        "expectedFunctionalOutcome": "Zero layout shift (CLS) and clear pending-state communication"
+      },
+      "accessibilityRequirements": ["role='status'", "aria-busy='true' on loading region", "screen-reader loading label", "reduced-motion disables shimmer"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["Match skeleton block dimensions to real loaded layout geometry and pair with timeout/error recovery fallback."],
+      "limitations": ["No live network latency profiling performed during registration."]
+    },
+    {
+      "id": "cand-ff-error-state",
+      "category": "feedback-and-state",
+      "subCategory": "error-states",
+      "name": "Formforge Resilient Error-State Pattern",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/patterns/pat-resilient-error-state",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["vanilla", "react", "vue", "svelte", "astro"],
+      "dependencies": [],
+      "compatibleRegisters": ["operational", "product-led", "editorial", "documentation"],
+      "designDimensions": {
+        "density": "balanced",
+        "editorialCharacter": "low",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "mission-critical",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-0"
+      },
+      "interactionStates": ["default", "error", "loading", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "static-first",
+        "purpose": "Immediate non-distracting presentation of error diagnosis and retry",
+        "trigger": "request-or-validation-failure",
+        "properties": [],
+        "durationMs": 0,
+        "interruption": "instant-clear-on-retry",
+        "reducedMotionFallback": "inherently-static",
+        "expectedFunctionalOutcome": "User understands cause and recovers without losing entered work"
+      },
+      "accessibilityRequirements": ["role='alert' for blocking errors", "non-color icon+text cue", "WCAG AA >= 4.5:1 text contrast", "keyboard-reachable retry action"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["Scope to the failing section/widget rather than blanking the whole app shell; bind error tokens to Brand Spine."],
+      "limitations": ["Copy must be tailored to concrete domain failure modes."]
+    },
+    {
+      "id": "cand-ff-toast-notification",
+      "category": "feedback-and-state",
+      "subCategory": "toasts-and-notifications",
+      "name": "Formforge Toast & Banner Notification",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/components/toasts-alerts/toast",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["vanilla", "react"],
+      "dependencies": [],
+      "compatibleRegisters": ["operational", "product-led", "editorial", "documentation"],
+      "designDimensions": {
+        "density": "balanced",
+        "editorialCharacter": "low",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "standard",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-1"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "success", "error", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "micro-feedback",
+        "purpose": "Subtle edge-anchored notification entrance and dismissal",
+        "trigger": "action-outcome-event",
+        "properties": ["opacity", "transform"],
+        "durationMs": 180,
+        "interruption": "pause-dismiss-on-hover-or-focus",
+        "reducedMotionFallback": "instant-fade-without-slide",
+        "expectedFunctionalOutcome": "Non-blocking feedback without stealing keyboard focus"
+      },
+      "accessibilityRequirements": ["role='status' aria-live='polite'", "explicit dismiss button", "pause auto-dismiss on hover/focus", "never put critical persistent errors only in auto-dismissing toast"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["Limit stack to 3 visible toasts; route blocking/destructive failures to inline alerts instead of ephemeral toasts."],
+      "limitations": ["No live screen-reader announcement test performed during registration."]
+    },
+    {
+      "id": "cand-ff-modal-dialog",
+      "category": "overlays",
+      "subCategory": "modal-dialogs",
+      "name": "Formforge Accessible Modal Dialog",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/components/dialogs-drawers/modal",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["vanilla", "react"],
+      "dependencies": [],
+      "compatibleRegisters": ["operational", "product-led", "editorial", "documentation"],
+      "designDimensions": {
+        "density": "balanced",
+        "editorialCharacter": "low",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "standard",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-1"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "expanded", "collapsed", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "state-transition",
+        "purpose": "Establish modal elevation layer and backdrop separation",
+        "trigger": "dialog-open-close",
+        "properties": ["opacity", "transform"],
+        "durationMs": 160,
+        "interruption": "immediate-close-on-escape",
+        "reducedMotionFallback": "instant-backdrop-and-panel",
+        "expectedFunctionalOutcome": "Focused modal interaction with clean return of focus"
+      },
+      "accessibilityRequirements": ["role='dialog' aria-modal='true'", "aria-labelledby", "focus trap", "Escape closes", "focus restored to trigger"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["If the React app already uses @radix-ui/react-dialog or an existing Dialog component, extend that primitive instead of introducing a duplicate implementation."],
+      "limitations": ["No rendered focus-trap test run during taxonomy registration."]
+    },
+    {
+      "id": "cand-ff-action-dropdown",
+      "category": "overlays",
+      "subCategory": "dropdown-and-action-menus",
+      "name": "Formforge Accessible Action Dropdown Menu",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/components/menus-popovers/action",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["vanilla", "react"],
+      "dependencies": [],
+      "compatibleRegisters": ["operational", "product-led", "editorial", "documentation"],
+      "designDimensions": {
+        "density": "dense",
+        "editorialCharacter": "low",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "mission-critical",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-1"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "active", "disabled", "expanded", "collapsed", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "state-transition",
+        "purpose": "Anchored menu reveal from trigger origin",
+        "trigger": "trigger-click-or-arrow-down",
+        "properties": ["opacity", "transform"],
+        "durationMs": 120,
+        "interruption": "instant-dismiss-on-escape-or-outside-click",
+        "reducedMotionFallback": "instant-menu-display",
+        "expectedFunctionalOutcome": "Fast contextual action selection with full keyboard roving focus"
+      },
+      "accessibilityRequirements": ["aria-haspopup='menu'", "aria-expanded", "role='menu'/role='menuitem'", "ArrowUp/ArrowDown/Home/End/Escape", "typeahead"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["Use <select>/combobox for form value selection; reserve role='menu' strictly for action menus."],
+      "limitations": ["Viewport collision flipping requires positioning logic or existing Radix/Floating UI primitive."]
+    },
+    {
+      "id": "cand-ff-tooltip-hover",
+      "category": "overlays",
+      "subCategory": "tooltips",
+      "name": "Formforge High-Density Tooltip",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/components/tooltips/hover",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["vanilla", "react"],
+      "dependencies": [],
+      "compatibleRegisters": ["operational", "product-led", "documentation"],
+      "designDimensions": {
+        "density": "dense",
+        "editorialCharacter": "low",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "mission-critical",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-1"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "expanded", "collapsed", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "micro-feedback",
+        "purpose": "Non-intrusive delayed micro-label reveal on dense icon controls",
+        "trigger": "hover-delay-or-keyboard-focus",
+        "properties": ["opacity"],
+        "durationMs": 100,
+        "interruption": "instant-hide-on-escape-or-blur",
+        "reducedMotionFallback": "instant-opacity-toggle",
+        "expectedFunctionalOutcome": "Clarifies terse icon buttons or abbreviations without cluttering dense layouts"
+      },
+      "accessibilityRequirements": ["role='tooltip' linked via aria-describedby", "opens on :focus-visible as well as hover", "Escape dismisses without moving focus", "pointer-hoverable tooltip content (WCAG 1.4.13)"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["Never put interactive links or essential form error messages inside a hover tooltip; use a popover or inline helper text instead."],
+      "limitations": ["Touch devices have no hover; ensure primary controls remain understandable without tooltip."]
+    },
+    {
+      "id": "cand-ff-dense-data-table",
+      "category": "data-and-operational",
+      "subCategory": "dense-data-tables",
+      "name": "Formforge Dense Financial & Operational Table",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/patterns/pat-dense-data-table",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["vanilla", "react", "vue", "svelte", "astro"],
+      "dependencies": [],
+      "compatibleRegisters": ["operational", "product-led"],
+      "designDimensions": {
+        "density": "dense",
+        "editorialCharacter": "low",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "mission-critical",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-0"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "selected", "loading", "empty", "error", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "static-first",
+        "purpose": "Zero-latency financial scanning and sorting",
+        "trigger": "sort-or-row-select",
+        "properties": [],
+        "durationMs": 0,
+        "interruption": "inherently-instant",
+        "reducedMotionFallback": "inherently-static",
+        "expectedFunctionalOutcome": "Instant numeric comparison with tabular-nums alignment"
+      },
+      "accessibilityRequirements": ["semantic <table>/<thead>/<tbody>/<th scope>", "aria-sort on sortable columns", "keyboard row/header navigation", "explicit loading/empty/error states"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["Right-align numeric columns with font-variant-numeric: tabular-nums; use hairline dividers and sticky opaque headers."],
+      "limitations": ["Large datasets (>500 rows) require row virtualization in the host framework."]
+    },
+    {
+      "id": "cand-ff-faceted-filter-panel",
+      "category": "data-and-operational",
+      "subCategory": "filter-and-facet-panels",
+      "name": "Formforge Faceted Filter Panel",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/patterns/pat-faceted-filter-panel",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["vanilla", "react", "vue", "svelte", "astro"],
+      "dependencies": [],
+      "compatibleRegisters": ["operational", "product-led", "documentation"],
+      "designDimensions": {
+        "density": "dense",
+        "editorialCharacter": "low",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "mission-critical",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-1"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "selected", "expanded", "collapsed", "empty", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "state-transition",
+        "purpose": "Mobile filter drawer open/close and facet disclosure",
+        "trigger": "filter-drawer-or-group-toggle",
+        "properties": ["transform", "opacity"],
+        "durationMs": 180,
+        "interruption": "immediate-toggle",
+        "reducedMotionFallback": "instant-expand-collapse",
+        "expectedFunctionalOutcome": "Rapid multi-facet narrowing with visible active chips and reset"
+      },
+      "accessibilityRequirements": ["<fieldset>/<legend> per facet", "aria-live='polite' result count updates", "removable active filter chips with accessible names", "zero-match reset button"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["Collapse desktop sidebar rail into a mobile sheet/drawer; keep Clear All reachable whenever >=1 facet is active."],
+      "limitations": ["Query state synchronization (URL params vs local state) is left to the host app."]
+    },
+    {
+      "id": "cand-ff-bar-chart",
+      "category": "data-and-operational",
+      "subCategory": "data-visualization-charts",
+      "name": "Formforge Accessible Bar Metric Visualization",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/data-visualization/bar-chart/accessible-bar-metric",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["vanilla", "react"],
+      "dependencies": [],
+      "compatibleRegisters": ["operational", "product-led", "editorial"],
+      "designDimensions": {
+        "density": "balanced",
+        "editorialCharacter": "low",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "mission-critical",
+        "geometryRegime": "crisp",
+        "mediaProminence": "balanced",
+        "motionIntensity": "tier-1"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "loading", "empty", "error", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "static-first",
+        "purpose": "Clear quantitative encoding without distracting entry bounce",
+        "trigger": "data-update-or-bar-focus",
+        "properties": ["opacity"],
+        "durationMs": 120,
+        "interruption": "instant-update",
+        "reducedMotionFallback": "static-bars-with-direct-labels",
+        "expectedFunctionalOutcome": "Accurate visual comparison backed by accessible text values"
+      },
+      "accessibilityRequirements": ["role='img' with descriptive summary or sr-only data table", "direct value labels or keyboard-focusable bars", "colorblind-safe palette contrast >= 3:1"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["Use tabular-nums on axis ticks and tooltips; ensure series hues derive from the Brand Spine semantic chart palette."],
+      "limitations": ["Complex multi-series time-series zooming may require a dedicated charting library."]
+    },
+    {
+      "id": "cand-ff-product-demo",
+      "category": "advanced-interactive",
+      "subCategory": "interactive-product-demos",
+      "name": "Formforge Product-Centered Interactive Presentation",
+      "sourceId": "formforge-local-catalog",
+      "sourceUrl": "formforge://catalog/patterns/pat-product-centered-presentation",
+      "previewUrl": null,
+      "retrievalPurpose": ["DESIGN_PRINCIPLE", "INSPIRATION", "CODE_REUSE"],
+      "frameworks": ["vanilla", "react", "vue", "svelte", "astro"],
+      "dependencies": [],
+      "compatibleRegisters": ["product-led", "immersive"],
+      "designDimensions": {
+        "density": "balanced",
+        "editorialCharacter": "medium",
+        "immersion": "atmospheric",
+        "expressiveness": "editorial",
+        "operationalEfficiency": "standard",
+        "geometryRegime": "crisp",
+        "mediaProminence": "media-first",
+        "motionIntensity": "tier-2"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "active", "selected", "loading", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "state-transition",
+        "purpose": "Cross-fade product state tabs and annotated walkthrough highlights",
+        "trigger": "feature-tab-select-or-step-click",
+        "properties": ["opacity", "transform"],
+        "durationMs": 220,
+        "interruption": "immediate-state-switch",
+        "reducedMotionFallback": "instant-state-frame-swap",
+        "expectedFunctionalOutcome": "Concrete software proof users can step through at their own pace"
+      },
+      "accessibilityRequirements": ["keyboard-navigable walkthrough controls", "clear pause/manual step control", "clean lifecycle teardown for timers/observers"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "SOURCE_INSPECTED",
+      "adaptationNotes": ["Keep interactive stage controls real and responsive; degrade gracefully on narrow mobile screens into stacked steps."],
+      "limitations": ["Requires real domain screenshots or interactive mock state data."]
+    },
+    {
+      "id": "cand-ext-shadcn-dialog",
+      "category": "overlays",
+      "subCategory": "modal-dialogs",
+      "name": "shadcn/ui Dialog (Radix-backed)",
+      "sourceId": "shadcn-ui-registry",
+      "sourceUrl": "https://ui.shadcn.com/r/index.json",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["react", "nextjs"],
+      "dependencies": ["@radix-ui/react-dialog"],
+      "compatibleRegisters": ["operational", "product-led", "documentation"],
+      "designDimensions": {
+        "density": "balanced",
+        "editorialCharacter": "low",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "standard",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-1"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "expanded", "collapsed", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "state-transition",
+        "purpose": "Overlay fade and subtle scale entrance",
+        "trigger": "open-state-change",
+        "properties": ["opacity", "transform"],
+        "durationMs": 150,
+        "interruption": "immediate-close",
+        "reducedMotionFallback": "disable-zoom-and-fade-animations",
+        "expectedFunctionalOutcome": "Accessible modal focus management in React/Tailwind apps"
+      },
+      "accessibilityRequirements": ["Radix Dialog focus trap", "aria-labelledby/aria-describedby", "Escape close", "focus restoration"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "METADATA_ONLY",
+      "adaptationNotes": ["Must re-skin default Tailwind/slate classes to project Brand Spine tokens; only select if project already uses React + Tailwind or Radix."],
+      "limitations": ["Metadata-only reference; no rendered visual inspection performed. React-only for CODE_REUSE."]
+    },
+    {
+      "id": "cand-ext-base-ui-primitives",
+      "category": "overlays",
+      "subCategory": "dropdown-and-action-menus",
+      "name": "Base UI Unstyled React Primitives",
+      "sourceId": "base-ui-docs",
+      "sourceUrl": "https://base-ui.com/",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["react", "nextjs"],
+      "dependencies": ["@base-ui/react"],
+      "compatibleRegisters": ["operational", "product-led", "editorial", "documentation"],
+      "designDimensions": {
+        "density": "balanced",
+        "editorialCharacter": "low",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "mission-critical",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-0"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "active", "disabled", "expanded", "collapsed", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "static-first",
+        "purpose": "Unstyled behavior primitive delegating motion to project Brand Spine",
+        "trigger": "state-attribute-change",
+        "properties": ["opacity", "transform"],
+        "durationMs": 120,
+        "interruption": "state-driven",
+        "reducedMotionFallback": "instant-state-attribute-render",
+        "expectedFunctionalOutcome": "Full WAI-ARIA menu/popover behavior with zero imposed visual defaults"
+      },
+      "accessibilityRequirements": ["WAI-ARIA Menu/Dialog/Tooltip patterns", "roving focus", "Escape dismissal"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "METADATA_ONLY",
+      "adaptationNotes": ["Strong fit for React apps without Radix; style entirely with project Brand Spine tokens."],
+      "limitations": ["Metadata-only reference; manual docs lookup required for exact API props."]
+    },
+    {
+      "id": "cand-ext-reka-ui-vue",
+      "category": "overlays",
+      "subCategory": "modal-dialogs",
+      "name": "Reka UI Headless Vue Primitives",
+      "sourceId": "reka-ui",
+      "sourceUrl": "https://reka-ui.com/",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["vue", "nuxt"],
+      "dependencies": ["reka-ui"],
+      "compatibleRegisters": ["operational", "product-led", "editorial", "documentation"],
+      "designDimensions": {
+        "density": "balanced",
+        "editorialCharacter": "low",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "mission-critical",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-0"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "expanded", "collapsed", "disabled", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "static-first",
+        "purpose": "Unstyled Vue primitive with project-controlled transitions",
+        "trigger": "v-model-open-change",
+        "properties": ["opacity", "transform"],
+        "durationMs": 150,
+        "interruption": "immediate-close",
+        "reducedMotionFallback": "instant-transition",
+        "expectedFunctionalOutcome": "Accessible Vue dialogs, menus, and comboboxes without styling lock-in"
+      },
+      "accessibilityRequirements": ["WAI-ARIA Dialog/Menu/Select compliance", "focus trap", "keyboard navigation"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "METADATA_ONLY",
+      "adaptationNotes": ["Preferred headless primitive for Vue/Nuxt projects; do not recommend for React CODE_REUSE."],
+      "limitations": ["Metadata-only reference; verify exact package version and Vue 3 peer compatibility."]
+    },
+    {
+      "id": "cand-ext-ark-ui-multi",
+      "category": "forms",
+      "subCategory": "selects-and-comboboxes",
+      "name": "Ark UI Multi-Framework Headless Primitives",
+      "sourceId": "ark-ui-docs",
+      "sourceUrl": "https://ark-ui.com/",
+      "previewUrl": null,
+      "retrievalPurpose": ["CODE_REUSE", "DESIGN_PRINCIPLE", "INSPIRATION"],
+      "frameworks": ["react", "vue", "svelte"],
+      "dependencies": ["@ark-ui/react"],
+      "compatibleRegisters": ["operational", "product-led", "documentation"],
+      "designDimensions": {
+        "density": "balanced",
+        "editorialCharacter": "low",
+        "immersion": "functional",
+        "expressiveness": "restrained",
+        "operationalEfficiency": "mission-critical",
+        "geometryRegime": "crisp",
+        "mediaProminence": "text-first",
+        "motionIntensity": "tier-0"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "selected", "disabled", "error", "expanded", "collapsed", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "static-first",
+        "purpose": "State-machine-driven accessible controls",
+        "trigger": "state-machine-event",
+        "properties": ["opacity"],
+        "durationMs": 120,
+        "interruption": "deterministic-state-machine",
+        "reducedMotionFallback": "instant-state-render",
+        "expectedFunctionalOutcome": "Consistent combobox/select/dialog semantics across React, Vue, and Svelte"
+      },
+      "accessibilityRequirements": ["Zag.js WAI-ARIA state machine semantics", "keyboard navigation", "ARIA live announcements"],
+      "licenseStatus": {
+        "tier": "PERMISSIVE_OSS",
+        "identifier": "MIT",
+        "eligibleForCodeReuse": true,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "METADATA_ONLY",
+      "adaptationNotes": ["Match package adapter (@ark-ui/react, @ark-ui/vue, @ark-ui/svelte) to the detected project framework."],
+      "limitations": ["Metadata-only reference; no live registry endpoint verified in alpha.4."]
+    },
+    {
+      "id": "cand-ext-react-bits-animated-nav",
+      "category": "navigation",
+      "subCategory": "animated-navigation",
+      "name": "React Bits Animated Navigation Reference",
+      "sourceId": "react-bits",
+      "sourceUrl": "https://reactbits.dev/",
+      "previewUrl": null,
+      "retrievalPurpose": ["INSPIRATION", "DESIGN_PRINCIPLE"],
+      "frameworks": ["react"],
+      "dependencies": [],
+      "compatibleRegisters": ["immersive", "editorial"],
+      "designDimensions": {
+        "density": "airy",
+        "editorialCharacter": "high",
+        "immersion": "cinematic",
+        "expressiveness": "experimental",
+        "operationalEfficiency": "low",
+        "geometryRegime": "crisp",
+        "mediaProminence": "media-first",
+        "motionIntensity": "tier-3"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "active", "expanded", "collapsed", "mobile", "keyboard", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "choreographed-optional",
+        "purpose": "Expressive portfolio navigation hover and reveal choreography",
+        "trigger": "hover-focus-or-drawer-toggle",
+        "properties": ["transform", "opacity"],
+        "durationMs": 260,
+        "interruption": "reversible-compositor-transition",
+        "reducedMotionFallback": "instant-static-nav-with-clear-active-state",
+        "expectedFunctionalOutcome": "Distinctive creative portfolio wayfinding without sacrificing keyboard or mobile usability"
+      },
+      "accessibilityRequirements": ["semantic <nav> and <a>/<button>", "full keyboard focusability", "prefers-reduced-motion disables kinetic travel"],
+      "licenseStatus": {
+        "tier": "LICENSE_UNVERIFIED",
+        "identifier": null,
+        "eligibleForCodeReuse": false,
+        "attributionRequired": true
+      },
+      "visualInspectionStatus": "METADATA_ONLY",
+      "adaptationNotes": ["Use as INSPIRATION/DESIGN_PRINCIPLE only unless per-component license is explicitly verified; re-implement cleanly with project Brand Spine tokens and reduced-motion fallbacks."],
+      "limitations": ["Metadata-only reference; license must be verified per component before any CODE_REUSE."]
+    },
+    {
+      "id": "cand-ext-hover-dev-blocked",
+      "category": "advanced-interactive",
+      "subCategory": "interactive-product-demos",
+      "name": "hover.dev Motion Reference (Code Reuse Blocked)",
+      "sourceId": "hover-dev",
+      "sourceUrl": "https://www.hover.dev/",
+      "previewUrl": null,
+      "retrievalPurpose": ["INSPIRATION"],
+      "frameworks": ["react"],
+      "dependencies": [],
+      "compatibleRegisters": ["immersive", "product-led"],
+      "designDimensions": {
+        "density": "balanced",
+        "editorialCharacter": "medium",
+        "immersion": "atmospheric",
+        "expressiveness": "experimental",
+        "operationalEfficiency": "low",
+        "geometryRegime": "soft",
+        "mediaProminence": "balanced",
+        "motionIntensity": "tier-3"
+      },
+      "interactionStates": ["default", "hover", "focus-visible", "reduced-motion"],
+      "motionCharacteristics": {
+        "class": "choreographed-optional",
+        "purpose": "High-level motion concept reference only",
+        "trigger": "pointer-or-state-change",
+        "properties": ["transform", "opacity"],
+        "durationMs": 240,
+        "interruption": "reversible",
+        "reducedMotionFallback": "instant-state-change",
+        "expectedFunctionalOutcome": "Conceptual inspiration only; never copy or redistribute code"
+      },
+      "accessibilityRequirements": ["Original implementation must enforce keyboard operability and prefers-reduced-motion"],
+      "licenseStatus": {
+        "tier": "BLOCKED",
+        "identifier": "PROPRIETARY-ALL-RIGHTS-RESERVED",
+        "eligibleForCodeReuse": false,
+        "attributionRequired": false
+      },
+      "visualInspectionStatus": "METADATA_ONLY",
+      "adaptationNotes": ["POLICY BLOCKED for CODE_REUSE, CODE_MODIFY, REDISTRIBUTE, and BUNDLE_IN_FORMFORGE. Only abstract INSPIRATION is allowed; author original code instead."],
+      "limitations": ["Blocked by Formforge license policy for any code copying or redistribution; metadata-only."]
+    }
+  ]
+}

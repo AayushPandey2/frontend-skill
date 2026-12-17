@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "6.0.0",
+  "id": "pat-responsive-layout-transformation",
+  "category": "patterns",
+  "family": "compositional-pattern",
+  "title": "Responsive Layout Transformation",
+  "summary": "Intentional cross-breakpoint structural transformation that adapts density, navigation, and media crops per viewport class.",
+  "problemSolved": "Prevents brittle desktop-shrunk mobile pages by defining how multi-column structures, tables, and chrome transform cleanly across phone, tablet, and desktop.",
+  "whenAppropriate": [
+    "All responsive web applications and content sites serving mobile, tablet, and desktop users.",
+    "Complex sections such as comparison tables, filter sidebars, and multi-column headers that cannot simply stack naively."
+  ],
+  "whenInappropriate": [
+    "Fixed-viewport embedded kiosk or print-only layouts where dynamic reflow is not used."
+  ],
+  "supportedDimensions": {
+    "density": "balanced",
+    "editorialCharacter": "medium",
+    "immersion": "functional",
+    "expressiveness": "restrained",
+    "operationalEfficiency": "standard",
+    "geometryRegime": "crisp",
+    "mediaProminence": "balanced",
+    "motionIntensity": "tier-1"
+  },
+  "surfaceRegisters": [
+    "editorial",
+    "operational",
+    "immersive",
+    "product-led",
+    "documentation"
+  ],
+  "purposes": [
+    "DESIGN_PRINCIPLE",
+    "INSPIRATION"
+  ],
+  "tags": [
+    "responsive",
+    "breakpoints",
+    "mobile-first",
+    "reflow",
+    "fluid-typography",
+    "container-queries",
+    "adaptive-layout"
+  ],
+  "frameworkSupport": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro"
+  ],
+  "dependencies": [],
+  "constraints": {
+    "minWidthPx": 320,
+    "mobileSafe": true,
+    "accessibilityNotes": "Must reflow cleanly at 320px width with zero horizontal scrolling for core reading content (WCAG 1.4.10 Reflow) and >= 44x44px touch targets.",
+    "performanceNotes": "Use fluid CSS clamp(), CSS Grid, and container queries instead of duplicate hidden DOM trees."
+  },
+  "adaptationGuidance": [
+    "Transform filter sidebars into a single 'Filters' trigger + bottom sheet/drawer on mobile rather than pushing primary content below 400px of checkboxes.",
+    "Transform wide data tables into prioritized key-value rows or horizontal scroll regions with sticky identifier columns.",
+    "Scale type and section padding fluidly with clamp() so tablet viewports feel intentional rather than cramped."
+  ],
+  "provenance": {
+    "type": "ORIGINAL_V6",
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Formforge — MIT License",
+    "sourceUrl": "https://github.com/AayushPandey2/frontend-skill",
+    "author": "Formforge"
+  },
+  "validationStatus": "accepted"
+}

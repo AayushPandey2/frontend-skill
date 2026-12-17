@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -16,7 +17,8 @@ import { loadRuleRegistry } from "../../skills/formforge/scripts/lib/policy/regi
 import { evaluatePolicy } from "../../skills/formforge/scripts/lib/policy/evaluate.mjs";
 import { validateException } from "../../skills/formforge/scripts/lib/policy/exceptions.mjs";
 
-const ROOT = path.resolve(import.meta.dirname, "../..");
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "../..");
 
 test("all 14 JSON schemas exist and compile cleanly", () => {
   const files = listSchemaFiles();

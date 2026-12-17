@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { loadRuleRegistry } from "../skills/formforge/scripts/lib/policy/registry.mjs";
 
-const REPO_ROOT = path.resolve(import.meta.dirname, "..");
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "..");
 
 export function evaluateReleaseReadiness() {
   const { bundle, byId, legacyToV5 } = loadRuleRegistry();
