@@ -416,6 +416,10 @@ function scanProjectFiles(projectRoot, customLimits = null) {
       }
 
       if (stat.isDirectory()) {
+        if (coverage.scannedFiles >= limits.maxFiles) {
+          coverage.truncatedByMaxFiles = true;
+          continue;
+        }
         walk(full, depth + 1);
         continue;
       }
@@ -871,8 +875,8 @@ function parseDesignTokenJson(file) {
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
 
   const entries = [];
-  function walkObj(obj, keyPath) {
-    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return;
+  function walkObj(obj, keyPath, depth = 0) {
+    if (depth > 64 || !obj || typeof obj !== "object" || Array.isArray(obj)) return;
     if (Object.prototype.hasOwnProperty.call(obj, "$value") || Object.prototype.hasOwnProperty.call(obj, "value")) {
       const val = obj.$value ?? obj.value;
       const type = obj.$type ?? obj.type ?? null;
@@ -897,12 +901,12 @@ function parseDesignTokenJson(file) {
           line: findJsonKeyLine(file.content, file.lineStarts, k, String(v)),
         });
       } else if (v && typeof v === "object" && !Array.isArray(v)) {
-        walkObj(v, [...keyPath, k]);
+        walkObj(v, [...keyPath, k], depth + 1);
       }
     }
   }
 
-  walkObj(parsed, []);
+  walkObj(parsed, [], 0);
   return entries.length > 0 ? entries : null;
 }
 

@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://formforge.dev/schemas/execution-state.schema.json",
+  "title": "FormforgeExecutionState",
+  "description": "Constrained JSON Schema for Formforge v6.0.0-alpha.7 durable two-agent execution state (compatible with lib/core/schema.mjs).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "projectRoot",
+    "taskId",
+    "runId",
+    "state",
+    "executionMode",
+    "workflowMode",
+    "requirements",
+    "designDirection",
+    "architectureDecisions",
+    "implementationStatus",
+    "issues",
+    "lastSuccessfulVerification",
+    "budget",
+    "pendingPatches",
+    "appliedPatches",
+    "browserEvidence",
+    "cycleHistory",
+    "humanIntervention",
+    "gitBaseline",
+    "nextRecommendedAction",
+    "stopReason",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "projectRoot": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "taskId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "INITIALIZING",
+        "PLANNING",
+        "BUILDING",
+        "BROWSER_INSPECTION",
+        "CRITIQUE_PENDING",
+        "REFINEMENT",
+        "VERIFICATION",
+        "RECOVERY",
+        "CONVERGED",
+        "PARTIALLY_COMPLETE",
+        "QUALITY_BELOW_TARGET",
+        "BUDGET_EXHAUSTED",
+        "BLOCKED",
+        "REGRESSION_HALTED"
+      ]
+    },
+    "stateHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "executionMode": {
+      "type": "string",
+      "enum": [
+        "native-concurrent",
+        "native-sequential",
+        "sequential-fallback",
+        "simulated-test"
+      ]
+    },
+    "executionModeDetails": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    },
+    "workflowMode": {
+      "type": "string",
+      "enum": [
+        "two-agent-adaptive",
+        "direct-focused"
+      ]
+    },
+    "scope": {
+      "type": ["string", "null"]
+    },
+    "budgetProfile": {
+      "type": ["string", "null"]
+    },
+    "intent": {
+      "type": ["string", "null"]
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": ["string", "object"]
+      }
+    },
+    "designDirection": {
+      "type": ["object", "string", "null"],
+      "additionalProperties": true
+    },
+    "architectureDecisions": {
+      "type": "array",
+      "items": {
+        "type": ["string", "object"]
+      }
+    },
+    "implementationStatus": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "scopedFiles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "testCommands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "runningApplication": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "lastSuccessfulVerification": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "plateauConfig": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    },
+    "pendingPatches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "appliedPatches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "browserEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "cycleHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "humanIntervention": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    },
+    "gitBaseline": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    },
+    "nextRecommendedAction": {
+      "type": ["string", "null"]
+    },
+    "stopReason": {
+      "type": ["string", "null"]
+    },
+    "lastCheckpointId": {
+      "type": ["string", "null"]
+    },
+    "sealed": {
+      "type": "boolean"
+    },
+    "sealPath": {
+      "type": ["string", "null"]
+    },
+    "createdAt": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "updatedAt": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}

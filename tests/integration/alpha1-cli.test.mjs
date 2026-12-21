@@ -12,10 +12,7 @@ const REPO_ROOT = path.resolve(TEST_DIR, "../..");
 const FF_BIN = path.join(REPO_ROOT, "skills/formforge/scripts/ff.mjs");
 const ROOT_FORWARDER = path.join(REPO_ROOT, "scripts/formforge.mjs");
 
-const UNAVAILABLE_COMMANDS = {
-  verify: "v6.0.0-alpha.5",
-  handoff: "v6.0.0-alpha.6",
-};
+const UNAVAILABLE_OPERATIONS = [];
 
 function runSubprocess(entry, args, cwd = REPO_ROOT) {
   return spawnSync(process.execPath, [entry, ...args], {
@@ -48,7 +45,7 @@ describe("Formforge v6.0.0-alpha.1 CLI foundation integration (compatible with a
         const env = parseAndValidateEnvelope(res);
         assert.equal(env.ok, true);
         assert.equal(env.command, "help");
-        assert.equal(env.data.version, "6.0.0-alpha.4");
+        assert.equal(env.data.version, "6.0.0-rc.1");
         assert.equal(env.data.commands.length, 9);
       }
 
@@ -58,7 +55,7 @@ describe("Formforge v6.0.0-alpha.1 CLI foundation integration (compatible with a
       const verEnv = parseAndValidateEnvelope(ver);
       assert.equal(verEnv.ok, true);
       assert.equal(verEnv.command, "version");
-      assert.equal(verEnv.data.version, "6.0.0-alpha.4");
+      assert.equal(verEnv.data.version, "6.0.0-rc.1");
       assert.equal(verEnv.data.schemaVersion, "1.1.0");
     });
 
@@ -66,17 +63,17 @@ describe("Formforge v6.0.0-alpha.1 CLI foundation integration (compatible with a
       const help = runSubprocess(entry, ["--help", "--json=false"]);
       assert.equal(help.status, 0);
       assert.equal(help.stderr, "");
-      assert.match(help.stdout, /Formforge CLI v6\.0\.0-alpha\.4/);
+      assert.match(help.stdout, /Formforge CLI v6\.0\.0-rc\.1/);
 
       const ver = runSubprocess(entry, ["--version", "--json=false"]);
       assert.equal(ver.status, 0);
       assert.equal(ver.stderr, "");
-      assert.match(ver.stdout, /6\.0\.0-alpha\.4/);
+      assert.match(ver.stdout, /6\.0\.0-rc\.1/);
 
-      const unavail = runSubprocess(entry, ["verify", "--json=false"]);
+      const unavail = runSubprocess(entry, ["handoff", "status", "--project", os.tmpdir(), "--json=false"]);
       assert.equal(unavail.status, 3);
       assert.equal(unavail.stdout, "");
-      assert.match(unavail.stderr, /NOT_IMPLEMENTED_IN_MILESTONE/);
+      assert.match(unavail.stderr, /MISSING_SESSION/);
     });
 
     it(`${label}: returns BAD_ARGS (exit 2) for unknown commands and invalid flags`, () => {
@@ -89,18 +86,15 @@ describe("Formforge v6.0.0-alpha.1 CLI foundation integration (compatible with a
       }
     });
 
-    it(`${label}: returns NOT_IMPLEMENTED_IN_MILESTONE (exit 3) for unavailable future commands`, () => {
-      for (const [cmd, milestone] of Object.entries(UNAVAILABLE_COMMANDS)) {
-        const res = runSubprocess(entry, [cmd]);
-        assert.equal(res.status, 3);
-        assert.equal(res.stderr, "");
-        const env = parseAndValidateEnvelope(res);
-        assert.equal(env.ok, false);
-        assert.equal(env.command, cmd);
-        assert.equal(env.data.error.code, "NOT_IMPLEMENTED_IN_MILESTONE");
-        assert.equal(env.data.availability, "UNAVAILABLE_IN_MILESTONE");
-        assert.equal(env.data.plannedMilestone, milestone);
-      }
+    it(`${label}: returns MISSING_SESSION (exit 3) for handoff status without session (0 unavailable top-level ops)`, () => {
+      assert.equal(UNAVAILABLE_OPERATIONS.length, 0);
+      const res = runSubprocess(entry, ["handoff", "status", "--project", os.tmpdir()]);
+      assert.equal(res.status, 3);
+      assert.equal(res.stderr, "");
+      const env = parseAndValidateEnvelope(res);
+      assert.equal(env.ok, false);
+      assert.equal(env.command, "handoff");
+      assert.equal(env.data.error.code, "MISSING_SESSION");
     });
   }
 
@@ -112,7 +106,7 @@ describe("Formforge v6.0.0-alpha.1 CLI foundation integration (compatible with a
       const res = runSubprocess(linkPath, ["--version"], tmpDir);
       assert.equal(res.status, 0);
       const env = parseAndValidateEnvelope(res);
-      assert.equal(env.data.version, "6.0.0-alpha.4");
+      assert.equal(env.data.version, "6.0.0-rc.1");
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
@@ -122,7 +116,7 @@ describe("Formforge v6.0.0-alpha.1 CLI foundation integration (compatible with a
     const url = pathToFileURL(FF_BIN).href;
     const res = spawnSync(
       process.execPath,
-      ["--input-type=module", "-e", `import * as cli from ${JSON.stringify(url)}; if (cli.CLI_VERSION !== "6.0.0-alpha.4") process.exit(9);`],
+      ["--input-type=module", "-e", `import * as cli from ${JSON.stringify(url)}; if (cli.CLI_VERSION !== "6.0.0-rc.1") process.exit(9);`],
       { cwd: REPO_ROOT, encoding: "utf8" },
     );
     assert.equal(res.status, 0);

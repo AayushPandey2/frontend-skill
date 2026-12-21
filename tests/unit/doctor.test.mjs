@@ -31,10 +31,11 @@ function makeExecutableFile(filePath, content = "#!/bin/sh\nexit 0\n") {
   return filePath;
 }
 
-test("providers.json preserves adapters/providers.json metadata and separates documented vs runtime capabilities", () => {
-  const legacyProviders = JSON.parse(
-    fs.readFileSync(path.join(REPO_ROOT, "adapters", "providers.json"), "utf8"),
-  );
+test("providers.json preserves consolidated host metadata and separates documented vs runtime capabilities", () => {
+  const legacyPath = path.join(REPO_ROOT, "adapters", "providers.json");
+  const legacyProviders = fs.existsSync(legacyPath)
+    ? JSON.parse(fs.readFileSync(legacyPath, "utf8"))
+    : null;
   const policyProviders = JSON.parse(
     fs.readFileSync(
       path.join(SKILL_ROOT, "assets", "policy", "providers.json"),
@@ -59,13 +60,17 @@ test("providers.json preserves adapters/providers.json metadata and separates do
   assert.ok(policyProviders.assetProviders.cliEncoders);
 
   for (const providerId of ["codex", "claude", "gemini", "copilot", "generic"]) {
-    const legacy = legacyProviders[providerId];
     const current = policyProviders.hosts[providerId];
     assert.ok(current, `Missing provider ${providerId}`);
-    assert.equal(current.documentedConventions.event, legacy.event);
-    assert.equal(current.documentedConventions.capability, legacy.capability);
-    if (legacy.source) {
-      assert.equal(current.documentedConventions.source, legacy.source);
+    assert.equal(Object.prototype.hasOwnProperty.call(current.documentedConventions, "event"), true, `Missing documentedConventions.event on ${providerId}`);
+    assert.equal(Object.prototype.hasOwnProperty.call(current.documentedConventions, "capability"), true, `Missing documentedConventions.capability on ${providerId}`);
+    if (legacyProviders?.[providerId]) {
+      const legacy = legacyProviders[providerId];
+      assert.equal(current.documentedConventions.event, legacy.event);
+      assert.equal(current.documentedConventions.capability, legacy.capability);
+      if (legacy.source) {
+        assert.equal(current.documentedConventions.source, legacy.source);
+      }
     }
     assert.equal(current.runtimeObservation.autoDetectSupported, false);
     assert.equal(current.runtimeObservation.defaultCapabilityStatus, "UNKNOWN");
@@ -126,15 +131,16 @@ test("runDoctor reports runtime inspection, bundle integrity, native APIs, and a
       "tokens",
       "discover",
       "assets",
-    ]) {
-      assert.equal(report.commands[implemented], "IMPLEMENTED");
-    }
-    for (const unimplemented of [
       "verify",
       "handoff",
     ]) {
-      assert.equal(report.commands[unimplemented], "UNAVAILABLE_IN_MILESTONE");
+      assert.equal(report.commands[implemented], "IMPLEMENTED");
     }
+    assert.equal(report.commandOperations?.verify?.exportPatch, "IMPLEMENTED");
+    assert.equal(report.commandOperations?.handoff?.applyPatch, "IMPLEMENTED");
+    assert.equal(report.commandOperations?.handoff?.init, "IMPLEMENTED");
+    assert.equal(report.commandOperations?.handoff?.evaluate, "IMPLEMENTED");
+    assert.equal(report.commandOperations?.handoff?.resume, "IMPLEMENTED");
   } finally {
     fs.rmSync(tmpProject, { recursive: true, force: true });
   }

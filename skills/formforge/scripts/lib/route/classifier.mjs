@@ -627,22 +627,22 @@ function buildContextPlan({
  */
 function selectRecommendedCommands({ primaryIntent, scopeId, readOnly }) {
   if (readOnly || primaryIntent === "audit") {
-    return ["ff doctor", "ff assets audit"];
+    return ["ff doctor", "ff assets audit", "ff verify"];
   }
   if (scopeId === "bugfix") {
     return ["ff extract"];
   }
   if (primaryIntent === "build") {
-    return ["ff discover search", "ff direction diverge", "ff direction compose", "ff tokens generate", "ff tokens verify", "ff assets audit"];
+    return ["ff discover search", "ff direction diverge", "ff direction compose", "ff tokens generate", "ff tokens verify", "ff assets audit", "ff verify"];
   }
   if (primaryIntent === "redesign") {
-    return ["ff extract", "ff discover search", "ff direction diverge", "ff direction compose", "ff tokens generate", "ff tokens verify", "ff assets audit"];
+    return ["ff extract", "ff discover search", "ff direction diverge", "ff direction compose", "ff tokens generate", "ff tokens verify", "ff assets audit", "ff verify"];
   }
   if (primaryIntent === "component") {
-    return ["ff extract", "ff discover search", "ff tokens verify"];
+    return ["ff extract", "ff discover search", "ff tokens verify", "ff verify"];
   }
   // refine (polish / incremental)
-  return ["ff extract", "ff tokens verify"];
+  return ["ff extract", "ff tokens verify", "ff verify"];
 }
 
 export function classifyIntent(intent, { projectInspection = null } = {}) {

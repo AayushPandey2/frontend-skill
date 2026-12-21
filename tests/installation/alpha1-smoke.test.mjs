@@ -26,12 +26,12 @@ describe("Formforge distribution & isolated installation smoke (compatible with 
       const manifest = buildDistribution({ outDir: tmpOut, createTarball: true });
       assert.equal(manifest.schemaVersion, DIST_SCHEMA_VERSION);
       assert.equal(manifest.name, "formforge-skill");
-      assert.equal(manifest.version, "6.0.0-alpha.4");
-      assert.equal(manifest.tarball?.filename, "formforge-skill-6.0.0-alpha.4.tgz");
+      assert.equal(manifest.version, "6.0.0-rc.1");
+      assert.equal(manifest.tarball?.filename, "formforge-skill-6.0.0-rc.1.tgz");
       assert.ok(manifest.totalFiles > 0);
 
       assert.equal(fs.existsSync(path.join(tmpOut, "manifest.json")), true);
-      assert.equal(fs.existsSync(path.join(tmpOut, "formforge-skill-6.0.0-alpha.4.tgz")), true);
+      assert.equal(fs.existsSync(path.join(tmpOut, "formforge-skill-6.0.0-rc.1.tgz")), true);
 
       const filePaths = new Set(manifest.files.map((f) => f.path));
       for (const req of REQUIRED_PORTABLE_FILES) {
@@ -51,8 +51,8 @@ describe("Formforge distribution & isolated installation smoke (compatible with 
   it("runInstallSmoke() passes end-to-end with SHA-256 immutability verified", async () => {
     const result = await runInstallSmoke();
     assert.equal(result.ok, true, `runInstallSmoke failed: ${JSON.stringify(result.errors)}`);
-    assert.equal(result.milestone, "v6.0.0-alpha.4");
-    assert.equal(result.version, "6.0.0-alpha.4");
+    assert.equal(result.milestone, "v6.0.0-rc.1");
+    assert.equal(result.version, "6.0.0-rc.1");
     assert.equal(result.immutable, true);
     assert.deepEqual(result.errors, []);
     assert.ok(result.extractedFileCount > 0);
@@ -88,7 +88,7 @@ describe("Formforge distribution & isolated installation smoke (compatible with 
     assert.equal(res.status, 0, `install-smoke.mjs failed: ${res.stdout}\n${res.stderr}`);
     const parsed = JSON.parse(res.stdout);
     assert.equal(parsed.ok, true);
-    assert.equal(parsed.milestone, "v6.0.0-alpha.4");
+    assert.equal(parsed.milestone, "v6.0.0-rc.1");
     assert.equal(parsed.immutable, true);
   });
 });

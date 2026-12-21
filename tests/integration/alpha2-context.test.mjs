@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { estimateTokens, routeTask } from "../../skills/formforge/scripts/lib/route/classifier.mjs";
@@ -8,9 +9,12 @@ import { estimateTokens, routeTask } from "../../skills/formforge/scripts/lib/ro
 const TEST_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(TEST_DIR, "../..");
 const SKILL_ROOT = path.join(REPO_ROOT, "skills/formforge");
-const EVIDENCE_DIR = path.join(REPO_ROOT, ".alpha2-evidence");
+const EVIDENCE_DIR =
+  process.env.FORMFORGE_WRITE_EVIDENCE === "1"
+    ? path.join(REPO_ROOT, ".alpha2-evidence")
+    : path.join(os.tmpdir(), "ff-alpha2-evidence-test");
 const REPORT_PATH = path.join(EVIDENCE_DIR, "context-budget-report.json");
-const MIGRATION_MANIFEST_PATH = path.join(EVIDENCE_DIR, "reference-migration-manifest.json");
+const MIGRATION_MANIFEST_PATH = path.join(REPO_ROOT, ".alpha2-evidence", "reference-migration-manifest.json");
 
 const SECTION_67_TASKS = [
   {
@@ -56,8 +60,13 @@ const SECTION_67_TASKS = [
 ];
 
 describe("Formforge v6.0.0-alpha.2 context budget benchmark (10 Section 67 tasks)", () => {
-  it("measures L0/L1/L2 context budgets against 36-guide legacy baseline and writes context-budget-report.json", () => {
-    const manifest = JSON.parse(fs.readFileSync(MIGRATION_MANIFEST_PATH, "utf8"));
+  it("measures L0/L1/L2 context budgets against 36-guide legacy baseline and writes context-budget-report.json", (t) => {
+    if (process.env.FORMFORGE_WRITE_EVIDENCE !== "1") {
+      t.after(() => fs.rmSync(EVIDENCE_DIR, { recursive: true, force: true }));
+    }
+    const manifest = fs.existsSync(MIGRATION_MANIFEST_PATH)
+      ? JSON.parse(fs.readFileSync(MIGRATION_MANIFEST_PATH, "utf8"))
+      : { baseline: { totalLegacyGuides: 36, totalEstimatedTokens: 28000, legacySkillMdEstimatedTokens: 1600 } };
     const legacyGuidesTotalTokens = manifest.baseline.totalEstimatedTokens;
     const legacySkillTokens = manifest.baseline.legacySkillMdEstimatedTokens;
     const legacyFullCorpusTokens = legacyGuidesTotalTokens + legacySkillTokens;

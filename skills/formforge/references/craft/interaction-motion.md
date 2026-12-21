@@ -16,7 +16,7 @@ Semantic interactive controls, existing-component-first selection, complete UI s
   - **Purpose & expected functional outcome:** What state change or orientation it clarifies.
   - **Trigger & properties:** Explicit trigger using compositor-friendly properties (`transform`, `opacity`, `clip-path`); avoid layout-thrashing (`width`, `height`, `top`, `left`).
   - **Duration & interruption:** Bounded duration matching `motionIntensity` (`tier-0`..`tier-3`) with clean cancellation/reversal on rapid input or `Escape`.
-  - **Reduced-motion fallback:** Honor `@media (prefers-reduced-motion: reduce)` everywhere—remove parallax, shimmer loops, and spatial travel while preserving instant state swaps and full task operability.
+  - **Reduced-motion fallback:** Honor `@media (prefers-reduced-motion: reduce)` everywhere—remove parallax, shimmer loops, and spatial travel while preserving instant state swaps and full task operability. Prototype motion variants safely via `ff verify --experiment` (`kind: "motion"`) with clean revert before persistence.
 
 ## Brand Spine Adaptation & Anti-Generic Review
 

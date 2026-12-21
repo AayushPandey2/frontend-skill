@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relayline — Pricing Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html">Relayline</a>
+      <nav aria-label="Primary">
+        <a id="nav-overview" href="index.html">Overview</a>
+        <a id="nav-pricing" href="pricing.html" aria-current="page">Pricing</a>
+        <a id="nav-docs" href="docs.html">Docs</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container section">
+    <h1>Transparent seat-based pricing</h1>
+    <p class="lead">Estimate monthly cost based on active engineering seats ($29 per seat).</p>
+    <div class="calc-card">
+      <label for="seat-slider">Engineering seats: <strong id="seat-count">10</strong></label>
+      <input id="seat-slider" type="range" min="1" max="50" value="10">
+      <p class="total">Monthly total: <strong id="monthly-total">$290</strong></p>
+    </div>
+  </main>
+  <footer class="container footer"><p>Relayline Infrastructure · Pricing</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>

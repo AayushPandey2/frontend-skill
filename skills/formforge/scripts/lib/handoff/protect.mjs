@@ -1,0 +1,1901 @@
+/**
+ * Target protection, CSS payload safety, static patchability classification,
+ * and deterministic Patch Proposal export/validation for Formforge v6.0.0-alpha.6.
+ *
+ * - Zero third-party dependencies (Node.js >=18.18.0 ESM built-ins only).
+ * - Never imports lib/surgery/*.
+ * - Read-only classification and validation (writes only when exportPatchProposal
+ *   is explicitly asked to persist an artifact).
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { EXIT_CODES, FormforgeError, badArgs } from "../core/errors.mjs";
+import { hashBufferSha256, hashFileSha256, writeJsonAtomic } from "../core/io.mjs";
+import {
+  assertNotInSkillRoot,
+  assertWritableProjectPath,
+  canonicalizeTargetPath,
+  getRuntimePaths,
+  isPathInside,
+  resolveProjectRoot,
+  safeSlug,
+} from "../core/paths.mjs";
+import { inspectProject, EXCLUDED_DIRS } from "../route/project-inspector.mjs";
+import {
+  evaluateAssetLicense,
+  loadLicensePolicy,
+  loadSourceRegistry,
+} from "../assets/license-gate.mjs";
+
+export const PATCHABILITY_CLASSES = Object.freeze({
+  DIRECT_TOKEN: "DIRECT_TOKEN",
+  DIRECT_CSS: "DIRECT_CSS",
+  FRAMEWORK_SOURCE: "FRAMEWORK_SOURCE",
+  BUILDER_HANDOFF_REQUIRED: "BUILDER_HANDOFF_REQUIRED",
+  UNSAFE_TO_PERSIST: "UNSAFE_TO_PERSIST",
+});
+
+export const ELIGIBLE_PATCHABILITY_CLASSES = new Set([
+  PATCHABILITY_CLASSES.DIRECT_TOKEN,
+  PATCHABILITY_CLASSES.DIRECT_CSS,
+]);
+
+export const APPROVED_RUNTIME_FONT_CDNS = Object.freeze([
+  "fonts.googleapis.com",
+  "fonts.gstatic.com",
+  "api.fontshare.com",
+  "cdn.fontshare.com",
+]);
+
+const APPROVED_FONT_CDN_SET = new Set(APPROVED_RUNTIME_FONT_CDNS);
+
+const PROTECTED_DIR_SEGMENTS = new Set([
+  ".git",
+  ".formforge",
+  "node_modules",
+  "dist",
+  "build",
+  "out",
+  ".output",
+  ".next",
+  ".nuxt",
+  ".svelte-kit",
+  ".astro",
+  "coverage",
+  "scripts",
+]);
+
+const PROTECTED_SENSITIVE_DIR_SEGMENTS = new Set([
+  "auth",
+  "secrets",
+  "credentials",
+]);
+
+const PROTECTED_BASENAME_PATTERNS = [
+  /^\.env(?:\..*)?$/i,
+  /^auth(?:\.[^/]+)?$/i,
+  /^secrets?(?:\.[^/]+)?$/i,
+  /^credentials?(?:\.[^/]+)?$/i,
+  /^\.npmrc$/i,
+  /^\.netrc$/i,
+  /^id_rsa(?:\..*)?$/i,
+  /\.(?:pem|key|p12|pfx)$/i,
+  /^package\.json$/i,
+  /^package-lock\.json$/i,
+  /^pnpm-lock\.yaml$/i,
+  /^yarn\.lock$/i,
+  /^bun\.lockb?$/i,
+  /^tsconfig(?:\.[^/]+)?\.json$/i,
+  /^(?:vite|next|nuxt|svelte|astro|webpack|rollup|tailwind|postcss)\.config\.(?:js|mjs|cjs|ts)$/i,
+  /\.(?:sh|bash|zsh|ps1|bat|cmd)$/i,
+];
+
+const GENERATED_CSS_BASENAME_PATTERNS = [
+  /\.min\.css$/i,
+  /\.bundle\.css$/i,
+  /\.generated\.css$/i,
+  /-generated\.css$/i,
+];
+
+const FRAMEWORK_STYLE_EXTENSIONS = new Set([
+  ".scss",
+  ".sass",
+  ".less",
+  ".tsx",
+  ".jsx",
+  ".vue",
+  ".svelte",
+  ".astro",
+  ".ts",
+  ".js",
+  ".mjs",
+  ".cjs",
+]);
+
+const SHA256_HEX_RE = /^[a-f0-9]{64}$/;
+
+/**
+ * Normalize a relative path to POSIX forward slashes.
+ * @param {string} p
+ * @returns {string}
+ */
+function toPosix(p) {
+  return p.split(path.sep).join("/");
+}
+
+/**
+ * Check whether an object is a non-null plain object.
+ * @param {unknown} v
+ * @returns {boolean}
+ */
+function isPlainObject(v) {
+  return v !== null && typeof v === "object" && !Array.isArray(v);
+}
+
+/**
+ * Normalize selector whitespace for deterministic structural comparison.
+ * @param {string} selector
+ * @returns {string}
+ */
+function normalizeSelector(selector) {
+  return String(selector || "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*([>+~,])\s*/g, "$1")
+    .trim();
+}
+
+/**
+ * Normalize a list or userPins object of project-relative paths into a Set of POSIX relative paths.
+ * @param {string} projectRoot
+ * @param {unknown} listOrPins
+ * @returns {Set<string>}
+ */
+function normalizeProtectedPathSet(projectRoot, listOrPins) {
+  const out = new Set();
+  if (!listOrPins) return out;
+
+  const items = [];
+  if (Array.isArray(listOrPins) || listOrPins instanceof Set) {
+    for (const item of listOrPins) {
+      if (typeof item === "string" && item.trim()) items.push(item.trim());
+    }
+  } else if (isPlainObject(listOrPins)) {
+    for (const [k, v] of Object.entries(listOrPins)) {
+      if (typeof k === "string" && (k.includes("/") || k.includes("."))) items.push(k);
+      if (typeof v === "string" && (v.includes("/") || v.includes("."))) items.push(v);
+      if (Array.isArray(v)) {
+        for (const sub of v) {
+          if (typeof sub === "string" && sub.trim()) items.push(sub.trim());
+        }
+      }
+    }
+  }
+
+  for (const raw of items) {
+    const candidate = path.isAbsolute(raw) ? raw : path.resolve(projectRoot, raw);
+    const canonical = canonicalizeTargetPath(candidate);
+    if (isPathInside(projectRoot, canonical, { resolveSymlinks: true })) {
+      out.add(toPosix(path.relative(projectRoot, canonical)));
+    }
+  }
+  return out;
+}
+
+/**
+ * Check if a CSS file's header/content indicates generated build output.
+ * @param {string} content
+ * @returns {boolean}
+ */
+function hasGeneratedCssMarkers(content) {
+  const head = content.slice(0, 1024);
+  if (/\/\*\s*(?:generated by|do not edit|@generated|auto-generated)/i.test(head)) {
+    return true;
+  }
+  if (/\/\*!\s*tailwindcss\s+v/i.test(head)) {
+    return true;
+  }
+  if (/\/\*#\s*sourceMappingURL=/i.test(content.slice(-1024))) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Enforce project root containment, symlink-escape blocking, skill immutability,
+ * protected-file exclusions, generated build CSS blocking, and explicit allowlists.
+ *
+ * Throws FormforgeError with exitCode 3 for PATH_OUTSIDE_PROJECT or SKILL_IMMUTABILITY_VIOLATION.
+ * Returns { allowed: false, protected: true, code, ... } for protected/disallowed targets.
+ *
+ * @param {{
+ *   projectDir: string,
+ *   targetPath: string,
+ *   protectedFiles?: string[] | Set<string> | Record<string, unknown>,
+ *   allowedFiles?: string[] | Set<string> | null,
+ * }} options
+ */
+export function checkTargetProtection({
+  projectDir,
+  targetPath,
+  protectedFiles = [],
+  allowedFiles = null,
+} = {}) {
+  if (typeof targetPath !== "string" || targetPath.trim().length === 0) {
+    throw badArgs("checkTargetProtection requires a non-empty targetPath", { targetPath });
+  }
+
+  const projectRoot = resolveProjectRoot(projectDir);
+  const candidate = path.isAbsolute(targetPath)
+    ? targetPath
+    : path.resolve(projectRoot, targetPath);
+
+  // Enforces SKILL_IMMUTABILITY_VIOLATION (exit 3) and PATH_OUTSIDE_PROJECT (exit 3), including symlink escapes.
+  assertNotInSkillRoot(candidate);
+  const canonicalPath = assertWritableProjectPath(projectRoot, candidate);
+  const relativePath = toPosix(path.relative(projectRoot, canonicalPath));
+
+  if (!relativePath || relativePath === ".") {
+    return {
+      allowed: false,
+      protected: true,
+      code: "PROTECTED_PROJECT_ROOT",
+      protectionCategory: "project-root",
+      reason: "Target path resolves to project root directory instead of a writable file.",
+      canonicalPath,
+      relativePath: ".",
+    };
+  }
+
+  const segments = relativePath.split("/");
+  const baseName = segments[segments.length - 1];
+  const dirSegments = segments.slice(0, -1);
+
+  if (dirSegments.some((seg) => seg === ".formforge")) {
+    return {
+      allowed: false,
+      protected: true,
+      code: "PROTECTED_WORKSPACE",
+      protectionCategory: "formforge-workspace",
+      reason: `Refusing to patch Formforge runtime workspace path "${relativePath}".`,
+      canonicalPath,
+      relativePath,
+    };
+  }
+
+  if (dirSegments.some((seg) => PROTECTED_DIR_SEGMENTS.has(seg))) {
+    return {
+      allowed: false,
+      protected: true,
+      code: "PROTECTED_BUILD_OR_VENDOR",
+      protectionCategory: "build-or-vendor",
+      reason: `Target "${relativePath}" lies inside a protected build, vendor, or script directory.`,
+      canonicalPath,
+      relativePath,
+    };
+  }
+
+  if (dirSegments.some((seg) => PROTECTED_SENSITIVE_DIR_SEGMENTS.has(seg.toLowerCase()))) {
+    return {
+      allowed: false,
+      protected: true,
+      code: "PROTECTED_SENSITIVE_FILE",
+      protectionCategory: "auth-or-secrets",
+      reason: `Target "${relativePath}" lies inside a protected auth or secrets directory.`,
+      canonicalPath,
+      relativePath,
+    };
+  }
+
+  if (PROTECTED_BASENAME_PATTERNS.some((re) => re.test(baseName))) {
+    return {
+      allowed: false,
+      protected: true,
+      code: "PROTECTED_FILE",
+      protectionCategory: "sensitive-or-manifest",
+      reason: `Target "${relativePath}" matches a protected config, script, env, auth, or manifest pattern.`,
+      canonicalPath,
+      relativePath,
+    };
+  }
+
+  if (GENERATED_CSS_BASENAME_PATTERNS.some((re) => re.test(baseName))) {
+    return {
+      allowed: false,
+      protected: true,
+      code: "GENERATED_BUILD_CSS",
+      protectionCategory: "generated-css",
+      reason: `Target "${relativePath}" is a generated or minified CSS build artifact.`,
+      canonicalPath,
+      relativePath,
+    };
+  }
+
+  if (baseName.toLowerCase().endsWith(".css") && fs.existsSync(canonicalPath)) {
+    try {
+      const stat = fs.lstatSync(canonicalPath);
+      if (stat.isFile() && !stat.isSymbolicLink()) {
+        const content = fs.readFileSync(canonicalPath, "utf8");
+        if (hasGeneratedCssMarkers(content)) {
+          return {
+            allowed: false,
+            protected: true,
+            code: "GENERATED_BUILD_CSS",
+            protectionCategory: "generated-css",
+            reason: `Target "${relativePath}" contains generated CSS build markers or source maps.`,
+            canonicalPath,
+            relativePath,
+          };
+        }
+      }
+    } catch {
+      // Unreadable file will be handled downstream
+    }
+  }
+
+  const explicitProtected = normalizeProtectedPathSet(projectRoot, protectedFiles);
+  if (explicitProtected.has(relativePath)) {
+    return {
+      allowed: false,
+      protected: true,
+      code: "PROTECTED_USER_PIN_OR_RULE",
+      protectionCategory: "explicit-protected",
+      reason: `Target "${relativePath}" is explicitly protected (userPins or protectedFiles).`,
+      canonicalPath,
+      relativePath,
+    };
+  }
+
+  if (allowedFiles !== null && allowedFiles !== undefined) {
+    const allowedSet = normalizeProtectedPathSet(projectRoot, allowedFiles);
+    if (!allowedSet.has(relativePath)) {
+      return {
+        allowed: false,
+        protected: false,
+        code: "TARGET_NOT_ALLOWED",
+        protectionCategory: "allowlist",
+        reason: `Target "${relativePath}" is outside the explicit allowedFiles scope.`,
+        canonicalPath,
+        relativePath,
+      };
+    }
+  }
+
+  return {
+    allowed: true,
+    protected: false,
+    code: null,
+    protectionCategory: null,
+    reason: null,
+    canonicalPath,
+    relativePath,
+  };
+}
+
+/**
+ * Validate CSS replacement text against script injection, arbitrary JS,
+ * unapproved external hotlinks, and Formforge blocked policy domains.
+ *
+ * @param {string} replacementText
+ * @param {{ siteOrigin?: string | null }} [options]
+ * @returns {{ valid: boolean, violations: Array<{ code: string, message: string, url?: string }> }}
+ */
+export function validatePatchCssContent(replacementText, { siteOrigin = null } = {}) {
+  const violations = [];
+  if (typeof replacementText !== "string") {
+    return {
+      valid: false,
+      violations: [{ code: "INVALID_CSS_TYPE", message: "CSS replacement text must be a string." }],
+    };
+  }
+
+  let normalizedSiteOrigin = null;
+  if (typeof siteOrigin === "string" && siteOrigin.trim().length > 0) {
+    try {
+      normalizedSiteOrigin = new URL(siteOrigin.trim()).origin;
+    } catch {
+      normalizedSiteOrigin = null;
+    }
+  }
+
+  if (/<\s*\/?\s*script\b/i.test(replacementText) || /<\s*script/i.test(replacementText)) {
+    violations.push({
+      code: "UNSAFE_CSS_SCRIPT_TAG",
+      message: "CSS replacement contains a forbidden <script> tag.",
+    });
+  }
+
+  if (/<\s*\/?\s*(?:iframe|object|embed|svg|style|link|meta)\b/i.test(replacementText)) {
+    violations.push({
+      code: "UNSAFE_CSS_HTML_TAG",
+      message: "CSS replacement contains a forbidden HTML element.",
+    });
+  }
+
+  if (/j\s*a\s*v\s*a\s*s\s*c\s*r\s*i\s*p\s*t\s*:/i.test(replacementText)) {
+    violations.push({
+      code: "UNSAFE_CSS_JAVASCRIPT_URI",
+      message: "CSS replacement contains a forbidden javascript: URI.",
+    });
+  }
+
+  if (/v\s*b\s*s\s*c\s*r\s*i\s*p\s*t\s*:/i.test(replacementText)) {
+    violations.push({
+      code: "UNSAFE_CSS_VBSCRIPT_URI",
+      message: "CSS replacement contains a forbidden vbscript: URI.",
+    });
+  }
+
+  if (/data\s*:\s*text\/html/i.test(replacementText)) {
+    violations.push({
+      code: "UNSAFE_CSS_DATA_HTML",
+      message: "CSS replacement contains a forbidden data:text/html URI.",
+    });
+  }
+
+  if (/expression\s*\(/i.test(replacementText)) {
+    violations.push({
+      code: "UNSAFE_CSS_EXPRESSION",
+      message: "CSS replacement contains a forbidden CSS expression().",
+    });
+  }
+
+  if (/-moz-binding\s*:/i.test(replacementText) || /\bbehavior\s*:/i.test(replacementText)) {
+    violations.push({
+      code: "UNSAFE_CSS_BINDING",
+      message: "CSS replacement contains a forbidden script-binding property.",
+    });
+  }
+
+  if (/@import\b/i.test(replacementText)) {
+    violations.push({
+      code: "UNSAFE_CSS_AT_IMPORT",
+      message: "CSS replacement must not introduce @import directives.",
+    });
+  }
+
+  const policy = loadLicensePolicy();
+  const registry = loadSourceRegistry();
+
+  const validateUrlReference = (rawUrl) => {
+    const cleaned = String(rawUrl || "").trim();
+    if (!cleaned) return;
+    if (cleaned.startsWith("#")) return;
+    if (/^data:image\/(?:png|jpeg|jpg|webp|avif|gif|x-icon);base64,/i.test(cleaned)) return;
+    if (/^data:font\/(?:woff2|woff|ttf|otf);base64,/i.test(cleaned)) return;
+    if (/^data:/i.test(cleaned)) {
+      violations.push({
+        code: "UNSAFE_CSS_DATA_URI",
+        message: `Disallowed data: URI in CSS replacement: "${cleaned.slice(0, 64)}"`,
+        url: cleaned,
+      });
+      return;
+    }
+
+    if (cleaned.startsWith("//")) {
+      const candidate = `https:${cleaned}`;
+      try {
+        const parsed = new URL(candidate);
+        const lic = evaluateAssetLicense(
+          {
+            id: "css-patch-url",
+            category: "other",
+            source: { type: "external", sourceUrl: parsed.href, assetUrl: parsed.href },
+            license: { status: "VERIFIED", tier: "PERMISSIVE_OSS" },
+          },
+          { intendedUsage: "WEBSITE_ASSET", policy, registry },
+        );
+        if (!lic.allowed) {
+          violations.push({
+            code: lic.code || "POLICY_SOURCE_BLOCKED",
+            message: lic.reasons?.[0] || `Blocked domain in CSS URL: ${parsed.hostname}`,
+            url: cleaned,
+          });
+          return;
+        }
+      } catch {
+        // Fall through to external hotlink rejection
+      }
+      violations.push({
+        code: "EXTERNAL_HOTLINK_BLOCKED",
+        message: `Protocol-relative external URL is blocked in CSS patch: "${cleaned}"`,
+        url: cleaned,
+      });
+      return;
+    }
+
+    const schemeMatch = cleaned.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/);
+    if (schemeMatch) {
+      const scheme = schemeMatch[1].toLowerCase();
+      if (scheme !== "http" && scheme !== "https") {
+        violations.push({
+          code: "UNSAFE_URL_SCHEME",
+          message: `Disallowed URL scheme "${scheme}:" in CSS patch.`,
+          url: cleaned,
+        });
+        return;
+      }
+
+      let parsed;
+      try {
+        parsed = new URL(cleaned);
+      } catch {
+        violations.push({
+          code: "INVALID_CSS_URL",
+          message: `Malformed URL in CSS patch: "${cleaned}"`,
+          url: cleaned,
+        });
+        return;
+      }
+
+      const host = parsed.hostname.toLowerCase();
+
+      // Check Formforge explicit source policy (blocks undraw.co, hover.dev, etc.)
+      const lic = evaluateAssetLicense(
+        {
+          id: "css-patch-url",
+          category: "other",
+          source: { type: "external", sourceUrl: parsed.href, assetUrl: parsed.href },
+          license: { status: "VERIFIED", tier: "PERMISSIVE_OSS" },
+        },
+        { intendedUsage: "WEBSITE_ASSET", policy, registry },
+      );
+      if (!lic.allowed) {
+        violations.push({
+          code: lic.code || "POLICY_SOURCE_BLOCKED",
+          message: lic.reasons?.[0] || `Blocked policy domain "${host}" in CSS patch.`,
+          url: cleaned,
+        });
+        return;
+      }
+
+      if (APPROVED_FONT_CDN_SET.has(host)) {
+        return;
+      }
+      if (normalizedSiteOrigin && parsed.origin === normalizedSiteOrigin) {
+        return;
+      }
+
+      violations.push({
+        code: "EXTERNAL_HOTLINK_BLOCKED",
+        message: `Unapproved external hotlink "${parsed.href}" is blocked in CSS patch.`,
+        url: cleaned,
+      });
+    }
+  };
+
+  const urlRe = /url\(\s*(?:"([^"]*)"|'([^']*)'|([^)\s"']+))\s*\)/gi;
+  let match;
+  while ((match = urlRe.exec(replacementText)) !== null) {
+    const raw = match[1] ?? match[2] ?? match[3] ?? "";
+    validateUrlReference(raw);
+  }
+
+  // Catch bare blocked policy domain URLs if embedded outside url(...)
+  const bareUrlRe = /https?:\/\/[^\s"'();]+/gi;
+  let bareMatch;
+  while ((bareMatch = bareUrlRe.exec(replacementText)) !== null) {
+    validateUrlReference(bareMatch[0]);
+  }
+
+  return {
+    valid: violations.length === 0,
+    violations,
+  };
+}
+
+/**
+ * Find the next closing brace/semicolon-aware CSS structures while ignoring comments and strings.
+ * Preserves exact UTF-16 character offsets in the source string.
+ *
+ * @param {string} cssText
+ */
+export function parseCssStatic(cssText) {
+  const declarations = [];
+  const atRules = [];
+  const n = cssText.length;
+  let i = 0;
+
+  const skipWsAndComments = () => {
+    while (i < n) {
+      const ch = cssText[i];
+      if (/\s/.test(ch)) {
+        i += 1;
+        continue;
+      }
+      if (ch === "/" && cssText[i + 1] === "*") {
+        const end = cssText.indexOf("*/", i + 2);
+        i = end === -1 ? n : end + 2;
+        continue;
+      }
+      break;
+    }
+  };
+
+  const readString = (quote) => {
+    i += 1;
+    while (i < n) {
+      if (cssText[i] === "\\") {
+        i += 2;
+        continue;
+      }
+      if (cssText[i] === quote) {
+        i += 1;
+        return;
+      }
+      i += 1;
+    }
+  };
+
+  /**
+   * Parse declarations inside `{ ... }` when inside a selector rule or `@theme` block.
+   */
+  const parseBlockDeclarations = (selector, context) => {
+    while (i < n) {
+      skipWsAndComments();
+      if (i >= n) break;
+      if (cssText[i] === "}") {
+        i += 1;
+        return;
+      }
+
+      // Nested at-rule or nested selector inside block
+      if (cssText[i] === "@") {
+        parseStatement(context);
+        continue;
+      }
+
+      const declStart = i;
+      let colonIdx = -1;
+      let inNestedBlock = false;
+
+      while (i < n) {
+        const ch = cssText[i];
+        if (ch === '"' || ch === "'") {
+          readString(ch);
+          continue;
+        }
+        if (ch === "/" && cssText[i + 1] === "*") {
+          const end = cssText.indexOf("*/", i + 2);
+          i = end === -1 ? n : end + 2;
+          continue;
+        }
+        if (ch === "{") {
+          // Nested rule block (CSS nesting)
+          const nestedSel = cssText.slice(declStart, i).trim();
+          i += 1;
+          parseBlockDeclarations(`${selector} ${nestedSel}`.trim(), context);
+          inNestedBlock = true;
+          break;
+        }
+        if (ch === ":" && colonIdx === -1) {
+          colonIdx = i;
+          i += 1;
+          continue;
+        }
+        if (ch === ";" || ch === "}") {
+          const hasSemi = ch === ";";
+          const declEnd = hasSemi ? i + 1 : i;
+          if (hasSemi) i += 1;
+
+          if (colonIdx !== -1) {
+            const rawProp = cssText.slice(declStart, colonIdx).trim();
+            const rawValSlice = cssText.slice(colonIdx + 1, hasSemi ? declEnd - 1 : declEnd);
+            const rawValTrimmed = rawValSlice.trim();
+            if (rawProp && rawValTrimmed) {
+              const rawDeclaration = cssText.slice(declStart, declEnd);
+              const valStartInDecl = (colonIdx + 1 - declStart) + rawValSlice.indexOf(rawValTrimmed);
+              const valEndInDecl = valStartInDecl + rawValTrimmed.length;
+              declarations.push({
+                selector,
+                normalizedSelector: normalizeSelector(selector),
+                property: rawProp,
+                normalizedProperty: rawProp.startsWith("--") ? rawProp : rawProp.toLowerCase(),
+                value: rawValTrimmed,
+                rawDeclaration,
+                rawPrefix: rawDeclaration.slice(0, valStartInDecl),
+                rawSuffix: rawDeclaration.slice(valEndInDecl),
+                startOffset: declStart,
+                endOffset: declEnd,
+                inAtTheme: context.inAtTheme,
+                atRuleContext: context.atRuleName,
+                hasImportant: /!\s*important\b/i.test(rawValTrimmed),
+              });
+            }
+          }
+          break;
+        }
+        i += 1;
+      }
+
+      if (inNestedBlock) {
+        continue;
+      }
+    }
+  };
+
+  const parseStatement = (context) => {
+    skipWsAndComments();
+    if (i >= n) return;
+    if (cssText[i] === "}") {
+      i += 1;
+      return;
+    }
+
+    const headerStart = i;
+    while (i < n) {
+      const ch = cssText[i];
+      if (ch === '"' || ch === "'") {
+        readString(ch);
+        continue;
+      }
+      if (ch === "/" && cssText[i + 1] === "*") {
+        const end = cssText.indexOf("*/", i + 2);
+        i = end === -1 ? n : end + 2;
+        continue;
+      }
+      if (ch === ";") {
+        const stmt = cssText.slice(headerStart, i).trim();
+        if (stmt.startsWith("@")) {
+          atRules.push(stmt);
+        }
+        i += 1;
+        return;
+      }
+      if (ch === "{") {
+        const header = cssText.slice(headerStart, i).trim();
+        i += 1;
+        if (header.startsWith("@")) {
+          const ruleNameMatch = header.match(/^@([a-zA-Z0-9_-]+)/);
+          const ruleName = ruleNameMatch ? `@${ruleNameMatch[1].toLowerCase()}` : "@unknown";
+          atRules.push(header);
+          if (ruleName === "@theme") {
+            parseBlockDeclarations("@theme", { inAtTheme: true, atRuleName: "@theme" });
+          } else if (ruleName === "@media" || ruleName === "@supports" || ruleName === "@layer") {
+            while (i < n) {
+              skipWsAndComments();
+              if (i >= n) break;
+              if (cssText[i] === "}") {
+                i += 1;
+                break;
+              }
+              parseStatement({ inAtTheme: context.inAtTheme, atRuleName: ruleName });
+            }
+          } else {
+            // @keyframes, @font-face, etc. — skip declarations for direct patching safety
+            let depth = 1;
+            while (i < n && depth > 0) {
+              const c = cssText[i];
+              if (c === '"' || c === "'") {
+                readString(c);
+                continue;
+              }
+              if (c === "{") depth += 1;
+              else if (c === "}") depth -= 1;
+              i += 1;
+            }
+          }
+        } else {
+          parseBlockDeclarations(header, context);
+        }
+        return;
+      }
+      if (ch === "}") {
+        return;
+      }
+      i += 1;
+    }
+  };
+
+  while (i < n) {
+    parseStatement({ inAtTheme: false, atRuleName: null });
+  }
+
+  return { declarations, atRules };
+}
+
+/**
+ * Scan project CSS files (without following symlinks or scanning excluded dirs)
+ * and partition them into eligible plain CSS, framework style files, and protected/generated CSS.
+ *
+ * @param {string} projectRoot
+ * @param {{ protectedFiles?: any, allowedFiles?: any }} options
+ */
+function scanProjectStyleFiles(projectRoot, { protectedFiles = [], allowedFiles = null } = {}) {
+  const excludedSet = new Set(EXCLUDED_DIRS);
+  const eligibleCssFiles = [];
+  const frameworkStyleFiles = [];
+  const protectedOrGeneratedCssFiles = [];
+
+  const queue = [{ dirAbs: projectRoot, relDir: "", depth: 0 }];
+  const maxDepth = 8;
+  const maxFiles = 600;
+  let scanned = 0;
+
+  while (queue.length > 0 && scanned < maxFiles) {
+    const current = queue.shift();
+    if (!current) break;
+
+    let entries;
+    try {
+      entries = fs.readdirSync(current.dirAbs, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    entries.sort((a, b) => a.name.localeCompare(b.name));
+
+    for (const entry of entries) {
+      if (scanned >= maxFiles) break;
+      if (entry.isSymbolicLink()) continue;
+
+      const abs = path.join(current.dirAbs, entry.name);
+      const rel = current.relDir ? `${current.relDir}/${entry.name}` : entry.name;
+
+      if (entry.isDirectory()) {
+        if (excludedSet.has(entry.name)) {
+          // Track dist/build CSS if present so we can classify attempts to target it accurately
+          if (entry.name === "dist" || entry.name === "build" || entry.name === ".next") {
+            try {
+              const sub = fs.readdirSync(abs, { withFileTypes: true });
+              for (const s of sub) {
+                if (s.isFile() && s.name.toLowerCase().endsWith(".css")) {
+                  protectedOrGeneratedCssFiles.push({ relPath: `${rel}/${s.name}`, absPath: path.join(abs, s.name) });
+                }
+              }
+            } catch {
+              // Ignore unreadable build dirs
+            }
+          }
+          continue;
+        }
+        if (current.depth + 1 <= maxDepth) {
+          queue.push({ dirAbs: abs, relDir: rel, depth: current.depth + 1 });
+        }
+        continue;
+      }
+
+      if (!entry.isFile()) continue;
+      scanned += 1;
+
+      const lower = entry.name.toLowerCase();
+      const ext = path.extname(lower);
+
+      if (/\.module\.css$/i.test(lower)) {
+        frameworkStyleFiles.push({ relPath: rel, absPath: abs, kind: "css-module" });
+        continue;
+      }
+
+      if (FRAMEWORK_STYLE_EXTENSIONS.has(ext)) {
+        frameworkStyleFiles.push({ relPath: rel, absPath: abs, kind: ext.slice(1) });
+        continue;
+      }
+
+      if (ext !== ".css") continue;
+
+      const prot = checkTargetProtection({
+        projectDir: projectRoot,
+        targetPath: rel,
+        protectedFiles,
+        allowedFiles,
+      });
+
+      if (!prot.allowed) {
+        protectedOrGeneratedCssFiles.push({ relPath: rel, absPath: abs, protection: prot });
+        continue;
+      }
+
+      try {
+        const content = fs.readFileSync(abs, "utf8");
+        const parsed = parseCssStatic(content);
+        eligibleCssFiles.push({
+          relPath: rel,
+          absPath: abs,
+          content,
+          sha256: hashBufferSha256(Buffer.from(content, "utf8")),
+          parsed,
+        });
+      } catch {
+        // Ignore unreadable CSS file
+      }
+    }
+  }
+
+  return { eligibleCssFiles, frameworkStyleFiles, protectedOrGeneratedCssFiles };
+}
+
+/**
+ * Extract desired edits and classification hints from an experiment/variant input.
+ */
+function extractVariantIntent(experiment, variantId) {
+  let variant = null;
+  if (Array.isArray(experiment?.variants)) {
+    if (variantId !== undefined && variantId !== null) {
+      variant = experiment.variants.find((v) => v && (v.id === variantId || v.variantId === variantId)) || null;
+      if (!variant) {
+        throw badArgs(`Variant "${variantId}" not found in experiment`, { variantId });
+      }
+    } else if (experiment.variants.length === 1) {
+      variant = experiment.variants[0];
+    } else {
+      throw badArgs("variantId is required when experiment contains multiple variants", {
+        variantCount: experiment.variants.length,
+      });
+    }
+  } else if (isPlainObject(experiment)) {
+    variant = experiment;
+  } else {
+    throw badArgs("classifyPatchabilityAndMap requires an experiment object");
+  }
+
+  const resolvedVariantId = variant.id ?? variant.variantId ?? variantId ?? "variant-1";
+  const targetFileHint = variant.targetFile ?? experiment?.targetFile ?? null;
+  const siteOrigin = variant.siteOrigin ?? experiment?.siteOrigin ?? null;
+  const kind = variant.kind ?? variant.changeType ?? experiment?.changeType ?? null;
+
+  const isStructuralKind =
+    kind === "image-candidate" ||
+    kind === "structural" ||
+    kind === "markup" ||
+    kind === "component-swap" ||
+    kind === "dom-restructure" ||
+    kind === "non-css" ||
+    variant.markupSwap === true ||
+    typeof variant.html === "string" ||
+    typeof variant.jsx === "string" ||
+    typeof variant.tsx === "string" ||
+    (Array.isArray(variant.changes) &&
+      variant.changes.some((c) =>
+        ["structural", "markup", "image-candidate", "component-swap", "dom-restructure", "non-css"].includes(
+          c?.kind || c?.type,
+        ),
+      ));
+
+  const desiredDeclarations = [];
+  const rawCssTexts = [];
+  let hasAtThemeInVariant = false;
+  let hasTailwindDirective = false;
+  let hasImportant = false;
+  let unmappedCssSyntax = false;
+
+  if (typeof variant.css === "string" && variant.css.trim().length > 0) {
+    rawCssTexts.push(variant.css);
+    const parsedVariant = parseCssStatic(variant.css);
+    if (/@theme\b/i.test(variant.css)) hasAtThemeInVariant = true;
+    if (/@apply\b|@tailwind\b/i.test(variant.css)) hasTailwindDirective = true;
+
+    for (const decl of parsedVariant.declarations) {
+      if (decl.hasImportant) hasImportant = true;
+      if (decl.inAtTheme) hasAtThemeInVariant = true;
+      desiredDeclarations.push({
+        selector: decl.selector,
+        property: decl.property,
+        value: decl.value,
+        targetFile: targetFileHint,
+        isCustomProperty: decl.property.startsWith("--"),
+      });
+    }
+    if (parsedVariant.declarations.length === 0) {
+      unmappedCssSyntax = true;
+    }
+  }
+
+  if (isPlainObject(variant.tokens)) {
+    for (const [prop, val] of Object.entries(variant.tokens)) {
+      const valueStr = String(val);
+      rawCssTexts.push(`:root { ${prop}: ${valueStr}; }`);
+      if (/!\s*important\b/i.test(valueStr)) hasImportant = true;
+      desiredDeclarations.push({
+        selector: variant.selector ?? null,
+        property: prop,
+        value: valueStr,
+        targetFile: targetFileHint,
+        isCustomProperty: prop.startsWith("--"),
+      });
+    }
+  }
+
+  const structuredList = Array.isArray(variant.overrides)
+    ? variant.overrides
+    : Array.isArray(variant.changes)
+      ? variant.changes
+      : Array.isArray(variant.patches)
+        ? variant.patches
+        : [];
+
+  for (const item of structuredList) {
+    if (!isPlainObject(item)) continue;
+    if (typeof item.property === "string" && item.value !== undefined) {
+      const valueStr = String(item.value);
+      const sel = typeof item.selector === "string" ? item.selector : (variant.selector ?? null);
+      rawCssTexts.push(`${sel || ":root"} { ${item.property}: ${valueStr}; }`);
+      if (/!\s*important\b/i.test(valueStr)) hasImportant = true;
+      desiredDeclarations.push({
+        selector: sel,
+        property: item.property,
+        value: valueStr,
+        targetFile: item.targetFile ?? targetFileHint,
+        isCustomProperty: item.property.startsWith("--"),
+      });
+    }
+  }
+
+  return {
+    variant,
+    resolvedVariantId,
+    targetFileHint,
+    siteOrigin,
+    kind,
+    isStructuralKind,
+    desiredDeclarations,
+    rawCssText: rawCssTexts.join("\n"),
+    hasAtThemeInVariant,
+    hasTailwindDirective,
+    hasImportant,
+    unmappedCssSyntax,
+  };
+}
+
+/**
+ * Build structured builder handoff guidance when direct auto-apply is ineligible.
+ */
+function buildHandoffGuidance({ patchability, reason, variantId, rawCssText, affectedFiles = [], diagnostics = [] }) {
+  return {
+    required: true,
+    patchability,
+    variantId,
+    reason,
+    affectedFiles: [...new Set(affectedFiles)].sort(),
+    recommendedSteps: [
+      "Review the selected variant CSS/structural intent and apply it through the project's component/styling source rather than raw CSS auto-patching.",
+      "Re-run ff verify against the updated application revision after applying the change.",
+    ],
+    variantCss: rawCssText || null,
+    diagnostics,
+  };
+}
+
+/**
+ * Inspect project CSS/token sources and classify whether a selected experiment variant
+ * can be directly mapped to unambiguous source edits or requires framework/builder handoff.
+ *
+ * Strictly read-only. Never guesses on ambiguous matches.
+ *
+ * @param {{
+ *   projectDir: string,
+ *   experiment: Record<string, any>,
+ *   variantId?: string | null,
+ *   allowedFiles?: string[] | Set<string> | null,
+ *   protectedFiles?: string[] | Set<string> | Record<string, unknown>,
+ * }} options
+ */
+export function classifyPatchabilityAndMap({
+  projectDir,
+  experiment,
+  variantId = null,
+  allowedFiles = null,
+  protectedFiles = [],
+} = {}) {
+  const projectRoot = resolveProjectRoot(projectDir);
+  const intent = extractVariantIntent(experiment, variantId);
+  const projectInspection = inspectProject(projectRoot);
+  const stylingIds = new Set((projectInspection.stylingSystems || []).map((s) => s.id));
+  const frameworkIds = new Set((projectInspection.frameworks || []).map((f) => f.id));
+
+  // 1. Validate explicit targetFileHint security/protection first (throws on traversal / skill root)
+  if (typeof intent.targetFileHint === "string" && intent.targetFileHint.trim().length > 0) {
+    const prot = checkTargetProtection({
+      projectDir: projectRoot,
+      targetPath: intent.targetFileHint,
+      protectedFiles,
+      allowedFiles,
+    });
+    if (!prot.allowed) {
+      const reason = prot.reason || `Target "${intent.targetFileHint}" is protected or outside allowlist.`;
+      return {
+        projectDir: projectRoot,
+        variantId: intent.resolvedVariantId,
+        patchability: PATCHABILITY_CLASSES.UNSAFE_TO_PERSIST,
+        eligibleForAutoApply: false,
+        siteOrigin: intent.siteOrigin,
+        targets: [],
+        diagnostics: [{ code: prot.code, message: reason, path: prot.relativePath }],
+        limitations: [],
+        builderHandoff: buildHandoffGuidance({
+          patchability: PATCHABILITY_CLASSES.UNSAFE_TO_PERSIST,
+          reason,
+          variantId: intent.resolvedVariantId,
+          rawCssText: intent.rawCssText,
+          affectedFiles: [prot.relativePath],
+        }),
+      };
+    }
+
+    const hintExt = path.extname(prot.relativePath).toLowerCase();
+    if (/\.module\.css$/i.test(prot.relativePath) || FRAMEWORK_STYLE_EXTENSIONS.has(hintExt)) {
+      const reason = `Target file "${prot.relativePath}" is framework source (${hintExt || "css-module"}) and cannot be directly CSS-patched.`;
+      return {
+        projectDir: projectRoot,
+        variantId: intent.resolvedVariantId,
+        patchability: PATCHABILITY_CLASSES.FRAMEWORK_SOURCE,
+        eligibleForAutoApply: false,
+        siteOrigin: intent.siteOrigin,
+        targets: [],
+        diagnostics: [{ code: "FRAMEWORK_TARGET_FILE", message: reason, path: prot.relativePath }],
+        limitations: [],
+        builderHandoff: buildHandoffGuidance({
+          patchability: PATCHABILITY_CLASSES.FRAMEWORK_SOURCE,
+          reason,
+          variantId: intent.resolvedVariantId,
+          rawCssText: intent.rawCssText,
+          affectedFiles: [prot.relativePath],
+        }),
+      };
+    }
+  }
+
+  // 2. Structural / image-candidate / markup swap changes always require builder handoff
+  if (intent.isStructuralKind) {
+    const reason = `Variant "${intent.resolvedVariantId}" involves structural, markup, or image-candidate changes (${intent.kind || "markup"}).`;
+    return {
+      projectDir: projectRoot,
+      variantId: intent.resolvedVariantId,
+      patchability: PATCHABILITY_CLASSES.BUILDER_HANDOFF_REQUIRED,
+      eligibleForAutoApply: false,
+      siteOrigin: intent.siteOrigin,
+      targets: [],
+      diagnostics: [{ code: "STRUCTURAL_OR_MARKUP_CHANGE", message: reason }],
+      limitations: [],
+      builderHandoff: buildHandoffGuidance({
+        patchability: PATCHABILITY_CLASSES.BUILDER_HANDOFF_REQUIRED,
+        reason,
+        variantId: intent.resolvedVariantId,
+        rawCssText: intent.rawCssText,
+      }),
+    };
+  }
+
+  // 3. CSS payload safety checks (scripts, javascript:, expression(), external hotlinks, blocked domains)
+  if (intent.rawCssText) {
+    const cssSafety = validatePatchCssContent(intent.rawCssText, { siteOrigin: intent.siteOrigin });
+    if (!cssSafety.valid) {
+      const reason = cssSafety.violations.map((v) => v.message).join("; ");
+      return {
+        projectDir: projectRoot,
+        variantId: intent.resolvedVariantId,
+        patchability: PATCHABILITY_CLASSES.UNSAFE_TO_PERSIST,
+        eligibleForAutoApply: false,
+        siteOrigin: intent.siteOrigin,
+        targets: [],
+        diagnostics: cssSafety.violations,
+        limitations: [],
+        builderHandoff: buildHandoffGuidance({
+          patchability: PATCHABILITY_CLASSES.UNSAFE_TO_PERSIST,
+          reason,
+          variantId: intent.resolvedVariantId,
+          rawCssText: intent.rawCssText,
+          diagnostics: cssSafety.violations,
+        }),
+      };
+    }
+  }
+
+  // 4. Reject !important hacks
+  if (intent.hasImportant) {
+    const reason = "CSS replacement uses !important override hacks, which are unsafe to persist.";
+    return {
+      projectDir: projectRoot,
+      variantId: intent.resolvedVariantId,
+      patchability: PATCHABILITY_CLASSES.UNSAFE_TO_PERSIST,
+      eligibleForAutoApply: false,
+      siteOrigin: intent.siteOrigin,
+      targets: [],
+      diagnostics: [{ code: "IMPORTANT_OVERRIDE_UNSAFE", message: reason }],
+      limitations: [],
+      builderHandoff: buildHandoffGuidance({
+        patchability: PATCHABILITY_CLASSES.UNSAFE_TO_PERSIST,
+        reason,
+        variantId: intent.resolvedVariantId,
+        rawCssText: intent.rawCssText,
+      }),
+    };
+  }
+
+  // 5. Reject explicit Tailwind / @theme / @apply directives
+  if (intent.hasAtThemeInVariant || intent.hasTailwindDirective) {
+    const reason = "Variant edits Tailwind directives (@theme/@apply) requiring framework source updates.";
+    return {
+      projectDir: projectRoot,
+      variantId: intent.resolvedVariantId,
+      patchability: PATCHABILITY_CLASSES.FRAMEWORK_SOURCE,
+      eligibleForAutoApply: false,
+      siteOrigin: intent.siteOrigin,
+      targets: [],
+      diagnostics: [{ code: "TAILWIND_DIRECTIVE_EDIT", message: reason }],
+      limitations: [],
+      builderHandoff: buildHandoffGuidance({
+        patchability: PATCHABILITY_CLASSES.FRAMEWORK_SOURCE,
+        reason,
+        variantId: intent.resolvedVariantId,
+        rawCssText: intent.rawCssText,
+      }),
+    };
+  }
+
+  // 6. No mappable declarations
+  if (intent.desiredDeclarations.length === 0) {
+    const reason = intent.unmappedCssSyntax
+      ? "Variant CSS contains non-declaration syntax (e.g. @keyframes/@font-face/empty rules) requiring builder handoff."
+      : "Variant contains no mappable CSS or token declarations.";
+    return {
+      projectDir: projectRoot,
+      variantId: intent.resolvedVariantId,
+      patchability: PATCHABILITY_CLASSES.BUILDER_HANDOFF_REQUIRED,
+      eligibleForAutoApply: false,
+      siteOrigin: intent.siteOrigin,
+      targets: [],
+      diagnostics: [{ code: "NO_MAPPABLE_DECLARATIONS", message: reason }],
+      limitations: [],
+      builderHandoff: buildHandoffGuidance({
+        patchability: PATCHABILITY_CLASSES.BUILDER_HANDOFF_REQUIRED,
+        reason,
+        variantId: intent.resolvedVariantId,
+        rawCssText: intent.rawCssText,
+      }),
+    };
+  }
+
+  // 7. Scan project CSS/framework files
+  const { eligibleCssFiles, frameworkStyleFiles, protectedOrGeneratedCssFiles } = scanProjectStyleFiles(
+    projectRoot,
+    { protectedFiles, allowedFiles: null }, // check allowlist per-matched-target so out-of-allowlist classifies cleanly as UNSAFE_TO_PERSIST
+  );
+
+  const perFileEdits = new Map();
+  const editClasses = new Set();
+  const diagnostics = [];
+
+  for (const desired of intent.desiredDeclarations) {
+    // Validate per-item targetFile if specified
+    let scopedRelPath = null;
+    if (desired.targetFile) {
+      const prot = checkTargetProtection({
+        projectDir: projectRoot,
+        targetPath: desired.targetFile,
+        protectedFiles,
+        allowedFiles,
+      });
+      if (!prot.allowed) {
+        return {
+          projectDir: projectRoot,
+          variantId: intent.resolvedVariantId,
+          patchability: PATCHABILITY_CLASSES.UNSAFE_TO_PERSIST,
+          eligibleForAutoApply: false,
+          siteOrigin: intent.siteOrigin,
+          targets: [],
+          diagnostics: [{ code: prot.code, message: prot.reason, path: prot.relativePath }],
+          limitations: [],
+          builderHandoff: buildHandoffGuidance({
+            patchability: PATCHABILITY_CLASSES.UNSAFE_TO_PERSIST,
+            reason: prot.reason,
+            variantId: intent.resolvedVariantId,
+            rawCssText: intent.rawCssText,
+            affectedFiles: [prot.relativePath],
+          }),
+        };
+      }
+      scopedRelPath = prot.relativePath;
+    }
+
+    const candidates = [];
+    const frameworkMatches = [];
+    const protectedMatches = [];
+
+    const normDesiredSel = desired.selector ? normalizeSelector(desired.selector) : null;
+    const normDesiredProp = desired.isCustomProperty
+      ? desired.property
+      : desired.property.toLowerCase();
+
+    for (const fileRec of eligibleCssFiles) {
+      if (scopedRelPath && fileRec.relPath !== scopedRelPath) continue;
+
+      for (const decl of fileRec.parsed.declarations) {
+        if (decl.normalizedProperty !== normDesiredProp) continue;
+
+        if (decl.inAtTheme) {
+          frameworkMatches.push({ fileRec, decl, reason: "@theme block" });
+          continue;
+        }
+
+        if (desired.isCustomProperty) {
+          if (normDesiredSel && decl.normalizedSelector !== normDesiredSel) {
+            continue;
+          }
+        } else {
+          if (!normDesiredSel || decl.normalizedSelector !== normDesiredSel) {
+            continue;
+          }
+        }
+
+        candidates.push({ fileRec, decl });
+      }
+    }
+
+    if (candidates.length === 1) {
+      const { fileRec, decl } = candidates[0];
+
+      // Enforce allowlist / protection again on matched file
+      const prot = checkTargetProtection({
+        projectDir: projectRoot,
+        targetPath: fileRec.relPath,
+        protectedFiles,
+        allowedFiles,
+      });
+      if (!prot.allowed) {
+        return {
+          projectDir: projectRoot,
+          variantId: intent.resolvedVariantId,
+          patchability: PATCHABILITY_CLASSES.UNSAFE_TO_PERSIST,
+          eligibleForAutoApply: false,
+          siteOrigin: intent.siteOrigin,
+          targets: [],
+          diagnostics: [{ code: prot.code, message: prot.reason, path: fileRec.relPath }],
+          limitations: [],
+          builderHandoff: buildHandoffGuidance({
+            patchability: PATCHABILITY_CLASSES.UNSAFE_TO_PERSIST,
+            reason: prot.reason,
+            variantId: intent.resolvedVariantId,
+            rawCssText: intent.rawCssText,
+            affectedFiles: [fileRec.relPath],
+          }),
+        };
+      }
+
+      if (!perFileEdits.has(fileRec.relPath)) {
+        perFileEdits.set(fileRec.relPath, { fileRec, edits: [] });
+      }
+
+      const editClass = desired.isCustomProperty
+        ? PATCHABILITY_CLASSES.DIRECT_TOKEN
+        : PATCHABILITY_CLASSES.DIRECT_CSS;
+      editClasses.add(editClass);
+
+      const expectedOriginal = decl.rawDeclaration;
+      const replacement = `${decl.rawPrefix}${desired.value}${decl.rawSuffix}`;
+      perFileEdits.get(fileRec.relPath).edits.push({
+        patchability: editClass,
+        expectedOriginal,
+        replacement,
+        selectorContext: decl.selector,
+        property: decl.property,
+        oldValue: decl.value,
+        newValue: desired.value,
+        startOffset: decl.startOffset,
+        endOffset: decl.endOffset,
+      });
+      continue;
+    }
+
+    if (candidates.length > 1) {
+      const reason = `Ambiguous declaration for "${desired.property}"${desired.selector ? ` under "${desired.selector}"` : ""}: matched ${candidates.length} locations (${candidates.map((c) => `${c.fileRec.relPath}:${c.decl.selector}`).join(", ")}).`;
+      return {
+        projectDir: projectRoot,
+        variantId: intent.resolvedVariantId,
+        patchability: PATCHABILITY_CLASSES.BUILDER_HANDOFF_REQUIRED,
+        eligibleForAutoApply: false,
+        siteOrigin: intent.siteOrigin,
+        targets: [],
+        diagnostics: [{
+          code: "AMBIGUOUS_DECLARATION",
+          message: reason,
+          matches: candidates.map((c) => ({ path: c.fileRec.relPath, selector: c.decl.selector, property: c.decl.property })),
+        }],
+        limitations: [],
+        builderHandoff: buildHandoffGuidance({
+          patchability: PATCHABILITY_CLASSES.BUILDER_HANDOFF_REQUIRED,
+          reason,
+          variantId: intent.resolvedVariantId,
+          rawCssText: intent.rawCssText,
+          affectedFiles: candidates.map((c) => c.fileRec.relPath),
+        }),
+      };
+    }
+
+    // candidates.length === 0 — determine why
+    if (frameworkMatches.length > 0) {
+      const reason = `Declaration "${desired.property}" is defined inside Tailwind @theme (${frameworkMatches.map((m) => m.fileRec.relPath).join(", ")}), which requires framework source handling.`;
+      return {
+        projectDir: projectRoot,
+        variantId: intent.resolvedVariantId,
+        patchability: PATCHABILITY_CLASSES.FRAMEWORK_SOURCE,
+        eligibleForAutoApply: false,
+        siteOrigin: intent.siteOrigin,
+        targets: [],
+        diagnostics: [{ code: "FRAMEWORK_THEME_TOKEN", message: reason }],
+        limitations: [],
+        builderHandoff: buildHandoffGuidance({
+          patchability: PATCHABILITY_CLASSES.FRAMEWORK_SOURCE,
+          reason,
+          variantId: intent.resolvedVariantId,
+          rawCssText: intent.rawCssText,
+          affectedFiles: frameworkMatches.map((m) => m.fileRec.relPath),
+        }),
+      };
+    }
+
+    // Check protected or generated CSS files to see if target exists there
+    for (const pFile of protectedOrGeneratedCssFiles) {
+      try {
+        const pContent = fs.readFileSync(pFile.absPath, "utf8");
+        const pParsed = parseCssStatic(pContent);
+        const hit = pParsed.declarations.find(
+          (d) =>
+            d.normalizedProperty === normDesiredProp &&
+            (!normDesiredSel || d.normalizedSelector === normDesiredSel),
+        );
+        if (hit) protectedMatches.push({ fileRec: pFile, decl: hit });
+      } catch {
+        // Ignore unreadable
+      }
+    }
+
+    if (protectedMatches.length > 0) {
+      const reason = `Target declaration "${desired.property}" exists only in protected or generated CSS (${protectedMatches.map((m) => m.fileRec.relPath).join(", ")}).`;
+      return {
+        projectDir: projectRoot,
+        variantId: intent.resolvedVariantId,
+        patchability: PATCHABILITY_CLASSES.UNSAFE_TO_PERSIST,
+        eligibleForAutoApply: false,
+        siteOrigin: intent.siteOrigin,
+        targets: [],
+        diagnostics: [{ code: "PROTECTED_OR_GENERATED_TARGET", message: reason }],
+        limitations: [],
+        builderHandoff: buildHandoffGuidance({
+          patchability: PATCHABILITY_CLASSES.UNSAFE_TO_PERSIST,
+          reason,
+          variantId: intent.resolvedVariantId,
+          rawCssText: intent.rawCssText,
+          affectedFiles: protectedMatches.map((m) => m.fileRec.relPath),
+        }),
+      };
+    }
+
+    // Check framework style files (CSS modules, .tsx/.vue/.svelte, styled-components, Tailwind)
+    const hasFrameworkStyling =
+      frameworkStyleFiles.length > 0 ||
+      stylingIds.has("tailwind") ||
+      stylingIds.has("tailwind-v4") ||
+      stylingIds.has("css-modules") ||
+      stylingIds.has("styled-components") ||
+      stylingIds.has("emotion") ||
+      stylingIds.has("sass") ||
+      stylingIds.has("framework-scoped") ||
+      frameworkIds.has("react") ||
+      frameworkIds.has("nextjs") ||
+      frameworkIds.has("vue") ||
+      frameworkIds.has("svelte") ||
+      frameworkIds.has("sveltekit") ||
+      frameworkIds.has("astro");
+
+    if (hasFrameworkStyling) {
+      const reason = `No matching static CSS declaration for "${desired.property}"${desired.selector ? ` (${desired.selector})` : ""} in plain CSS; project uses framework styling/components.`;
+      return {
+        projectDir: projectRoot,
+        variantId: intent.resolvedVariantId,
+        patchability: PATCHABILITY_CLASSES.FRAMEWORK_SOURCE,
+        eligibleForAutoApply: false,
+        siteOrigin: intent.siteOrigin,
+        targets: [],
+        diagnostics: [{ code: "FRAMEWORK_SOURCE_REQUIRED", message: reason }],
+        limitations: [],
+        builderHandoff: buildHandoffGuidance({
+          patchability: PATCHABILITY_CLASSES.FRAMEWORK_SOURCE,
+          reason,
+          variantId: intent.resolvedVariantId,
+          rawCssText: intent.rawCssText,
+          affectedFiles: frameworkStyleFiles.map((f) => f.relPath).slice(0, 10),
+        }),
+      };
+    }
+
+    // Unknown / third-party selector or property not found in any project CSS source
+    const reason = `Unknown or third-party style target "${desired.selector || ""} { ${desired.property}: ... }" not found in project CSS sources.`;
+    return {
+      projectDir: projectRoot,
+      variantId: intent.resolvedVariantId,
+      patchability: PATCHABILITY_CLASSES.UNSAFE_TO_PERSIST,
+      eligibleForAutoApply: false,
+      siteOrigin: intent.siteOrigin,
+      targets: [],
+      diagnostics: [{ code: "UNKNOWN_OR_THIRD_PARTY_STYLE", message: reason }],
+      limitations: [],
+      builderHandoff: buildHandoffGuidance({
+        patchability: PATCHABILITY_CLASSES.UNSAFE_TO_PERSIST,
+        reason,
+        variantId: intent.resolvedVariantId,
+        rawCssText: intent.rawCssText,
+      }),
+    };
+  }
+
+  // 8. Verify every edit's expectedOriginal occurs uniquely in its file and build deterministic target map
+  const targets = [];
+  const sortedFileKeys = [...perFileEdits.keys()].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+
+  for (const relPath of sortedFileKeys) {
+    const { fileRec, edits } = perFileEdits.get(relPath);
+    const seenOffsets = new Set();
+
+    // Sort edits deterministically by offset and ensure no duplicate/overlapping edits on the same declaration
+    const sortedEdits = [...edits].sort((a, b) => a.startOffset - b.startOffset);
+    const cleanEdits = [];
+
+    for (const edit of sortedEdits) {
+      if (seenOffsets.has(edit.startOffset)) {
+        const reason = `Conflicting duplicate edits targeting the same declaration in "${relPath}" (${edit.selectorContext} { ${edit.property} }).`;
+        return {
+          projectDir: projectRoot,
+          variantId: intent.resolvedVariantId,
+          patchability: PATCHABILITY_CLASSES.BUILDER_HANDOFF_REQUIRED,
+          eligibleForAutoApply: false,
+          siteOrigin: intent.siteOrigin,
+          targets: [],
+          diagnostics: [{ code: "CONFLICTING_EDITS", message: reason, path: relPath }],
+          limitations: [],
+          builderHandoff: buildHandoffGuidance({
+            patchability: PATCHABILITY_CLASSES.BUILDER_HANDOFF_REQUIRED,
+            reason,
+            variantId: intent.resolvedVariantId,
+            rawCssText: intent.rawCssText,
+            affectedFiles: [relPath],
+          }),
+        };
+      }
+      seenOffsets.add(edit.startOffset);
+
+      // Confirm exact snippet occurs uniquely in file text
+      const occurrences = fileRec.content.split(edit.expectedOriginal).length - 1;
+      if (occurrences !== 1) {
+        const reason = `Declaration snippet "${edit.expectedOriginal}" occurs ${occurrences} time(s) in "${relPath}" and cannot be patched unambiguously.`;
+        return {
+          projectDir: projectRoot,
+          variantId: intent.resolvedVariantId,
+          patchability: PATCHABILITY_CLASSES.BUILDER_HANDOFF_REQUIRED,
+          eligibleForAutoApply: false,
+          siteOrigin: intent.siteOrigin,
+          targets: [],
+          diagnostics: [{ code: "NON_UNIQUE_SNIPPET", message: reason, path: relPath, occurrences }],
+          limitations: [],
+          builderHandoff: buildHandoffGuidance({
+            patchability: PATCHABILITY_CLASSES.BUILDER_HANDOFF_REQUIRED,
+            reason,
+            variantId: intent.resolvedVariantId,
+            rawCssText: intent.rawCssText,
+            affectedFiles: [relPath],
+          }),
+        };
+      }
+
+      cleanEdits.push({
+        patchability: edit.patchability,
+        expectedOriginal: edit.expectedOriginal,
+        replacement: edit.replacement,
+        selectorContext: edit.selectorContext,
+        property: edit.property,
+        oldValue: edit.oldValue,
+        newValue: edit.newValue,
+      });
+    }
+
+    const fileClass = cleanEdits.every((e) => e.patchability === PATCHABILITY_CLASSES.DIRECT_TOKEN)
+      ? PATCHABILITY_CLASSES.DIRECT_TOKEN
+      : PATCHABILITY_CLASSES.DIRECT_CSS;
+
+    targets.push({
+      path: relPath,
+      baseRevisionSha256: fileRec.sha256,
+      patchability: fileClass,
+      edits: cleanEdits,
+    });
+  }
+
+  const overallClass =
+    editClasses.size === 1 && editClasses.has(PATCHABILITY_CLASSES.DIRECT_TOKEN)
+      ? PATCHABILITY_CLASSES.DIRECT_TOKEN
+      : PATCHABILITY_CLASSES.DIRECT_CSS;
+
+  return {
+    projectDir: projectRoot,
+    variantId: intent.resolvedVariantId,
+    patchability: overallClass,
+    eligibleForAutoApply: targets.length > 0,
+    siteOrigin: intent.siteOrigin,
+    targets,
+    diagnostics,
+    limitations: [],
+    builderHandoff: null,
+  };
+}
+
+/**
+ * Export a structured Patch Proposal with baseRevisionSha256 hashes and selection evidence.
+ *
+ * @param {{
+ *   projectDir: string,
+ *   experiment: Record<string, any>,
+ *   variantId?: string | null,
+ *   buildIdentity?: unknown,
+ *   testedRevision?: unknown,
+ *   baselineVerification?: unknown,
+ *   selectedVariantEvidence?: unknown,
+ *   selectionEvidence?: unknown,
+ *   allowedFiles?: string[] | Set<string> | null,
+ *   protectedFiles?: string[] | Set<string> | Record<string, unknown>,
+ *   outPath?: string | null,
+ *   writeArtifact?: boolean,
+ * }} options
+ */
+export function exportPatchProposal({
+  projectDir,
+  experiment,
+  variantId = null,
+  buildIdentity = null,
+  testedRevision = null,
+  baselineVerification = null,
+  selectedVariantEvidence = null,
+  selectionEvidence = null,
+  allowedFiles = null,
+  protectedFiles = [],
+  outPath = null,
+  writeArtifact = false,
+} = {}) {
+  const projectRoot = resolveProjectRoot(projectDir);
+  const classification = classifyPatchabilityAndMap({
+    projectDir: projectRoot,
+    experiment,
+    variantId,
+    allowedFiles,
+    protectedFiles,
+  });
+
+  const experimentId = experiment?.experimentId ?? experiment?.id ?? "experiment";
+  const proposalId = `prop-${safeSlug(experimentId, "exp")}-${safeSlug(classification.variantId, "var")}`;
+
+  const proposal = {
+    schemaVersion: "1.0.0",
+    proposalId,
+    createdAt: new Date().toISOString(),
+    projectDir: projectRoot,
+    experimentId,
+    variantId: classification.variantId,
+    patchability: classification.patchability,
+    eligibleForAutoApply: classification.eligibleForAutoApply,
+    buildIdentity: buildIdentity ?? experiment?.buildIdentity ?? null,
+    testedRevision: testedRevision ?? experiment?.testedRevision ?? null,
+    baselineVerification: baselineVerification ?? null,
+    selectedVariantEvidence: selectedVariantEvidence ?? null,
+    selectionEvidence: selectionEvidence ?? null,
+    siteOrigin: classification.siteOrigin ?? null,
+    targets: classification.targets,
+    builderHandoff: classification.builderHandoff ?? null,
+    diagnostics: classification.diagnostics ?? [],
+    limitations: classification.limitations ?? [],
+    artifactPath: null,
+  };
+
+  if (writeArtifact || outPath) {
+    const dest = outPath
+      ? assertWritableProjectPath(
+          projectRoot,
+          path.isAbsolute(outPath) ? outPath : path.resolve(projectRoot, outPath),
+        )
+      : path.join(getRuntimePaths(projectRoot).artifacts, `patch-proposal-${safeSlug(proposalId)}.json`);
+    const written = writeJsonAtomic(dest, proposal, { projectDir: projectRoot });
+    proposal.artifactPath = written.path;
+  }
+
+  return proposal;
+}
+
+/**
+ * Validate a Patch Proposal against schema requirements, baseRevisionSha256 presence,
+ * project containment, skill immutability, protected-file exclusions, and CSS URL/payload rules.
+ *
+ * @param {Record<string, any>} proposal
+ * @param {{
+ *   projectDir?: string,
+ *   protectedFiles?: string[] | Set<string> | Record<string, unknown>,
+ *   allowedFiles?: string[] | Set<string> | null,
+ * }} [options]
+ */
+export function validatePatchProposal(
+  proposal,
+  { projectDir = null, protectedFiles = [], allowedFiles = null } = {},
+) {
+  const errors = [];
+  const warnings = [];
+
+  if (!isPlainObject(proposal)) {
+    return {
+      valid: false,
+      errors: [{ code: "INVALID_PROPOSAL", message: "Patch proposal must be a plain object." }],
+      warnings,
+    };
+  }
+
+  const resolvedProjectDir = resolveProjectRoot(projectDir || proposal.projectDir || process.cwd());
+
+  if (
+    typeof proposal.patchability !== "string" ||
+    !Object.values(PATCHABILITY_CLASSES).includes(proposal.patchability)
+  ) {
+    errors.push({
+      code: "INVALID_PATCHABILITY_CLASS",
+      message: `Invalid or missing patchability class "${String(proposal.patchability)}".`,
+    });
+  }
+
+  if (!Array.isArray(proposal.targets)) {
+    errors.push({
+      code: "INVALID_TARGETS",
+      message: "Patch proposal targets must be an array.",
+    });
+    return { valid: false, errors, warnings };
+  }
+
+  const isEligibleClass = ELIGIBLE_PATCHABILITY_CLASSES.has(proposal.patchability);
+  if (isEligibleClass && proposal.targets.length === 0) {
+    errors.push({
+      code: "EMPTY_TARGETS",
+      message: `Patch proposal with class "${proposal.patchability}" must declare at least one target.`,
+    });
+  }
+
+  const seenPaths = new Set();
+
+  for (const target of proposal.targets) {
+    if (!isPlainObject(target)) {
+      errors.push({ code: "INVALID_TARGET_ENTRY", message: "Each target entry must be a plain object." });
+      continue;
+    }
+
+    if (typeof target.path !== "string" || target.path.trim().length === 0) {
+      errors.push({ code: "MISSING_TARGET_PATH", message: "Each target must specify a non-empty path." });
+      continue;
+    }
+
+    if (
+      typeof target.baseRevisionSha256 !== "string" ||
+      !SHA256_HEX_RE.test(target.baseRevisionSha256)
+    ) {
+      errors.push({
+        code: "MISSING_BASE_REVISION_SHA256",
+        message: `Target "${target.path}" is missing a valid 64-char hex baseRevisionSha256.`,
+        target: target.path,
+      });
+    }
+
+    if (
+      target.patchability !== undefined &&
+      !ELIGIBLE_PATCHABILITY_CLASSES.has(target.patchability)
+    ) {
+      errors.push({
+        code: "MIXED_PATCHABILITY_CLASS",
+        message: `Target "${target.path}" has non-eligible patchability "${target.patchability}".`,
+        target: target.path,
+      });
+    }
+
+    let protection;
+    try {
+      protection = checkTargetProtection({
+        projectDir: resolvedProjectDir,
+        targetPath: target.path,
+        protectedFiles,
+        allowedFiles,
+      });
+    } catch (err) {
+      if (err instanceof FormforgeError) {
+        errors.push({
+          code: err.code,
+          exitCode: err.exitCode,
+          message: err.message,
+          target: target.path,
+        });
+      } else {
+        errors.push({
+          code: "PROTECTION_CHECK_ERROR",
+          message: err instanceof Error ? err.message : String(err),
+          target: target.path,
+        });
+      }
+      continue;
+    }
+
+    if (!protection.allowed) {
+      errors.push({
+        code: protection.code || "PROTECTED_TARGET",
+        message: protection.reason || `Target "${target.path}" is protected.`,
+        target: protection.relativePath,
+      });
+    } else {
+      if (seenPaths.has(protection.relativePath)) {
+        errors.push({
+          code: "DUPLICATE_TARGET_PATH",
+          message: `Duplicate target path "${protection.relativePath}" in proposal.`,
+          target: protection.relativePath,
+        });
+      }
+      seenPaths.add(protection.relativePath);
+    }
+
+    const ext = path.extname(target.path).toLowerCase();
+    if (ext !== ".css" || /\.module\.css$/i.test(target.path)) {
+      errors.push({
+        code: "UNSUPPORTED_TARGET_FILE_TYPE",
+        message: `Direct patch target "${target.path}" must be a non-module .css file.`,
+        target: target.path,
+      });
+    }
+
+    if (!Array.isArray(target.edits) || target.edits.length === 0) {
+      errors.push({
+        code: "MISSING_TARGET_EDITS",
+        message: `Target "${target.path}" must include a non-empty edits array.`,
+        target: target.path,
+      });
+      continue;
+    }
+
+    for (const edit of target.edits) {
+      if (!isPlainObject(edit)) {
+        errors.push({
+          code: "INVALID_EDIT_ENTRY",
+          message: `Edit in "${target.path}" must be a plain object.`,
+          target: target.path,
+        });
+        continue;
+      }
+      if (typeof edit.expectedOriginal !== "string" || edit.expectedOriginal.length === 0) {
+        errors.push({
+          code: "MISSING_EXPECTED_ORIGINAL",
+          message: `Edit in "${target.path}" must specify a non-empty expectedOriginal.`,
+          target: target.path,
+        });
+      }
+      if (typeof edit.replacement !== "string") {
+        errors.push({
+          code: "MISSING_REPLACEMENT",
+          message: `Edit in "${target.path}" must specify a string replacement.`,
+          target: target.path,
+        });
+        continue;
+      }
+
+      if (/!\s*important\b/i.test(edit.replacement)) {
+        errors.push({
+          code: "IMPORTANT_OVERRIDE_UNSAFE",
+          message: `Edit in "${target.path}" contains forbidden !important override.`,
+          target: target.path,
+        });
+      }
+
+      const cssCheck = validatePatchCssContent(edit.replacement, {
+        siteOrigin: proposal.siteOrigin ?? null,
+      });
+      if (!cssCheck.valid) {
+        for (const v of cssCheck.violations) {
+          errors.push({
+            code: v.code,
+            message: `Unsafe CSS in "${target.path}": ${v.message}`,
+            target: target.path,
+          });
+        }
+      }
+    }
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    warnings,
+  };
+}

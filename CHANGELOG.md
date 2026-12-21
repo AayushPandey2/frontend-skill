@@ -1,5 +1,148 @@
 # Changelog
 
+## 6.0.0-rc.1 — Release Candidate Freeze, Final Packaging & Production Readiness
+
+> **Pre-release Candidate — `NOT PUBLISHED`:** Feature scope frozen from `v6.0.0-beta.4` (`CONDITIONALLY QUALIFIED`). No new features added; release engineering only.
+
+### Release Engineering
+- **Reproducible Packaging & Provenance (`tools/build-distribution.mjs`):** Added byte-for-byte deterministic GNU tar (`--sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner`) + zero-mtime `gzipSync` compression, `sourceCommit` / `workingTreeDirty` / `packagingTool` provenance in `dist/manifest.json`, and `dist/SHA256SUMS`.
+- **Frozen RC.1 Scope & Notes (`docs/releases/`):** Added [`v6.0.0-rc.1-manifest.json`](docs/releases/v6.0.0-rc.1-manifest.json) and [`v6.0.0-rc.1-notes.md`](docs/releases/v6.0.0-rc.1-notes.md).
+- **Exact-Artifact Verification (`tests/installation/rc1-release-candidate.test.mjs`, `npm run test:rc1`):** Verifies byte-for-byte reproducibility across two isolated temp builds, full `manifest.json` + `SHA256SUMS` verification, zero `/home/` / `/Users/` path leaks or credentials inside the packaged bundle, and a full real-Chromium E2E redesign/verify/patch/seal workflow executed strictly from the extracted RC.1 tarball outside the repository checkout.
+- **Release-Readiness Gate (`tools/release-readiness.mjs`):** Updated to scan `dist/formforge-skill/` for path leaks/secrets, verify `dist/SHA256SUMS`, and emit `RC.1 CONDITIONALLY READY` honestly with documented caveats.
+
+### Known Limitations & Deferred Work
+- Same accepted `beta.4` conditions: verified on Linux `x64` / Node `v26.15.1` / `Chrome/160.0.8195.19` only; macOS, Windows, and Node 18/20/22 `UNVERIFIED`; `SIMULATED_COLD_START` only; multimodal visual critic, blind comparisons, external competitors, field CWV, provider tokens, and manual screen-reader audits `UNAVAILABLE` / `NOT_PERFORMED`.
+
+## 6.0.0-beta.4 — Independent Acceptance Testing, Adversarial Validation & Release Qualification
+
+### Fixed (14 Verified Findings — `BLK-001` through `BLK-014`)
+- **Core Security & Static Inspection (`lib/core/{paths,errors}.mjs`, `lib/route/project-inspector.mjs`, `lib/extract/design-doc.mjs`):**
+  - `BLK-001`: Fixed `resolveInside()` to enforce `realpathSync` containment on nonexistent children under symlinked subdirectories and dangling symlinks; caught `ELOOP` symlink loops as `BAD_ARGS`; blocked `.` and `..` in `runDir()`.
+  - `BLK-002`: Hardened `discoverCandidateApps()` against untrusted `package.json` `workspaces` `../` traversal and non-string entries (`[123]`).
+  - `BLK-008`: Fixed quoted-value secret bypass (`password="hunter2"`, `"token": "abc"`), $O(N^2)$ colon ReDoS in `REDACT_URL_CREDS_RE`, depth-overflow unredacted returns (`[REDACTED_MAX_DEPTH]`), and missing `jwt`/`bearer`/`token`/`auth`/`credential`/`private_key` keys.
+  - Added `maxFiles` directory-recursion early stop and `walkObj` depth cap (`> 64`) in `design-doc.mjs`.
+- **Handoff Contracts, Seal Immutability, Budget & Patch Safety (`lib/handoff/{session,budget,recovery}.mjs`):**
+  - `BLK-003`: Enforced strict `actor === "critic"` in `completeExecutionSession()` (blocking `"Builder"`, `"controller"`, etc.).
+  - `BLK-004`: Blocked mutations on terminal/sealed sessions across `enqueue`, `resolve`, `evaluate --apply`, `budget --record/--reallocate`, and linked `apply-patch`, and blocked resealing in `sealExecutionSession()` (`SESSION_ALREADY_SEALED`).
+  - `BLK-009` & `BLK-010`: Validated `checkpointId` against path traversal and resumed `INITIALIZING` sessions safely into `PLANNING`.
+  - `BLK-011`: Validated `stageRatios` in `allocateBudget()` (`0..1` finite numbers, sum `<= 1.0`).
+  - `BLK-012`: Rejected duplicate target paths (`DUPLICATE_PATCH_TARGET`) in `applyPatchTransaction()` and enforced `exactParityRequired: true` when parity screenshots are missing or non-comparable.
+- **Benchmark Evaluator, XSS, Resume & Scoring Integrity (`benchmarks/lib/`):**
+  - `BLK-005`: Fixed case-sensitive `ruleId.includes("overflow")` bug in `evaluators.mjs` (`EVALUATOR_VERSION = "1.2.0"`) so uppercase `RESPONSIVE_HORIZONTAL_OVERFLOW` counts as `overflowCount` instead of `clippedCount`; restricted `history.back()` `/index.html` alias strictly to `requiredRoutes[0] === "/"`.
+  - `BLK-006`: Escaped `width`, `height`, and refinement defect counts via `escapeHtml()` in `generateHtmlReport()`.
+  - `BLK-007`: Enforced `configHash`, `evaluatorVersion`, `scoringVersion`, and screenshot-existence checks on `--resume` (`BENCHMARK_RESUME_CONFIG_MISMATCH`), restoring prior `refinementExperiments` and `competitorComparisons`.
+  - `BLK-013`: Replaced `typeof === "number"` with `Number.isFinite(...)` and removed fabricated `evidenceCount || 1` defaults in `scoring.mjs` (weights/formula unchanged at `SCORING_VERSION = "1.0.0"`).
+- **Documentation, Attribution & Qualification (`THIRD_PARTY_NOTICES.md`, `docs/`, `examples/`):**
+  - `BLK-014`: Updated both `THIRD_PARTY_NOTICES.md` files to v6 zero-runtime-deps + ISC/Lucide attribution (removing deleted `assets/kit/`), corrected `docs/development.md` legacy `package-lock.json` note, corrected `docs/architecture.md` `logError` note and stale `alpha.7` string, synced `examples/` timings with `v6-beta2-summary.json`, and added [`docs/qualification-report.md`](docs/qualification-report.md).
+- **New Adversarial Acceptance Suite:** Added `npm run test:beta4` (`tests/unit/beta4-adversarial-security.test.mjs`, `tests/browser/beta4-adversarial-acceptance.test.mjs`).
+
+### Qualification Status
+- **`CONDITIONALLY QUALIFIED`** (zero unresolved Critical/High blockers; macOS, Windows, Node 18/20/22, external human cold-start studies, and external multimodal/blind competitor evaluations remain `UNVERIFIED` / `UNAVAILABLE`).
+
+## 6.0.0-beta.3 — Real-World Pilot, Developer Experience & Release Candidate Preparation
+
+### Improved & Fixed
+- **CLI Usability & Cold-Start Polish (`skills/formforge/scripts/ff.mjs`):**
+  - Fixed leading `--json` / `--json=false` flag stripping before subcommand dispatch on `direction`, `tokens`, `discover`, `assets`, and `handoff` so `ff tokens --json=false` emits a clean `Missing tokens subcommand` error instead of `Unknown tokens subcommand "--json=false"`.
+  - Added copy-pasteable `examples` to every command's `--help` output (both JSON `data.examples` and `--json=false` `Examples:`).
+  - Enhanced `ff doctor --json=false` with `Browser:` status/path (and setup remediation when missing), `Optional Peers:`, and `Next:` guidance; enhanced `ff verify --json=false` with screenshot counts and `Limitations / Unverified:`; enhanced `ff handoff --json=false` (`status`, `done`, `seal`, `resume`) with open/resolved issue counts, scoped files, unavailable metrics, and next action.
+  - Added actionable `Hint:` lines on human-mode `BAD_ARGS` errors pointing directly to `ff <command> --help --json=false`.
+- **Documentation & Stale v5 Guide Elimination (`docs/`, `README.md`, `examples/`):**
+  - Added [`docs/getting-started.md`](docs/getting-started.md) covering prerequisites, installation, browser setup, first-run workflow, configuration, and troubleshooting.
+  - Rewrote stale v5 [`docs/distribution.md`](docs/distribution.md), [`docs/release.md`](docs/release.md), and [`docs/migration.md`](docs/migration.md) to match `v6.0.0-beta.3` zero-dependency 9-command architecture.
+  - Added [`examples/README.md`](examples/README.md) with honest pilot walkthroughs (`greenfield-marketing`, `existing-redesign` with minimal Vite + React + CSS sample project, `multi-page-saas`, `interactive-dashboard`).
+- **Release-Readiness & Validation Hardening (`tools/validate-repo.mjs`, `tools/release-readiness.mjs`):**
+  - Added `agentskills.io` `SKILL.md` frontmatter validation, `docs/getting-started.md` & `examples/README.md` checks, stray fixture `.formforge/` detection, and `CONDITIONALLY READY FOR RELEASE CANDIDATE REVIEW` status reporting.
+  - Added `npm run test:beta3` (`tests/unit/beta3-cli-ux.test.mjs`, `tests/integration/beta3-pilots-and-frameworks.test.mjs`).
+
+### Known Limitations & Honest Disclosures
+- Cold-start onboarding was performed as `SIMULATED_COLD_START` in a clean temp directory (no external human user study conducted).
+- Pilot examples A/D/E reuse deterministic controlled fixtures (not live LLM generation); visual inspection of all 6 contact sheets noted wide-viewport hero whitespace (`mkt-saas-landing`, `mp-saas-website`), placeholder geometric SVG media (`com-product-detail`), and tight 320px table density (`app-analytics-dashboard`).
+- Verified only on Linux (`x64`), Node.js `v26.15.1`, and `Chrome/160.0.8195.19`; macOS, Windows, and Node 18.18.x/20.x/22.x remain `UNVERIFIED`.
+- Multimodal numeric visual scoring, field CWV, provider tokens, manual screen-reader audits, and external SaaS/IDE competitors remain `UNAVAILABLE` / `NOT_PERFORMED`.
+
+## 6.0.0-beta.2 — Regression Elimination, Cross-Environment Compatibility & Release Hardening
+
+### Fixed & Hardened
+- **Security & Input Boundaries (`lib/core/{errors,contract,logging}.mjs`, `lib/verify/backend.mjs`, `benchmarks/lib/{isolation,runner}.mjs`):**
+  - Added `redactSensitiveText()` and `redactSensitiveData()` in `lib/core/errors.mjs` and wired them into `buildErrorEnvelope()` and `logError()` to redact embedded URL credentials, `Bearer` tokens, API keys, passwords, and known token prefixes (`sk_live_`, `ghp_`, `AIza...`).
+  - Rejected `--url` values containing embedded credentials in `runVerifyCommand()` with redacted `BAD_ARGS` output.
+  - Hardened `startBenchmarkServer()` with `fs.realpathSync()` symlink-escape containment, null-byte rejection (`400`), malformed percent-encoding handling (`400`), and non-leaking `500` responses.
+  - Added `validateRunId()` and `isPathInside()` containment checks for `--run-id`, `--resume`, and `loadBenchmarkRun()` to block path traversal outside `.formforge/benchmarks/runs/`.
+- **Telemetry, Browser Version & Process Cleanup (`benchmarks/lib/evaluators.mjs`, `lib/verify/backend.mjs`, `benchmarks/lib/competitors.mjs`):**
+  - Fixed `benchmarks/lib/evaluators.mjs` (`EVALUATOR_VERSION = "1.1.0"`) to read actual nested `collectPerformanceMetrics()` fields (`navigation.documentTransferBytes`, `navigation.domContentLoadedMs`, `navigation.loadEventMs`, `resources.totalTransferBytes`, `resources.resourceCount`, `observers.cls.value`) instead of flat missing properties. Historical `scoring.mjs` formula and weights remain unchanged (`SCORING_VERSION = "1.0.0"`).
+  - Fixed `benchmarks/lib/evaluators.mjs` to call canonical `page.getConsoleEntries()` and `page.getNetworkEntries()` (previously called non-existent `getConsoleMessages`/`getNetworkEvents`, silently missing runtime JS exceptions, 404 assets, and HTTP >= 400 routes).
+  - Populated `browserVersion` across all `createBrowserBackend()` branches (`Browser.getVersion` for CDP, `browser.version()` for Playwright, `null` for `static-only`) and added a `process.once("exit")` shutdown guard in `launchChromiumCdp()` (removed on clean `cleanup()`).
+  - Replaced hardcoded `"6.0.0-beta.1"` in `benchmarks/lib/competitors.mjs` with `CLI_VERSION`.
+- **Benchmark Recovery & Compatibility Integrity (`benchmarks/lib/{runner,reporter}.mjs`, `benchmarks/schemas/benchmark-run.schema.json`):**
+  - Wrapped corrupt `--resume` manifest reads in `try/catch`, emitting actionable `BENCHMARK_MANIFEST_CORRUPT` (`exitCode: 3`).
+  - Added optional `scoringVersion` and `evaluatorVersion` fields to `benchmark-run.schema.json` and enhanced `compareRuns()` with explicit compatibility warnings when evaluator, scoring, or viewport preset versions differ.
+  - Preserved historical `benchmarks/baselines/v6-beta1-{summary.json,report.md}` untouched and added `benchmarks/baselines/v6-beta2-{summary.json,report.md}`.
+- **Persistent Regression Corpus & Release Readiness (`benchmarks/regression-corpus/`, `tools/release-readiness.mjs`, `tests/`):**
+  - Added 8-case persistent regression corpus (`benchmarks/regression-corpus/manifest.json`) including minimal broken interaction/runtime and broken route/asset fixtures.
+  - Added `tools/release-readiness.mjs` (`npm run check:release-readiness`) checking 6 gates without auto-rubber-stamping `READY FOR RELEASE CANDIDATE` when platforms or external evaluators remain unverified.
+  - Added `npm run test:beta2` (`tests/unit/beta2-{security-boundaries,failure-recovery}.test.mjs`, `tests/integration/beta2-cross-env-and-e2e.test.mjs`, `tests/browser/beta2-regression-corpus.test.mjs`).
+
+### Known Limitations & Unverified Areas
+- Verified only on Linux (`x64`) with the host Node.js runtime; macOS, Windows, and Node.js 18.18.x/20.x/22.x are `UNVERIFIED`.
+- Multimodal `visualQuality` / `creativeDistinctiveness` remain `UNAVAILABLE`, external SaaS/IDE competitors remain `UNAVAILABLE_IN_LOCAL_ENV`, and `briefAdherence` remains strict `document.body.innerText` matching (documented rubric limitation; fixtures and scoring weights were not fudged).
+
+## 6.0.0-beta.1 — Complete Benchmark Suite, Real-World Evaluation & Competitor Comparison
+
+### Implemented
+- **Benchmark Schemas & 22-Task Suite (`benchmarks/schemas/`, `benchmarks/tasks/registry.json`):** Added constrained JSON Schemas [`benchmark-task.schema.json`](benchmarks/schemas/benchmark-task.schema.json) and [`benchmark-run.schema.json`](benchmarks/schemas/benchmark-run.schema.json) and authored **22 diverse real-world tasks** across all 6 categories (`marketing`, `editorial`, `commerce`, `dashboard`, `creative`, `multi-page`), explicitly separating `6` `controlled-fixture` tasks from `16` `open-ended-brief` tasks.
+- **Controlled Fixtures & Experimental Variants (`benchmarks/fixtures/`):** Built 6 genuinely distinct interactive HTML/CSS/JS fixtures (`mkt-saas-landing`, `ed-digital-magazine`, `com-product-detail`, `app-analytics-dashboard`, `exp-typography-led`, `mp-saas-website` 3-route app) plus 3 variants (`mkt-saas-landing-initial`, `mkt-saas-landing-regressed`, `mkt-saas-landing-baseline-generic`) for refinement, regression-halt, and Track A baseline comparison.
+- **Modular Benchmark Engine (`benchmarks/lib/` — 10 zero-dep ESM modules):** Implemented `viewports`, `tasks`, `isolation`, `evaluators` (reusing Formforge's `createBrowserBackend`, `runProbeV3`, `inspectResponsiveMatrix`, `runA11yVerification`, `collectPerformanceMetrics`, `generateContactSheet` with state-transition-aware polling waiters), `scoring` (9 independent dimensions, critical failure capping at `45`, excluding `UNAVAILABLE` dimensions rather than treating them as `0`), `refinement` (real `alpha.6` `applyPatchTransaction` + `alpha.7` adaptive execution/convergence/seal + MAD pixel diff + side-by-side contact sheets), `competitors` (Track A/B methodology honestly marking inaccessible SaaS/IDE tools `UNAVAILABLE_IN_LOCAL_ENV`), `runner` (isolated workspace copies, checkpointed `--resume`, `compareRuns`), `reporter` (Markdown + standalone HTML reports with side-by-side screenshots), and `cli` (Envelope `v1.1.0`).
+- **Root CLI Integration & Obsolete v5 Runner Replacement:** Wired `benchmark` cleanly in [`scripts/formforge.mjs`](scripts/formforge.mjs) (keeping portable [`skills/formforge/scripts/ff.mjs`](skills/formforge/scripts/ff.mjs) strictly at 9 commands) and replaced the broken legacy v5 [`tools/benchmark.mjs`](tools/benchmark.mjs).
+- **Real Chromium Baseline Evaluation & Tests:** Added `npm run test:beta1` (`tests/unit/benchmark-{tasks-scoring,runner-recovery}.test.mjs`, `tests/browser/beta1-benchmark-e2e.test.mjs`), updated `tools/validate-repo.mjs` to validate benchmark schemas and task registry, and captured real headless Chromium evaluation artifacts in [`benchmarks/baselines/v6-beta1-summary.json`](benchmarks/baselines/v6-beta1-summary.json) and [`benchmarks/baselines/v6-beta1-report.md`](benchmarks/baselines/v6-beta1-report.md).
+
+### Known Limitations
+- External SaaS/IDE competitors (`v0`, `Lovable`, `Bolt.new`, `Cursor`, `Claude Code` without Formforge, human reference) are marked `UNAVAILABLE_IN_LOCAL_ENV` until generated build directories are supplied externally.
+- Multimodal `visualQuality` and `creativeDistinctiveness` remain `UNAVAILABLE` unless external visual critic reports are passed (`--visual-report`); deterministic CSS heuristics are never substituted for visual judgment.
+- Provider token/model-call counts, field CWV, and manual screen-reader audits are reported as `UNAVAILABLE` / `NOT_PERFORMED`.
+
+## 6.0.0-alpha.7 — Adaptive Two-Agent Execution, Convergence Control & Context Recovery
+
+### Implemented
+- **Schemas & Policy (`assets/schemas/`, `assets/policy/quality-gates.json`):** Added [`execution-state.schema.json`](skills/formforge/assets/schemas/execution-state.schema.json) and [`handoff-message.schema.json`](skills/formforge/assets/schemas/handoff-message.schema.json), compatibly extended [`issue.schema.json`](skills/formforge/assets/schemas/issue.schema.json) with visual/typography/layout/assets/hierarchy categories and optional critic lifecycle fields, and added `adaptiveExecution` plateau defaults, stage reservation ratios, and per-profile resource budgets to [`quality-gates.json`](skills/formforge/assets/policy/quality-gates.json) (`6.0.0-alpha.7`).
+- **Explicit Execution State Machine (`lib/handoff/state-machine.mjs`):** Implemented all 14 canonical states (`INITIALIZING`, `PLANNING`, `BUILDING`, `BROWSER_INSPECTION`, `CRITIQUE_PENDING`, `REFINEMENT`, `VERIFICATION`, `RECOVERY`, `CONVERGED`, `PARTIALLY_COMPLETE`, `QUALITY_BELOW_TARGET`, `BUDGET_EXHAUSTED`, `BLOCKED`, `REGRESSION_HALTED`), validated transition matrix, terminal state protection, and non-mutating `transitionExecutionState`.
+- **Two-Agent Contracts & Issue Lifecycle Queue (`lib/handoff/queue.mjs`):** Implemented validated Critic Reports, Builder Responses (`FIXED`, `PARTIALLY_FIXED`, `NOT_REPRODUCED`, `INTENTIONALLY_RETAINED`, `BLOCKED`, `NEEDS_CLARIFICATION`), independent Critic Verifications, deduplication by `issueId` and normalized fingerprint, automatic `REOPENED` handling for reappearing verified-resolved issues, full issue history, and strict anti-self-certification enforcement (`ROLE_VIOLATION_SELF_CERTIFICATION`).
+- **Resource-Aware Budgets (`lib/handoff/budget.mjs`):** Implemented scope-aware workflow selection (`direct-focused` fast path for small tasks vs `two-agent-adaptive`), 8 measurable/provider budget dimensions (reporting unavailable provider token/call counts explicitly as `"UNAVAILABLE"`, never `0`), 4-stage reservations with safe reallocation, hard-budget enforcement, and auditable resource reports.
+- **Adaptive Convergence Controller (`lib/handoff/controller.mjs`):** Implemented honest `detectExecutionMode` (`native-concurrent`, `native-sequential`, `sequential-fallback`, `simulated-test`), configurable multi-cycle `detectPlateau` with critical-fix exemption (no universal hardcoded percentage aesthetic score), 7 decision outcomes (`CONTINUE`, `CONVERGED`, `DIMINISHING_RETURNS`, `BUDGET_EXHAUSTED`, `REGRESSION_DETECTED`, `BLOCKED`, `NEEDS_HUMAN_DECISION`), regression protection, and 7 human-intervention triggers.
+- **Durable State, 9-Step Recovery & Context Reconstruction (`lib/handoff/session.mjs`):** Implemented atomic `.formforge/handoff/` persistence (`session.json`, `checkpoints/<cpId>.json`, `seal.json`), secret sanitization, git & scoped-file SHA-256 workspace snapshots, safe 9-step recovery (corrupt state, incompatible schema, missing files, stale/active/uncertain locks, git HEAD change, external working-tree edits preserved, incomplete transactions, already-applied patches skipped, missing/stale/interrupted browser evidence), compact task-specific Builder/Critic context packages, critic-verified completion, and SHA-256 session sealing.
+- **Full 16-Subcommand `ff handoff` CLI (`recovery.mjs`, `ff.mjs`, `env-check.mjs`, `backend.mjs`):** Wired all 15 previously stubbed subcommands (`init`, `status`, `checkpoint`, `resume`, `enqueue`, `resolve`, `evaluate`, `budget`, `stop`, `done`, `seal`, `lock`, `unlock`, `protect`, `rollback`), extended `apply-patch` with optional `--task-id`/`--issue-id`/`--record-session` linkage, bumped `CLI_VERSION` to `6.0.0-alpha.7`, and updated `ff doctor` `commandOperations.handoff` to report all 16 subcommands `IMPLEMENTED`.
+- **Tooling, Docs & Progressive References:** Updated [`package.json`](package.json) (`test:alpha7`), [`tools/validate-repo.mjs`](tools/validate-repo.mjs) (41 canonical modules across 10 domains), [`tools/build-distribution.mjs`](tools/build-distribution.mjs), [`tools/install-smoke.mjs`](tools/install-smoke.mjs), `SKILL.md`, `references/INDEX.md`, `references/runtime/{builder-critic,runtime-contract}.md`, `docs/architecture.md`, `docs/development.md`, and `README.md`.
+
+### Known Limitations
+- Host-level concurrent subagent execution (`native-concurrent`) requires explicitly verified host capabilities (`nativeSubagents`, `independentContexts`, `concurrentExecution`); otherwise Formforge honestly reports `sequential-fallback` or `native-sequential`.
+- Formforge's CLI coordinates state, contracts, verification, and recovery without bundling an internal LLM provider; integration tests clearly distinguish live Chromium inspection from deterministic simulated Builder/Critic agents.
+
+## 6.0.0-alpha.6 — Live Inspection, Bounded Browser Experimentation, Contact Sheets, Patchability & Transactional Persistence
+
+### Implemented
+- **CLI & Doctor Integration (`ff.mjs`, `env-check.mjs`, `quality-gates.json`):** Bumped `CLI_VERSION` to `6.0.0-alpha.6`, promoted `handoff` (`ff handoff apply-patch`) to `IMPLEMENTED` (all 9 top-level commands implemented), added operation-level `commandOperations` telemetry to `ff doctor` (showing `verify.exportPatch: "IMPLEMENTED"`, `handoff.applyPatch: "IMPLEMENTED"`, and 13 `handoff.*` alpha.7 subcommands as `"UNAVAILABLE_IN_MILESTONE"`), and added `experimentation` defaults (`[1440, 768, 320]`, `maxVariantsPerRound: 3`, `channelScale: "0..255"`, `defaultThresholdMad: 3.0`, `cleanupRequired: true`) to [`quality-gates.json`](skills/formforge/assets/policy/quality-gates.json).
+- **Live Inspection, Bounded Browser Experiments & Selection (`lib/verify/backend.mjs`):** Removed temporary `RESERVED_ALPHA6_VERIFY_FLAGS` and wired `--inspect` (`--target`, `--overlays`, explicit `AMBIGUOUS_TARGET` exit `2`), `--experiment <variants.json>` (max `3` variants, `<style data-formforge-exp>` injection, verified clean revert `revertAllClean: true`, `.formforge/artifacts/experiment-<id>.json`), `--contact-sheet`, `--selection <file>` (`createVariantSelectionRecord`), and read-only `--export-patch <variantId>` (`patch-proposal-<id>.json`) into `runVerifyCommand`.
+- **Composite Contact Sheets & MAD Visual Parity (`lib/verify/contact-sheet.mjs`):** Implemented zero-dependency Chromium `<canvas>` 2D pixel decoding (`compareScreenshotsMad` on `0..255` scale with explicit mask support and `DIMENSION_MISMATCH` refusal) and HTML-escaped `about:blank` composite PNG contact sheet generation (`generateContactSheet`) enforcing `fullResolutionReview.required: true` escalation pointers.
+- **File Locks, Protection & 5-Class Patchability (`lib/handoff/{locks,protect}.mjs`):** Implemented deterministic lexicographically sorted `O_EXCL` lock acquisition/status inspection (`ACTIVE`, `CONFIRMED_ABANDONED`, `EXPIRED_UNCERTAIN`, `MISSING`)/owner-safe release, protected-file & CSS payload/license checks, 5-class static patchability classification (`DIRECT_TOKEN`, `DIRECT_CSS`, `FRAMEWORK_SOURCE`, `BUILDER_HANDOFF_REQUIRED`, `UNSAFE_TO_PERSIST`), and `exportPatchProposal`/`validatePatchProposal` with `baseRevisionSha256` pinning.
+- **Checkpointed Transactional Apply, Verification & Conflict-Aware Rollback (`lib/handoff/recovery.mjs`):** Implemented `ff handoff apply-patch` enforcing read-only rejection of ineligible proposals, lock-before-hash-check ordering, `STALE_SOURCE_CONFLICT` detection, complete `.formforge/checkpoints/<txId>/` backups, atomic writes, fresh browser parity (`MAD <= 3.0`) + responsive + Probe v3 + WCAG verification, conflict-aware rollback (`ROLLBACK_CONFLICT` / `RECOVERY_REQUIRED` preservation), and crash-recovery inspection (`inspectIncompleteTransactions`, `recoverInterruptedTransaction`).
+- **Context Architecture, Packaging & Validation:** Updated `SKILL.md` (`34` lines, `619` est. tokens `<= 650`), all affected canonical reference guides (`L2 <= 2,500`), [`package.json`](package.json) (`test:alpha6`), [`tools/validate-repo.mjs`](tools/validate-repo.mjs) (36 canonical modules across 10 domains), [`tools/build-distribution.mjs`](tools/build-distribution.mjs), and [`tools/install-smoke.mjs`](tools/install-smoke.mjs).
+
+### Planned (Not Yet Implemented in `v6.0.0-alpha.6`)
+- `ff handoff` subcommands `init`, `lock`, `unlock`, `protect`, `enqueue`, `resolve`, `checkpoint`, `rollback`, `evaluate`, `status`, `resume`, `done`, and `seal` return `NOT_IMPLEMENTED_IN_MILESTONE` (exit `3`, `plannedMilestone: "v6.0.0-alpha.7"`).
+
+## 6.0.0-alpha.5 — Browser Verification, Probe v3, Responsive Testing, Accessibility & SARIF 2.1.0
+
+### Implemented
+- **CLI & Runtime Integration (`ff.mjs`, `env-check.mjs`, `classifier.mjs`, `core/errors.mjs`):** Bumped `CLI_VERSION` to `6.0.0-alpha.5`, promoted `verify` (`ff verify`) to `IMPLEMENTED` (8 implemented / 1 planned command), updated `ff doctor` and `ff route` (`recommendedCommands`), added `chrome-headless-shell-*` binary discovery to `detectBrowser()`, reconciled `core/errors.mjs` (`CHECK_FAILED: 1`, `INTERNAL_ERROR: 4`), and fixed Alpha.1–Alpha.4 integration blockers (including `composer.mjs` extracted palette/font provenance reading and `discover` principle record schema alignment).
+- **Browser Backend & CDP Transport (`lib/verify/backend.mjs`):** Implemented unified browser backend with explicit verification tiers (`live-playwright`, `live-cdp`, `degraded-file-url`, `static-only`), zero-dependency Chromium CDP launch + `--cdp-url` support using `globalThis.WebSocket` or `MinimalRfc6455WebSocket` RFC 6455 fallback over `node:net`/`node:tls`, optional lazy `playwright-core` resolution, four-tier network classification, and deduplicated console classification.
+- **Probe v3 & Responsive Verification (`lib/verify/probe-v3.mjs`):** Implemented semantic interaction discovery & expected-state verification across navigation, buttons, checkboxes, radios, switches, selects, tabs, disclosures, menus, dialogs, and forms; configurable expected-state waiters (`--settle-timeout-ms`, default `2500ms`) replacing fixed `400ms` waits; cosmetic-no-op filtering; overlay focus/Escape restoration checks; route discovery & budget prioritization (`--max-routes`, default `8`) with `untestedRoutes[]` and `untestedCriticalRequirements[]`; and 4-viewport baseline / 7-viewport `--full-matrix` responsive overflow/clipping inspection with screenshot capture.
+- **Accessibility, Rendered Fonts & Performance (`lib/verify/{a11y,fonts-cdp,perf}.mjs`):** Implemented optional `axe-core` integration alongside built-in DOM/WCAG 2.2 normative + APCA advisory rendered contrast (flagging gradients/images as `REQUIRES_RENDERED_EVIDENCE`), `prefers-reduced-motion` emulation, real CDP `CSS.getPlatformFontsForNode` WebFont vs fallback classification, and Navigation/Resource/Paint/CLS/LongTask lab performance snapshots without fabricating field CWV metrics.
+- **RUV v3, Visual Substance, Copy Lint & SARIF 2.1.0 (`lib/verify/{ruv,substance,copy-lint,sarif}.mjs`, `issue.schema.json`, `quality-gates.json`):** Implemented RUV v3 Layer A classification (`REVIEW_SIGNAL` rather than hard failure on threshold similarity alone), Visual Substance Gate, objective copy placeholder linting, and read-only static scanning + SARIF 2.1.0 export (`--sarif`).
+- **Migration Cleanup, Validator, Distribution & Suites:** Removed legacy v5 `adapters/`, `templates/`, `kit/`, `lib/audit/`, `lib/browser/`, updated `tools/{validate-repo,build-distribution,install-smoke}.mjs` for 31 V3.1 modules (+ `core/errors.mjs`) across 9 domains, preserved `SKILL.md <= 650` and L2 `<= 2500` token budgets, and added unit, real-Chromium browser benchmark, integration, and clean-room installation tests (`npm run test:alpha5`).
+
+### Planned (Not Yet Implemented in `v6.0.0-alpha.5`)
+- Registered command `handoff` and reserved `ff verify` flags `--inspect`, `--experiment`, `--contact-sheet`, and `--export-patch` return `NOT_IMPLEMENTED_IN_MILESTONE` (exit `3`, `plannedMilestone: "v6.0.0-alpha.6"`).
+
 ## 6.0.0-alpha.4 — Visual Assets, Component Taxonomy, Bundled Typography & Optional Media Providers
 
 ### Implemented

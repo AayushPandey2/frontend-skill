@@ -15,10 +15,10 @@ describe("Formforge v6.0.0-alpha.2 distribution & clean-room tarball smoke", () 
     const tmpOut = fs.mkdtempSync(path.join(os.tmpdir(), "ff-alpha2-dist-"));
     try {
       const manifest = buildDistribution({ outDir: tmpOut, createTarball: true });
-      assert.equal(manifest.schemaVersion, "6.0.0-alpha.4");
-      assert.equal(DIST_SCHEMA_VERSION, "6.0.0-alpha.4");
-      assert.equal(manifest.version, "6.0.0-alpha.4");
-      assert.equal(manifest.tarball?.filename, "formforge-skill-6.0.0-alpha.4.tgz");
+      assert.equal(manifest.schemaVersion, "6.0.0-rc.1");
+      assert.equal(DIST_SCHEMA_VERSION, "6.0.0-rc.1");
+      assert.equal(manifest.version, "6.0.0-rc.1");
+      assert.equal(manifest.tarball?.filename, "formforge-skill-6.0.0-rc.1.tgz");
 
       const included = new Set(manifest.files.map((f) => f.path));
       for (const req of REQUIRED_PORTABLE_FILES) {
@@ -42,8 +42,8 @@ describe("Formforge v6.0.0-alpha.2 distribution & clean-room tarball smoke", () 
   it("passes full clean-room tarball smoke test (help, version, doctor, route, extract, direction, unknown-cmd, SHA-256 immutability)", async () => {
     const result = await runInstallSmoke();
     assert.equal(result.ok, true, `runInstallSmoke failed: ${JSON.stringify(result.errors)}`);
-    assert.equal(result.milestone, "v6.0.0-alpha.4");
-    assert.equal(result.version, "6.0.0-alpha.4");
+    assert.equal(result.milestone, "v6.0.0-rc.1");
+    assert.equal(result.version, "6.0.0-rc.1");
     assert.equal(result.immutable, true);
     assert.deepEqual(result.errors, []);
 
@@ -57,7 +57,15 @@ describe("Formforge v6.0.0-alpha.2 distribution & clean-room tarball smoke", () 
       "cli_route",
       "cli_extract",
       "cli_assets_audit",
-      "cli_verify_unavailable",
+      "cli_verify_static_only",
+      "cli_verify_contact_sheet",
+      "cli_handoff_init",
+      "cli_handoff_status",
+      "cli_handoff_checkpoint",
+      "cli_handoff_resume",
+      "cli_handoff_budget",
+      "cli_handoff_stop",
+      "cli_handoff_apply_patch",
       "cli_unknown_cmd",
       "installed_skill_immutability",
     ]) {

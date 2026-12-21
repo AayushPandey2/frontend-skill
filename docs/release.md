@@ -1,15 +1,27 @@
-# Release Verification & Benchmark Protocol
+# Release Verification & Readiness Protocol (`v6.0.0-rc.1`)
 
-## Release Gates
+## Release-Readiness Gate Command
 
-Before promoting a Formforge release, run [`tools/promote-release.mjs`](../tools/promote-release.mjs) after passing all repository checks:
+Run the 6-gate release-readiness checker after the verification matrix:
 
-- **Deterministic Gates:** Zero failures in `validate`, `unit`, `routing`, `catalog`, `browser`, `mutation`, `install`, and rendered benchmark cohorts with `100%` verified reference usage coverage.
-- **Honest Release Classification:**
-  - `ACCEPTED` requires Ed25519-signed external blind evaluation (`>= 12` unseen holdouts in `benchmarks/holdout/`, `>= 2` independent reviewers, `>= 24` judgments, `>= 70%` decisive win-rate) imported via `formforge eval-pack import` per [`docs/evaluation-protocol.md`](evaluation-protocol.md).
-  - `ACCEPTED_WITH_LIMITATIONS` applies when all mandatory deterministic gates pass cleanly while external human blind reviews or unseen holdouts remain outside the sandboxed environment.
-  - `REJECTED` or `BLOCKED` applies immediately if any mandatory check fails or required capability (such as Chromium or `--native-build` toolchain) is absent.
+```bash
+npm run check:release-readiness
+```
 
-## Benchmark & Distribution Evidence
+[`tools/release-readiness.mjs`](../tools/release-readiness.mjs) checks:
+1. **Functional readiness:** `tools/validate-repo.mjs` and `ff --version` match `package.json`.
+2. **Quality readiness:** `benchmarks/regression-corpus/manifest.json` (`>= 8` cases), preserved [`v6-beta1-summary.json`](../benchmarks/baselines/v6-beta1-summary.json), and [`v6-beta2-summary.json`](../benchmarks/baselines/v6-beta2-summary.json).
+3. **Compatibility readiness:** Reports verified host OS/Node runtime explicitly and lists unverified platforms/Node LTS lines.
+4. **Security readiness:** Scans runtime/benchmark/tool directories for embedded credentials and verifies symlink, `runId`, secret-redaction, and `--url` credential guards.
+5. **Documentation & examples readiness:** Confirms core docs and `examples/README.md` exist and match the current version.
+6. **Release integrity:** Confirms aligned versions, valid `agentskills.io` `SKILL.md` frontmatter, zero stray temp files in `skills/formforge/`, and zero stray `.formforge/` dirs inside `benchmarks/fixtures/`.
 
-See [`benchmarks/protocol.md`](../benchmarks/protocol.md), [`docs/evaluation-protocol.md`](evaluation-protocol.md), [`docs/distribution.md`](distribution.md), [`benchmarks/baselines/v5-benchmark-summary.json`](../benchmarks/baselines/v5-benchmark-summary.json), and [`benchmarks/baselines/v5-ablation-summary.json`](../benchmarks/baselines/v5-ablation-summary.json).
+## Honest Release Statuses
+
+- `READY FOR RELEASE CANDIDATE REVIEW` — all 6 gates pass with zero blockers and zero caveats.
+- `CONDITIONALLY READY FOR RELEASE CANDIDATE REVIEW` — zero blockers, with explicit caveats (e.g., unverified platforms, unavailable multimodal visual evaluation, unavailable external competitors, or simulated cold-start onboarding).
+- `NOT READY` — one or more blockers failed.
+
+## Publication Policy
+
+Do **not** tag, publish to npm, or announce a public release without explicit maintainer authorization.

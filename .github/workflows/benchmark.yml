@@ -11,6 +11,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm ci --prefix skills/formforge
-      - run: npx --prefix skills/formforge playwright install chromium
+      - run: npx playwright install chromium
       - run: npm run benchmark

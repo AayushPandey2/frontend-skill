@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relayline — Documentation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html">Relayline</a>
+      <nav aria-label="Primary">
+        <a id="nav-overview" href="index.html">Overview</a>
+        <a id="nav-pricing" href="pricing.html">Pricing</a>
+        <a id="nav-docs" href="docs.html" aria-current="page">Docs</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container section">
+    <h1>Documentation</h1>
+    <label for="docs-filter-input">Filter guides (<span id="docs-match-count">3</span> matches)</label>
+    <input id="docs-filter-input" type="search" placeholder="Search webhook, retries, signing...">
+    <ul id="docs-list" class="docs-list">
+      <li data-title="webhook delivery quickstart"><strong>Webhook Delivery Quickstart</strong> — Send your first signed event in 3 minutes.</li>
+      <li data-title="retry backoff policy"><strong>Retry Backoff Policy</strong> — Configure exponential retry intervals and caps.</li>
+      <li data-title="hmac signing verification"><strong>HMAC Signing Verification</strong> — Validate payload integrity securely.</li>
+    </ul>
+  </main>
+  <footer class="container footer"><p>Relayline Infrastructure · Documentation</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>

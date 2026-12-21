@@ -1,6 +1,6 @@
 import path from "node:path";
 import { randomBytes } from "node:crypto";
-import { FormforgeError } from "./errors.mjs";
+import { FormforgeError, redactSensitiveData, redactSensitiveText } from "./errors.mjs";
 import { getRuntimePaths, resolveProjectRoot } from "./paths.mjs";
 import { writeJsonAtomic } from "./io.mjs";
 
@@ -311,8 +311,10 @@ export function buildErrorEnvelope({
     typeof durationMs === "number" && Number.isFinite(durationMs) && durationMs >= 0
       ? durationMs
       : 0;
-  const normalizedDetails = isPlainObject(details) ? details : {};
-  const normalizedWarnings = Array.isArray(warnings) ? warnings.map((w) => (typeof w === "string" ? w : String(w))) : [];
+  const normalizedDetails = isPlainObject(details) ? redactSensitiveData(details) : {};
+  const normalizedWarnings = Array.isArray(warnings)
+    ? warnings.map((w) => redactSensitiveText(typeof w === "string" ? w : String(w)))
+    : [];
 
   return {
     schemaVersion: SCHEMA_VERSION,
@@ -326,7 +328,7 @@ export function buildErrorEnvelope({
     data: {
       error: {
         code: typeof code === "string" && code.trim().length > 0 ? code : "INTERNAL_ERROR",
-        message: typeof message === "string" && message.trim().length > 0 ? message : "An internal error occurred",
+        message: typeof message === "string" && message.trim().length > 0 ? redactSensitiveText(message) : "An internal error occurred",
         details: normalizedDetails,
       },
     },

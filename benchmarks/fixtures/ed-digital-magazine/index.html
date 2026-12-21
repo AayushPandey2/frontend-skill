@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MARGIN — Architecture &amp; Craft Quarterly</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead container">
+    <div class="masthead-rule">
+      <span>Issue 14 · Autumn</span>
+      <span>Quarterly Journal</span>
+    </div>
+    <h1>MARGIN</h1>
+    <p class="subtitle">Essays on durable architecture, tactile craft, and quiet industrial design.</p>
+  </header>
+
+  <main class="container">
+    <section class="cover-story">
+      <div class="cover-copy">
+        <p class="kicker">Cover Essay</p>
+        <h2>Timber Joinery in High-Density Cities</h2>
+        <p class="excerpt">How structural engineers in Zurich and Kyoto are reviving dry-fit joinery to cut embodied carbon without sacrificing acoustic calm.</p>
+        <button id="open-article-1" class="link-btn" type="button">Read essay excerpt</button>
+      </div>
+      <div class="cover-plate" role="img" aria-label="Architectural timber grid study">
+        <svg viewBox="0 0 400 280" width="400" height="280" aria-hidden="true">
+          <rect width="400" height="280" fill="#e9e2d6"/>
+          <rect x="36" y="36" width="140" height="208" fill="#6b4f3a"/>
+          <rect x="196" y="36" width="168" height="96" fill="#2d2621"/>
+          <rect x="196" y="152" width="76" height="92" fill="#b48a64"/>
+          <rect x="288" y="152" width="76" height="92" fill="#8b6b4f"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="index-section">
+      <div class="tabs" role="tablist" aria-label="Filter essays by topic">
+        <button id="tab-all" role="tab" type="button" aria-selected="true" data-topic="all">All Essays</button>
+        <button id="tab-architecture" role="tab" type="button" aria-selected="false" data-topic="architecture">Architecture</button>
+        <button id="tab-craft" role="tab" type="button" aria-selected="false" data-topic="craft">Craft</button>
+      </div>
+
+      <div id="article-grid" class="article-grid">
+        <article class="story-card" data-topic="architecture">
+          <p class="kicker">Architecture · 12 min</p>
+          <h3>Courtyards as Microclimates</h3>
+          <p>Passive shading geometry across dense Mediterranean housing blocks.</p>
+        </article>
+        <article class="story-card" data-topic="craft">
+          <p class="kicker">Craft · 8 min</p>
+          <h3>Hand-Forged Brass Hardware</h3>
+          <p>Why unlacquered patinas age better than synthetic mirror coatings.</p>
+        </article>
+        <article class="story-card" data-topic="craft">
+          <p class="kicker">Craft · 10 min</p>
+          <h3>Paper Grain and Binding Tension</h3>
+          <p>Inside a Kyoto studio producing sewn monographs that open completely flat.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="reader-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-body">
+      <p class="kicker">Issue 14 Excerpt</p>
+      <h2 id="dialog-title">Timber Joinery in High-Density Cities</h2>
+      <p>When bolts give way to tapered wedges, buildings gain a second life: disassembly becomes routine maintenance rather than demolition.</p>
+      <button id="close-reader" class="link-btn" type="button">Close reader</button>
+    </div>
+  </dialog>
+
+  <footer class="container footer">
+    <p>MARGIN Quarterly · Issue 14</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

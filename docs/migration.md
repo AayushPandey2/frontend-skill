@@ -1,9 +1,10 @@
-# Migration Guide
+# Migration Guide (v5 → v6)
 
-## Consolidated Decisions
+## Key Changes from v5 to v6 (`v6.0.0-rc.1`)
 
-- **Single Portable Runtime:** Superseded root `engine/`, `policy/`, `kit/`, `catalog/`, Python `scripts/*.py`, and `skills/formforge/{commands,knowledge,roadmaps,runtime}/` after proving 100% parity across all `44` legacy rule IDs and `28` inspectors in [`skills/formforge/assets/policy/rules.json`](../skills/formforge/assets/policy/rules.json) and [`tests/regression/v3-parity.test.mjs`](../tests/regression/v3-parity.test.mjs).
-- **Compatibility Entrypoint:** [`scripts/formforge.mjs`](../scripts/formforge.mjs) remains a thin forwarding shim to [`skills/formforge/scripts/formforge.mjs`](../skills/formforge/scripts/formforge.mjs).
-- **Rule Parity:** All `44` legacy rule IDs map deterministically into [`skills/formforge/assets/policy/rules.json`](../skills/formforge/assets/policy/rules.json) and active V5 inspectors.
-- **Threshold Alignment:** Legacy mixed viewport defaults and 90% usage approximations were replaced strictly by [`thresholds.json`](../skills/formforge/assets/policy/thresholds.json) (`viewports: [320, 390, 768, 1024, 1440]`, `referenceCoverage: 1`).
-- **Holdout Transparency:** Prior repository briefs `H01..H04` were relocated from `holdout/` to [`benchmarks/briefs/disclosed/`](../benchmarks/briefs/disclosed/) and labeled `DISCLOSED_EVALUATION`.
+- **Portable Zero-Dependency Runtime:** Replaced v5 npm dependencies (`ajv`, `ajv-formats`, `axe-core`, `playwright`, `postcss`) inside `skills/formforge/` with a zero-dependency Node.js `>=18.18.0` ESM runtime (**41 canonical modules across 10 domains**).
+- **Canonical CLI Entrypoint:** Replaced legacy `skills/formforge/scripts/formforge.mjs` with [`skills/formforge/scripts/ff.mjs`](../skills/formforge/scripts/ff.mjs) (exact **9 top-level commands**: `doctor`, `route`, `extract`, `direction`, `tokens`, `discover`, `assets`, `verify`, `handoff`). Root [`scripts/formforge.mjs`](../scripts/formforge.mjs) forwards to `ff.mjs` and dispatches repository-level `benchmark`.
+- **Envelope `v1.1.0`:** All commands emit structured JSON on stdout by default (`--json=false` for human-readable output), auto-offloading large payloads to `<project>/.formforge/artifacts/`.
+- **Optional Browser & Audit Peers:** `playwright-core` and `axe-core` are optional `peerDependencies`; when absent, Formforge runs zero-dependency CDP Chromium (`live-cdp`) and built-in WCAG 2.2 DOM checks.
+- **Immutable Skill Root:** All runtime state, tokens, extracted docs, checkpoints, and locks live under `<project>/.formforge/`. Nothing is ever written inside `skills/formforge/`.
+- **Legacy Directories:** Old v5 `lib/lifecycle/`, `lib/review/`, and `lib/surgery/` modules are excluded from the canonical runtime and distribution tarball.

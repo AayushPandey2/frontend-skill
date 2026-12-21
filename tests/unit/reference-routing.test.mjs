@@ -56,7 +56,7 @@ describe("Reference consolidation & progressive routing integrity (alpha.2)", ()
     const lines = skillText.trimEnd().split(/\r?\n/);
     assert.ok(lines.length <= 60, `SKILL.md has ${lines.length} lines (max 60)`);
     assert.match(skillText, /^---\n[\s\S]*?name:\s*formforge\b/);
-    assert.match(skillText, /version:\s*"6\.0\.0-alpha\.4"/);
+    assert.match(skillText, /version:\s*"6\.0\.0-rc\.1"/);
     assert.match(skillText, /compatibility:\s*Node\.js >=18\.18\.0/);
     const est = estimateTokens(skillText).estimatedTokens;
     assert.ok(est <= 650, `SKILL.md estimated tokens ${est} exceeds 650`);

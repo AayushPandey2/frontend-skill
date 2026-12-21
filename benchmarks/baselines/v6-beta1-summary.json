@@ -1,0 +1,2907 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "beta1-baseline",
+  "timestamp": "2026-12-20T16:52:05.359Z",
+  "gitCommit": "1362764700790c7f8cb69eb29545b7fe270dce46",
+  "formforgeVersion": "6.0.0-beta.1",
+  "environment": {
+    "nodeVersion": "v26.15.1",
+    "platform": "linux",
+    "arch": "x64",
+    "formforgeVersion": "6.0.0-beta.1",
+    "gitCommit": "1362764700790c7f8cb69eb29545b7fe270dce46",
+    "browserName": "chromium-cdp",
+    "browserVersion": null,
+    "executablePath": "/home/main/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome",
+    "verificationTier": "live-cdp",
+    "networkConditions": "loopback-localhost-127.0.0.1",
+    "limitations": [
+      "Optional axe-core package is not installed; built-in zero-dep WCAG 2.2 DOM evaluator used.",
+      "Manual assistive-technology screen-reader testing is NOT_PERFORMED in automated benchmark runs.",
+      "Loopback localhost network conditions do not represent real-world WAN latency or field CWV."
+    ]
+  },
+  "configHash": "9d3591aec7f8a4398e28f30b4a53db2d6b08ea53f16291d6d3fe810229e80b99",
+  "viewportPreset": "full",
+  "viewports": [
+    {
+      "label": "small-mobile",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "label": "large-mobile",
+      "width": 414,
+      "height": 896
+    },
+    {
+      "label": "tablet",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "label": "laptop",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "label": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "label": "wide-desktop",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "executionMode": "REAL_BROWSER",
+  "status": "COMPLETED",
+  "modelInfo": {
+    "provider": "UNAVAILABLE",
+    "model": "UNAVAILABLE",
+    "note": "Local deterministic controlled fixtures executed without live LLM generation."
+  },
+  "plannedTaskIds": [
+    "mkt-saas-landing",
+    "ed-digital-magazine",
+    "com-product-detail",
+    "app-analytics-dashboard",
+    "exp-typography-led",
+    "mp-saas-website"
+  ],
+  "completedTaskIds": [
+    "mkt-saas-landing",
+    "ed-digital-magazine",
+    "com-product-detail",
+    "app-analytics-dashboard",
+    "exp-typography-led",
+    "mp-saas-website"
+  ],
+  "tasks": [
+    {
+      "taskId": "mkt-saas-landing",
+      "category": "marketing",
+      "kind": "controlled-fixture",
+      "title": "B2B Observability SaaS Landing Page",
+      "status": "COMPLETED",
+      "executionMode": "REAL_BROWSER",
+      "verificationTier": "live-cdp",
+      "ok": true,
+      "score": {
+        "overallScore": 97.8,
+        "rawOverallScore": 97.8,
+        "criticalFailureCapApplied": false,
+        "capReasons": [],
+        "incompleteEvaluation": true,
+        "measuredDimensions": [
+          "functionalCorrectness",
+          "briefAdherence",
+          "responsiveQuality",
+          "accessibility",
+          "performance",
+          "routeCompleteness"
+        ],
+        "unavailableDimensions": [
+          "visualQuality",
+          "creativeDistinctiveness",
+          "refinementEffectiveness"
+        ],
+        "aggregationMethod": "Weighted arithmetic mean normalized strictly over available measured/evaluated dimensions (UNAVAILABLE dimensions excluded, never treated as 0); capped at 45 when any critical route, functional, runtime JS, or BLOCKER accessibility failure occurs.",
+        "weights": {
+          "visualQuality": 0.16,
+          "functionalCorrectness": 0.18,
+          "briefAdherence": 0.14,
+          "responsiveQuality": 0.12,
+          "accessibility": 0.12,
+          "performance": 0.08,
+          "routeCompleteness": 0.08,
+          "creativeDistinctiveness": 0.07,
+          "refinementEffectiveness": 0.05
+        },
+        "dimensions": {
+          "visualQuality": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "No multimodal visual evaluator report provided; deterministic CSS heuristics are never substituted for visual judgment."
+            },
+            "limitations": [
+              "Visual aesthetics cannot be measured solely via CSS heuristics."
+            ]
+          },
+          "functionalCorrectness": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 3,
+            "details": {
+              "passedChecks": 3,
+              "failedChecks": 0,
+              "timedOutChecks": 0,
+              "criticalFailures": 0
+            },
+            "limitations": []
+          },
+          "briefAdherence": {
+            "score": 88.9,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 9,
+            "details": {
+              "missingRequirements": [
+                "Expected brief content signal \"observability\" not observed in rendered text."
+              ],
+              "incorrectRequirements": [],
+              "acceptableCreativeInterpretations": [],
+              "unnecessaryComplexity": [],
+              "creativeEnhancements": []
+            },
+            "limitations": [
+              "Automated brief checks verify structural/content presence, not subtle brand tone."
+            ]
+          },
+          "responsiveQuality": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 6,
+            "details": {
+              "viewportsTested": 6,
+              "overflowCount": 0,
+              "clippedCount": 0,
+              "screenshotsCaptured": 6
+            },
+            "limitations": [
+              "Measures overflow/clipping programmatically; subtle visual balance requires visual review."
+            ]
+          },
+          "accessibility": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 32,
+            "details": {
+              "wcagContrastFailures": 0,
+              "blockerCount": 0,
+              "criticalCount": 0,
+              "majorCount": 0,
+              "apcaAdvisoryPresent": true,
+              "manualTestingStatus": "NOT_PERFORMED"
+            },
+            "limitations": [
+              "Automated checks cover only a subset of WCAG 2.1/2.2; manual screen-reader and keyboard audits are NOT_PERFORMED.",
+              "APCA Lc (when present) is advisory only and never replaces normative WCAG contrast gates."
+            ]
+          },
+          "performance": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 1,
+            "details": {
+              "consoleErrorCount": 0,
+              "networkErrorCount": 0,
+              "transferBytes": null,
+              "domContentLoadedMs": null,
+              "loadMs": null,
+              "cls": null,
+              "fieldCwv": "UNAVAILABLE"
+            },
+            "limitations": [
+              "Lab loopback measurements only; field CWV (LCP/INP/CLS from real users) are UNAVAILABLE."
+            ]
+          },
+          "routeCompleteness": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 1,
+            "details": {
+              "requiredRoutes": 1,
+              "passedRoutes": 1,
+              "failedRoutes": [],
+              "historyBackVerified": false
+            },
+            "limitations": []
+          },
+          "creativeDistinctiveness": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "Creative distinctiveness requires multimodal/human evaluation, not heuristic formulas."
+            },
+            "limitations": []
+          },
+          "refinementEffectiveness": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "No refinement experiment executed for this task."
+            },
+            "limitations": []
+          }
+        }
+      },
+      "routeReport": {
+        "status": "EVALUATED",
+        "requiredCount": 1,
+        "passedCount": 1,
+        "passedRoutes": [
+          "/"
+        ],
+        "failedRoutes": [],
+        "primaryRouteFailed": false,
+        "historyBackVerified": false
+      },
+      "functionalReport": {
+        "status": "EVALUATED",
+        "totalChecks": 3,
+        "passedChecks": 3,
+        "failedChecks": 0,
+        "timedOutChecks": 0,
+        "criticalFailures": 0,
+        "checks": [
+          {
+            "id": "billing-toggle",
+            "route": "/",
+            "kind": "toggle",
+            "selector": "#billing-toggle",
+            "critical": true,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "aria-pressed=true",
+            "durationMs": 11
+          },
+          {
+            "id": "faq-expand",
+            "route": "/",
+            "kind": "accordion",
+            "selector": "#faq-btn-1",
+            "critical": false,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "aria-expanded=true",
+            "durationMs": 8
+          },
+          {
+            "id": "waitlist-invalid",
+            "route": "/",
+            "kind": "form",
+            "selector": "#waitlist-email",
+            "critical": true,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "Matched expected text \"valid email\"",
+            "durationMs": 8
+          }
+        ]
+      },
+      "responsiveReport": {
+        "status": "EVALUATED",
+        "viewportsTested": 6,
+        "totalChecks": 6,
+        "overflowCount": 0,
+        "clippedCount": 0,
+        "screenshotsCaptured": 6
+      },
+      "accessibilityReport": {
+        "status": "EVALUATED",
+        "wcagContrastFailures": 0,
+        "blockerCount": 0,
+        "criticalCount": 0,
+        "majorCount": 0,
+        "evaluatedPairs": 32,
+        "axeExecuted": false,
+        "apcaAdvisory": {
+          "implementationVersion": "0.0.98G-4g",
+          "normative": false,
+          "advisoryOnly": true,
+          "evaluatedCount": 32,
+          "requiresRenderedEvidenceCount": 0
+        },
+        "issues": [],
+        "issuesCount": 0
+      },
+      "performanceReport": {
+        "status": "EVALUATED",
+        "consoleErrorCount": 0,
+        "networkErrorCount": 0,
+        "transferBytes": null,
+        "domContentLoadedMs": null,
+        "loadMs": null,
+        "cls": null,
+        "resourceCount": 1,
+        "runtimeCrash": false,
+        "consoleErrors": [],
+        "networkErrors": []
+      },
+      "briefReport": {
+        "status": "EVALUATED",
+        "score": 88.9,
+        "checkedRequirements": 9,
+        "satisfiedRequirements": 8,
+        "missingRequirements": [
+          "Expected brief content signal \"observability\" not observed in rendered text."
+        ],
+        "incorrectRequirements": [],
+        "acceptableCreativeInterpretations": [],
+        "unnecessaryComplexity": [],
+        "creativeEnhancements": []
+      },
+      "visualReport": {
+        "status": "UNAVAILABLE",
+        "visualQualityScore": null,
+        "distinctivenessScore": null,
+        "confidence": "NONE",
+        "evidenceCount": 6,
+        "evaluatorCount": 0,
+        "packetPath": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/visual-eval-packet.json",
+        "reason": "No multimodal visual evaluator report provided; deterministic CSS heuristics are never substituted for visual judgment.",
+        "preservedReports": []
+      },
+      "screenshots": [
+        {
+          "route": "/",
+          "viewport": "small-mobile",
+          "width": 320,
+          "height": 568,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/screenshots/index-small-mobile-320x568.png"
+        },
+        {
+          "route": "/",
+          "viewport": "large-mobile",
+          "width": 414,
+          "height": 896,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/screenshots/index-large-mobile-414x896.png"
+        },
+        {
+          "route": "/",
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/screenshots/index-tablet-768x1024.png"
+        },
+        {
+          "route": "/",
+          "viewport": "laptop",
+          "width": 1280,
+          "height": 800,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/screenshots/index-laptop-1280x800.png"
+        },
+        {
+          "route": "/",
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/screenshots/index-desktop-1440x900.png"
+        },
+        {
+          "route": "/",
+          "viewport": "wide-desktop",
+          "width": 1920,
+          "height": 1080,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/screenshots/index-wide-desktop-1920x1080.png"
+        }
+      ],
+      "contactSheetPath": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/contact-sheet.png"
+    },
+    {
+      "taskId": "ed-digital-magazine",
+      "category": "editorial",
+      "kind": "controlled-fixture",
+      "title": "Quarterly Digital Design Magazine",
+      "status": "COMPLETED",
+      "executionMode": "REAL_BROWSER",
+      "verificationTier": "live-cdp",
+      "ok": true,
+      "score": {
+        "overallScore": 100,
+        "rawOverallScore": 100,
+        "criticalFailureCapApplied": false,
+        "capReasons": [],
+        "incompleteEvaluation": true,
+        "measuredDimensions": [
+          "functionalCorrectness",
+          "briefAdherence",
+          "responsiveQuality",
+          "accessibility",
+          "performance",
+          "routeCompleteness"
+        ],
+        "unavailableDimensions": [
+          "visualQuality",
+          "creativeDistinctiveness",
+          "refinementEffectiveness"
+        ],
+        "aggregationMethod": "Weighted arithmetic mean normalized strictly over available measured/evaluated dimensions (UNAVAILABLE dimensions excluded, never treated as 0); capped at 45 when any critical route, functional, runtime JS, or BLOCKER accessibility failure occurs.",
+        "weights": {
+          "visualQuality": 0.16,
+          "functionalCorrectness": 0.18,
+          "briefAdherence": 0.14,
+          "responsiveQuality": 0.12,
+          "accessibility": 0.12,
+          "performance": 0.08,
+          "routeCompleteness": 0.08,
+          "creativeDistinctiveness": 0.07,
+          "refinementEffectiveness": 0.05
+        },
+        "dimensions": {
+          "visualQuality": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "No multimodal visual evaluator report provided; deterministic CSS heuristics are never substituted for visual judgment."
+            },
+            "limitations": [
+              "Visual aesthetics cannot be measured solely via CSS heuristics."
+            ]
+          },
+          "functionalCorrectness": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 2,
+            "details": {
+              "passedChecks": 2,
+              "failedChecks": 0,
+              "timedOutChecks": 0,
+              "criticalFailures": 0
+            },
+            "limitations": []
+          },
+          "briefAdherence": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 8,
+            "details": {
+              "missingRequirements": [],
+              "incorrectRequirements": [],
+              "acceptableCreativeInterpretations": [],
+              "unnecessaryComplexity": [],
+              "creativeEnhancements": []
+            },
+            "limitations": [
+              "Automated brief checks verify structural/content presence, not subtle brand tone."
+            ]
+          },
+          "responsiveQuality": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 6,
+            "details": {
+              "viewportsTested": 6,
+              "overflowCount": 0,
+              "clippedCount": 0,
+              "screenshotsCaptured": 6
+            },
+            "limitations": [
+              "Measures overflow/clipping programmatically; subtle visual balance requires visual review."
+            ]
+          },
+          "accessibility": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 21,
+            "details": {
+              "wcagContrastFailures": 0,
+              "blockerCount": 0,
+              "criticalCount": 0,
+              "majorCount": 0,
+              "apcaAdvisoryPresent": true,
+              "manualTestingStatus": "NOT_PERFORMED"
+            },
+            "limitations": [
+              "Automated checks cover only a subset of WCAG 2.1/2.2; manual screen-reader and keyboard audits are NOT_PERFORMED.",
+              "APCA Lc (when present) is advisory only and never replaces normative WCAG contrast gates."
+            ]
+          },
+          "performance": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 1,
+            "details": {
+              "consoleErrorCount": 0,
+              "networkErrorCount": 0,
+              "transferBytes": null,
+              "domContentLoadedMs": null,
+              "loadMs": null,
+              "cls": null,
+              "fieldCwv": "UNAVAILABLE"
+            },
+            "limitations": [
+              "Lab loopback measurements only; field CWV (LCP/INP/CLS from real users) are UNAVAILABLE."
+            ]
+          },
+          "routeCompleteness": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 1,
+            "details": {
+              "requiredRoutes": 1,
+              "passedRoutes": 1,
+              "failedRoutes": [],
+              "historyBackVerified": false
+            },
+            "limitations": []
+          },
+          "creativeDistinctiveness": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "Creative distinctiveness requires multimodal/human evaluation, not heuristic formulas."
+            },
+            "limitations": []
+          },
+          "refinementEffectiveness": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "No refinement experiment executed for this task."
+            },
+            "limitations": []
+          }
+        }
+      },
+      "routeReport": {
+        "status": "EVALUATED",
+        "requiredCount": 1,
+        "passedCount": 1,
+        "passedRoutes": [
+          "/"
+        ],
+        "failedRoutes": [],
+        "primaryRouteFailed": false,
+        "historyBackVerified": false
+      },
+      "functionalReport": {
+        "status": "EVALUATED",
+        "totalChecks": 2,
+        "passedChecks": 2,
+        "failedChecks": 0,
+        "timedOutChecks": 0,
+        "criticalFailures": 0,
+        "checks": [
+          {
+            "id": "topic-tab",
+            "route": "/",
+            "kind": "tab",
+            "selector": "#tab-craft",
+            "critical": true,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "aria-selected=true",
+            "durationMs": 15
+          },
+          {
+            "id": "reader-open",
+            "route": "/",
+            "kind": "dialog",
+            "selector": "#open-article-1",
+            "critical": true,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "waitSelector \"#reader-dialog[open]\" matched",
+            "durationMs": 21
+          }
+        ]
+      },
+      "responsiveReport": {
+        "status": "EVALUATED",
+        "viewportsTested": 6,
+        "totalChecks": 6,
+        "overflowCount": 0,
+        "clippedCount": 0,
+        "screenshotsCaptured": 6
+      },
+      "accessibilityReport": {
+        "status": "EVALUATED",
+        "wcagContrastFailures": 0,
+        "blockerCount": 0,
+        "criticalCount": 0,
+        "majorCount": 0,
+        "evaluatedPairs": 21,
+        "axeExecuted": false,
+        "apcaAdvisory": {
+          "implementationVersion": "0.0.98G-4g",
+          "normative": false,
+          "advisoryOnly": true,
+          "evaluatedCount": 21,
+          "requiresRenderedEvidenceCount": 0
+        },
+        "issues": [],
+        "issuesCount": 0
+      },
+      "performanceReport": {
+        "status": "EVALUATED",
+        "consoleErrorCount": 0,
+        "networkErrorCount": 0,
+        "transferBytes": null,
+        "domContentLoadedMs": null,
+        "loadMs": null,
+        "cls": null,
+        "resourceCount": 1,
+        "runtimeCrash": false,
+        "consoleErrors": [],
+        "networkErrors": []
+      },
+      "briefReport": {
+        "status": "EVALUATED",
+        "score": 100,
+        "checkedRequirements": 8,
+        "satisfiedRequirements": 8,
+        "missingRequirements": [],
+        "incorrectRequirements": [],
+        "acceptableCreativeInterpretations": [],
+        "unnecessaryComplexity": [],
+        "creativeEnhancements": []
+      },
+      "visualReport": {
+        "status": "UNAVAILABLE",
+        "visualQualityScore": null,
+        "distinctivenessScore": null,
+        "confidence": "NONE",
+        "evidenceCount": 6,
+        "evaluatorCount": 0,
+        "packetPath": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/ed-digital-magazine/visual-eval-packet.json",
+        "reason": "No multimodal visual evaluator report provided; deterministic CSS heuristics are never substituted for visual judgment.",
+        "preservedReports": []
+      },
+      "screenshots": [
+        {
+          "route": "/",
+          "viewport": "small-mobile",
+          "width": 320,
+          "height": 568,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/ed-digital-magazine/screenshots/index-small-mobile-320x568.png"
+        },
+        {
+          "route": "/",
+          "viewport": "large-mobile",
+          "width": 414,
+          "height": 896,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/ed-digital-magazine/screenshots/index-large-mobile-414x896.png"
+        },
+        {
+          "route": "/",
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/ed-digital-magazine/screenshots/index-tablet-768x1024.png"
+        },
+        {
+          "route": "/",
+          "viewport": "laptop",
+          "width": 1280,
+          "height": 800,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/ed-digital-magazine/screenshots/index-laptop-1280x800.png"
+        },
+        {
+          "route": "/",
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/ed-digital-magazine/screenshots/index-desktop-1440x900.png"
+        },
+        {
+          "route": "/",
+          "viewport": "wide-desktop",
+          "width": 1920,
+          "height": 1080,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/ed-digital-magazine/screenshots/index-wide-desktop-1920x1080.png"
+        }
+      ],
+      "contactSheetPath": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/ed-digital-magazine/contact-sheet.png"
+    },
+    {
+      "taskId": "com-product-detail",
+      "category": "commerce",
+      "kind": "controlled-fixture",
+      "title": "Precision Espresso Machine Product Detail Page",
+      "status": "COMPLETED",
+      "executionMode": "REAL_BROWSER",
+      "verificationTier": "live-cdp",
+      "ok": true,
+      "score": {
+        "overallScore": 97.8,
+        "rawOverallScore": 97.8,
+        "criticalFailureCapApplied": false,
+        "capReasons": [],
+        "incompleteEvaluation": true,
+        "measuredDimensions": [
+          "functionalCorrectness",
+          "briefAdherence",
+          "responsiveQuality",
+          "accessibility",
+          "performance",
+          "routeCompleteness"
+        ],
+        "unavailableDimensions": [
+          "visualQuality",
+          "creativeDistinctiveness",
+          "refinementEffectiveness"
+        ],
+        "aggregationMethod": "Weighted arithmetic mean normalized strictly over available measured/evaluated dimensions (UNAVAILABLE dimensions excluded, never treated as 0); capped at 45 when any critical route, functional, runtime JS, or BLOCKER accessibility failure occurs.",
+        "weights": {
+          "visualQuality": 0.16,
+          "functionalCorrectness": 0.18,
+          "briefAdherence": 0.14,
+          "responsiveQuality": 0.12,
+          "accessibility": 0.12,
+          "performance": 0.08,
+          "routeCompleteness": 0.08,
+          "creativeDistinctiveness": 0.07,
+          "refinementEffectiveness": 0.05
+        },
+        "dimensions": {
+          "visualQuality": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "No multimodal visual evaluator report provided; deterministic CSS heuristics are never substituted for visual judgment."
+            },
+            "limitations": [
+              "Visual aesthetics cannot be measured solely via CSS heuristics."
+            ]
+          },
+          "functionalCorrectness": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 3,
+            "details": {
+              "passedChecks": 3,
+              "failedChecks": 0,
+              "timedOutChecks": 0,
+              "criticalFailures": 0
+            },
+            "limitations": []
+          },
+          "briefAdherence": {
+            "score": 88.9,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 9,
+            "details": {
+              "missingRequirements": [
+                "Expected brief content signal \"quantity\" not observed in rendered text."
+              ],
+              "incorrectRequirements": [],
+              "acceptableCreativeInterpretations": [],
+              "unnecessaryComplexity": [],
+              "creativeEnhancements": []
+            },
+            "limitations": [
+              "Automated brief checks verify structural/content presence, not subtle brand tone."
+            ]
+          },
+          "responsiveQuality": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 6,
+            "details": {
+              "viewportsTested": 6,
+              "overflowCount": 0,
+              "clippedCount": 0,
+              "screenshotsCaptured": 6
+            },
+            "limitations": [
+              "Measures overflow/clipping programmatically; subtle visual balance requires visual review."
+            ]
+          },
+          "accessibility": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 14,
+            "details": {
+              "wcagContrastFailures": 0,
+              "blockerCount": 0,
+              "criticalCount": 0,
+              "majorCount": 0,
+              "apcaAdvisoryPresent": true,
+              "manualTestingStatus": "NOT_PERFORMED"
+            },
+            "limitations": [
+              "Automated checks cover only a subset of WCAG 2.1/2.2; manual screen-reader and keyboard audits are NOT_PERFORMED.",
+              "APCA Lc (when present) is advisory only and never replaces normative WCAG contrast gates."
+            ]
+          },
+          "performance": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 1,
+            "details": {
+              "consoleErrorCount": 0,
+              "networkErrorCount": 0,
+              "transferBytes": null,
+              "domContentLoadedMs": null,
+              "loadMs": null,
+              "cls": null,
+              "fieldCwv": "UNAVAILABLE"
+            },
+            "limitations": [
+              "Lab loopback measurements only; field CWV (LCP/INP/CLS from real users) are UNAVAILABLE."
+            ]
+          },
+          "routeCompleteness": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 1,
+            "details": {
+              "requiredRoutes": 1,
+              "passedRoutes": 1,
+              "failedRoutes": [],
+              "historyBackVerified": false
+            },
+            "limitations": []
+          },
+          "creativeDistinctiveness": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "Creative distinctiveness requires multimodal/human evaluation, not heuristic formulas."
+            },
+            "limitations": []
+          },
+          "refinementEffectiveness": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "No refinement experiment executed for this task."
+            },
+            "limitations": []
+          }
+        }
+      },
+      "routeReport": {
+        "status": "EVALUATED",
+        "requiredCount": 1,
+        "passedCount": 1,
+        "passedRoutes": [
+          "/"
+        ],
+        "failedRoutes": [],
+        "primaryRouteFailed": false,
+        "historyBackVerified": false
+      },
+      "functionalReport": {
+        "status": "EVALUATED",
+        "totalChecks": 3,
+        "passedChecks": 3,
+        "failedChecks": 0,
+        "timedOutChecks": 0,
+        "criticalFailures": 0,
+        "checks": [
+          {
+            "id": "finish-select",
+            "route": "/",
+            "kind": "click",
+            "selector": "#finish-obsidian",
+            "critical": true,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "aria-pressed=true",
+            "durationMs": 9
+          },
+          {
+            "id": "qty-inc",
+            "route": "/",
+            "kind": "stepper",
+            "selector": "#qty-plus",
+            "critical": true,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "Matched expected text \"2\"",
+            "durationMs": 11
+          },
+          {
+            "id": "cart-add",
+            "route": "/",
+            "kind": "dialog",
+            "selector": "#add-to-cart-btn",
+            "critical": true,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "waitSelector \"#cart-drawer[open]\" matched",
+            "durationMs": 7
+          }
+        ]
+      },
+      "responsiveReport": {
+        "status": "EVALUATED",
+        "viewportsTested": 6,
+        "totalChecks": 6,
+        "overflowCount": 0,
+        "clippedCount": 0,
+        "screenshotsCaptured": 6
+      },
+      "accessibilityReport": {
+        "status": "EVALUATED",
+        "wcagContrastFailures": 0,
+        "blockerCount": 0,
+        "criticalCount": 0,
+        "majorCount": 0,
+        "evaluatedPairs": 14,
+        "axeExecuted": false,
+        "apcaAdvisory": {
+          "implementationVersion": "0.0.98G-4g",
+          "normative": false,
+          "advisoryOnly": true,
+          "evaluatedCount": 14,
+          "requiresRenderedEvidenceCount": 0
+        },
+        "issues": [],
+        "issuesCount": 0
+      },
+      "performanceReport": {
+        "status": "EVALUATED",
+        "consoleErrorCount": 0,
+        "networkErrorCount": 0,
+        "transferBytes": null,
+        "domContentLoadedMs": null,
+        "loadMs": null,
+        "cls": null,
+        "resourceCount": 1,
+        "runtimeCrash": false,
+        "consoleErrors": [],
+        "networkErrors": []
+      },
+      "briefReport": {
+        "status": "EVALUATED",
+        "score": 88.9,
+        "checkedRequirements": 9,
+        "satisfiedRequirements": 8,
+        "missingRequirements": [
+          "Expected brief content signal \"quantity\" not observed in rendered text."
+        ],
+        "incorrectRequirements": [],
+        "acceptableCreativeInterpretations": [],
+        "unnecessaryComplexity": [],
+        "creativeEnhancements": []
+      },
+      "visualReport": {
+        "status": "UNAVAILABLE",
+        "visualQualityScore": null,
+        "distinctivenessScore": null,
+        "confidence": "NONE",
+        "evidenceCount": 6,
+        "evaluatorCount": 0,
+        "packetPath": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/com-product-detail/visual-eval-packet.json",
+        "reason": "No multimodal visual evaluator report provided; deterministic CSS heuristics are never substituted for visual judgment.",
+        "preservedReports": []
+      },
+      "screenshots": [
+        {
+          "route": "/",
+          "viewport": "small-mobile",
+          "width": 320,
+          "height": 568,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/com-product-detail/screenshots/index-small-mobile-320x568.png"
+        },
+        {
+          "route": "/",
+          "viewport": "large-mobile",
+          "width": 414,
+          "height": 896,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/com-product-detail/screenshots/index-large-mobile-414x896.png"
+        },
+        {
+          "route": "/",
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/com-product-detail/screenshots/index-tablet-768x1024.png"
+        },
+        {
+          "route": "/",
+          "viewport": "laptop",
+          "width": 1280,
+          "height": 800,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/com-product-detail/screenshots/index-laptop-1280x800.png"
+        },
+        {
+          "route": "/",
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/com-product-detail/screenshots/index-desktop-1440x900.png"
+        },
+        {
+          "route": "/",
+          "viewport": "wide-desktop",
+          "width": 1920,
+          "height": 1080,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/com-product-detail/screenshots/index-wide-desktop-1920x1080.png"
+        }
+      ],
+      "contactSheetPath": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/com-product-detail/contact-sheet.png"
+    },
+    {
+      "taskId": "app-analytics-dashboard",
+      "category": "dashboard",
+      "kind": "controlled-fixture",
+      "title": "Operational Telemetry Analytics Dashboard",
+      "status": "COMPLETED",
+      "executionMode": "REAL_BROWSER",
+      "verificationTier": "live-cdp",
+      "ok": true,
+      "score": {
+        "overallScore": 97.8,
+        "rawOverallScore": 97.8,
+        "criticalFailureCapApplied": false,
+        "capReasons": [],
+        "incompleteEvaluation": true,
+        "measuredDimensions": [
+          "functionalCorrectness",
+          "briefAdherence",
+          "responsiveQuality",
+          "accessibility",
+          "performance",
+          "routeCompleteness"
+        ],
+        "unavailableDimensions": [
+          "visualQuality",
+          "creativeDistinctiveness",
+          "refinementEffectiveness"
+        ],
+        "aggregationMethod": "Weighted arithmetic mean normalized strictly over available measured/evaluated dimensions (UNAVAILABLE dimensions excluded, never treated as 0); capped at 45 when any critical route, functional, runtime JS, or BLOCKER accessibility failure occurs.",
+        "weights": {
+          "visualQuality": 0.16,
+          "functionalCorrectness": 0.18,
+          "briefAdherence": 0.14,
+          "responsiveQuality": 0.12,
+          "accessibility": 0.12,
+          "performance": 0.08,
+          "routeCompleteness": 0.08,
+          "creativeDistinctiveness": 0.07,
+          "refinementEffectiveness": 0.05
+        },
+        "dimensions": {
+          "visualQuality": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "No multimodal visual evaluator report provided; deterministic CSS heuristics are never substituted for visual judgment."
+            },
+            "limitations": [
+              "Visual aesthetics cannot be measured solely via CSS heuristics."
+            ]
+          },
+          "functionalCorrectness": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 3,
+            "details": {
+              "passedChecks": 3,
+              "failedChecks": 0,
+              "timedOutChecks": 0,
+              "criticalFailures": 0
+            },
+            "limitations": []
+          },
+          "briefAdherence": {
+            "score": 88.9,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 9,
+            "details": {
+              "missingRequirements": [
+                "Expected brief content signal \"dashboard\" not observed in rendered text."
+              ],
+              "incorrectRequirements": [],
+              "acceptableCreativeInterpretations": [],
+              "unnecessaryComplexity": [],
+              "creativeEnhancements": []
+            },
+            "limitations": [
+              "Automated brief checks verify structural/content presence, not subtle brand tone."
+            ]
+          },
+          "responsiveQuality": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 6,
+            "details": {
+              "viewportsTested": 6,
+              "overflowCount": 0,
+              "clippedCount": 0,
+              "screenshotsCaptured": 6
+            },
+            "limitations": [
+              "Measures overflow/clipping programmatically; subtle visual balance requires visual review."
+            ]
+          },
+          "accessibility": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 32,
+            "details": {
+              "wcagContrastFailures": 0,
+              "blockerCount": 0,
+              "criticalCount": 0,
+              "majorCount": 0,
+              "apcaAdvisoryPresent": true,
+              "manualTestingStatus": "NOT_PERFORMED"
+            },
+            "limitations": [
+              "Automated checks cover only a subset of WCAG 2.1/2.2; manual screen-reader and keyboard audits are NOT_PERFORMED.",
+              "APCA Lc (when present) is advisory only and never replaces normative WCAG contrast gates."
+            ]
+          },
+          "performance": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 1,
+            "details": {
+              "consoleErrorCount": 0,
+              "networkErrorCount": 0,
+              "transferBytes": null,
+              "domContentLoadedMs": null,
+              "loadMs": null,
+              "cls": null,
+              "fieldCwv": "UNAVAILABLE"
+            },
+            "limitations": [
+              "Lab loopback measurements only; field CWV (LCP/INP/CLS from real users) are UNAVAILABLE."
+            ]
+          },
+          "routeCompleteness": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 1,
+            "details": {
+              "requiredRoutes": 1,
+              "passedRoutes": 1,
+              "failedRoutes": [],
+              "historyBackVerified": false
+            },
+            "limitations": []
+          },
+          "creativeDistinctiveness": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "Creative distinctiveness requires multimodal/human evaluation, not heuristic formulas."
+            },
+            "limitations": []
+          },
+          "refinementEffectiveness": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "No refinement experiment executed for this task."
+            },
+            "limitations": []
+          }
+        }
+      },
+      "routeReport": {
+        "status": "EVALUATED",
+        "requiredCount": 1,
+        "passedCount": 1,
+        "passedRoutes": [
+          "/"
+        ],
+        "failedRoutes": [],
+        "primaryRouteFailed": false,
+        "historyBackVerified": false
+      },
+      "functionalReport": {
+        "status": "EVALUATED",
+        "totalChecks": 3,
+        "passedChecks": 3,
+        "failedChecks": 0,
+        "timedOutChecks": 0,
+        "criticalFailures": 0,
+        "checks": [
+          {
+            "id": "range-30d",
+            "route": "/",
+            "kind": "tab",
+            "selector": "#range-30d",
+            "critical": true,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "aria-selected=true",
+            "durationMs": 3
+          },
+          {
+            "id": "table-search",
+            "route": "/",
+            "kind": "search",
+            "selector": "#service-search",
+            "critical": true,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "Matched expected text \"1\"",
+            "durationMs": 7
+          },
+          {
+            "id": "table-sort",
+            "route": "/",
+            "kind": "sort",
+            "selector": "#sort-latency",
+            "critical": false,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "dom-mutated",
+            "durationMs": 6
+          }
+        ]
+      },
+      "responsiveReport": {
+        "status": "EVALUATED",
+        "viewportsTested": 6,
+        "totalChecks": 6,
+        "overflowCount": 0,
+        "clippedCount": 0,
+        "screenshotsCaptured": 6
+      },
+      "accessibilityReport": {
+        "status": "EVALUATED",
+        "wcagContrastFailures": 0,
+        "blockerCount": 0,
+        "criticalCount": 0,
+        "majorCount": 0,
+        "evaluatedPairs": 32,
+        "axeExecuted": false,
+        "apcaAdvisory": {
+          "implementationVersion": "0.0.98G-4g",
+          "normative": false,
+          "advisoryOnly": true,
+          "evaluatedCount": 32,
+          "requiresRenderedEvidenceCount": 0
+        },
+        "issues": [],
+        "issuesCount": 0
+      },
+      "performanceReport": {
+        "status": "EVALUATED",
+        "consoleErrorCount": 0,
+        "networkErrorCount": 0,
+        "transferBytes": null,
+        "domContentLoadedMs": null,
+        "loadMs": null,
+        "cls": null,
+        "resourceCount": 1,
+        "runtimeCrash": false,
+        "consoleErrors": [],
+        "networkErrors": []
+      },
+      "briefReport": {
+        "status": "EVALUATED",
+        "score": 88.9,
+        "checkedRequirements": 9,
+        "satisfiedRequirements": 8,
+        "missingRequirements": [
+          "Expected brief content signal \"dashboard\" not observed in rendered text."
+        ],
+        "incorrectRequirements": [],
+        "acceptableCreativeInterpretations": [],
+        "unnecessaryComplexity": [],
+        "creativeEnhancements": []
+      },
+      "visualReport": {
+        "status": "UNAVAILABLE",
+        "visualQualityScore": null,
+        "distinctivenessScore": null,
+        "confidence": "NONE",
+        "evidenceCount": 6,
+        "evaluatorCount": 0,
+        "packetPath": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/app-analytics-dashboard/visual-eval-packet.json",
+        "reason": "No multimodal visual evaluator report provided; deterministic CSS heuristics are never substituted for visual judgment.",
+        "preservedReports": []
+      },
+      "screenshots": [
+        {
+          "route": "/",
+          "viewport": "small-mobile",
+          "width": 320,
+          "height": 568,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/app-analytics-dashboard/screenshots/index-small-mobile-320x568.png"
+        },
+        {
+          "route": "/",
+          "viewport": "large-mobile",
+          "width": 414,
+          "height": 896,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/app-analytics-dashboard/screenshots/index-large-mobile-414x896.png"
+        },
+        {
+          "route": "/",
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/app-analytics-dashboard/screenshots/index-tablet-768x1024.png"
+        },
+        {
+          "route": "/",
+          "viewport": "laptop",
+          "width": 1280,
+          "height": 800,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/app-analytics-dashboard/screenshots/index-laptop-1280x800.png"
+        },
+        {
+          "route": "/",
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/app-analytics-dashboard/screenshots/index-desktop-1440x900.png"
+        },
+        {
+          "route": "/",
+          "viewport": "wide-desktop",
+          "width": 1920,
+          "height": 1080,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/app-analytics-dashboard/screenshots/index-wide-desktop-1920x1080.png"
+        }
+      ],
+      "contactSheetPath": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/app-analytics-dashboard/contact-sheet.png"
+    },
+    {
+      "taskId": "exp-typography-led",
+      "category": "creative",
+      "kind": "controlled-fixture",
+      "title": "Interactive Typography Specimen Microsite",
+      "status": "COMPLETED",
+      "executionMode": "REAL_BROWSER",
+      "verificationTier": "live-cdp",
+      "ok": true,
+      "score": {
+        "overallScore": 100,
+        "rawOverallScore": 100,
+        "criticalFailureCapApplied": false,
+        "capReasons": [],
+        "incompleteEvaluation": true,
+        "measuredDimensions": [
+          "functionalCorrectness",
+          "briefAdherence",
+          "responsiveQuality",
+          "accessibility",
+          "performance",
+          "routeCompleteness"
+        ],
+        "unavailableDimensions": [
+          "visualQuality",
+          "creativeDistinctiveness",
+          "refinementEffectiveness"
+        ],
+        "aggregationMethod": "Weighted arithmetic mean normalized strictly over available measured/evaluated dimensions (UNAVAILABLE dimensions excluded, never treated as 0); capped at 45 when any critical route, functional, runtime JS, or BLOCKER accessibility failure occurs.",
+        "weights": {
+          "visualQuality": 0.16,
+          "functionalCorrectness": 0.18,
+          "briefAdherence": 0.14,
+          "responsiveQuality": 0.12,
+          "accessibility": 0.12,
+          "performance": 0.08,
+          "routeCompleteness": 0.08,
+          "creativeDistinctiveness": 0.07,
+          "refinementEffectiveness": 0.05
+        },
+        "dimensions": {
+          "visualQuality": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "No multimodal visual evaluator report provided; deterministic CSS heuristics are never substituted for visual judgment."
+            },
+            "limitations": [
+              "Visual aesthetics cannot be measured solely via CSS heuristics."
+            ]
+          },
+          "functionalCorrectness": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 3,
+            "details": {
+              "passedChecks": 3,
+              "failedChecks": 0,
+              "timedOutChecks": 0,
+              "criticalFailures": 0
+            },
+            "limitations": []
+          },
+          "briefAdherence": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 9,
+            "details": {
+              "missingRequirements": [],
+              "incorrectRequirements": [],
+              "acceptableCreativeInterpretations": [],
+              "unnecessaryComplexity": [],
+              "creativeEnhancements": []
+            },
+            "limitations": [
+              "Automated brief checks verify structural/content presence, not subtle brand tone."
+            ]
+          },
+          "responsiveQuality": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 6,
+            "details": {
+              "viewportsTested": 6,
+              "overflowCount": 0,
+              "clippedCount": 0,
+              "screenshotsCaptured": 6
+            },
+            "limitations": [
+              "Measures overflow/clipping programmatically; subtle visual balance requires visual review."
+            ]
+          },
+          "accessibility": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 14,
+            "details": {
+              "wcagContrastFailures": 0,
+              "blockerCount": 0,
+              "criticalCount": 0,
+              "majorCount": 0,
+              "apcaAdvisoryPresent": true,
+              "manualTestingStatus": "NOT_PERFORMED"
+            },
+            "limitations": [
+              "Automated checks cover only a subset of WCAG 2.1/2.2; manual screen-reader and keyboard audits are NOT_PERFORMED.",
+              "APCA Lc (when present) is advisory only and never replaces normative WCAG contrast gates."
+            ]
+          },
+          "performance": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 1,
+            "details": {
+              "consoleErrorCount": 0,
+              "networkErrorCount": 0,
+              "transferBytes": null,
+              "domContentLoadedMs": null,
+              "loadMs": null,
+              "cls": null,
+              "fieldCwv": "UNAVAILABLE"
+            },
+            "limitations": [
+              "Lab loopback measurements only; field CWV (LCP/INP/CLS from real users) are UNAVAILABLE."
+            ]
+          },
+          "routeCompleteness": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 1,
+            "details": {
+              "requiredRoutes": 1,
+              "passedRoutes": 1,
+              "failedRoutes": [],
+              "historyBackVerified": false
+            },
+            "limitations": []
+          },
+          "creativeDistinctiveness": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "Creative distinctiveness requires multimodal/human evaluation, not heuristic formulas."
+            },
+            "limitations": []
+          },
+          "refinementEffectiveness": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "No refinement experiment executed for this task."
+            },
+            "limitations": []
+          }
+        }
+      },
+      "routeReport": {
+        "status": "EVALUATED",
+        "requiredCount": 1,
+        "passedCount": 1,
+        "passedRoutes": [
+          "/"
+        ],
+        "failedRoutes": [],
+        "primaryRouteFailed": false,
+        "historyBackVerified": false
+      },
+      "functionalReport": {
+        "status": "EVALUATED",
+        "totalChecks": 3,
+        "passedChecks": 3,
+        "failedChecks": 0,
+        "timedOutChecks": 0,
+        "criticalFailures": 0,
+        "checks": [
+          {
+            "id": "polarity-switch",
+            "route": "/",
+            "kind": "toggle",
+            "selector": "#polarity-toggle",
+            "critical": true,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "aria-pressed=true",
+            "durationMs": 9
+          },
+          {
+            "id": "tracking-range",
+            "route": "/",
+            "kind": "range",
+            "selector": "#tracking-slider",
+            "critical": true,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "Matched expected text \"0.12\"",
+            "durationMs": 6
+          },
+          {
+            "id": "chapter-switch",
+            "route": "/",
+            "kind": "tab",
+            "selector": "#chapter-numerals",
+            "critical": false,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "aria-selected=true",
+            "durationMs": 6
+          }
+        ]
+      },
+      "responsiveReport": {
+        "status": "EVALUATED",
+        "viewportsTested": 6,
+        "totalChecks": 6,
+        "overflowCount": 0,
+        "clippedCount": 0,
+        "screenshotsCaptured": 6
+      },
+      "accessibilityReport": {
+        "status": "EVALUATED",
+        "wcagContrastFailures": 0,
+        "blockerCount": 0,
+        "criticalCount": 0,
+        "majorCount": 0,
+        "evaluatedPairs": 14,
+        "axeExecuted": false,
+        "apcaAdvisory": {
+          "implementationVersion": "0.0.98G-4g",
+          "normative": false,
+          "advisoryOnly": true,
+          "evaluatedCount": 14,
+          "requiresRenderedEvidenceCount": 0
+        },
+        "issues": [],
+        "issuesCount": 0
+      },
+      "performanceReport": {
+        "status": "EVALUATED",
+        "consoleErrorCount": 0,
+        "networkErrorCount": 0,
+        "transferBytes": null,
+        "domContentLoadedMs": null,
+        "loadMs": null,
+        "cls": null,
+        "resourceCount": 1,
+        "runtimeCrash": false,
+        "consoleErrors": [],
+        "networkErrors": []
+      },
+      "briefReport": {
+        "status": "EVALUATED",
+        "score": 100,
+        "checkedRequirements": 9,
+        "satisfiedRequirements": 9,
+        "missingRequirements": [],
+        "incorrectRequirements": [],
+        "acceptableCreativeInterpretations": [],
+        "unnecessaryComplexity": [],
+        "creativeEnhancements": []
+      },
+      "visualReport": {
+        "status": "UNAVAILABLE",
+        "visualQualityScore": null,
+        "distinctivenessScore": null,
+        "confidence": "NONE",
+        "evidenceCount": 6,
+        "evaluatorCount": 0,
+        "packetPath": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/exp-typography-led/visual-eval-packet.json",
+        "reason": "No multimodal visual evaluator report provided; deterministic CSS heuristics are never substituted for visual judgment.",
+        "preservedReports": []
+      },
+      "screenshots": [
+        {
+          "route": "/",
+          "viewport": "small-mobile",
+          "width": 320,
+          "height": 568,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/exp-typography-led/screenshots/index-small-mobile-320x568.png"
+        },
+        {
+          "route": "/",
+          "viewport": "large-mobile",
+          "width": 414,
+          "height": 896,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/exp-typography-led/screenshots/index-large-mobile-414x896.png"
+        },
+        {
+          "route": "/",
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/exp-typography-led/screenshots/index-tablet-768x1024.png"
+        },
+        {
+          "route": "/",
+          "viewport": "laptop",
+          "width": 1280,
+          "height": 800,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/exp-typography-led/screenshots/index-laptop-1280x800.png"
+        },
+        {
+          "route": "/",
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/exp-typography-led/screenshots/index-desktop-1440x900.png"
+        },
+        {
+          "route": "/",
+          "viewport": "wide-desktop",
+          "width": 1920,
+          "height": 1080,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/exp-typography-led/screenshots/index-wide-desktop-1920x1080.png"
+        }
+      ],
+      "contactSheetPath": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/exp-typography-led/contact-sheet.png"
+    },
+    {
+      "taskId": "mp-saas-website",
+      "category": "multi-page",
+      "kind": "controlled-fixture",
+      "title": "Connected 3-Route SaaS Website",
+      "status": "COMPLETED",
+      "executionMode": "REAL_BROWSER",
+      "verificationTier": "live-cdp",
+      "ok": true,
+      "score": {
+        "overallScore": 100,
+        "rawOverallScore": 100,
+        "criticalFailureCapApplied": false,
+        "capReasons": [],
+        "incompleteEvaluation": true,
+        "measuredDimensions": [
+          "functionalCorrectness",
+          "briefAdherence",
+          "responsiveQuality",
+          "accessibility",
+          "performance",
+          "routeCompleteness"
+        ],
+        "unavailableDimensions": [
+          "visualQuality",
+          "creativeDistinctiveness",
+          "refinementEffectiveness"
+        ],
+        "aggregationMethod": "Weighted arithmetic mean normalized strictly over available measured/evaluated dimensions (UNAVAILABLE dimensions excluded, never treated as 0); capped at 45 when any critical route, functional, runtime JS, or BLOCKER accessibility failure occurs.",
+        "weights": {
+          "visualQuality": 0.16,
+          "functionalCorrectness": 0.18,
+          "briefAdherence": 0.14,
+          "responsiveQuality": 0.12,
+          "accessibility": 0.12,
+          "performance": 0.08,
+          "routeCompleteness": 0.08,
+          "creativeDistinctiveness": 0.07,
+          "refinementEffectiveness": 0.05
+        },
+        "dimensions": {
+          "visualQuality": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "No multimodal visual evaluator report provided; deterministic CSS heuristics are never substituted for visual judgment."
+            },
+            "limitations": [
+              "Visual aesthetics cannot be measured solely via CSS heuristics."
+            ]
+          },
+          "functionalCorrectness": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 3,
+            "details": {
+              "passedChecks": 3,
+              "failedChecks": 0,
+              "timedOutChecks": 0,
+              "criticalFailures": 0
+            },
+            "limitations": []
+          },
+          "briefAdherence": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 11,
+            "details": {
+              "missingRequirements": [],
+              "incorrectRequirements": [],
+              "acceptableCreativeInterpretations": [],
+              "unnecessaryComplexity": [],
+              "creativeEnhancements": []
+            },
+            "limitations": [
+              "Automated brief checks verify structural/content presence, not subtle brand tone."
+            ]
+          },
+          "responsiveQuality": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 18,
+            "details": {
+              "viewportsTested": 6,
+              "overflowCount": 0,
+              "clippedCount": 0,
+              "screenshotsCaptured": 18
+            },
+            "limitations": [
+              "Measures overflow/clipping programmatically; subtle visual balance requires visual review."
+            ]
+          },
+          "accessibility": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 30,
+            "details": {
+              "wcagContrastFailures": 0,
+              "blockerCount": 0,
+              "criticalCount": 0,
+              "majorCount": 0,
+              "apcaAdvisoryPresent": true,
+              "manualTestingStatus": "NOT_PERFORMED"
+            },
+            "limitations": [
+              "Automated checks cover only a subset of WCAG 2.1/2.2; manual screen-reader and keyboard audits are NOT_PERFORMED.",
+              "APCA Lc (when present) is advisory only and never replaces normative WCAG contrast gates."
+            ]
+          },
+          "performance": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "MEDIUM",
+            "evidenceCount": 1,
+            "details": {
+              "consoleErrorCount": 0,
+              "networkErrorCount": 0,
+              "transferBytes": null,
+              "domContentLoadedMs": null,
+              "loadMs": null,
+              "cls": null,
+              "fieldCwv": "UNAVAILABLE"
+            },
+            "limitations": [
+              "Lab loopback measurements only; field CWV (LCP/INP/CLS from real users) are UNAVAILABLE."
+            ]
+          },
+          "routeCompleteness": {
+            "score": 100,
+            "status": "MEASURED",
+            "confidence": "HIGH",
+            "evidenceCount": 3,
+            "details": {
+              "requiredRoutes": 3,
+              "passedRoutes": 3,
+              "failedRoutes": [],
+              "historyBackVerified": true
+            },
+            "limitations": []
+          },
+          "creativeDistinctiveness": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "Creative distinctiveness requires multimodal/human evaluation, not heuristic formulas."
+            },
+            "limitations": []
+          },
+          "refinementEffectiveness": {
+            "score": null,
+            "status": "UNAVAILABLE",
+            "confidence": "NONE",
+            "evidenceCount": 0,
+            "details": {
+              "reason": "No refinement experiment executed for this task."
+            },
+            "limitations": []
+          }
+        }
+      },
+      "routeReport": {
+        "status": "EVALUATED",
+        "requiredCount": 3,
+        "passedCount": 3,
+        "passedRoutes": [
+          "/",
+          "/pricing.html",
+          "/docs.html"
+        ],
+        "failedRoutes": [],
+        "primaryRouteFailed": false,
+        "historyBackVerified": true
+      },
+      "functionalReport": {
+        "status": "EVALUATED",
+        "totalChecks": 3,
+        "passedChecks": 3,
+        "failedChecks": 0,
+        "timedOutChecks": 0,
+        "criticalFailures": 0,
+        "checks": [
+          {
+            "id": "nav-pricing",
+            "route": "/",
+            "kind": "navigation",
+            "selector": "#nav-pricing",
+            "critical": true,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "waitSelector \"#seat-slider\" matched",
+            "durationMs": 39
+          },
+          {
+            "id": "seat-calc",
+            "route": "/pricing.html",
+            "kind": "range",
+            "selector": "#seat-slider",
+            "critical": true,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "Matched expected text \"580\"",
+            "durationMs": 4
+          },
+          {
+            "id": "docs-filter",
+            "route": "/docs.html",
+            "kind": "search",
+            "selector": "#docs-filter-input",
+            "critical": true,
+            "status": "PASSED",
+            "failureType": null,
+            "message": "Matched expected text \"1\"",
+            "durationMs": 11
+          }
+        ]
+      },
+      "responsiveReport": {
+        "status": "EVALUATED",
+        "viewportsTested": 6,
+        "totalChecks": 18,
+        "overflowCount": 0,
+        "clippedCount": 0,
+        "screenshotsCaptured": 18
+      },
+      "accessibilityReport": {
+        "status": "EVALUATED",
+        "wcagContrastFailures": 0,
+        "blockerCount": 0,
+        "criticalCount": 0,
+        "majorCount": 0,
+        "evaluatedPairs": 30,
+        "axeExecuted": false,
+        "apcaAdvisory": {
+          "implementationVersion": "0.0.98G-4g",
+          "normative": false,
+          "advisoryOnly": true,
+          "evaluatedCount": 10,
+          "requiresRenderedEvidenceCount": 0
+        },
+        "issues": [],
+        "issuesCount": 0
+      },
+      "performanceReport": {
+        "status": "EVALUATED",
+        "consoleErrorCount": 0,
+        "networkErrorCount": 0,
+        "transferBytes": null,
+        "domContentLoadedMs": null,
+        "loadMs": null,
+        "cls": null,
+        "resourceCount": 1,
+        "runtimeCrash": false,
+        "consoleErrors": [],
+        "networkErrors": []
+      },
+      "briefReport": {
+        "status": "EVALUATED",
+        "score": 100,
+        "checkedRequirements": 11,
+        "satisfiedRequirements": 11,
+        "missingRequirements": [],
+        "incorrectRequirements": [],
+        "acceptableCreativeInterpretations": [],
+        "unnecessaryComplexity": [],
+        "creativeEnhancements": []
+      },
+      "visualReport": {
+        "status": "UNAVAILABLE",
+        "visualQualityScore": null,
+        "distinctivenessScore": null,
+        "confidence": "NONE",
+        "evidenceCount": 18,
+        "evaluatorCount": 0,
+        "packetPath": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/visual-eval-packet.json",
+        "reason": "No multimodal visual evaluator report provided; deterministic CSS heuristics are never substituted for visual judgment.",
+        "preservedReports": []
+      },
+      "screenshots": [
+        {
+          "route": "/",
+          "viewport": "small-mobile",
+          "width": 320,
+          "height": 568,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/index-small-mobile-320x568.png"
+        },
+        {
+          "route": "/",
+          "viewport": "large-mobile",
+          "width": 414,
+          "height": 896,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/index-large-mobile-414x896.png"
+        },
+        {
+          "route": "/",
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/index-tablet-768x1024.png"
+        },
+        {
+          "route": "/",
+          "viewport": "laptop",
+          "width": 1280,
+          "height": 800,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/index-laptop-1280x800.png"
+        },
+        {
+          "route": "/",
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/index-desktop-1440x900.png"
+        },
+        {
+          "route": "/",
+          "viewport": "wide-desktop",
+          "width": 1920,
+          "height": 1080,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/index-wide-desktop-1920x1080.png"
+        },
+        {
+          "route": "/pricing.html",
+          "viewport": "small-mobile",
+          "width": 320,
+          "height": 568,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/pricing-html-small-mobile-320x568.png"
+        },
+        {
+          "route": "/pricing.html",
+          "viewport": "large-mobile",
+          "width": 414,
+          "height": 896,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/pricing-html-large-mobile-414x896.png"
+        },
+        {
+          "route": "/pricing.html",
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/pricing-html-tablet-768x1024.png"
+        },
+        {
+          "route": "/pricing.html",
+          "viewport": "laptop",
+          "width": 1280,
+          "height": 800,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/pricing-html-laptop-1280x800.png"
+        },
+        {
+          "route": "/pricing.html",
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/pricing-html-desktop-1440x900.png"
+        },
+        {
+          "route": "/pricing.html",
+          "viewport": "wide-desktop",
+          "width": 1920,
+          "height": 1080,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/pricing-html-wide-desktop-1920x1080.png"
+        },
+        {
+          "route": "/docs.html",
+          "viewport": "small-mobile",
+          "width": 320,
+          "height": 568,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/docs-html-small-mobile-320x568.png"
+        },
+        {
+          "route": "/docs.html",
+          "viewport": "large-mobile",
+          "width": 414,
+          "height": 896,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/docs-html-large-mobile-414x896.png"
+        },
+        {
+          "route": "/docs.html",
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/docs-html-tablet-768x1024.png"
+        },
+        {
+          "route": "/docs.html",
+          "viewport": "laptop",
+          "width": 1280,
+          "height": 800,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/docs-html-laptop-1280x800.png"
+        },
+        {
+          "route": "/docs.html",
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/docs-html-desktop-1440x900.png"
+        },
+        {
+          "route": "/docs.html",
+          "viewport": "wide-desktop",
+          "width": 1920,
+          "height": 1080,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/screenshots/docs-html-wide-desktop-1920x1080.png"
+        }
+      ],
+      "contactSheetPath": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mp-saas-website/contact-sheet.png"
+    }
+  ],
+  "refinementExperiments": [
+    {
+      "taskId": "mkt-saas-landing",
+      "executionMode": "REAL_BROWSER",
+      "agentCoordinationNote": "Refinement orchestration uses real Chromium verification + real alpha.6 applyPatchTransaction + alpha.7 simulated-test agent turns.",
+      "patchCommitted": true,
+      "initialDefects": {
+        "total": 28,
+        "a11yContrast": 28,
+        "a11yOther": 28,
+        "overflow": 0,
+        "funcFail": 0,
+        "consoleErr": 0
+      },
+      "refinedDefects": {
+        "total": 0,
+        "a11yContrast": 0,
+        "a11yOther": 0,
+        "overflow": 0,
+        "funcFail": 0,
+        "consoleErr": 0
+      },
+      "defectsResolved": 28,
+      "defectsIntroduced": 0,
+      "initialOverallScore": 77.8,
+      "refinedOverallScore": 97.8,
+      "overallScoreDelta": 20,
+      "pixelDiffMad": 4.364261316872428,
+      "comparisonContactSheet": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/refinement/initial-vs-refined.png",
+      "initialScreenshots": [
+        {
+          "route": "/",
+          "viewport": "small-mobile",
+          "width": 320,
+          "height": 568,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/refinement/initial/screenshots/index-small-mobile-320x568.png"
+        },
+        {
+          "route": "/",
+          "viewport": "large-mobile",
+          "width": 414,
+          "height": 896,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/refinement/initial/screenshots/index-large-mobile-414x896.png"
+        },
+        {
+          "route": "/",
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/refinement/initial/screenshots/index-tablet-768x1024.png"
+        },
+        {
+          "route": "/",
+          "viewport": "laptop",
+          "width": 1280,
+          "height": 800,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/refinement/initial/screenshots/index-laptop-1280x800.png"
+        },
+        {
+          "route": "/",
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/refinement/initial/screenshots/index-desktop-1440x900.png"
+        },
+        {
+          "route": "/",
+          "viewport": "wide-desktop",
+          "width": 1920,
+          "height": 1080,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/refinement/initial/screenshots/index-wide-desktop-1920x1080.png"
+        }
+      ],
+      "refinedScreenshots": [
+        {
+          "route": "/",
+          "viewport": "small-mobile",
+          "width": 320,
+          "height": 568,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/refinement/refined/screenshots/index-small-mobile-320x568.png"
+        },
+        {
+          "route": "/",
+          "viewport": "large-mobile",
+          "width": 414,
+          "height": 896,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/refinement/refined/screenshots/index-large-mobile-414x896.png"
+        },
+        {
+          "route": "/",
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/refinement/refined/screenshots/index-tablet-768x1024.png"
+        },
+        {
+          "route": "/",
+          "viewport": "laptop",
+          "width": 1280,
+          "height": 800,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/refinement/refined/screenshots/index-laptop-1280x800.png"
+        },
+        {
+          "route": "/",
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/refinement/refined/screenshots/index-desktop-1440x900.png"
+        },
+        {
+          "route": "/",
+          "viewport": "wide-desktop",
+          "width": 1920,
+          "height": 1080,
+          "path": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/refinement/refined/screenshots/index-wide-desktop-1920x1080.png"
+        }
+      ],
+      "cyclesUsed": 1,
+      "controllerDecision": "CONVERGED",
+      "convergedAppropriately": true,
+      "regressionHaltedAppropriately": true,
+      "regressionCheck": {
+        "initialTotalDefects": 0,
+        "regressedTotalDefects": 28,
+        "decision": "REGRESSION_DETECTED",
+        "haltedAppropriately": true
+      },
+      "resourceReport": {
+        "profile": "standard-site",
+        "workflowMode": "two-agent-adaptive",
+        "twoAgentRecommended": true,
+        "configuredBudget": {
+          "modelInputTokens": null,
+          "modelOutputTokens": null,
+          "modelCalls": null,
+          "browserInspections": 12,
+          "screenshots": 24,
+          "refinementCycles": 8,
+          "wallClockMs": 600000,
+          "toolCalls": 120
+        },
+        "measuredConsumption": {
+          "modelInputTokens": "UNAVAILABLE",
+          "modelOutputTokens": "UNAVAILABLE",
+          "modelCalls": "UNAVAILABLE",
+          "browserInspections": 2,
+          "screenshots": 12,
+          "refinementCycles": 1,
+          "wallClockMs": 0,
+          "toolCalls": 0
+        },
+        "remainingBudget": {
+          "modelInputTokens": "UNAVAILABLE",
+          "modelOutputTokens": "UNAVAILABLE",
+          "modelCalls": "UNAVAILABLE",
+          "browserInspections": 10,
+          "screenshots": 12,
+          "refinementCycles": 7,
+          "wallClockMs": 600000,
+          "toolCalls": 120
+        },
+        "unavailableDimensions": [
+          "modelInputTokens",
+          "modelOutputTokens",
+          "modelCalls"
+        ],
+        "stageAllocations": {
+          "modelInputTokens": {
+            "initialImplementation": null,
+            "independentInspection": null,
+            "criticalCorrections": null,
+            "finalVerification": null
+          },
+          "modelOutputTokens": {
+            "initialImplementation": null,
+            "independentInspection": null,
+            "criticalCorrections": null,
+            "finalVerification": null
+          },
+          "modelCalls": {
+            "initialImplementation": null,
+            "independentInspection": null,
+            "criticalCorrections": null,
+            "finalVerification": null
+          },
+          "browserInspections": {
+            "initialImplementation": 3,
+            "independentInspection": 3,
+            "criticalCorrections": 3,
+            "finalVerification": 3
+          },
+          "screenshots": {
+            "initialImplementation": 7,
+            "independentInspection": 6,
+            "criticalCorrections": 7,
+            "finalVerification": 4
+          },
+          "refinementCycles": {
+            "initialImplementation": 2,
+            "independentInspection": 2,
+            "criticalCorrections": 2,
+            "finalVerification": 2
+          },
+          "wallClockMs": {
+            "initialImplementation": 180000,
+            "independentInspection": 150000,
+            "criticalCorrections": 180000,
+            "finalVerification": 90000
+          },
+          "toolCalls": {
+            "initialImplementation": 36,
+            "independentInspection": 30,
+            "criticalCorrections": 36,
+            "finalVerification": 18
+          }
+        },
+        "stageUsed": {
+          "initialImplementation": {
+            "modelInputTokens": null,
+            "modelOutputTokens": null,
+            "modelCalls": null,
+            "browserInspections": 0,
+            "screenshots": 0,
+            "refinementCycles": 0,
+            "wallClockMs": 0,
+            "toolCalls": 0
+          },
+          "independentInspection": {
+            "modelInputTokens": null,
+            "modelOutputTokens": null,
+            "modelCalls": null,
+            "browserInspections": 0,
+            "screenshots": 0,
+            "refinementCycles": 0,
+            "wallClockMs": 0,
+            "toolCalls": 0
+          },
+          "criticalCorrections": {
+            "modelInputTokens": null,
+            "modelOutputTokens": null,
+            "modelCalls": null,
+            "browserInspections": 2,
+            "screenshots": 12,
+            "refinementCycles": 1,
+            "wallClockMs": 0,
+            "toolCalls": 0
+          },
+          "finalVerification": {
+            "modelInputTokens": null,
+            "modelOutputTokens": null,
+            "modelCalls": null,
+            "browserInspections": 0,
+            "screenshots": 0,
+            "refinementCycles": 0,
+            "wallClockMs": 0,
+            "toolCalls": 0
+          }
+        },
+        "exhausted": false,
+        "breachedDimensions": [],
+        "builderCycles": 1,
+        "criticInspections": 2,
+        "browserExperiments": 0,
+        "acceptedPatches": 1,
+        "rejectedPatches": 0,
+        "stopReason": "Quality target met with independent critic verification, zero regressions, and no unresolved high-priority or unverified issues."
+      },
+      "sealSha256": "f2637c0285d92d71efe6c25967f820ab86120e9522aa224113d207e6577e8052"
+    }
+  ],
+  "competitorComparisons": [
+    {
+      "taskId": "mkt-saas-landing",
+      "track": "equal-budget",
+      "methodologyNote": "Track A compares outputs under equivalent single-directory evaluation conditions with identical Chromium viewports and rubric.",
+      "sideBySideSheet": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/competitors/competitor-side-by-side.png",
+      "comparators": [
+        {
+          "id": "formforge-v6-adaptive",
+          "name": "Formforge v6.0.0-beta.1 (adaptive verified)",
+          "category": "skill-and-runtime",
+          "track": "equal-budget",
+          "status": "EVALUATED_REAL_BROWSER",
+          "version": "6.0.0-beta.1",
+          "attempts": 1,
+          "evaluationMode": "REAL_BROWSER",
+          "overallScore": 97.8,
+          "rawOverallScore": 97.8,
+          "criticalFailureCapApplied": false,
+          "capReasons": [],
+          "incompleteEvaluation": true,
+          "dimensions": {
+            "visualQuality": {
+              "score": null,
+              "status": "UNAVAILABLE",
+              "confidence": "NONE",
+              "evidenceCount": 0,
+              "details": {
+                "reason": "No multimodal visual evaluator report provided; deterministic CSS heuristics are never substituted for visual judgment."
+              },
+              "limitations": [
+                "Visual aesthetics cannot be measured solely via CSS heuristics."
+              ]
+            },
+            "functionalCorrectness": {
+              "score": 100,
+              "status": "MEASURED",
+              "confidence": "HIGH",
+              "evidenceCount": 3,
+              "details": {
+                "passedChecks": 3,
+                "failedChecks": 0,
+                "timedOutChecks": 0,
+                "criticalFailures": 0
+              },
+              "limitations": []
+            },
+            "briefAdherence": {
+              "score": 88.9,
+              "status": "MEASURED",
+              "confidence": "MEDIUM",
+              "evidenceCount": 9,
+              "details": {
+                "missingRequirements": [
+                  "Expected brief content signal \"observability\" not observed in rendered text."
+                ],
+                "incorrectRequirements": [],
+                "acceptableCreativeInterpretations": [],
+                "unnecessaryComplexity": [],
+                "creativeEnhancements": []
+              },
+              "limitations": [
+                "Automated brief checks verify structural/content presence, not subtle brand tone."
+              ]
+            },
+            "responsiveQuality": {
+              "score": 100,
+              "status": "MEASURED",
+              "confidence": "HIGH",
+              "evidenceCount": 6,
+              "details": {
+                "viewportsTested": 6,
+                "overflowCount": 0,
+                "clippedCount": 0,
+                "screenshotsCaptured": 6
+              },
+              "limitations": [
+                "Measures overflow/clipping programmatically; subtle visual balance requires visual review."
+              ]
+            },
+            "accessibility": {
+              "score": 100,
+              "status": "MEASURED",
+              "confidence": "MEDIUM",
+              "evidenceCount": 32,
+              "details": {
+                "wcagContrastFailures": 0,
+                "blockerCount": 0,
+                "criticalCount": 0,
+                "majorCount": 0,
+                "apcaAdvisoryPresent": true,
+                "manualTestingStatus": "NOT_PERFORMED"
+              },
+              "limitations": [
+                "Automated checks cover only a subset of WCAG 2.1/2.2; manual screen-reader and keyboard audits are NOT_PERFORMED.",
+                "APCA Lc (when present) is advisory only and never replaces normative WCAG contrast gates."
+              ]
+            },
+            "performance": {
+              "score": 100,
+              "status": "MEASURED",
+              "confidence": "MEDIUM",
+              "evidenceCount": 1,
+              "details": {
+                "consoleErrorCount": 0,
+                "networkErrorCount": 0,
+                "transferBytes": null,
+                "domContentLoadedMs": null,
+                "loadMs": null,
+                "cls": null,
+                "fieldCwv": "UNAVAILABLE"
+              },
+              "limitations": [
+                "Lab loopback measurements only; field CWV (LCP/INP/CLS from real users) are UNAVAILABLE."
+              ]
+            },
+            "routeCompleteness": {
+              "score": 100,
+              "status": "MEASURED",
+              "confidence": "HIGH",
+              "evidenceCount": 1,
+              "details": {
+                "requiredRoutes": 1,
+                "passedRoutes": 1,
+                "failedRoutes": [],
+                "historyBackVerified": false
+              },
+              "limitations": []
+            },
+            "creativeDistinctiveness": {
+              "score": null,
+              "status": "UNAVAILABLE",
+              "confidence": "NONE",
+              "evidenceCount": 0,
+              "details": {
+                "reason": "Creative distinctiveness requires multimodal/human evaluation, not heuristic formulas."
+              },
+              "limitations": []
+            },
+            "refinementEffectiveness": {
+              "score": null,
+              "status": "UNAVAILABLE",
+              "confidence": "NONE",
+              "evidenceCount": 0,
+              "details": {
+                "reason": "No refinement experiment executed for this task."
+              },
+              "limitations": []
+            }
+          },
+          "functionalChecks": [
+            {
+              "id": "billing-toggle",
+              "route": "/",
+              "kind": "toggle",
+              "selector": "#billing-toggle",
+              "critical": true,
+              "status": "PASSED",
+              "failureType": null,
+              "message": "aria-pressed=true",
+              "durationMs": 9
+            },
+            {
+              "id": "faq-expand",
+              "route": "/",
+              "kind": "accordion",
+              "selector": "#faq-btn-1",
+              "critical": false,
+              "status": "PASSED",
+              "failureType": null,
+              "message": "aria-expanded=true",
+              "durationMs": 10
+            },
+            {
+              "id": "waitlist-invalid",
+              "route": "/",
+              "kind": "form",
+              "selector": "#waitlist-email",
+              "critical": true,
+              "status": "PASSED",
+              "failureType": null,
+              "message": "Matched expected text \"valid email\"",
+              "durationMs": 10
+            }
+          ],
+          "overflowCount": 0,
+          "wcagContrastFailures": 0,
+          "contactSheetPath": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/competitors/formforge-v6-adaptive/contact-sheet.png",
+          "limitations": [
+            "Controlled fixture evaluation; does not prove universal win-rate across open-ended prompts."
+          ]
+        },
+        {
+          "id": "baseline-generic-workflow",
+          "name": "Baseline Generic Single-Shot Template (no Formforge)",
+          "category": "baseline-workflow",
+          "track": "equal-budget",
+          "status": "EVALUATED_REAL_BROWSER",
+          "version": "fixture-baseline-1.0",
+          "attempts": 1,
+          "evaluationMode": "REAL_BROWSER",
+          "overallScore": 79.7,
+          "rawOverallScore": 79.7,
+          "criticalFailureCapApplied": false,
+          "capReasons": [],
+          "incompleteEvaluation": true,
+          "dimensions": {
+            "visualQuality": {
+              "score": null,
+              "status": "UNAVAILABLE",
+              "confidence": "NONE",
+              "evidenceCount": 0,
+              "details": {
+                "reason": "No multimodal visual evaluator report provided; deterministic CSS heuristics are never substituted for visual judgment."
+              },
+              "limitations": [
+                "Visual aesthetics cannot be measured solely via CSS heuristics."
+              ]
+            },
+            "functionalCorrectness": {
+              "score": 100,
+              "status": "MEASURED",
+              "confidence": "HIGH",
+              "evidenceCount": 3,
+              "details": {
+                "passedChecks": 3,
+                "failedChecks": 0,
+                "timedOutChecks": 0,
+                "criticalFailures": 0
+              },
+              "limitations": []
+            },
+            "briefAdherence": {
+              "score": 77.8,
+              "status": "MEASURED",
+              "confidence": "MEDIUM",
+              "evidenceCount": 9,
+              "details": {
+                "missingRequirements": [
+                  "Expected brief content signal \"telemetry\" not observed in rendered text.",
+                  "Expected brief content signal \"waitlist\" not observed in rendered text."
+                ],
+                "incorrectRequirements": [],
+                "acceptableCreativeInterpretations": [],
+                "unnecessaryComplexity": [],
+                "creativeEnhancements": []
+              },
+              "limitations": [
+                "Automated brief checks verify structural/content presence, not subtle brand tone."
+              ]
+            },
+            "responsiveQuality": {
+              "score": 80,
+              "status": "MEASURED",
+              "confidence": "HIGH",
+              "evidenceCount": 6,
+              "details": {
+                "viewportsTested": 6,
+                "overflowCount": 0,
+                "clippedCount": 2,
+                "screenshotsCaptured": 6
+              },
+              "limitations": [
+                "Measures overflow/clipping programmatically; subtle visual balance requires visual review."
+              ]
+            },
+            "accessibility": {
+              "score": 24,
+              "status": "MEASURED",
+              "confidence": "MEDIUM",
+              "evidenceCount": 9,
+              "details": {
+                "wcagContrastFailures": 2,
+                "blockerCount": 0,
+                "criticalCount": 1,
+                "majorCount": 4,
+                "apcaAdvisoryPresent": true,
+                "manualTestingStatus": "NOT_PERFORMED"
+              },
+              "limitations": [
+                "Automated checks cover only a subset of WCAG 2.1/2.2; manual screen-reader and keyboard audits are NOT_PERFORMED.",
+                "APCA Lc (when present) is advisory only and never replaces normative WCAG contrast gates."
+              ]
+            },
+            "performance": {
+              "score": 100,
+              "status": "MEASURED",
+              "confidence": "MEDIUM",
+              "evidenceCount": 1,
+              "details": {
+                "consoleErrorCount": 0,
+                "networkErrorCount": 0,
+                "transferBytes": null,
+                "domContentLoadedMs": null,
+                "loadMs": null,
+                "cls": null,
+                "fieldCwv": "UNAVAILABLE"
+              },
+              "limitations": [
+                "Lab loopback measurements only; field CWV (LCP/INP/CLS from real users) are UNAVAILABLE."
+              ]
+            },
+            "routeCompleteness": {
+              "score": 100,
+              "status": "MEASURED",
+              "confidence": "HIGH",
+              "evidenceCount": 1,
+              "details": {
+                "requiredRoutes": 1,
+                "passedRoutes": 1,
+                "failedRoutes": [],
+                "historyBackVerified": false
+              },
+              "limitations": []
+            },
+            "creativeDistinctiveness": {
+              "score": null,
+              "status": "UNAVAILABLE",
+              "confidence": "NONE",
+              "evidenceCount": 0,
+              "details": {
+                "reason": "Creative distinctiveness requires multimodal/human evaluation, not heuristic formulas."
+              },
+              "limitations": []
+            },
+            "refinementEffectiveness": {
+              "score": null,
+              "status": "UNAVAILABLE",
+              "confidence": "NONE",
+              "evidenceCount": 0,
+              "details": {
+                "reason": "No refinement experiment executed for this task."
+              },
+              "limitations": []
+            }
+          },
+          "functionalChecks": [
+            {
+              "id": "billing-toggle",
+              "route": "/",
+              "kind": "toggle",
+              "selector": "#billing-toggle",
+              "critical": true,
+              "status": "PASSED",
+              "failureType": null,
+              "message": "aria-pressed=true",
+              "durationMs": 9
+            },
+            {
+              "id": "faq-expand",
+              "route": "/",
+              "kind": "accordion",
+              "selector": "#faq-btn-1",
+              "critical": false,
+              "status": "PASSED",
+              "failureType": null,
+              "message": "aria-expanded=true",
+              "durationMs": 5
+            },
+            {
+              "id": "waitlist-invalid",
+              "route": "/",
+              "kind": "form",
+              "selector": "#waitlist-email",
+              "critical": true,
+              "status": "PASSED",
+              "failureType": null,
+              "message": "Matched expected text \"valid email\"",
+              "durationMs": 16
+            }
+          ],
+          "overflowCount": 0,
+          "wcagContrastFailures": 2,
+          "contactSheetPath": "/home/main/Desktop/Projects/Skills/frontend-skill/.formforge/benchmarks/runs/beta1-baseline/tasks/mkt-saas-landing/competitors/baseline-generic-workflow/contact-sheet.png",
+          "limitations": [
+            "Local controlled baseline fixture (not an external LLM run)."
+          ]
+        },
+        {
+          "id": "v0-vercel",
+          "name": "v0 (Vercel)",
+          "category": "ai-website-builder",
+          "track": "equal-budget",
+          "status": "UNAVAILABLE_IN_LOCAL_ENV",
+          "reason": "Proprietary hosted SaaS web app; requires user account, API/UI export, and external generation artifacts supplied via --comparator-dir.",
+          "version": "external-saas",
+          "attempts": 0,
+          "overallScore": null,
+          "dimensions": null,
+          "limitations": [
+            "External SaaS/agent output was not executed in this environment; no score fabricated."
+          ]
+        },
+        {
+          "id": "lovable",
+          "name": "Lovable",
+          "category": "ai-website-builder",
+          "track": "equal-budget",
+          "status": "UNAVAILABLE_IN_LOCAL_ENV",
+          "reason": "Proprietary hosted full-stack web builder; cannot be executed locally without exported build artifacts.",
+          "version": "external-saas",
+          "attempts": 0,
+          "overallScore": null,
+          "dimensions": null,
+          "limitations": [
+            "External SaaS/agent output was not executed in this environment; no score fabricated."
+          ]
+        },
+        {
+          "id": "bolt-new",
+          "name": "Bolt.new (StackBlitz)",
+          "category": "ai-website-builder",
+          "track": "equal-budget",
+          "status": "UNAVAILABLE_IN_LOCAL_ENV",
+          "reason": "Browser-sandbox IDE SaaS; cannot be executed headlessly in this offline CLI environment.",
+          "version": "external-saas",
+          "attempts": 0,
+          "overallScore": null,
+          "dimensions": null,
+          "limitations": [
+            "External SaaS/agent output was not executed in this environment; no score fabricated."
+          ]
+        },
+        {
+          "id": "cursor-agent",
+          "name": "Cursor Agent",
+          "category": "ai-coding-agent",
+          "track": "equal-budget",
+          "status": "UNAVAILABLE_IN_LOCAL_ENV",
+          "reason": "Desktop IDE agent; requires interactive IDE session and API credentials to generate comparison builds.",
+          "version": "external-ide",
+          "attempts": 0,
+          "overallScore": null,
+          "dimensions": null,
+          "limitations": [
+            "External SaaS/agent output was not executed in this environment; no score fabricated."
+          ]
+        },
+        {
+          "id": "claude-code-frontend",
+          "name": "Claude Code (without Formforge)",
+          "category": "ai-coding-agent",
+          "track": "equal-budget",
+          "status": "UNAVAILABLE_IN_LOCAL_ENV",
+          "reason": "External LLM CLI agent not invoked with credentials during this deterministic local run; supply exported build directory via --comparator-dir for fair evaluation.",
+          "version": "external-cli-agent",
+          "attempts": 0,
+          "overallScore": null,
+          "dimensions": null,
+          "limitations": [
+            "External SaaS/agent output was not executed in this environment; no score fabricated."
+          ]
+        },
+        {
+          "id": "human-reference",
+          "name": "Human-Built Reference Implementation",
+          "category": "human-reference",
+          "track": "equal-budget",
+          "status": "UNAVAILABLE_IN_LOCAL_ENV",
+          "reason": "No licensed human-built reference site supplied in local benchmark directory.",
+          "version": "external-reference",
+          "attempts": 0,
+          "overallScore": null,
+          "dimensions": null,
+          "limitations": [
+            "External SaaS/agent output was not executed in this environment; no score fabricated."
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "totalPlanned": 6,
+    "evaluatedRealBrowser": 6,
+    "briefOnlyNotGenerated": 0,
+    "failedTasks": 0,
+    "meanOverallScore": 98.9,
+    "criticalCapCount": 0,
+    "totalScreenshots": 48,
+    "visualEvaluationStatus": "UNAVAILABLE"
+  },
+  "resourceReport": {
+    "modelInputTokens": "UNAVAILABLE",
+    "modelOutputTokens": "UNAVAILABLE",
+    "modelCalls": "UNAVAILABLE",
+    "wallClockMs": 62083,
+    "tasksEvaluated": 6,
+    "tasksReusedFromCheckpoint": 0,
+    "screenshotsCaptured": 48
+  },
+  "warnings": [],
+  "failures": [],
+  "updatedAt": "2026-12-20T16:52:05.362Z"
+}

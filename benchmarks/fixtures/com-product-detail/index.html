@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kestrel M1 Lever Espresso Machine</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header container">
+    <span class="brand">KESTREL</span>
+    <button id="cart-open-btn" class="cart-btn" type="button">Cart (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <main class="container pdp-grid">
+    <div class="gallery" role="img" aria-label="Kestrel M1 lever espresso machine studio illustration">
+      <svg viewBox="0 0 420 420" width="420" height="420" aria-hidden="true">
+        <rect width="420" height="420" fill="#eef0f2"/>
+        <rect x="90" y="90" width="240" height="250" rx="8" fill="#3a4046"/>
+        <rect x="115" y="130" width="190" height="32" fill="#d1d5db"/>
+        <rect x="170" y="210" width="80" height="70" fill="#1f2428"/>
+        <rect x="90" y="340" width="240" height="18" fill="#1f2428"/>
+        <line x1="210" y1="90" x2="290" y2="40" stroke="#1f2428" stroke-width="10" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="controls">
+      <p class="eyebrow">Single-Boiler Lever</p>
+      <h1>Kestrel M1 Espresso</h1>
+      <p class="price" id="unit-price">$1,290</p>
+      <p class="desc">PID-regulated stainless steel boiler engineered for repeatable 9-bar extraction with tactile lever feedback.</p>
+
+      <fieldset class="field">
+        <legend>Finish: <strong id="finish-label">Brushed Steel</strong></legend>
+        <div class="swatch-row">
+          <button id="finish-steel" type="button" class="swatch-btn" aria-pressed="true" data-finish="Brushed Steel" data-price="1290">Brushed Steel</button>
+          <button id="finish-obsidian" type="button" class="swatch-btn" aria-pressed="false" data-finish="Obsidian Matte" data-price="1390">Obsidian Matte (+$100)</button>
+        </div>
+      </fieldset>
+
+      <div class="buy-row">
+        <div class="stepper" role="group" aria-label="Quantity">
+          <button id="qty-minus" type="button" aria-label="Decrease quantity">−</button>
+          <span id="qty-value" aria-live="polite">1</span>
+          <button id="qty-plus" type="button" aria-label="Increase quantity">+</button>
+        </div>
+        <button id="add-to-cart-btn" class="btn-primary" type="button">Add to cart</button>
+      </div>
+      <p class="shipping-note">Free insured shipping within 3 business days.</p>
+    </div>
+  </main>
+
+  <dialog id="cart-drawer" aria-labelledby="cart-title">
+    <div class="drawer-body">
+      <h2 id="cart-title">Your Cart</h2>
+      <p id="cart-summary">Your cart is empty.</p>
+      <p class="subtotal">Subtotal: <strong id="cart-subtotal">$0</strong></p>
+      <button id="cart-close-btn" class="swatch-btn" type="button">Continue shopping</button>
+    </div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

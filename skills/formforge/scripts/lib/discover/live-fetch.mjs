@@ -16,6 +16,10 @@ import { ArgParseError, parseArgs } from "../core/args.mjs";
 import { EXIT_CODES, buildEnvelope, buildErrorEnvelope, createTimer } from "../core/contract.mjs";
 import { FormforgeError, badArgs } from "../core/errors.mjs";
 import {
+  createPrincipleRecord,
+  validatePrincipleRecord,
+} from "./principle-record.mjs";
+import {
   deduplicateCandidates,
   getLocalCatalogItem,
   listLocalCatalog,
@@ -1313,6 +1317,38 @@ export async function runDiscoverCommand(argv = [], opts = {}) {
         ]).slice(0, Number(parsed.options.limit));
       }
 
+      const principleRecords = mergedResults.slice(0, 5).map((item) => {
+        const record = createPrincipleRecord({
+          id: item.id,
+          title: item.title || item.id,
+          purpose: String(parsed.options.purpose || "DESIGN_PRINCIPLE"),
+          utilizationStatus: "DISCOVERED",
+          sourceId: item.sourceId || "formforge-local-catalog",
+          sourceName: item.sourceName || item.sourceTier || "local-catalog",
+          category: item.category || "patterns",
+          canonicalUrl: item.url || item.sourceUrl || null,
+          license: item.license || "MIT",
+          retrievedAt: item.retrievedAt || null,
+          retrievedMetadata: [
+            item.summary || item.description || `Discovered candidate ${item.id}`,
+          ].filter(Boolean),
+          problemSolved: item.summary || item.title || `Design pattern ${item.id}`,
+          applicableRegisters: Array.isArray(item.applicableRegisters) && item.applicableRegisters.length > 0
+            ? item.applicableRegisters
+            : ["persuasive-marketing", "operational-dense", "editorial-read", "expressive-showcase", "transactional-commerce"],
+          whenAppropriate: Array.isArray(item.whenAppropriate) && item.whenAppropriate.length > 0
+            ? item.whenAppropriate
+            : [`Matches query: ${localResult.query}`],
+          whenInappropriate: Array.isArray(item.whenInappropriate) && item.whenInappropriate.length > 0
+            ? item.whenInappropriate
+            : ["Do not copy mechanically without adapting to Brand Spine and tokens"],
+          adaptationNotes: [],
+          visualInspectionPerformed: false,
+        });
+        const v = validatePrincipleRecord(record);
+        return v.valid ? record : null;
+      }).filter(Boolean);
+
       const envelope = await buildEnvelope({
         command: "discover",
         ok: true,
@@ -1327,6 +1363,7 @@ export async function runDiscoverCommand(argv = [], opts = {}) {
           framework: localResult.framework,
           projectContext: localResult.projectContext,
           results: mergedResults,
+          principleRecords,
           telemetry,
           hostProviderHandoffs,
         },

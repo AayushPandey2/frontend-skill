@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulsegrid Landing</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="nav">
+    <strong>Pulsegrid</strong>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="hero">
+    <h1>Modern Observability Platform</h1>
+    <p>Everything your team needs to monitor logs and metrics in one place.</p>
+    <button id="billing-toggle" type="button" aria-pressed="false">Annual billing</button>
+  </div>
+  <div id="pricing" class="cards">
+    <div class="card"><h3>Team</h3><p id="price-team">$49</p></div>
+    <div class="card"><h3>Scale</h3><p id="price-scale">$149</p></div>
+  </div>
+  <div id="faq" class="faq">
+    <button id="faq-btn-1" type="button" aria-expanded="false">Billing spikes?</button>
+    <div id="faq-panel-1" hidden>No extra charge.</div>
+  </div>
+  <form id="waitlist-form">
+    <input id="waitlist-email" type="email" placeholder="email">
+    <button type="submit">Submit</button>
+    <div id="waitlist-status"></div>
+  </form>
+  <script src="app.js"></script>
+</body>
+</html>

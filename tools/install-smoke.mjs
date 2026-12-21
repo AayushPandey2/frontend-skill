@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Formforge v6.0.0-alpha.4 standalone install helper and isolated install smoke runner.
+ * Formforge v6.0.0-rc.1 standalone install helper and isolated install smoke runner.
  *
  * - Node.js >=18.18.0 compatible (uses fileURLToPath, zero import.meta.dirname).
  * - Preserves installSkill and uninstallSkill exports for compatibility.
@@ -231,7 +231,38 @@ function createSmokeFixtureProject(projectDir) {
   const visualManifestPath = path.join(projectDir, "smoke-visual-manifest.json");
   fs.writeFileSync(visualManifestPath, `${JSON.stringify(smokeVisualManifest, null, 2)}\n`, "utf8");
 
-  return { directionInputPath, visualManifestPath };
+  fs.writeFileSync(
+    path.join(projectDir, "index.html"),
+    `<!doctype html><html lang="en"><head><title>Smoke Fixture App</title><link rel="stylesheet" href="src/styles.css"></head><body><main><h1>Smoke Fixture</h1><img src="public/hero.png" alt="Smoke fixture hero visual"></main></body></html>\n`,
+    "utf8",
+  );
+
+  const frameworkProposalPath = path.join(projectDir, "smoke-framework-proposal.json");
+  fs.writeFileSync(
+    frameworkProposalPath,
+    `${JSON.stringify(
+      {
+        schemaVersion: "1.0.0",
+        proposalId: "prop-smoke-framework",
+        projectDir,
+        experimentId: "smoke-exp",
+        variantId: "var-framework",
+        patchability: "FRAMEWORK_SOURCE",
+        eligibleForAutoApply: false,
+        targets: [],
+        builderHandoff: {
+          required: true,
+          patchability: "FRAMEWORK_SOURCE",
+          reason: "Component framework source edits require builder handoff.",
+        },
+      },
+      null,
+      2,
+    )}\n`,
+    "utf8",
+  );
+
+  return { directionInputPath, visualManifestPath, frameworkProposalPath };
 }
 
 export function installSkill({ sourceDir = DEFAULT_SRC, targetDir, dryRun = false } = {}) {
@@ -300,15 +331,15 @@ export function uninstallSkill(targetDir) {
 }
 
 /**
- * End-to-end isolated installation smoke test for Formforge v6.0.0-alpha.4.
+ * End-to-end isolated installation smoke test for Formforge v6.0.0-rc.1.
  * Builds portable distribution into a temp dir, extracts tarball outside the repo
  * with zero node_modules, executes ff.mjs (help, version, doctor, route, extract,
- * direction validate, tokens generate, tokens verify, discover search, assets, unknown-cmd)
- * against a temp fixture project, verifies installed skill tree SHA-256 immutability,
- * and cleans up temp dirs.
+ * direction validate, tokens generate, tokens verify, discover search, assets, verify,
+ * handoff, unknown-cmd) against a temp fixture project, verifies installed skill tree
+ * SHA-256 immutability, and cleans up temp dirs.
  */
 export async function runInstallSmoke() {
-  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "formforge-alpha4-smoke-"));
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "formforge-alpha7-smoke-"));
   const distTempDir = path.join(tmpRoot, "dist");
   const installTempDir = path.join(tmpRoot, "installed");
   const fixtureDir = path.join(tmpRoot, "fixture-project");
@@ -318,13 +349,13 @@ export async function runInstallSmoke() {
   try {
     fs.mkdirSync(distTempDir, { recursive: true });
     fs.mkdirSync(installTempDir, { recursive: true });
-    const { directionInputPath, visualManifestPath } = createSmokeFixtureProject(fixtureDir);
+    const { directionInputPath, visualManifestPath, frameworkProposalPath } = createSmokeFixtureProject(fixtureDir);
 
     // 1. Build portable distribution into temp dir
     const distManifest = buildDistribution({ outDir: distTempDir, createTarball: true });
     if (!distManifest.tarball?.filename) {
       errors.push("buildDistribution did not produce a tarball");
-      return { ok: false, milestone: "v6.0.0-alpha.4", errors, checks };
+      return { ok: false, milestone: "v6.0.0-rc.1", errors, checks };
     }
     const tarballPath = path.join(distTempDir, distManifest.tarball.filename);
 
@@ -334,13 +365,13 @@ export async function runInstallSmoke() {
     });
     if (extractRes.status !== 0) {
       errors.push(`Tarball extraction failed: ${extractRes.stderr || extractRes.stdout}`);
-      return { ok: false, milestone: "v6.0.0-alpha.4", errors, checks };
+      return { ok: false, milestone: "v6.0.0-rc.1", errors, checks };
     }
 
     const installedSkillDir = path.join(installTempDir, "formforge-skill");
     if (!fs.existsSync(installedSkillDir)) {
       errors.push("Extracted tarball missing formforge-skill/ directory");
-      return { ok: false, milestone: "v6.0.0-alpha.4", errors, checks };
+      return { ok: false, milestone: "v6.0.0-rc.1", errors, checks };
     }
 
     // 3. Verify zero node_modules / package-lock.json
@@ -365,12 +396,18 @@ export async function runInstallSmoke() {
     const snapshotBefore = snapshotTreeSha256(installedSkillDir);
     const extractedFileCount = Object.keys(snapshotBefore).length;
 
-    // Import validateEnvelope from the installed portable skill itself
+    // Import validateEnvelope & detectBrowser from the installed portable skill itself
     const { validateEnvelope } = await import(
       pathToFileURL(path.join(installedSkillDir, "scripts/lib/core/schema.mjs")).href
     );
+    const { detectBrowser } = await import(
+      pathToFileURL(path.join(installedSkillDir, "scripts/lib/doctor/env-check.mjs")).href
+    );
+    const browserAvailable = Boolean(detectBrowser()?.executablePath);
     const ffBin = path.join(installedSkillDir, "scripts/ff.mjs");
     const generatedDtcgPath = path.join(fixtureDir, ".formforge/generated-tokens/tokens.dtcg.json");
+    const stylesShaBefore = shaFile(path.join(fixtureDir, "src/styles.css"));
+    const appShaBefore = shaFile(path.join(fixtureDir, "src/App.jsx"));
 
     // 6. Execute CLI smoke cases from isolated fixture CWD
     const cases = [
@@ -385,8 +422,8 @@ export async function runInstallSmoke() {
             return `Expected 9 commands in help, got ${env.data?.commands?.length}`;
           }
           const impl = env.data.commands.filter((c) => c.availability === "IMPLEMENTED").map((c) => c.name).sort();
-          if (impl.join(",") !== "assets,direction,discover,doctor,extract,route,tokens") {
-            return `Expected implemented commands assets,direction,discover,doctor,extract,route,tokens, got ${impl.join(",")}`;
+          if (impl.join(",") !== "assets,direction,discover,doctor,extract,handoff,route,tokens,verify") {
+            return `Expected all 9 commands implemented, got ${impl.join(",")}`;
           }
           return null;
         },
@@ -398,8 +435,8 @@ export async function runInstallSmoke() {
         assertEnvelope: (env) => {
           if (env.ok !== true) return "Expected ok=true";
           if (env.command !== "version") return `Expected command="version", got ${env.command}`;
-          if (env.data?.version !== "6.0.0-alpha.4") {
-            return `Expected version="6.0.0-alpha.4", got ${env.data?.version}`;
+          if (env.data?.version !== "6.0.0-rc.1") {
+            return `Expected version="6.0.0-rc.1", got ${env.data?.version}`;
           }
           return null;
         },
@@ -414,7 +451,23 @@ export async function runInstallSmoke() {
           if (env.data?.mandatoryOk !== true) return "Expected doctor mandatoryOk=true";
           if (env.data?.commands?.direction !== "IMPLEMENTED") return "Expected doctor commands.direction=IMPLEMENTED";
           if (env.data?.commands?.assets !== "IMPLEMENTED") return "Expected doctor commands.assets=IMPLEMENTED";
-          if (env.data?.commands?.verify !== "UNAVAILABLE_IN_MILESTONE") return "Expected doctor commands.verify=UNAVAILABLE_IN_MILESTONE";
+          if (env.data?.commands?.verify !== "IMPLEMENTED") return "Expected doctor commands.verify=IMPLEMENTED";
+          if (env.data?.commands?.handoff !== "IMPLEMENTED") return "Expected doctor commands.handoff=IMPLEMENTED";
+          if (env.data?.commandOperations?.verify?.exportPatch !== "IMPLEMENTED") {
+            return "Expected doctor commandOperations.verify.exportPatch=IMPLEMENTED";
+          }
+          if (env.data?.commandOperations?.handoff?.applyPatch !== "IMPLEMENTED") {
+            return "Expected doctor commandOperations.handoff.applyPatch=IMPLEMENTED";
+          }
+          if (env.data?.commandOperations?.handoff?.init !== "IMPLEMENTED") {
+            return "Expected doctor commandOperations.handoff.init=IMPLEMENTED";
+          }
+          if (env.data?.commandOperations?.handoff?.evaluate !== "IMPLEMENTED") {
+            return "Expected doctor commandOperations.handoff.evaluate=IMPLEMENTED";
+          }
+          if (env.data?.commandOperations?.handoff?.resume !== "IMPLEMENTED") {
+            return "Expected doctor commandOperations.handoff.resume=IMPLEMENTED";
+          }
           if (!Array.isArray(env.data?.optionalMediaProviders)) return "Expected doctor optionalMediaProviders array";
           return null;
         },
@@ -529,14 +582,141 @@ export async function runInstallSmoke() {
         },
       },
       {
-        name: "cli_verify_unavailable",
-        args: ["verify"],
-        expectedExit: 3,
+        name: "cli_verify_static_only",
+        args: ["verify", "--static-only", "--project", fixtureDir, "--sarif"],
+        expectedExit: 0,
         assertEnvelope: (env) => {
-          if (env.ok !== false) return "Expected ok=false";
+          if (env.ok !== true) return "Expected verify static-only ok=true";
           if (env.command !== "verify") return `Expected command="verify", got ${env.command}`;
-          if (env.data?.availability !== "UNAVAILABLE_IN_MILESTONE") {
-            return `Expected availability="UNAVAILABLE_IN_MILESTONE", got ${env.data?.availability}`;
+          const payload = env.offloaded && env.artifactPath
+            ? JSON.parse(fs.readFileSync(path.resolve(fixtureDir, env.artifactPath), "utf8"))
+            : env.data;
+          if (payload?.verificationTier !== "static-only") {
+            return `Expected verificationTier="static-only", got ${payload?.verificationTier}`;
+          }
+          if (!payload?.sarifPath || !fs.existsSync(payload.sarifPath)) {
+            return `Expected sarifPath to exist on disk, got ${payload?.sarifPath}`;
+          }
+          return null;
+        },
+      },
+      browserAvailable
+        ? {
+            name: "cli_verify_contact_sheet",
+            args: ["verify", "--dir", fixtureDir, "--contact-sheet", "--project", fixtureDir],
+            expectedExit: 0,
+            assertEnvelope: (env) => {
+              if (env.ok !== true) return "Expected verify contact-sheet ok=true";
+              if (env.command !== "verify") return `Expected command="verify", got ${env.command}`;
+              const payload = env.offloaded && env.artifactPath
+                ? JSON.parse(fs.readFileSync(path.resolve(fixtureDir, env.artifactPath), "utf8"))
+                : env.data;
+              if (!payload?.contactSheetPath || !fs.existsSync(payload.contactSheetPath)) {
+                return `Expected contactSheetPath to exist on disk, got ${payload?.contactSheetPath}`;
+              }
+              return null;
+            },
+          }
+        : {
+            name: "cli_verify_contact_sheet",
+            args: ["verify", "--contact-sheet", "--static-only", "--project", fixtureDir],
+            expectedExit: 2,
+            assertEnvelope: (env) => {
+              if (env.ok !== false) return "Expected ok=false";
+              if (env.data?.error?.code !== "BAD_ARGS") {
+                return `Expected error.code="BAD_ARGS", got ${env.data?.error?.code}`;
+              }
+              return null;
+            },
+          },
+      {
+        name: "cli_handoff_init",
+        args: ["handoff", "init", "--intent", "Build a smoke fixture landing page", "--project", fixtureDir],
+        expectedExit: 0,
+        assertEnvelope: (env) => {
+          if (env.ok !== true) return "Expected ok=true for handoff init";
+          if (env.command !== "handoff") return `Expected command="handoff", got ${env.command}`;
+          if (env.data?.subcommand !== "init") return `Expected subcommand="init", got ${env.data?.subcommand}`;
+          if (!env.data?.executionMode) return "Expected honest executionMode field on handoff init";
+          return null;
+        },
+      },
+      {
+        name: "cli_handoff_status",
+        args: ["handoff", "status", "--project", fixtureDir],
+        expectedExit: 0,
+        assertEnvelope: (env) => {
+          if (env.ok !== true) return "Expected ok=true for handoff status";
+          if (env.data?.subcommand !== "status") return `Expected subcommand="status", got ${env.data?.subcommand}`;
+          return null;
+        },
+      },
+      {
+        name: "cli_handoff_checkpoint",
+        args: ["handoff", "checkpoint", "--label", "smoke", "--project", fixtureDir],
+        expectedExit: 0,
+        assertEnvelope: (env) => {
+          if (env.ok !== true) return "Expected ok=true for handoff checkpoint";
+          if (!env.data?.checkpointId) return "Expected checkpointId from handoff checkpoint";
+          return null;
+        },
+      },
+      {
+        name: "cli_handoff_resume",
+        args: ["handoff", "resume", "--project", fixtureDir],
+        expectedExit: 0,
+        assertEnvelope: (env) => {
+          if (env.ok !== true) return "Expected ok=true for handoff resume";
+          const payload = env.offloaded && env.artifactPath
+            ? JSON.parse(fs.readFileSync(path.resolve(fixtureDir, env.artifactPath), "utf8"))
+            : env.data;
+          if (!payload?.recovery) return "Expected recovery diagnostics from handoff resume";
+          return null;
+        },
+      },
+      {
+        name: "cli_handoff_budget",
+        args: ["handoff", "budget", "--project", fixtureDir],
+        expectedExit: 0,
+        assertEnvelope: (env) => {
+          if (env.ok !== true) return "Expected ok=true for handoff budget";
+          const payload = env.offloaded && env.artifactPath
+            ? JSON.parse(fs.readFileSync(path.resolve(fixtureDir, env.artifactPath), "utf8"))
+            : env.data;
+          if (payload?.measuredConsumption?.modelInputTokens !== "UNAVAILABLE") {
+            return "Expected unavailable modelInputTokens to be reported as UNAVAILABLE, not 0";
+          }
+          return null;
+        },
+      },
+      {
+        name: "cli_handoff_stop",
+        args: ["handoff", "stop", "--state", "PARTIALLY_COMPLETE", "--reason", "Smoke complete", "--project", fixtureDir],
+        expectedExit: 0,
+        assertEnvelope: (env) => {
+          if (env.ok !== true) return "Expected ok=true for handoff stop";
+          if (env.data?.state !== "PARTIALLY_COMPLETE") return `Expected PARTIALLY_COMPLETE, got ${env.data?.state}`;
+          return null;
+        },
+      },
+      {
+        name: "cli_handoff_apply_patch",
+        args: ["handoff", "apply-patch", frameworkProposalPath, "--project", fixtureDir],
+        expectedExit: 1,
+        assertEnvelope: (env) => {
+          if (env.ok !== false) return "Expected ok=false for ineligible FRAMEWORK_SOURCE proposal";
+          if (env.command !== "handoff") return `Expected command="handoff", got ${env.command}`;
+          if (env.data?.status !== "FRAMEWORK_SOURCE") {
+            return `Expected status="FRAMEWORK_SOURCE", got ${env.data?.status}`;
+          }
+          if (env.data?.mutated !== false) {
+            return `Expected mutated=false, got ${env.data?.mutated}`;
+          }
+          if (shaFile(path.join(fixtureDir, "src/styles.css")) !== stylesShaBefore) {
+            return "src/styles.css mutated during rejected apply-patch";
+          }
+          if (shaFile(path.join(fixtureDir, "src/App.jsx")) !== appShaBefore) {
+            return "src/App.jsx mutated during rejected apply-patch";
           }
           return null;
         },
@@ -637,7 +817,7 @@ export async function runInstallSmoke() {
 
     return {
       ok: errors.length === 0,
-      milestone: "v6.0.0-alpha.4",
+      milestone: "v6.0.0-rc.1",
       version: distManifest.version,
       tarball: distManifest.tarball,
       extractedFileCount,

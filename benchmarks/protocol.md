@@ -1,15 +1,24 @@
-# Formforge Comparative Benchmark Protocol
+# Formforge Benchmark Protocol (`v6.0.0-rc.1`)
 
-## 1. Preregistered Scope & Fairness Rules
-- **Canonical Cohort:** `benchmarks/briefs/cohort-manifest.json` (`12` development briefs, `2` scoped maintenance briefs, and `4` disclosed evaluation briefs relocated from `holdout/` to `benchmarks/briefs/disclosed/`).
-- **Honest Disclosed Labeling:** Because `H01..H04` already existed in this repository before V5 implementation, they are classified strictly as `DISCLOSED_EVALUATION` rather than unseen external holdouts.
-- **Equivalent Comparison Conditions:** Every candidate runs headless Chromium (`Playwright 1.66.0`) with `axe-core 4.14.1` across all `5` canonical viewports `[320, 390, 768, 1024, 1440]` under loopback serving.
-- **No Fabricated Blind Human Preference:** Deterministic quality metrics (build success rate, zero horizontal overflow rate, zero critical/serious axe violations, 100% reference usage proof, applicable corner geometry >= 4px, cohort fingerprint diversity, and payload bytes) are measured directly by execution. Blind human aesthetic win-rates against Taste Skill (`952435f`) or external baselines are reported as `PENDING_EXTERNAL_BLIND_EVALUATION` until external Ed25519-signed judgments over gitignored [`benchmarks/holdout/`](holdout/README.md) briefs are imported via `formforge eval-pack import` per [`docs/evaluation-protocol.md`](../docs/evaluation-protocol.md).
+## 1. Architecture & Isolation
+- **Task Registry:** [`benchmarks/tasks/registry.json`](tasks/registry.json) — `22` tasks across `6` categories (`marketing`, `editorial`, `commerce`, `dashboard`, `creative`, `multi-page`), separating `6` deterministic `controlled-fixture` tasks from `16` `open-ended-brief` tasks.
+- **Schemas:** [`benchmark-task.schema.json`](schemas/benchmark-task.schema.json) and [`benchmark-run.schema.json`](schemas/benchmark-run.schema.json), validated with Formforge's zero-dependency constrained schema validator.
+- **Engine:** `benchmarks/lib/` (`viewports`, `tasks`, `isolation`, `evaluators`, `scoring`, `refinement`, `competitors`, `runner`, `reporter`, `cli`) reusing Formforge v6 canonical verification (`lib/verify/*`) and handoff (`lib/handoff/*`) primitives with zero duplicate browser frameworks.
+- **Workspace Isolation:** Every evaluation copies the fixture or project into `.formforge/benchmarks/runs/<runId>/workspaces/` before serving over loopback `127.0.0.1:0`. Original user or fixture files are never modified.
 
-## 2. Comparators
-1. **Formforge (candidate):** Full V5 pipeline (`init -> plan -> select -> compile -> audit --all -> gate`) plus controlled subsystem ablations (`dna`, `selection`, `procedural`, `motion`).
-2. **Formforge V4 Baseline (`28268ad`):** Reference metrics recorded in `tools/benchmark.mjs` (`24` builds, `4,996.5` B median transfer payload; lacked joint DNA selection, 28-inspector matrix, and 100% usage proof).
-3. **Taste Skill (`952435f`):** Pinned comparator commit (`952435f63acece7d2fcb4b4d3c1786c1c43603e0`; single aesthetic mode, lacks persistent cryptographic gate, DTCG alias resolver, 5-viewport automation, and 100% usage proof).
+## 2. Evaluation Separation & Honesty Rules
+- **9 Independent Dimensions:** `visualQuality`, `functionalCorrectness`, `briefAdherence`, `responsiveQuality`, `accessibility`, `performance`, `routeCompleteness`, `creativeDistinctiveness`, `refinementEffectiveness`.
+- **No Fabricated Scores:** `visualQuality` and `creativeDistinctiveness` remain `UNAVAILABLE` unless external multimodal critic reports are provided (`--visual-report`). Unavailable dimensions are excluded from aggregation (never treated as `0`).
+- **Critical Failure Capping:** Primary route failures, critical functional failures, runtime JS/console errors, or `BLOCKER` accessibility issues cap overall score at `45`.
+- **Accessibility & Performance Boundaries:** Automated WCAG 2.1/2.2 checks remain distinct from advisory APCA Lc and explicitly mark manual assistive-technology testing `NOT_PERFORMED`. Field CWV and unmeasured provider token counts are reported as `UNAVAILABLE`.
 
-## 3. Artifact Storage & Anti-Bloat Rule
-- Rendered project directories, DOM snapshots, and screenshots are stored under `.formforge/v5/benchmarks/` (gitignored) with SHA-256 content hashes recorded in `benchmarks/baselines/v5-benchmark-summary.json` and `benchmarks/baselines/v5-ablation-summary.json`.
+## 3. Competitor Comparison Tracks
+- **Track A (`equal-budget`):** Equivalent single-directory evaluation conditions across identical Chromium viewports and rubric.
+- **Track B (`best-effort`):** Strongest reasonable workflow per comparator, with methodological differences recorded explicitly.
+- External SaaS/IDE tools (`v0-vercel`, `lovable`, `bolt-new`, `cursor-agent`, `claude-code-frontend`, `human-reference`) without locally supplied build artifacts are reported honestly as `UNAVAILABLE_IN_LOCAL_ENV`.
+
+## 4. Cohort Integrity
+- Existing v5 brief cohorts under `benchmarks/briefs/development/` and `benchmarks/briefs/disclosed/` remain preserved. Unseen external holdouts belong exclusively in gitignored [`benchmarks/holdout/`](holdout/README.md).
+- Baseline v6 evaluation artifacts are recorded in [`benchmarks/baselines/v6-beta1-summary.json`](baselines/v6-beta1-summary.json) (historical `evaluatorVersion: 1.0.0`, preserved untouched) and [`benchmarks/baselines/v6-beta2-summary.json`](baselines/v6-beta2-summary.json) (`evaluatorVersion: 1.1.0`, `scoringVersion: 1.0.0`, nested perf telemetry and `browserVersion` populated).
+- Persistent regression corpus cases live under [`benchmarks/regression-corpus/manifest.json`](regression-corpus/manifest.json) (8 distinct healthy, failure, safety, and recovery guards).
+- `compareRuns()` flags `scoringVersion`, `evaluatorVersion`, and `viewportPreset` mismatches explicitly so evaluator fixes are never misread as website quality changes.

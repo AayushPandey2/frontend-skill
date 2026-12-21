@@ -12,7 +12,10 @@ import { detectOptionalMediaProviders } from "../../skills/formforge/scripts/lib
 const TEST_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(TEST_DIR, "../..");
 const SKILL_ROOT = path.join(REPO_ROOT, "skills/formforge");
-const EVIDENCE_DIR = path.join(REPO_ROOT, ".alpha4-evidence/context");
+const EVIDENCE_DIR =
+  process.env.FORMFORGE_WRITE_EVIDENCE === "1"
+    ? path.join(REPO_ROOT, ".alpha4-evidence/context")
+    : path.join(os.tmpdir(), "ff-alpha4-evidence-test");
 const MEASUREMENTS_PATH = path.join(EVIDENCE_DIR, "measurements.json");
 
 const BENCHMARK_TASKS = [
@@ -38,7 +41,12 @@ function makeMinimalPng() {
 describe("Formforge v6.0.0-alpha.4 context budgets, asset offloading, font bundle & provider detection cost (Section 79)", () => {
   it("verifies all Section 79 budgets and writes .alpha4-evidence/context/measurements.json", async (t) => {
     const tmpProject = fs.mkdtempSync(path.join(os.tmpdir(), "ff-alpha4-ctx-"));
-    t.after(() => fs.rmSync(tmpProject, { recursive: true, force: true }));
+    t.after(() => {
+      fs.rmSync(tmpProject, { recursive: true, force: true });
+      if (process.env.FORMFORGE_WRITE_EVIDENCE !== "1") {
+        fs.rmSync(EVIDENCE_DIR, { recursive: true, force: true });
+      }
+    });
 
     // 1. L0 / L1 SKILL.md budgets
     const skillText = fs.readFileSync(path.join(SKILL_ROOT, "SKILL.md"), "utf8");

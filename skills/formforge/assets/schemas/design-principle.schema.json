@@ -140,7 +140,12 @@
           "operational",
           "immersive",
           "product-led",
-          "documentation"
+          "documentation",
+          "persuasive-marketing",
+          "operational-dense",
+          "editorial-read",
+          "expressive-showcase",
+          "transactional-commerce"
         ]
       }
     },

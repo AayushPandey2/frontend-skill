@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://formforge.dev/schemas/issue.schema.json",
+  "title": "FormforgeVerificationIssue",
+  "description": "Constrained JSON Schema for Formforge v6.0.0-alpha.7 verification and critic issue records (compatible with lib/core/schema.mjs).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "ruleId",
+    "category",
+    "severity",
+    "status",
+    "route",
+    "expected",
+    "observed",
+    "criticalRequirement"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+    },
+    "ruleId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "functional",
+        "responsive",
+        "accessibility",
+        "contrast",
+        "fonts",
+        "network",
+        "console",
+        "performance",
+        "motion",
+        "ruv",
+        "substance",
+        "copy",
+        "security",
+        "static",
+        "environment",
+        "visual",
+        "typography",
+        "layout",
+        "assets",
+        "hierarchy"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "BLOCKER",
+        "CRITICAL",
+        "MAJOR",
+        "MINOR",
+        "INFORMATIONAL"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "CONFIRMED",
+        "REVIEW_SIGNAL",
+        "INCOMPLETE",
+        "UNSUPPORTED",
+        "UNVERIFIED",
+        "RESOLVED"
+      ]
+    },
+    "route": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "viewport": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "deviceScaleFactor": { "type": "number", "minimum": 0.25 }
+      }
+    },
+    "target": {
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "properties": {
+        "role": { "type": ["string", "null"] },
+        "accessibleName": { "type": ["string", "null"] },
+        "selector": { "type": ["string", "null"] },
+        "tagName": { "type": ["string", "null"] }
+      }
+    },
+    "expected": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "observed": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "reproduction": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": ["string", "object"]
+      }
+    },
+    "sourceLocations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["uri"],
+        "properties": {
+          "uri": { "type": "string", "pattern": "\\S" },
+          "startLine": { "type": ["integer", "null"], "minimum": 1 },
+          "endLine": { "type": ["integer", "null"], "minimum": 1 },
+          "resolved": { "type": "boolean" }
+        }
+      }
+    },
+    "criticalRequirement": {
+      "type": "boolean"
+    },
+    "recommendedCorrection": {
+      "type": ["string", "null"]
+    },
+    "taskId": {
+      "type": ["string", "null"]
+    },
+    "whyItMatters": {
+      "type": ["string", "null"]
+    },
+    "verificationProcedure": {
+      "type": ["string", "array", "null"],
+      "items": { "type": "string" }
+    },
+    "relatedIssueIds": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "confidence": {
+      "type": ["number", "string", "null"]
+    },
+    "uncertainty": {
+      "type": ["string", "null"]
+    },
+    "lifecycleState": {
+      "type": ["string", "null"],
+      "enum": [
+        "OPEN",
+        "ASSIGNED",
+        "IN_PROGRESS",
+        "READY_FOR_REVIEW",
+        "VERIFIED_RESOLVED",
+        "REJECTED",
+        "REOPENED",
+        "DEFERRED",
+        "BLOCKED",
+        null
+      ]
+    }
+  }
+}

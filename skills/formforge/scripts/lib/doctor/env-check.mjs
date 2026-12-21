@@ -146,7 +146,7 @@ const OPTIONAL_PACKAGES = Object.freeze([
 
 const OPTIONAL_BINARIES = Object.freeze(["cwebp", "avifenc"]);
 
-const ALPHA4_COMMAND_AVAILABILITY = Object.freeze({
+const ALPHA6_COMMAND_AVAILABILITY = Object.freeze({
   doctor: "IMPLEMENTED",
   route: "IMPLEMENTED",
   extract: "IMPLEMENTED",
@@ -154,8 +154,36 @@ const ALPHA4_COMMAND_AVAILABILITY = Object.freeze({
   tokens: "IMPLEMENTED",
   discover: "IMPLEMENTED",
   assets: "IMPLEMENTED",
-  verify: "UNAVAILABLE_IN_MILESTONE",
-  handoff: "UNAVAILABLE_IN_MILESTONE",
+  verify: "IMPLEMENTED",
+  handoff: "IMPLEMENTED",
+});
+
+const ALPHA6_COMMAND_OPERATIONS = Object.freeze({
+  verify: Object.freeze({
+    inspect: "IMPLEMENTED",
+    experiment: "IMPLEMENTED",
+    contactSheet: "IMPLEMENTED",
+    exportPatch: "IMPLEMENTED",
+  }),
+  handoff: Object.freeze({
+    applyPatch: "IMPLEMENTED",
+    init: "IMPLEMENTED",
+    lock: "IMPLEMENTED",
+    unlock: "IMPLEMENTED",
+    protect: "IMPLEMENTED",
+    enqueue: "IMPLEMENTED",
+    resolve: "IMPLEMENTED",
+    checkpoint: "IMPLEMENTED",
+    rollback: "IMPLEMENTED",
+    evaluate: "IMPLEMENTED",
+    budget: "IMPLEMENTED",
+    status: "IMPLEMENTED",
+    resume: "IMPLEMENTED",
+    stop: "IMPLEMENTED",
+    done: "IMPLEMENTED",
+    seal: "IMPLEMENTED",
+  }),
+  plannedMilestoneForUnavailableOps: null,
 });
 
 const MAX_PATH_DIRS = 64;
@@ -370,14 +398,33 @@ function probePlaywrightCache(env, platform) {
           "chrome-mac/Chromium.app/Contents/MacOS/Chromium",
           "chrome-mac/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
           "chrome-mac-arm64/Chromium.app/Contents/MacOS/Chromium",
+          "chrome-headless-shell-mac-arm64/chrome-headless-shell",
+          "chrome-headless-shell-mac-x64/chrome-headless-shell",
         ]
       : platform === "win32"
-        ? ["chrome-win/chrome.exe", "chrome-win64/chrome.exe"]
-        : ["chrome-linux/chrome", "chrome-linux/headless_shell", "chrome-linux64/chrome"];
+        ? [
+            "chrome-win/chrome.exe",
+            "chrome-win64/chrome.exe",
+            "chrome-headless-shell-win64/chrome-headless-shell.exe",
+          ]
+        : [
+            "chrome-linux/chrome",
+            "chrome-linux/headless_shell",
+            "chrome-linux64/chrome",
+            "chrome-linux64/headless_shell",
+            "chrome-headless-shell-linux64/chrome-headless-shell",
+          ];
+
+  const sortedEntries = [...entries].sort((a, b) => {
+    const aShell = a.name.includes("headless_shell") ? 1 : 0;
+    const bShell = b.name.includes("headless_shell") ? 1 : 0;
+    if (aShell !== bShell) return aShell - bShell;
+    return a.name.localeCompare(b.name);
+  });
 
   let inspected = 0;
   let sawBlocked = false;
-  for (const entry of entries) {
+  for (const entry of sortedEntries) {
     if (inspected >= MAX_PLAYWRIGHT_CACHE_ENTRIES) break;
     if (!entry.isDirectory()) continue;
     if (!entry.name.startsWith("chromium")) continue;
@@ -401,9 +448,14 @@ function probePlaywrightCache(env, platform) {
 /**
  * Bounded browser capability detection.
  * Never downloads browsers, never launches a browser in alpha.2 (launchVerified is always false).
- * @param {{ env: Record<string, string | undefined>, platform: string, providersPolicy: Record<string, any> | null, warnings: string[] }} params
+ * @param {{ env?: Record<string, string | undefined>, platform?: string, providersPolicy?: Record<string, any> | null, warnings?: string[] }} [params]
  */
-function detectBrowser({ env, platform, providersPolicy, warnings }) {
+export function detectBrowser({
+  env = process.env,
+  platform = process.platform,
+  providersPolicy = loadProvidersPolicy(),
+  warnings = [],
+} = {}) {
   const checkedSources = ["CHROME_PATH", "platform-paths", "playwright-cache"];
   let sawBlocked = false;
 
@@ -1036,7 +1088,7 @@ export function detectOptionalMediaProviders(projectDir = process.cwd(), opts = 
  * @param {Record<string, string | undefined>} env
  * @param {string[]} warnings
  */
-function detectHostCapabilities(env, warnings) {
+export function detectHostCapabilities(env = process.env, warnings = []) {
   const capabilities = {};
   for (const key of HOST_CAPABILITY_KEYS) {
     capabilities[key] = {
@@ -1255,7 +1307,12 @@ export async function runDoctor({
     hostProvider,
     hostCapabilities,
     network,
-    commands: { ...ALPHA4_COMMAND_AVAILABILITY },
+    commands: { ...ALPHA6_COMMAND_AVAILABILITY },
+    commandOperations: {
+      verify: { ...ALPHA6_COMMAND_OPERATIONS.verify },
+      handoff: { ...ALPHA6_COMMAND_OPERATIONS.handoff },
+      plannedMilestoneForUnavailableOps: ALPHA6_COMMAND_OPERATIONS.plannedMilestoneForUnavailableOps,
+    },
     warnings,
   };
 }
@@ -1362,10 +1419,21 @@ export async function runDoctorCommand(argv = [], runtimeOverrides = {}) {
       reportData.optionalMediaProviders = reportData.optionalMediaProviders.map((p) => ({
         providerId: p.providerId,
         status: p.status,
-        source: p.source,
-        resolvedVersion: p.resolvedVersion,
-        runtimeCompatible: p.runtimeCompatible,
+        ...(p.runtimeCompatible === false ? { runtimeCompatible: false } : {}),
       }));
+    }
+    if (
+      reportData.hostCapabilities &&
+      Buffer.byteLength(JSON.stringify(reportData), "utf8") > 4096
+    ) {
+      const compactedCaps = {};
+      for (const [k, v] of Object.entries(reportData.hostCapabilities)) {
+        compactedCaps[k] =
+          v && v.status === CAPABILITY_STATUS.UNKNOWN && v.source === "not-declared" && !v.verified
+            ? { status: v.status }
+            : v;
+      }
+      reportData.hostCapabilities = compactedCaps;
     }
     const warnings = Array.isArray(reportWarnings) ? reportWarnings : [];
     const exitCode = report.mandatoryOk ? EXIT_CODES.OK : EXIT_CODES.BLOCKED;

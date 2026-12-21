@@ -1,6 +1,6 @@
 # Formforge References Index
 
-Progressive-disclosure map for Formforge `v6.0.0-alpha.4`. Always run `ff route --intent "<request>" --project <dir>` first and read only the returned `initialReads` (typically 1 workflow + 1 register) before expanding to `conditionalReads`.
+Progressive-disclosure map for Formforge `v6.0.0-rc.1`. Always run `ff route --intent "<request>" --project <dir>` first and read only the returned `initialReads` (typically 1 workflow + 1 register) before expanding to `conditionalReads`.
 
 ## Workflows (`references/workflows/`)
 
@@ -25,5 +25,5 @@ Progressive-disclosure map for Formforge `v6.0.0-alpha.4`. Always run `ff route 
 
 ## Runtime & Governance (`references/runtime/`)
 
-- [Runtime Contract](runtime/runtime-contract.md) — Envelope v1.1.0, exit codes (`0`–`4`), 7 implemented / 2 planned commands, and skill immutability.
-- [Builder & Critic Separation](runtime/builder-critic.md) — Role boundaries between Builder, Critic, and Arbiter; honest verification limits.
+- [Runtime Contract](runtime/runtime-contract.md) — Envelope v1.1.0, exit codes (`0`–`4`), 9 implemented commands (16 `handoff` subcommands), durable state, and skill immutability.
+- [Builder & Critic Separation](runtime/builder-critic.md) — Two-agent contracts, issue lifecycle, adaptive convergence, resource budgets, recovery, execution modes, and verification honesty.

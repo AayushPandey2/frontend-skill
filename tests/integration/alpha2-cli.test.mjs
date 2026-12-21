@@ -122,20 +122,17 @@ describe("Formforge v6.0.0-alpha.2 CLI integration (doctor, route, extract & una
     assert.match(fs.readFileSync(customOut, "utf8"), /# Existing Project Design System/);
   });
 
-  it("returns exit 2 for missing required args and exit 3 for the 2 unavailable future commands", () => {
+  it("returns exit 2 for missing required args and exit 3 for missing handoff session", () => {
     const missingIntent = runCmd(FF_BIN, ["route"]);
     assert.equal(missingIntent.status, 2);
     const missingEnv = parseEnvelope(missingIntent);
     assert.equal(missingEnv.data.error.code, "BAD_ARGS");
 
-    for (const cmd of ["verify", "handoff"]) {
-      const res = runCmd(FF_BIN, [cmd]);
-      assert.equal(res.status, 3);
-      const env = parseEnvelope(res);
-      assert.equal(env.ok, false);
-      assert.equal(env.command, cmd);
-      assert.equal(env.data.error.code, "NOT_IMPLEMENTED_IN_MILESTONE");
-      assert.equal(env.data.availability, "UNAVAILABLE_IN_MILESTONE");
-    }
+    const res = runCmd(FF_BIN, ["handoff", "status", "--project", os.tmpdir()]);
+    assert.equal(res.status, 3);
+    const env = parseEnvelope(res);
+    assert.equal(env.ok, false);
+    assert.equal(env.command, "handoff");
+    assert.equal(env.data.error.code, "MISSING_SESSION");
   });
 });

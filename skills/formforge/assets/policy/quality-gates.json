@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "6.0.0-rc.1",
+  "description": "Formforge v6.0.0-alpha.7 verification quality gates, responsive viewports, TC-01..TC-06 bounds, RUV v3 similarity signals, experimentation parity bounds, CA-09 task budget profiles, and adaptive two-agent execution defaults.",
+  "viewports": {
+    "baseline": [
+      { "width": 320, "height": 568, "label": "mobile-320" },
+      { "width": 390, "height": 844, "label": "mobile-390" },
+      { "width": 768, "height": 1024, "label": "tablet-768" },
+      { "width": 1440, "height": 900, "label": "desktop-1440" }
+    ],
+    "fullMatrix": [
+      { "width": 320, "height": 568, "label": "mobile-320" },
+      { "width": 360, "height": 800, "label": "mobile-360" },
+      { "width": 390, "height": 844, "label": "mobile-390" },
+      { "width": 768, "height": 1024, "label": "tablet-768" },
+      { "width": 1024, "height": 768, "label": "laptop-1024" },
+      { "width": 1440, "height": 900, "label": "desktop-1440" },
+      { "width": 1920, "height": 1080, "label": "wide-1920" }
+    ]
+  },
+  "probe": {
+    "defaultSettleTimeoutMs": 2500,
+    "minSettleTimeoutMs": 50,
+    "maxSettleTimeoutMs": 30000,
+    "pollIntervalMs": 25,
+    "defaultMaxRoutes": 8,
+    "maxAllowableRoutes": 64,
+    "filterNonAriaDataOnlyMutations": true,
+    "allowExplicitDataAttributePredicate": true,
+    "destructiveTextPatterns": [
+      "delete",
+      "remove account",
+      "destroy",
+      "purge",
+      "pay now",
+      "place order",
+      "checkout",
+      "complete purchase",
+      "send payment",
+      "unsubscribe permanently"
+    ]
+  },
+  "accessibility": {
+    "wcagNormative": {
+      "standard": "WCAG 2.2",
+      "defaultLevel": "AA",
+      "normative": true,
+      "normalTextMin": 4.5,
+      "largeTextMin": 3.0,
+      "uiComponentMin": 3.0
+    },
+    "apcaAdvisory": {
+      "implementationVersion": "0.0.98G-4g",
+      "normative": false,
+      "advisoryOnly": true
+    },
+    "gradientOrImageBehavior": "REQUIRES_RENDERED_EVIDENCE"
+  },
+  "ruvV3": {
+    "states": [
+      "COLLECTED_ONLY",
+      "DECISION_INFLUENCED",
+      "MEANINGFULLY_ADAPTED",
+      "MECHANICALLY_COPIED",
+      "PRINCIPLE_IMPLEMENTED"
+    ],
+    "similaritySignals": {
+      "deltaEOkThreshold": 0.03,
+      "deltaE2000Threshold": 3.0,
+      "consecutiveVerbatimWordsThreshold": 8,
+      "signalCode": "REVIEW_SIGNAL_SIMILARITY",
+      "treatThresholdAloneAsHardFail": false
+    }
+  },
+  "visualSubstance": {
+    "allowMinimalistWithoutPhotos": true,
+    "allowDataFocusedDashboards": true,
+    "requireImageDimensionsWhenPresent": true
+  },
+  "qualityTiers": {
+    "levels": ["Technically Valid", "Visually Polished", "Distinctive"],
+    "categoryMinTier": {
+      "operational": "Visually Polished",
+      "editorial": "Visually Polished",
+      "commerce": "Visually Polished",
+      "marketing": "Distinctive",
+      "showcase": "Distinctive"
+    },
+    "minConcretePixelObservations": 2
+  },
+  "budgetProfiles": {
+    "small-edit": {
+      "maxBrowserProbes": 4,
+      "maxIterations": 3,
+      "maxWallClockMs": 180000
+    },
+    "standard-site": {
+      "maxBrowserProbes": 12,
+      "maxIterations": 8,
+      "maxWallClockMs": 600000
+    },
+    "multi-page-app": {
+      "maxBrowserProbes": 24,
+      "maxIterations": 14,
+      "maxWallClockMs": 1200000
+    },
+    "complex-redesign": {
+      "maxBrowserProbes": 30,
+      "maxIterations": 16,
+      "maxWallClockMs": 1500000
+    }
+  },
+  "parity": {
+    "operationalMaxMad": 3.0,
+    "deterministicFixtureMad": 0.0
+  },
+  "experimentation": {
+    "defaultViewports": [1440, 768, 320],
+    "maxVariantsPerRound": 3,
+    "channelScale": "0..255",
+    "defaultThresholdMad": 3.0,
+    "deterministicParityMad": 0.0,
+    "cleanupRequired": true
+  },
+  "adaptiveExecution": {
+    "plateau": {
+      "windowSize": 2,
+      "minMeaningfulImprovements": 1,
+      "maxRepeatedIssueCycles": 2,
+      "haltOnOffsetRegressions": true
+    },
+    "stageReservations": {
+      "initialImplementation": 0.3,
+      "independentInspection": 0.25,
+      "criticalCorrections": 0.3,
+      "finalVerification": 0.15
+    },
+    "budgets": {
+      "small-edit": {
+        "modelInputTokens": null,
+        "modelOutputTokens": null,
+        "modelCalls": null,
+        "browserInspections": 4,
+        "screenshots": 8,
+        "refinementCycles": 3,
+        "wallClockMs": 180000,
+        "toolCalls": 40
+      },
+      "standard-site": {
+        "modelInputTokens": null,
+        "modelOutputTokens": null,
+        "modelCalls": null,
+        "browserInspections": 12,
+        "screenshots": 24,
+        "refinementCycles": 8,
+        "wallClockMs": 600000,
+        "toolCalls": 120
+      },
+      "multi-page-app": {
+        "modelInputTokens": null,
+        "modelOutputTokens": null,
+        "modelCalls": null,
+        "browserInspections": 24,
+        "screenshots": 48,
+        "refinementCycles": 14,
+        "wallClockMs": 1200000,
+        "toolCalls": 240
+      },
+      "complex-redesign": {
+        "modelInputTokens": null,
+        "modelOutputTokens": null,
+        "modelCalls": null,
+        "browserInspections": 30,
+        "screenshots": 60,
+        "refinementCycles": 16,
+        "wallClockMs": 1500000,
+        "toolCalls": 300
+      }
+    }
+  },
+  "exitCodePrecedence": [4, 2, 3, 1, 0]
+}

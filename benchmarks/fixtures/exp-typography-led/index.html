@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HELVETIA MONO — Interactive Typeface Specimen</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bar container">
+    <span class="id">SPECIMEN 07 · NEO-GROTESK</span>
+    <button id="polarity-toggle" class="rule-btn" type="button" aria-pressed="false">Invert to ink mode</button>
+  </header>
+
+  <main class="container">
+    <section class="stage">
+      <div class="controls">
+        <div class="tabs" role="tablist" aria-label="Specimen chapters">
+          <button id="chapter-letters" role="tab" type="button" aria-selected="true" data-chapter="letters">Alphabet</button>
+          <button id="chapter-numerals" role="tab" type="button" aria-selected="false" data-chapter="numerals">Numerals</button>
+        </div>
+        <div class="sliders">
+          <label for="tracking-slider">Tracking: <span id="tracking-readout">0.00</span>em</label>
+          <input id="tracking-slider" type="range" min="-0.06" max="0.18" step="0.02" value="0">
+          <label for="weight-slider">Weight: <span id="weight-readout">700</span></label>
+          <input id="weight-slider" type="range" min="400" max="800" step="100" value="700">
+        </div>
+      </div>
+
+      <h1 id="specimen-display" class="specimen">Precision in Form &amp; Rhythm</h1>
+      <p id="specimen-sub" class="specimen-sub">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz</p>
+    </section>
+
+    <section class="colophon">
+      <div><h2>Typeface</h2><p>Designed for sharp display headlines, tabular numerals, and long-horizon editorial systems.</p></div>
+      <div><h2>License</h2><p>SIL Open Font License 1.1 · Free for commercial &amp; research use.</p></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

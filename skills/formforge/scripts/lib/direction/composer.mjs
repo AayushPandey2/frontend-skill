@@ -133,10 +133,15 @@ const ROUTER_DIMENSION_VALUE_MAP = Object.freeze({
  * @param {unknown} rawDefaults
  * @returns {Record<string, unknown>}
  */
+const CANONICAL_DIMENSION_SET = new Set(Object.keys(DESIGN_DIMENSIONS));
+
 export function normalizeRouterDimensionDefaults(rawDefaults) {
   if (!isPlainObject(rawDefaults)) return {};
   const normalized = {};
   for (const [dimName, rawVal] of Object.entries(rawDefaults)) {
+    if (dimName === "nonBinding" || !CANONICAL_DIMENSION_SET.has(dimName)) {
+      if (dimName === "nonBinding") continue;
+    }
     const extracted = isPlainObject(rawVal) && typeof rawVal.value === "string" ? rawVal.value : rawVal;
     if (typeof extracted !== "string") {
       normalized[dimName] = extracted;
@@ -1049,6 +1054,7 @@ function buildExistingDesignProvenance(extractedDesign, projectDir) {
     try {
       const runtime = getRuntimePaths(projectDir);
       const candidates = [
+        path.join(runtime.artifacts, "extracted-design.json"),
         path.join(runtime.root, "design-inventory.json"),
         path.join(runtime.root, "extracted-design.json"),
       ];
@@ -1069,21 +1075,38 @@ function buildExistingDesignProvenance(extractedDesign, projectDir) {
 
   if (!sourceObj) return null;
 
+  const extractStringList = (arr) =>
+    Array.isArray(arr)
+      ? arr
+          .map((item) =>
+            typeof item === "string"
+              ? item
+              : isPlainObject(item) && typeof item.value === "string"
+                ? item.value
+                : null,
+          )
+          .filter((v) => typeof v === "string" && v.trim().length > 0)
+      : [];
+
   const observedColors = Array.isArray(sourceObj.observedColors)
-    ? [...sourceObj.observedColors]
-    : Array.isArray(sourceObj.colors)
-      ? [...sourceObj.colors]
-      : Array.isArray(sourceObj.palette)
-        ? [...sourceObj.palette]
-        : [];
+    ? extractStringList(sourceObj.observedColors)
+    : Array.isArray(sourceObj.colors?.observedPalette)
+      ? extractStringList(sourceObj.colors.observedPalette)
+      : Array.isArray(sourceObj.colors)
+        ? extractStringList(sourceObj.colors)
+        : Array.isArray(sourceObj.palette)
+          ? extractStringList(sourceObj.palette)
+          : [];
 
   const observedFonts = Array.isArray(sourceObj.observedFonts)
-    ? [...sourceObj.observedFonts]
-    : Array.isArray(sourceObj.fonts)
-      ? [...sourceObj.fonts]
-      : Array.isArray(sourceObj.typography?.families)
-        ? [...sourceObj.typography.families]
-        : [];
+    ? extractStringList(sourceObj.observedFonts)
+    : Array.isArray(sourceObj.typography?.fontFamilies)
+      ? extractStringList(sourceObj.typography.fontFamilies)
+      : Array.isArray(sourceObj.fonts)
+        ? extractStringList(sourceObj.fonts)
+        : Array.isArray(sourceObj.typography?.families)
+          ? extractStringList(sourceObj.typography.families)
+          : [];
 
   return {
     source: sourceLabel || "extracted-design",

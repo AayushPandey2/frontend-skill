@@ -12,7 +12,10 @@ import { runTokensCommand } from "../../skills/formforge/scripts/lib/tokens/dtcg
 const TEST_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(TEST_DIR, "../..");
 const SKILL_ROOT = path.join(REPO_ROOT, "skills/formforge");
-const EVIDENCE_DIR = path.join(REPO_ROOT, ".alpha3-evidence/context");
+const EVIDENCE_DIR =
+  process.env.FORMFORGE_WRITE_EVIDENCE === "1"
+    ? path.join(REPO_ROOT, ".alpha3-evidence/context")
+    : path.join(os.tmpdir(), "ff-alpha3-evidence-test");
 const MEASUREMENTS_PATH = path.join(EVIDENCE_DIR, "measurements.json");
 
 const BENCHMARK_TASKS = [
@@ -31,7 +34,12 @@ const BENCHMARK_TASKS = [
 describe("Formforge v6.0.0-alpha.3 context budget, offloading, and latency measurements", () => {
   it("verifies L0/L1/L2 token budgets, discovery output size/offloading, and writes .alpha3-evidence/context/measurements.json", async (t) => {
     const tmpProject = fs.mkdtempSync(path.join(os.tmpdir(), "ff-alpha3-ctx-"));
-    t.after(() => fs.rmSync(tmpProject, { recursive: true, force: true }));
+    t.after(() => {
+      fs.rmSync(tmpProject, { recursive: true, force: true });
+      if (process.env.FORMFORGE_WRITE_EVIDENCE !== "1") {
+        fs.rmSync(EVIDENCE_DIR, { recursive: true, force: true });
+      }
+    });
 
     const skillText = fs.readFileSync(path.join(SKILL_ROOT, "SKILL.md"), "utf8");
     const frontmatterMatch = skillText.match(/^---\n([\s\S]*?)\n---/);
