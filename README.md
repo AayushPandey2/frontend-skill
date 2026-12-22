@@ -18,6 +18,9 @@ mkdir -p ~/.agents/skills && cp -r frontend-skill/skills/formforge ~/.agents/ski
 
 # Or Claude Code
 mkdir -p ~/.claude/skills && cp -r frontend-skill/skills/formforge ~/.claude/skills/formforge
+
+# Or Gemini CLI
+mkdir -p ~/.gemini/skills && cp -r frontend-skill/skills/formforge ~/.gemini/skills/formforge
 ```
 
 *(You can also copy `skills/formforge/` into your project's own skills folder.)*
