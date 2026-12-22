@@ -13,7 +13,6 @@ import {
   releaseLocks,
 } from "../../skills/formforge/scripts/lib/handoff/locks.mjs";
 import {
-  FUTURE_ALPHA7_SUBCOMMANDS,
   TRANSACTION_STATES,
   applyPatchTransaction,
   inspectIncompleteTransactions,
@@ -283,7 +282,7 @@ test("crash recovery detects and recovers interrupted transactions across PREPAR
   }
 });
 
-test("runHandoffCommand implements apply-patch, returns exit 3 for alpha.7 subcommands, and exit 2 for bad args", async (t) => {
+test("runHandoffCommand implements apply-patch, returns exit 3 for subcommands, and exit 2 for bad args", async (t) => {
   const projectDir = makeTempProject(t);
   const proposal = makeMultiFileProposal(projectDir);
   const proposalPath = path.join(projectDir, "proposal.json");
@@ -323,8 +322,7 @@ test("runHandoffCommand implements apply-patch, returns exit 3 for alpha.7 subco
   assert.equal(envBlockedRes.envelope.data.status, "ROLLED_BACK");
   assert.equal(hashFileSha256(path.join(projectDir2, "src/tokens.css")), origTokensSha2);
 
-  // 3. All alpha.7 subcommands are implemented (no longer NOT_IMPLEMENTED_IN_MILESTONE stubs)
-  assert.deepEqual(FUTURE_ALPHA7_SUBCOMMANDS, []);
+  // 3. All subcommands are implemented
   const helpRes = await runHandoffCommand(["--help"]);
   assert.equal(helpRes.exitCode, 0);
   assert.equal(helpRes.envelope.data.implementedSubcommands.length, 16);

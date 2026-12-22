@@ -1,5 +1,5 @@
 /**
- * Creative Direction Composer, Validator, and CLI Handler for Formforge v6.0.0-alpha.3.
+ * Creative Direction Composer, Validator, and CLI Handler for Formforge.
  *
  * - Node.js >=18.18.0 ESM ONLY, zero third-party runtime dependencies.
  * - Structures, composes, validates, and resolves precedence across coding-agent supplied
@@ -82,8 +82,8 @@ const DEFAULT_ROUTER_DIMENSIONS = Object.freeze({
 });
 
 /**
- * Compatibility mapping from alpha.2 router prior vocabularies (`assets/policy/routing.json`)
- * to canonical alpha.3 `DESIGN_DIMENSIONS` enum values.
+ * Compatibility mapping from router prior vocabularies (`assets/policy/routing.json`)
+ * to canonical `DESIGN_DIMENSIONS` enum values.
  */
 const ROUTER_DIMENSION_VALUE_MAP = Object.freeze({
   density: Object.freeze({
@@ -127,7 +127,7 @@ const ROUTER_DIMENSION_VALUE_MAP = Object.freeze({
 
 /**
  * Normalize Layer 6 `routerDefaults` from `ff route` (`routing.json`) into canonical
- * alpha.3 `DESIGN_DIMENSIONS` values. Unknown or invalid values are left untouched so
+ * `DESIGN_DIMENSIONS` values. Unknown or invalid values are left untouched so
  * downstream validation still surfaces them cleanly.
  *
  * @param {unknown} rawDefaults

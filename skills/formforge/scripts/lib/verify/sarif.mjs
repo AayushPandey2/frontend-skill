@@ -1,5 +1,5 @@
 /**
- * SARIF 2.1.0 Reporter & `--static-only` Verification Scanner for Formforge v6.0.0-alpha.5.
+ * SARIF 2.1.0 Reporter & `--static-only` Verification Scanner for Formforge.
  *
  * - `buildSarifReport({ issues, toolVersion, baseDir })` produces valid SARIF 2.1.0
  *   mapping `BLOCKER|CRITICAL|MAJOR -> error`, `MINOR -> warning`, `INFORMATIONAL -> note`.
@@ -9,7 +9,7 @@
  * - `runStaticVerification({ projectDir, outDir })` performs read-only `--static-only`
  *   source checks (REF-002 `#ff-log` glue, A11Y-001 missing `alt` / `outline:none`
  *   without `:focus-visible`, MOT-002 `prefers-reduced-motion`, CPY-001 placeholders),
- *   explicitly dropping obsolete v5 `UI-002` `border-radius: 0` rule.
+ *   explicitly dropping legacy `UI-002` `border-radius: 0` rule.
  * - Zero third-party dependencies; Node.js >=18.18.0 pure ESM.
  */
 import fs from "node:fs";
@@ -132,7 +132,7 @@ function formatResultMessage(issue) {
  */
 export function buildSarifReport({
   issues = [],
-  toolVersion = "6.0.0-alpha.5",
+  toolVersion = "1.0.0",
   toolName = "formforge-verify",
   informationUri = "https://github.com/AayushPandey2/frontend-skill",
   baseDir = null,
@@ -363,7 +363,7 @@ export function runStaticVerification({
   projectDir,
   outDir = null,
   sarif = true,
-  toolVersion = "6.0.0-alpha.5",
+  toolVersion = "1.0.0",
 } = {}) {
   if (!projectDir || typeof projectDir !== "string" || projectDir.trim().length === 0) {
     throw badArgs("runStaticVerification requires a non-empty projectDir");
@@ -438,7 +438,7 @@ export function runStaticVerification({
     }
 
     // 4. MOT-002: CSS animations/transitions without prefers-reduced-motion
-    // (Note: obsolete v5 UI-002 border-radius: 0 rule is intentionally dropped.)
+    // (Note: legacy UI-002 border-radius: 0 rule is intentionally dropped.)
     if (ext === ".css" || text.includes("<style")) {
       const motionMatch = text.match(/@keyframes\b|transition\s*:|animation\s*:/i);
       if (motionMatch && !text.includes("prefers-reduced-motion")) {

@@ -244,7 +244,7 @@ test("writeJsonAtomic enforces skill immutability and project boundary", (t) => 
   assert.equal(fs.existsSync(path.join(outside, "escape.json")), false);
 });
 
-test("legacy v5 io exports (readText, writeAtomic, appendJsonl, ensureDir) remain functional", (t) => {
+test("legacy io exports (readText, writeAtomic, appendJsonl, ensureDir) remain functional", (t) => {
   const dir = makeTempDir(t, "ff-legacy-io-");
   const nested = ensureDir(path.join(dir, "sub", "dir"));
   assert.equal(fs.existsSync(nested), true);

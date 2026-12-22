@@ -135,7 +135,7 @@ test("54-query labeled retrieval evaluation: BM25 outperforms simple keyword-mat
   const allItems = listLocalCatalog({ limit: 500 }).items;
   // Verify all 12 new compositional patterns are indexed alongside legacy items
   const patternItems = allItems.filter((x) => x.category === "patterns");
-  assert.ok(patternItems.length >= 13, `Expected >= 13 patterns (1 legacy + 12 v6), got ${patternItems.length}`);
+  assert.ok(patternItems.length >= 13, `Expected >= 13 patterns (catalog + compositional), got ${patternItems.length}`);
 
   const bm25Metrics = evaluateRetrieval(
     LABELED_EVAL_QUERIES,

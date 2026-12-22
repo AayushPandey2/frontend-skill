@@ -1,4 +1,4 @@
-# Runtime: Adaptive Two-Agent Orchestration & Convergence (`v6.0.0-rc.1`)
+# Runtime: Adaptive Two-Agent Orchestration & Convergence
 
 Role boundaries, structured communication contracts, adaptive convergence control, resource budgets, recovery, and human intervention rules preventing self-grading bias across implementation and review.
 
@@ -24,7 +24,7 @@ Role boundaries, structured communication contracts, adaptive convergence contro
 ## Context Reconstruction, Recovery & Human Control
 
 - **Context packages:** `buildBuilderContextPackage` and `buildCriticContextPackage` pass only task-relevant scope, issues, decisions, and evidence—never full-repo dumps or credentials.
-- **Patch safety:** Reuses alpha.6 `O_EXCL` locks, 5-class patchability (`DIRECT_TOKEN`/`DIRECT_CSS` eligible), `baseRevisionSha256` checks, pre-mutation checkpoints, and conflict-aware rollback.
+- **Patch safety:** Uses `O_EXCL` locks, 5-class patchability (`DIRECT_TOKEN`/`DIRECT_CSS` eligible), `baseRevisionSha256` checks, pre-mutation checkpoints, and conflict-aware rollback.
 - **Human intervention triggers:** Pause for `REQUIREMENTS_CONFLICT`, `DESIGN_DIRECTION_AMBIGUOUS`, `DESTRUCTIVE_ACTION`, `PATCH_SCOPE_EXCEEDED`, `WOULD_OVERWRITE_USER_CHANGES`, `BUDGET_INCREASE_REQUIRED`, or `MAJOR_RESOLUTION_UNCERTAIN`.
 - **Execution modes:** Honestly reports `native-concurrent` (only when `nativeSubagents`, `independentContexts`, and `concurrentExecution` are all `AVAILABLE`), `native-sequential`, `sequential-fallback`, or `simulated-test`.
 

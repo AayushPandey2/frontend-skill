@@ -1,5 +1,5 @@
 /**
- * Visual Comparison, Contact Sheet & Pixel Parity utilities for Formforge v6.0.0-alpha.6.
+ * Visual Comparison, Contact Sheet & Pixel Parity utilities for Formforge.
  *
  * - Pure Node.js ESM (Node >=18.18.0), zero third-party dependencies.
  * - Uses Chromium `<canvas>` 2D `getImageData` via isolated browser evaluation for pixel decoding.

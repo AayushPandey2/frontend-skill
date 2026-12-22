@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://formforge.dev/schemas/design-direction.schema.json",
   "title": "Formforge Design Direction Manifest",
-  "description": "Validated creative direction, brand spine, composable dimensions, exploration concepts, and preservation constraints for Formforge v6.0.0-alpha.3.",
+  "description": "Validated creative direction, brand spine, composable dimensions, exploration concepts, and preservation constraints for Formforge.",
   "type": "object",
   "required": [
     "schemaVersion",

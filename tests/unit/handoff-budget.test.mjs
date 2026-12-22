@@ -102,7 +102,7 @@ test("consumes resources, reallocates unused stage reserves, and enforces hard l
 });
 
 test("preserves partially consumed budgets across interrupted execution and recovery", () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ff-alpha7-budget-"));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ff-budget-"));
   try {
     const init = initExecutionSession({
       projectDir: tmpDir,

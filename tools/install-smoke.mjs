@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Formforge v6.0.0-rc.1 standalone install helper and isolated install smoke runner.
+ * Formforge standalone install helper and isolated install smoke runner.
  *
  * - Node.js >=18.18.0 compatible (uses fileURLToPath, zero import.meta.dirname).
  * - Preserves installSkill and uninstallSkill exports for compatibility.
@@ -331,7 +331,7 @@ export function uninstallSkill(targetDir) {
 }
 
 /**
- * End-to-end isolated installation smoke test for Formforge v6.0.0-rc.1.
+ * End-to-end isolated installation smoke test for Formforge.
  * Builds portable distribution into a temp dir, extracts tarball outside the repo
  * with zero node_modules, executes ff.mjs (help, version, doctor, route, extract,
  * direction validate, tokens generate, tokens verify, discover search, assets, verify,
@@ -339,7 +339,7 @@ export function uninstallSkill(targetDir) {
  * SHA-256 immutability, and cleans up temp dirs.
  */
 export async function runInstallSmoke() {
-  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "formforge-alpha7-smoke-"));
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "formforge-install-smoke-"));
   const distTempDir = path.join(tmpRoot, "dist");
   const installTempDir = path.join(tmpRoot, "installed");
   const fixtureDir = path.join(tmpRoot, "fixture-project");
@@ -355,7 +355,7 @@ export async function runInstallSmoke() {
     const distManifest = buildDistribution({ outDir: distTempDir, createTarball: true });
     if (!distManifest.tarball?.filename) {
       errors.push("buildDistribution did not produce a tarball");
-      return { ok: false, milestone: "v6.0.0-rc.1", errors, checks };
+      return { ok: false, version: "1.0.0", errors, checks };
     }
     const tarballPath = path.join(distTempDir, distManifest.tarball.filename);
 
@@ -365,13 +365,13 @@ export async function runInstallSmoke() {
     });
     if (extractRes.status !== 0) {
       errors.push(`Tarball extraction failed: ${extractRes.stderr || extractRes.stdout}`);
-      return { ok: false, milestone: "v6.0.0-rc.1", errors, checks };
+      return { ok: false, version: "1.0.0", errors, checks };
     }
 
     const installedSkillDir = path.join(installTempDir, "formforge-skill");
     if (!fs.existsSync(installedSkillDir)) {
       errors.push("Extracted tarball missing formforge-skill/ directory");
-      return { ok: false, milestone: "v6.0.0-rc.1", errors, checks };
+      return { ok: false, version: "1.0.0", errors, checks };
     }
 
     // 3. Verify zero node_modules / package-lock.json
@@ -435,8 +435,8 @@ export async function runInstallSmoke() {
         assertEnvelope: (env) => {
           if (env.ok !== true) return "Expected ok=true";
           if (env.command !== "version") return `Expected command="version", got ${env.command}`;
-          if (env.data?.version !== "6.0.0-rc.1") {
-            return `Expected version="6.0.0-rc.1", got ${env.data?.version}`;
+          if (env.data?.version !== "1.0.0") {
+            return `Expected version="1.0.0", got ${env.data?.version}`;
           }
           return null;
         },
@@ -817,7 +817,7 @@ export async function runInstallSmoke() {
 
     return {
       ok: errors.length === 0,
-      milestone: "v6.0.0-rc.1",
+      version: "1.0.0",
       version: distManifest.version,
       tarball: distManifest.tarball,
       extractedFileCount,

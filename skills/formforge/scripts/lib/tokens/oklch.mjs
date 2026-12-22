@@ -1,5 +1,5 @@
 /**
- * Color science primitives for Formforge v6.0.0-alpha.3.
+ * Color science primitives for Formforge.
  *
  * Implements exact IEC 61966-2-1 sRGB transfer functions and Björn Ottosson's
  * OKLab / OKLCH color space transforms (CSS Color Level 4 / Ottosson 2020),

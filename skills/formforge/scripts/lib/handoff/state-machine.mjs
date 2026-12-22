@@ -1,5 +1,5 @@
 /**
- * Explicit adaptive execution state machine for Formforge v6.0.0-alpha.7.
+ * Explicit adaptive execution state machine for Formforge.
  *
  * - Zero third-party dependencies (Node.js >=18.18.0 built-ins + lib/core/* only).
  * - Never imports legacy lib/lifecycle/*.

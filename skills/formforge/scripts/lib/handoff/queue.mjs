@@ -1,6 +1,6 @@
 /**
  * Structured two-agent communication contracts, deduplication, and issue lifecycle
- * queue for Formforge v6.0.0-alpha.7.
+ * queue for Formforge.
  *
  * - Zero third-party dependencies (Node.js >=18.18.0 built-ins + lib/core/* only).
  * - Enforces Builder/Critic role separation (builder cannot self-resolve issues).

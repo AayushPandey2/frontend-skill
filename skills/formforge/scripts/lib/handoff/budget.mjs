@@ -1,6 +1,6 @@
 /**
  * Resource-aware budget allocation, stage reservation, hard-limit enforcement,
- * and honest unavailable-metric reporting for Formforge v6.0.0-alpha.7.
+ * and honest unavailable-metric reporting for Formforge.
  *
  * - Zero third-party dependencies (Node.js >=18.18.0 built-ins + lib/core/* only).
  * - Never fabricates token or model-call usage; unmeasured dimensions remain null ("UNAVAILABLE").

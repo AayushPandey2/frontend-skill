@@ -5,7 +5,6 @@ import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import {
   MinimalRfc6455WebSocket,
@@ -18,9 +17,6 @@ import {
 import { FormforgeError } from "../../skills/formforge/scripts/lib/core/errors.mjs";
 import { SKILL_ROOT } from "../../skills/formforge/scripts/lib/core/paths.mjs";
 import { detectBrowser } from "../../skills/formforge/scripts/lib/doctor/env-check.mjs";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 function makeTempDir(prefix = "formforge-verify-backend-") {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));

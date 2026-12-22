@@ -129,9 +129,9 @@ test("classifyPatchabilityAndMap: 3. FRAMEWORK_SOURCE rejects Tailwind @theme, C
   const tsxRes = classifyPatchabilityAndMap({
     projectDir: dir,
     experiment: {
-      variants: [{ id: "v3", css: ".bg-blue-600 { background-color: #0f766e; }", targetFile: "src/Hero.tsx" }],
+      variants: [{ id: "", css: ".bg-blue-600 { background-color: #0f766e; }", targetFile: "src/Hero.tsx" }],
     },
-    variantId: "v3",
+    variantId: "",
   });
   assert.equal(tsxRes.patchability, PATCHABILITY_CLASSES.FRAMEWORK_SOURCE);
   assert.equal(tsxRes.eligibleForAutoApply, false);

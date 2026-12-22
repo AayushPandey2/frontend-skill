@@ -133,7 +133,7 @@ test("enforces role boundaries and prevents builder self-certification", () => {
   assert.equal(issues[0].history.length >= 4, true);
 });
 
-test("validates handoff-message envelope and preserves alpha.5/alpha.6 issue.schema.json compatibility", () => {
+test("validates handoff-message envelope and preserves issue.schema.json compatibility", () => {
   const envOk = validateHandoffMessageEnvelope({
     schemaVersion: "1.0.0",
     messageType: "CRITIC_REPORT",
@@ -144,7 +144,7 @@ test("validates handoff-message envelope and preserves alpha.5/alpha.6 issue.sch
   });
   assert.equal(envOk.valid, true);
 
-  // Legacy alpha.5/alpha.6 minimal issue record MUST still pass issue.schema.json
+  // Minimal issue record MUST still pass issue.schema.json
   const legacyIssue = {
     id: "legacy-1",
     ruleId: "a11y.contrast",

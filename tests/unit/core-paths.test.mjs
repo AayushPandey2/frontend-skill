@@ -215,8 +215,8 @@ test("assertWritableProjectPath enforces both project containment and skill immu
   );
 });
 
-test("legacy v5 path exports remain functional", (t) => {
-  const base = makeTempDir(t, "ff-v5-");
+test("legacy path exports remain functional", (t) => {
+  const base = makeTempDir(t, "ff--");
   assert.equal(resolveInside(base, "sub/file.txt"), path.resolve(base, "sub/file.txt"));
   assert.throws(() => resolveInside(base, "../escape.txt"), /escapes configured root/);
   assert.equal(skillPath("assets", "policy"), path.join(SKILL_ROOT, "assets", "policy"));

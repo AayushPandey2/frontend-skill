@@ -200,7 +200,7 @@ describe("project-inspector: defaults & 12 representative static fixtures", () =
     }
   });
 
-  test("8. Tailwind v3 and Tailwind v4 fixtures", () => {
+  test("8. Tailwind  and Tailwind v4 fixtures", () => {
     const dirV3 = createFixture({
       "package.json": JSON.stringify({ devDependencies: { tailwindcss: "^3.4.4" } }),
       "tailwind.config.js": `module.exports = { content: ["./src/**/*.{js,tsx}"] };`,

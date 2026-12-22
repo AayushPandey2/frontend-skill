@@ -1,5 +1,5 @@
 /**
- * Visual Substance Gate for Formforge v6.0.0-alpha.5 (`ff verify`).
+ * Visual Substance Gate for Formforge (`ff verify`).
  *
  * - Evaluates rendered DOM observations (`images[]`, `svgs[]`, `charts[]`, `skeletons[]`,
  *   `sections[]`) alongside optional `direction` and `visualManifest` expectations.

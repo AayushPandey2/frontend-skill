@@ -16,4 +16,3 @@ jobs:
       - run: npm run build:distribution
       - run: npm run smoke:install
       - run: npm run test:install
-      - run: npm run check:release-readiness

@@ -93,13 +93,13 @@ test("sarif: buildSarifReport emits valid SARIF 2.1.0 and never fabricates physi
     },
   ];
 
-  const sarif = buildSarifReport({ issues, toolVersion: "6.0.0-alpha.5" });
+  const sarif = buildSarifReport({ issues, toolVersion: "1.0.0" });
   assert.equal(sarif.$schema, SARIF_SCHEMA_URI);
   assert.equal(sarif.version, SARIF_VERSION);
   assert.equal(sarif.runs.length, 1);
 
   const run = sarif.runs[0];
-  assert.equal(run.tool.driver.version, "6.0.0-alpha.5");
+  assert.equal(run.tool.driver.version, "1.0.0");
   assert.equal(run.tool.driver.rules.length, 4);
   assert.equal(run.results.length, 4);
 
@@ -172,7 +172,7 @@ test("sarif: runStaticVerification catches REF-002, A11Y-001, MOT-002, CPY-001, 
     assert.ok(ruleIds.has("A11Y-001"), "Expected A11Y-001 for missing alt and outline:none");
     assert.ok(ruleIds.has("MOT-002"), "Expected MOT-002 for missing prefers-reduced-motion");
     assert.ok(ruleIds.has("CPY-001"), "Expected CPY-001 for Lorem ipsum");
-    assert.equal(ruleIds.has("UI-002"), false, "Obsolete v5 UI-002 border-radius: 0 rule MUST be dropped");
+    assert.equal(ruleIds.has("UI-002"), false, "Obsolete  UI-002 border-radius: 0 rule MUST be dropped");
 
     // Verify SARIF written only inside .formforge/evidence and source files remain untouched
     assert.ok(res.sarifPath && fs.existsSync(res.sarifPath));

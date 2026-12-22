@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://formforge.dev/schemas/execution-state.schema.json",
   "title": "FormforgeExecutionState",
-  "description": "Constrained JSON Schema for Formforge v6.0.0-alpha.7 durable two-agent execution state (compatible with lib/core/schema.mjs).",
+  "description": "Constrained JSON Schema for Formforge durable two-agent execution state (compatible with lib/core/schema.mjs).",
   "type": "object",
   "additionalProperties": false,
   "required": [

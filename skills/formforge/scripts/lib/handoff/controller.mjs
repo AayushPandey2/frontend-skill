@@ -1,6 +1,6 @@
 /**
  * Adaptive convergence controller, plateau detection, execution mode honesty,
- * and human-intervention gating for Formforge v6.0.0-alpha.7.
+ * and human-intervention gating for Formforge.
  *
  * - Zero third-party dependencies (Node.js >=18.18.0 built-ins + lib/core/* only).
  * - Never replaces multimodal visual judgment with a fake numeric aesthetic score.

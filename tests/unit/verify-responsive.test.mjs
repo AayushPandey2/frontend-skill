@@ -8,7 +8,7 @@ import {
   getResponsiveViewports,
   analyzeResponsiveSnapshot,
   inspectResponsiveMatrix,
-} from "../../skills/formforge/scripts/lib/verify/probe-v3.mjs";
+} from "../../skills/formforge/scripts/lib/verify/probe.mjs";
 
 test("getResponsiveViewports returns exact baseline [320,390,768,1440] and fullMatrix [320,360,390,768,1024,1440,1920]", () => {
   assert.deepEqual(

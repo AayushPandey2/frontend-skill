@@ -1,7 +1,0 @@
-{
-  "schemaVersion": "5.0.0",
-  "canonicalRubricRef": "skills/formforge/assets/policy/rubric.json",
-  "minimumScoreThresholdKey": "minimumFullReviewScore",
-  "blindTargetPreferenceKey": "benchmarkTargetBlindPreference",
-  "notes": "Benchmark grading references canonical rubric weights and thresholds without duplicating numeric constants."
-}

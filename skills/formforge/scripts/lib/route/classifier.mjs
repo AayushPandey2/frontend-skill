@@ -1,5 +1,5 @@
 /**
- * Declarative intent classifier and task router for Formforge v6.0.0-alpha.4.
+ * Declarative intent classifier and task router for Formforge.
  *
  * - Zero third-party runtime dependencies (Node.js >=18.18.0 built-ins + lib/core/* only).
  * - Zero import-time filesystem writes; loads declarative rules from assets/policy/routing.json.
@@ -505,7 +505,7 @@ function buildContextPlan({
     );
   }
 
-  // Helper to enforce the <= 2,500 estimated token L2 initial-read budget (resolves ALPHA2-V1-003)
+  // Helper to enforce the <= 2,500 estimated token L2 initial-read budget 
   const L2_MAX_TOKENS = 2500;
   const currentInitialTokens = () =>
     initialReads.reduce((sum, p) => sum + estimateGuideTokens(p, policy), 0);
@@ -621,7 +621,7 @@ function buildContextPlan({
  * @param {{ projectInspection?: any }} [opts]
  */
 /**
- * Determine recommended Formforge v6.0.0-alpha.4 CLI commands for the routed intent and scope.
+ * Determine recommended Formforge CLI commands for the routed intent and scope.
  * @param {{ primaryIntent: string, scopeId: string, readOnly: boolean }} params
  * @returns {string[]}
  */

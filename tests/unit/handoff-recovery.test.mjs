@@ -15,7 +15,7 @@ import {
   saveExecutionSession,
 } from "../../skills/formforge/scripts/lib/handoff/session.mjs";
 
-function makeTempProject(prefix = "ff-alpha7-rec-") {
+function makeTempProject(prefix = "ff-rec-") {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
   fs.mkdirSync(path.join(dir, "src"), { recursive: true });
   fs.writeFileSync(path.join(dir, "src/styles.css"), ":root { --bg: #fff; }\n", "utf8");

@@ -1,5 +1,5 @@
 /**
- * Formforge v6.0.0-alpha.5 — Accessibility, TC-06 Contrast & Reduced-Motion Verification.
+ * Formforge — Accessibility, TC-06 Contrast & Reduced-Motion Verification.
  *
  * - Pure ESM, Node.js >=18.18.0 compatible (zero `import.meta.dirname`).
  * - Never eagerly imports `axe-core` or `playwright-core`. Uses `createRequire`

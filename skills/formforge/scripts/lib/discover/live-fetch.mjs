@@ -1,6 +1,6 @@
 /**
  * Opt-in live source fetching, source-registry validation, bounded caching,
- * TC-05 degradation telemetry, and `ff discover` CLI handler for Formforge v6.0.0-alpha.3.
+ * TC-05 degradation telemetry, and `ff discover` CLI handler for Formforge.
  *
  * - Node.js >=18.18.0 ESM only, zero third-party runtime dependencies.
  * - Opt-in ONLY (`--live`): never performs network I/O without `--live`.
@@ -537,7 +537,7 @@ async function boundedFetch({ url, source, expectedFormat, timeoutMs, maxBytes, 
         redirect: "manual",
         signal: controller.signal,
         headers: {
-          "user-agent": "Formforge-Discovery/6.0.0-alpha.3",
+          "user-agent": "Formforge-Discovery/1.0.0",
           "accept": expectedFormat === "json"
             ? "application/json"
             : "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9",

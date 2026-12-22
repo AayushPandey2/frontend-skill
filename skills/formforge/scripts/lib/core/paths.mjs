@@ -207,7 +207,7 @@ export function assertWritableProjectPath(projectDir, targetPath, opts = {}) {
 }
 
 /**
- * Legacy v5 export: Resolve a target path inside a base directory and block traversal or symlink escape.
+ * Compatibility export: Resolve a target path inside a base directory and block traversal or symlink escape.
  * @param {string} baseDir
  * @param {string} targetRelOrAbs
  * @param {{ allowSymlink?: boolean, mustExist?: boolean }} [opts]

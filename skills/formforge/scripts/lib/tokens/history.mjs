@@ -1,6 +1,6 @@
 /**
  * Project-local token generation history and advisory hue-collision detection
- * for Formforge v6.0.0-alpha.3.
+ * for Formforge.
  *
  * Stores bounded history at `<project>/.formforge/history.json` via atomic writes
  * and `assertWritableProjectPath`. Hue collision warnings are advisory only and

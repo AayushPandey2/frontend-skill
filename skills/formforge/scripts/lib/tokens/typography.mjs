@@ -1,5 +1,5 @@
 /**
- * Typography strategy validation and scale generation for Formforge v6.0.0-alpha.3.
+ * Typography strategy validation and scale generation for Formforge.
  *
  * Supports flexible 1-, 2-, or 3-role strategies (display, body/ui, optional mono/technical),
  * allows system-native stacks, enforces honest font license classification (including

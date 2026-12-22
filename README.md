@@ -1,85 +1,123 @@
-# Formforge (`v6.0.0-rc.1`)
+# Formforge
 
-Formforge is a portable, zero-dependency frontend design architecture, creative direction, token generation, asset auditing, browser verification, live experimentation, adaptive two-agent handoff, and benchmarking runtime (`agentskills.io`-compatible).
+A portable, zero-dependency frontend design and browser-verification skill (`agentskills.io`-compatible) for building, redesigning, refining, and auditing responsive websites.
 
-> **Status (`v6.0.0-rc.1`):** Hardened for Release Candidate review with improved CLI usability (`--help` examples, `--json=false` human output, clean subcommand error hints), complete `docs/getting-started.md`, rewritten v6 distribution/release/migration guides, 4 honest pilot examples under [`examples/`](examples/README.md), security/telemetry hardening from `beta.2`, and the 8-case regression corpus. Verified on **Linux (`x64`) + Node.js `v26.15.1` + Chromium `Chrome/160.0.8195.19`**; macOS, Windows, and older Node LTS lines are `UNVERIFIED`.
+**Requirements:** Node.js `>=18.18.0` (no npm install required). Chrome or Chromium is optional and only needed for live browser verification.
 
-## What Formforge Can & Cannot Do
+---
 
-- **Can do:** Statically route and extract existing projects (`Vite`, `React`, `Next.js`, static HTML/CSS), generate OKLCH/DTCG/Tailwind v4 tokens with WCAG 2.2 contrast checks, audit local media/fonts/licenses, verify live rendered apps via zero-dep CDP Chromium (`live-cdp`) across viewports, run bounded clean-revert CSS experiments, apply conflict-aware rollback-protected patches, and manage durable two-agent handoff sessions with honest convergence/budget tracking.
-- **Cannot do (or not included):** Does not bundle an internal LLM provider (agent turns run in the host or as explicitly labeled `simulated-test` turns), does not replace human/multimodal aesthetic judgment with CSS formulas (`visualQuality` stays `UNAVAILABLE` without an external critic report), does not perform manual screen-reader audits (`NOT_PERFORMED`), and does not fabricate field CWV or unexecuted competitor scores.
+## Option 1: Use as an AI Agent Skill
 
-## Prerequisites & Installation
-
-- **Node.js:** `>=18.18.0` (zero runtime dependencies in [`skills/formforge/package.json`](skills/formforge/package.json))
-- **Optional:** Chromium/Chrome (`CHROME_PATH` or `npx playwright install chromium`), `playwright-core`, `axe-core`
+Copy `skills/formforge/` into your agent's skills directory:
 
 ```bash
 git clone --depth 1 https://github.com/aayushpandey2/frontend-skill.git
-cd frontend-skill
-node skills/formforge/scripts/ff.mjs doctor --project . --json=false
+
+# General agentskills directory
+mkdir -p ~/.agents/skills && cp -r frontend-skill/skills/formforge ~/.agents/skills/formforge
+
+# Or Claude Code
+mkdir -p ~/.claude/skills && cp -r frontend-skill/skills/formforge ~/.claude/skills/formforge
 ```
 
-See **[Getting Started](docs/getting-started.md)** for tarball installation, browser setup, configuration (`CHROME_PATH`, `FORMFORGE_HOST_CAPABILITIES`), workflows, and troubleshooting.
+*(You can also copy `skills/formforge/` into your project's own skills folder.)*
 
-## Quick Start
+Once installed, ask your agent naturally:
+
+- **Build:** *"Build a responsive marketing website for a specialty coffee roaster with clear typography and WCAG AA contrast."*
+- **Redesign:** *"Redesign the landing page in this repo while keeping our existing brand colors and React structure."*
+- **Refine:** *"Make the pricing page calmer, improve mobile spacing, and tighten hero hierarchy."*
+- **Audit:** *"Audit this site for contrast, overflow, broken interactions, and font loading without modifying source files."*
+
+The agent automatically reads [`skills/formforge/SKILL.md`](skills/formforge/SKILL.md) and runs only the reference guides and checks needed for your request.
+
+---
+
+## Option 2: Use the CLI Directly
+
+Run the CLI from the repo with `node skills/formforge/scripts/ff.mjs`, or link it as `ff`:
 
 ```bash
-node skills/formforge/scripts/ff.mjs doctor --project . --json=false
-node skills/formforge/scripts/ff.mjs route --intent "Build a SaaS landing page" --project . --json=false
-node skills/formforge/scripts/ff.mjs extract --project . --json=false
-node skills/formforge/scripts/ff.mjs tokens generate --seed "#165c42" --project . --format all --json=false
-node skills/formforge/scripts/ff.mjs verify --static-only --project . --json=false
-node skills/formforge/scripts/ff.mjs verify --url http://127.0.0.1:4173 --project . --full-matrix --json=false
+npm link --prefix skills/formforge
 ```
 
-Run `ff <command> --help --json=false` for options and copy-pasteable examples on any command.
+### Step-by-Step Website Workflow
 
-## 9-Command Portable Core (`skills/formforge/scripts/ff.mjs`)
+```bash
+# 1. Check Node.js, skill integrity, and browser availability
+ff doctor --project . --json=false
 
-| Command | Purpose |
+# 2. Classify the request and see which reference guides apply
+ff route --intent "Build a SaaS landing page" --project . --json=false
+
+# 3. (Existing projects) Extract current tokens, typography, and components into DESIGN.md
+ff extract --project . --json=false
+
+# 4. Compose a creative direction
+ff direction compose --intent "Editorial product launch" --project . --json=false
+
+# 5. Generate design tokens (OKLCH, DTCG, CSS variables, Tailwind v4) and check contrast
+ff tokens generate --seed "#165c42" --project . --format all --json=false
+ff tokens verify --input .formforge/tokens/tokens.dtcg.json --project . --json=false
+
+# 6. Search local layout and component patterns
+ff discover search --query "editorial hero" --project . --json=false
+
+# 7. Audit local images, fonts, duplicates, sizes, and licenses
+ff assets audit --manifest visual-manifest.json --project . --json=false
+
+# 8. Verify statically (no browser needed) or live in headless Chromium
+ff verify --static-only --project . --json=false
+ff verify --url http://127.0.0.1:4173 --project . --full-matrix --json=false
+
+# 9. Coordinate builder/critic review cycles and safe CSS patches
+ff handoff init --intent "Improve contrast and mobile spacing" --project . --json=false
+ff handoff status --project . --json=false
+```
+
+Add `--help --json=false` to any command to see all flags and examples.
+
+---
+
+## Command Reference
+
+| Command | What It Does |
 | --- | --- |
-| `doctor` | Node.js, skill bundle integrity, browser path, optional peers, media providers, and next-step hint. |
-| `route` | Static project inspection, intent/scope/budget classification, and progressive L2 reads. |
-| `extract` | Static extraction of framework, tokens, typography, and components into `DESIGN.md`. |
-| `direction` | `compose`, `validate`, and `diverge` checks against `design-direction.schema.json`. |
-| `tokens` | `generate` (OKLCH/DTCG/CSS/Tailwind v4) and `verify` (normative WCAG 2.2 + advisory APCA). |
-| `discover` | Offline-first BM25 search (`list`, `get`, `search`) plus opt-in `--live` approved endpoints. |
-| `assets` | Local `audit` for magic bytes, sizes, duplicates, variants, and license gating. |
-| `verify` | Browser/static verification (`live-playwright`, `live-cdp`, `degraded-file-url`, `static-only`), `--inspect`, `--experiment`, `--contact-sheet`, `--export-patch`, `--sarif`. |
-| `handoff` | 16 subcommands (`init`, `status`, `checkpoint`, `resume`, `enqueue`, `resolve`, `evaluate`, `budget`, `stop`, `done`, `seal`, `apply-patch`, `lock`, `unlock`, `protect`, `rollback`). |
+| `doctor` | Checks Node.js runtime, skill integrity, Chrome/Chromium path, optional peers, and media tools. |
+| `route` | Inspects the project, classifies intent and scope, and picks progressive reference guides. |
+| `extract` | Statically extracts framework, tokens, typography, and components into `DESIGN.md`. |
+| `direction` | `compose`, `validate`, and `diverge` creative directions. |
+| `tokens` | `generate` (OKLCH/DTCG/CSS/Tailwind v4) and `verify` (WCAG 2.2 contrast + advisory APCA). |
+| `discover` | Offline-first BM25 search (`list`, `get`, `search`) plus opt-in `--live` approved sources. |
+| `assets` | `audit` media formats, magic bytes, sizes, duplicates, responsive variants, and licenses. |
+| `verify` | Static or live Chromium checks (`--url`, `--dir`, `--static-only`), `--inspect`, `--experiment`, `--contact-sheet`, `--export-patch`, `--sarif`. |
+| `handoff` | `init`, `status`, `checkpoint`, `resume`, `enqueue`, `resolve`, `evaluate`, `budget`, `stop`, `done`, `seal`, `apply-patch`, `lock`, `unlock`, `protect`, `rollback`. |
 
-Repo-level benchmarking is available via `node scripts/formforge.mjs benchmark <list|run|evaluate|compare|report|inspect>` (keeping the portable core strictly at 9 commands).
+---
 
-## Examples, Verification & Release Checks
+## Configuration & Notes
 
-- **Examples & Pilots:** [`examples/README.md`](examples/README.md) (Pilots A, B, D, E + minimal Vite/React sample project)
-- **Validation & Tests:**
-  - `npm run validate` (`tools/validate-repo.mjs`)
-  - `npm run test:alpha1` … `npm run test:alpha7`, `npm run test:beta1`, `npm run test:beta2`, `npm run test:beta3`
-  - `npm run test:routing` (60 labeled cases)
-  - `npm run build:distribution` & `npm run smoke:install`
-  - `npm run check:release-readiness` (`tools/release-readiness.mjs`)
+- **JSON vs. human output:** Commands output a single JSON object by default (`--json`); pass `--json=false` for readable terminal output.
+- **Browser setup:** Install Chromium with `npx playwright install chromium` or point `CHROME_PATH` to an existing Chrome/Chromium binary. Without a browser, `ff verify --static-only` still works.
+- **Optional peers:** `playwright-core` and `axe-core` are optional and never auto-installed.
+- **Optional host capabilities:** Set `FORMFORGE_HOST_CAPABILITIES` (JSON) if your host runtime declares native subagent support for `handoff`.
+- **Clean separation:** Runtime state, tokens, checkpoints, and evidence are written under `<project>/.formforge/`. `skills/formforge/` is always read-only.
+- **Honest limits:** Formforge does not bundle an LLM provider or replace human visual review with numeric CSS aesthetic scores.
 
-## Compatibility Matrix
+---
 
-| Environment | Status | Notes |
-| --- | --- | --- |
-| Linux (`x64`), Node `v26.15.1`, Chromium `Chrome/160.0.8195.19` | `VERIFIED` | Zero optional deps, `live-cdp` backend |
-| macOS (`darwin/arm64`, `darwin/x64`) | `UNVERIFIED` | Not runtime-tested in this environment |
-| Windows (`win32/x64`) | `UNVERIFIED` | Not runtime-tested in this environment |
-| Node.js `18.18.x`, `20.x`, `22.x` | `UNVERIFIED` | RFC 6455 fallback & zero `import.meta.dirname` used; not runtime-tested on older Node lines here |
+## Packaging & Local Checks
 
-## Documentation
+```bash
+npm run validate
+npm test
+npm run build:distribution
+npm run smoke:install
+```
 
-- [Getting Started & Troubleshooting](docs/getting-started.md)
-- [Examples & Pilot Artifacts](examples/README.md)
-- [Architecture](docs/architecture.md)
-- [Development Guide](docs/development.md)
-- [Distribution & Sandbox Compatibility](docs/distribution.md)
-- [Release Readiness Protocol](docs/release.md)
-- [Migration Guide (v5 → v6)](docs/migration.md)
-- [Benchmark Protocol](benchmarks/protocol.md)
-- [Changelog](CHANGELOG.md)
-- [Skill Entrypoint (`SKILL.md`)](skills/formforge/SKILL.md) & [References Index](skills/formforge/references/INDEX.md)
-- [License](LICENSE) & [Third-Party Notices](skills/formforge/THIRD_PARTY_NOTICES.md)
+The portable tarball is built at `dist/formforge-skill-1.0.0.tgz` with checksums in `dist/SHA256SUMS`.
+
+## License & References
+
+MIT — see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](skills/formforge/THIRD_PARTY_NOTICES.md).  
+Skill entrypoint: [`skills/formforge/SKILL.md`](skills/formforge/SKILL.md) · References: [`skills/formforge/references/INDEX.md`](skills/formforge/references/INDEX.md)

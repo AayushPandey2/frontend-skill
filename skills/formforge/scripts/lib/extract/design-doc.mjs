@@ -1,5 +1,5 @@
 /**
- * Formforge v6.0.0-alpha.2 Design Extraction and Existing-Project Intelligence Engine.
+ * Formforge Design Extraction and Existing-Project Intelligence Engine.
  *
  * - Zero third-party runtime dependencies (Node.js >=18.18.0 built-ins + lib/core/* only).
  * - Strictly read-only static analysis: NEVER executes arbitrary project JS/TS/config files.
@@ -2317,7 +2317,7 @@ export async function extractDesign({
 }
 
 /**
- * Backward-compatible synchronous wrapper for legacy v5 `formforge.mjs extract-design`.
+ * Backward-compatible synchronous wrapper for `extract-design`.
  * Defaults output to `<project>/.formforge/extracted-design/DESIGN.md` to protect
  * any existing user-authored `<project>/DESIGN.md`.
  * @param {{ projectRoot: string, outPath?: string | null, overwrite?: boolean }} [options]

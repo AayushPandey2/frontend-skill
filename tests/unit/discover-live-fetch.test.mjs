@@ -445,7 +445,7 @@ test("rejects truncated/unclosed RSS and sitemap XML with MALFORMED_RESPONSE and
   assert.ok(res.telemetry.failureReasons.includes("MALFORMED_RESPONSE"));
 });
 
-test("ALPHA3-V1-002 regression: live search skips non-redistributable sources for CODE_REUSE and respects category", async () => {
+test("LEGACY-V1-002 regression: live search skips non-redistributable sources for CODE_REUSE and respects category", async () => {
   const projDir = mkdtempSync(path.join(tmpdir(), "ff-live-v1-002-"));
   const fetchedUrls = [];
   const nonRedistSource = {

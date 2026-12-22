@@ -1,5 +1,5 @@
 /**
- * Asset license and source policy gate for Formforge v6.0.0-alpha.4.
+ * Asset license and source policy gate for Formforge.
  *
  * - Loads canonical 4-tier policy from assets/policy/license-policy.json and
  *   source metadata from assets/policy/source-registry.json.

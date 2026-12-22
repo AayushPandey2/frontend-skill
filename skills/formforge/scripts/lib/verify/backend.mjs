@@ -1,5 +1,5 @@
 /**
- * Formforge v6.0.0-alpha.5 Browser Runtime, CDP & Environment Integration (`verify/backend.mjs`).
+ * Formforge Browser Runtime, CDP & Environment Integration (`verify/backend.mjs`).
  *
  * - Pure ESM compatible with Node.js >=18.18.0 (uses fileURLToPath(import.meta.url)).
  * - Zero eager third-party dependencies (`playwright-core` / `playwright` are optional & lazily resolved).
@@ -24,7 +24,7 @@ import { EXIT_CODES, FormforgeError, badArgs, redactSensitiveText } from "../cor
 import { ArgParseError, parseArgs } from "../core/args.mjs";
 import { buildEnvelope, buildErrorEnvelope, createTimer } from "../core/contract.mjs";
 import { ensureDir, readJson, writeJsonAtomic } from "../core/io.mjs";
-import { POLICY_ROOT, assertNotInSkillRoot, assertWritableProjectPath, getRuntimePaths, isPathInside, resolveProjectRoot, routeSlug, safeSlug } from "../core/paths.mjs";
+import { POLICY_ROOT, assertNotInSkillRoot, assertWritableProjectPath, getRuntimePaths, resolveProjectRoot, routeSlug, safeSlug } from "../core/paths.mjs";
 import { validateSchema } from "../core/schema.mjs";
 import { detectBrowser } from "../doctor/env-check.mjs";
 import {
@@ -33,7 +33,7 @@ import {
   runProbeV3,
   validateMaxRoutes,
   validateSettleTimeoutMs,
-} from "./probe-v3.mjs";
+} from "./probe.mjs";
 import { evaluateDomContrastSamples, runA11yVerification } from "./a11y.mjs";
 import { verifyRenderedFonts } from "./fonts-cdp.mjs";
 import { collectPerformanceMetrics } from "./perf.mjs";
@@ -2785,7 +2785,7 @@ function buildNetworkAndConsoleIssues({ route, viewport, networkSummary, console
 }
 
 /**
- * CLI handler for `ff verify` (v6.0.0-alpha.6).
+ * CLI handler for `ff verify` .
  * Executes browser/static verification, live inspection (`--inspect`), bounded browser
  * experimentation (`--experiment`), composite contact sheets (`--contact-sheet`),
  * patch proposal export (`--export-patch`), and SARIF 2.1.0 output while keeping
@@ -3065,7 +3065,7 @@ export async function runVerifyCommand(argv = []) {
         projectDir,
         outDir: opts.sarif ? runtimePaths.artifacts : null,
         sarif: Boolean(opts.sarif),
-        toolVersion: "6.0.0-rc.1",
+        toolVersion: "1.0.0",
       });
       allIssues.push(...staticRes.issues);
 
@@ -3081,7 +3081,7 @@ export async function runVerifyCommand(argv = []) {
       }
 
       limitations.push(
-        "Static-only verification executed; browser rendering, Probe v3 interactions, responsive geometry, rendered contrast, WebFont glyph checks, and performance timings were not verified.",
+        "Static-only verification executed; browser rendering, DOM probe interactions, responsive geometry, rendered contrast, WebFont glyph checks, and performance timings were not verified.",
       );
 
       const hasBlockingIssue = allIssues.some(
@@ -3767,7 +3767,7 @@ export async function runVerifyCommand(argv = []) {
         projectDir,
         outDir: null,
         sarif: false,
-        toolVersion: "6.0.0-rc.1",
+        toolVersion: "1.0.0",
       });
       allIssues.push(...staticRes.issues);
     }
@@ -3784,7 +3784,7 @@ export async function runVerifyCommand(argv = []) {
     if (opts.sarif && projectDir) {
       const sarifReport = buildSarifReport({
         issues: allIssues,
-        toolVersion: "6.0.0-rc.1",
+        toolVersion: "1.0.0",
         baseDir: projectDir,
       });
       ensureDir(runtimePaths.artifacts, { projectDir });
@@ -3877,7 +3877,7 @@ export async function runVerifyCommand(argv = []) {
 }
 
 // ============================================================================
-// Formforge v6.0.0-alpha.6 Live Visual Inspection, Browser Experiments & Selection
+// Formforge Live Visual Inspection, Browser Experiments & Selection
 // ============================================================================
 
 const SAFE_ID_RE = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/;

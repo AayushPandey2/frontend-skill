@@ -1,7 +1,7 @@
 /**
  * DTCG 2025.10-subset token system generation, alias resolution, multi-format export
  * (DTCG JSON, CSS custom properties, Tailwind CSS v4 @theme), verification, and
- * CLI command runner (`ff tokens generate|verify`) for Formforge v6.0.0-alpha.3.
+ * CLI command runner (`ff tokens generate|verify`) for Formforge.
  *
  * Supported DTCG 2025.10 subset:
  * - Token properties: `$value`, `$type`, `$description`, `$extensions`

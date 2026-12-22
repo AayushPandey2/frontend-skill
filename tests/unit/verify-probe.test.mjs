@@ -6,7 +6,6 @@ import {
   TRANSITION_STATUSES,
   ELIGIBILITY_CLASSES,
   classifyControlEligibility,
-  discoverInteractiveControls,
   waitForExpectedState,
   verifyControlInteraction,
   verifyOverlayDismissal,
@@ -14,7 +13,7 @@ import {
   verifyKeyboardNavigation,
   runProbeV3,
   validateSettleTimeoutMs,
-} from "../../skills/formforge/scripts/lib/verify/probe-v3.mjs";
+} from "../../skills/formforge/scripts/lib/verify/probe.mjs";
 
 /**
  * Create a deterministic mock Page Handle implementing the canonical Page Handle Contract.
@@ -168,7 +167,7 @@ function createMockPageHandle(initialState) {
   };
 }
 
-test("probe-v3 does not eagerly import playwright-core or axe-core", () => {
+test("probe does not eagerly import playwright-core or axe-core", () => {
   // Module imported cleanly without browser peer deps installed in core environment
   assert.equal(typeof runProbeV3, "function");
   assert.equal(validateSettleTimeoutMs(undefined), 2500);

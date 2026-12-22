@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Formforge v6.0.0-rc.1 canonical CLI dispatcher.
+ * Formforge canonical CLI dispatcher.
  *
  * - Zero third-party dependencies (Node.js >=18.18.0 built-ins only).
  * - Zero import-time filesystem writes and zero CLI execution on module import.
@@ -19,7 +19,7 @@ import {
 } from "./lib/core/contract.mjs";
 import { validateEnvelope } from "./lib/core/schema.mjs";
 
-export const CLI_VERSION = "6.0.0-rc.1";
+export const CLI_VERSION = "1.0.0";
 
 const SUBCOMMAND_LISTS = Object.freeze({
   direction: ["compose", "validate", "diverge"],
@@ -54,34 +54,30 @@ export const COMMAND_AVAILABILITY = Object.freeze({
 });
 
 /**
- * Exact 9 planned Formforge v6 commands with milestone availability metadata.
+ * Exact 9 Formforge commands.
  */
 export const COMMAND_REGISTRY = Object.freeze({
   doctor: Object.freeze({
     name: "doctor",
     availability: COMMAND_AVAILABILITY.IMPLEMENTED,
-    plannedMilestone: "v6.0.0-alpha.2",
     summary: "Run environment, toolchain, and project readiness diagnostics.",
     loader: () => import("./lib/doctor/env-check.mjs").then((m) => m.runDoctorCommand),
   }),
   route: Object.freeze({
     name: "route",
     availability: COMMAND_AVAILABILITY.IMPLEMENTED,
-    plannedMilestone: "v6.0.0-alpha.2",
     summary: "Classify workflow mode, surface register, budget, and progressive L2 reads.",
     loader: () => import("./lib/route/classifier.mjs").then((m) => m.runRouteCommand),
   }),
   extract: Object.freeze({
     name: "extract",
     availability: COMMAND_AVAILABILITY.IMPLEMENTED,
-    plannedMilestone: "v6.0.0-alpha.2",
     summary: "Statically extract existing project tokens, typography, and component inventory.",
     loader: () => import("./lib/extract/design-doc.mjs").then((m) => m.runExtractCommand),
   }),
   direction: Object.freeze({
     name: "direction",
     availability: COMMAND_AVAILABILITY.IMPLEMENTED,
-    plannedMilestone: "v6.0.0-alpha.3",
     summary: "Compose, validate, and evaluate structural divergence for design directions (compose|validate|diverge).",
     subcommands: Object.freeze(["compose", "validate", "diverge"]),
     loader: () => import("./lib/direction/composer.mjs").then((m) => m.runDirectionCommand),
@@ -89,7 +85,6 @@ export const COMMAND_REGISTRY = Object.freeze({
   tokens: Object.freeze({
     name: "tokens",
     availability: COMMAND_AVAILABILITY.IMPLEMENTED,
-    plannedMilestone: "v6.0.0-alpha.3",
     summary: "Generate OKLCH/DTCG/CSS/Tailwind v4 tokens and verify WCAG/APCA contrast (generate|verify).",
     subcommands: Object.freeze(["generate", "verify"]),
     loader: () => import("./lib/tokens/dtcg.mjs").then((m) => m.runTokensCommand),
@@ -97,7 +92,6 @@ export const COMMAND_REGISTRY = Object.freeze({
   discover: Object.freeze({
     name: "discover",
     availability: COMMAND_AVAILABILITY.IMPLEMENTED,
-    plannedMilestone: "v6.0.0-alpha.3",
     summary: "Search local catalog patterns and opt-in approved live sources (list|get|search).",
     subcommands: Object.freeze(["list", "get", "search"]),
     loader: () => import("./lib/discover/live-fetch.mjs").then((m) => m.runDiscoverCommand),
@@ -105,7 +99,6 @@ export const COMMAND_REGISTRY = Object.freeze({
   assets: Object.freeze({
     name: "assets",
     availability: COMMAND_AVAILABILITY.IMPLEMENTED,
-    plannedMilestone: "v6.0.0-alpha.4",
     summary: "Audit visual manifests, binary formats, licenses, budgets, duplicates, and responsive variants (audit).",
     subcommands: Object.freeze(["audit"]),
     loader: () => import("./lib/assets/media-audit.mjs").then((m) => m.runAssetsCommand),
@@ -113,14 +106,12 @@ export const COMMAND_REGISTRY = Object.freeze({
   verify: Object.freeze({
     name: "verify",
     availability: COMMAND_AVAILABILITY.IMPLEMENTED,
-    plannedMilestone: "v6.0.0-alpha.5",
     summary: "Run browser/static verification, live --inspect, --experiment, --contact-sheet, --export-patch, and SARIF 2.1.0.",
     loader: () => import("./lib/verify/backend.mjs").then((m) => m.runVerifyCommand),
   }),
   handoff: Object.freeze({
     name: "handoff",
     availability: COMMAND_AVAILABILITY.IMPLEMENTED,
-    plannedMilestone: "v6.0.0-alpha.7",
     summary: "Adaptive two-agent execution controller, convergence/budget tracking, context recovery, and transactional patch persistence.",
     subcommands: Object.freeze([
       "apply-patch",
@@ -168,10 +159,7 @@ function formatHumanHelp() {
   ];
 
   for (const entry of Object.values(COMMAND_REGISTRY)) {
-    const status =
-      entry.availability === COMMAND_AVAILABILITY.IMPLEMENTED
-        ? "IMPLEMENTED"
-        : `${entry.availability} (planned: ${entry.plannedMilestone})`;
+    const status = entry.availability;
     lines.push(`  ${entry.name.padEnd(11)} ${entry.summary} [${status}]`);
   }
   return `${lines.join("\n")}\n`;
@@ -195,14 +183,12 @@ function formatHumanError(envelope) {
     envelope?.data?.reason ||
     (Array.isArray(envelope?.data?.errors) && envelope.data.errors[0]?.message) ||
     "An error occurred";
-  const milestone = envelope?.data?.plannedMilestone || err?.details?.plannedMilestone;
-  const suffix = milestone && !message.includes(milestone) ? ` (planned for ${milestone})` : "";
   const cmd = envelope?.command;
   const hint =
     code === "BAD_ARGS" && cmd && Object.prototype.hasOwnProperty.call(COMMAND_REGISTRY, cmd)
       ? `\nHint: Run "ff ${cmd} --help --json=false" for usage and examples.`
       : "";
-  return `[${code}] ${message}${suffix}${hint}\n`;
+  return `[${code}] ${message}${hint}\n`;
 }
 
 /**
@@ -346,7 +332,7 @@ function formatHumanCommandResult(commandName, envelope) {
   if (commandName === "verify") {
     if (data.mode === "inspect") {
       const lines = [
-        `Formforge Verify:inspect (v${CLI_VERSION}) — Tier: ${data.verificationTier || "unknown"}`,
+        `Formforge Verify:inspect — Tier: ${data.verificationTier || "unknown"}`,
         `Inspection: ${data.inspectionId || "unknown"} | Route: ${data.route || "/"} | Issues: ${data.diagnosticIssues?.length ?? data.diagnosticIssueCount ?? 0}`,
       ];
       if (data.artifactPath) lines.push(`Artifact: ${data.artifactPath}`);
@@ -354,7 +340,7 @@ function formatHumanCommandResult(commandName, envelope) {
     }
     if (data.mode === "experiment") {
       const lines = [
-        `Formforge Verify:experiment (v${CLI_VERSION}) — Tier: ${data.verificationTier || "unknown"}`,
+        `Formforge Verify:experiment — Tier: ${data.verificationTier || "unknown"}`,
         `Experiment: ${data.experimentId || "unknown"} | Revert Clean: ${Boolean(data.revertAllClean)} | Status: ${data.sessionStatus || "UNKNOWN"}`,
       ];
       if (data.contactSheetPath) lines.push(`Contact Sheet: ${data.contactSheetPath}`);
@@ -364,7 +350,7 @@ function formatHumanCommandResult(commandName, envelope) {
     }
     if (data.mode === "contact-sheet") {
       const lines = [
-        `Formforge Verify:contact-sheet (v${CLI_VERSION}) — Tier: ${data.verificationTier || "unknown"}`,
+        `Formforge Verify:contact-sheet — Tier: ${data.verificationTier || "unknown"}`,
         `Contact Sheet: ${data.contactSheetPath || "none"} | Rows: ${data.rowCount ?? 0} | Cells: ${data.cellCount ?? 0}`,
       ];
       return `${lines.join("\n")}\n`;
@@ -375,7 +361,7 @@ function formatHumanCommandResult(commandName, envelope) {
       confirmed: Array.isArray(data.issues) ? data.issues.filter((i) => i.status === "CONFIRMED").length : 0,
     };
     const lines = [
-      `Formforge Verify (v${CLI_VERSION}) — Tier: ${data.verificationTier || "unknown"}`,
+      `Formforge Verify — Tier: ${data.verificationTier || "unknown"}`,
       `Result: ${envelope.ok ? "PASS" : "FAIL"} | Issues: ${counts.total ?? 0} (${counts.confirmed ?? 0} confirmed) | Routes Tested: ${cov.routesTestedCount ?? (data.routesTested?.length || 0)}`,
     ];
     const shotCount =
@@ -588,7 +574,6 @@ export async function runCli(argv = [], ioStreams = {}) {
         data: {
           version: CLI_VERSION,
           schemaVersion: SCHEMA_VERSION,
-          milestone: `v${CLI_VERSION}`,
           nodeVersion: process.version,
         },
       });
@@ -605,7 +590,6 @@ export async function runCli(argv = [], ioStreams = {}) {
       const commands = Object.values(COMMAND_REGISTRY).map((entry) => ({
         name: entry.name,
         availability: entry.availability,
-        plannedMilestone: entry.plannedMilestone,
         summary: entry.summary,
         ...(entry.subcommands ? { subcommands: [...entry.subcommands] } : {}),
       }));
@@ -648,23 +632,21 @@ export async function runCli(argv = [], ioStreams = {}) {
 
     const entry = COMMAND_REGISTRY[command];
 
-    // Command unavailable in current alpha.4 milestone
+    // Command unavailable
     if (entry.availability === COMMAND_AVAILABILITY.UNAVAILABLE_IN_MILESTONE) {
       const envelope = buildErrorEnvelope({
         command: entry.name,
         code: "NOT_IMPLEMENTED_IN_MILESTONE",
-        message: `Command "${entry.name}" is not implemented in Formforge v${CLI_VERSION} (planned for ${entry.plannedMilestone}).`,
+        message: `Command "${entry.name}" is not implemented in Formforge.`,
         exitCode: EXIT_CODES.BLOCKED,
         durationMs: timer.elapsedMs(),
         details: {
           command: entry.name,
           availability: entry.availability,
-          plannedMilestone: entry.plannedMilestone,
           helpRequested: trailingHelp,
         },
       });
       envelope.data.availability = entry.availability;
-      envelope.data.plannedMilestone = entry.plannedMilestone;
       return emitOutput(envelope, { jsonMode, stdout, stderr });
     }
 
@@ -679,11 +661,9 @@ export async function runCli(argv = [], ioStreams = {}) {
         details: {
           command: entry.name,
           availability: entry.availability,
-          plannedMilestone: entry.plannedMilestone,
         },
       });
       envelope.data.availability = entry.availability;
-      envelope.data.plannedMilestone = entry.plannedMilestone;
       return emitOutput(envelope, { jsonMode, stdout, stderr });
     }
 

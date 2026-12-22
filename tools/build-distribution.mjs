@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Formforge v6.0.0-rc.1 portable skill distribution builder.
+ * Formforge portable skill distribution builder.
  *
  * - Node.js >=18.18.0 compatible (uses fileURLToPath, zero import.meta.dirname).
  * - Packages skills/formforge/ into dist/formforge-skill/, reproducible
- *   dist/formforge-skill-6.0.0-rc.1.tgz, dist/manifest.json, and dist/SHA256SUMS.
+ *   dist/formforge-skill-1.0.0.tgz, dist/manifest.json, and dist/SHA256SUMS.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -18,7 +18,7 @@ const REPO_ROOT = path.resolve(TOOL_DIR, "..");
 const SKILL_SRC = path.join(REPO_ROOT, "skills/formforge");
 const DIST_ROOT = path.join(REPO_ROOT, "dist");
 
-export const DIST_SCHEMA_VERSION = "6.0.0-rc.1";
+export const DIST_SCHEMA_VERSION = "1.0.0";
 
 export const EXCLUDED_NAMES = new Set([
   "node_modules",
@@ -26,75 +26,10 @@ export const EXCLUDED_NAMES = new Set([
   ".DS_Store",
   "__pycache__",
   ".formforge",
-  ".alpha1-evidence",
-  ".alpha2-evidence",
-  ".alpha3-evidence",
-  ".alpha4-evidence",
-  ".alpha5-evidence",
-  ".alpha6-evidence",
-  ".alpha7-evidence",
   "dist",
   "gallery.html",
   "tests",
-  "formforge-takeover-audit",
 ]);
-
-export const EXCLUDED_REL_PATHS = new Set([
-  "scripts/formforge.mjs",
-  "scripts/hook.mjs",
-  "scripts/lib/core/config.mjs",
-  "scripts/lib/core/hash.mjs",
-  "scripts/lib/core/logging.mjs",
-  "scripts/lib/tokens/export.mjs",
-  "scripts/lib/tokens/geometry.mjs",
-  "scripts/lib/tokens/materials.mjs",
-  "scripts/lib/tokens/palette.mjs",
-  "scripts/lib/tokens/spacing.mjs",
-  "scripts/lib/tokens/type.mjs",
-  "assets/policy/capabilities.json",
-  "assets/policy/compatibility.json",
-  "assets/policy/profiles.json",
-  "assets/policy/promotion.json",
-  "assets/policy/rubric.json",
-  "assets/policy/rules.json",
-  "assets/policy/thresholds.json",
-  "assets/schemas/brief.schema.json",
-  "assets/schemas/catalog-item.schema.json",
-  "assets/schemas/concepts.schema.json",
-  "assets/schemas/design-dna.schema.json",
-  "assets/schemas/design-ir.schema.json",
-  "assets/schemas/experiment.schema.json",
-  "assets/schemas/findings.schema.json",
-  "assets/schemas/gate.schema.json",
-  "assets/schemas/inventory.schema.json",
-  "assets/schemas/policy.schema.json",
-  "assets/schemas/review.schema.json",
-  "assets/schemas/routing.schema.json",
-  "assets/schemas/selection.schema.json",
-  "assets/schemas/usage.schema.json",
-]);
-
-export const EXCLUDED_REL_PREFIXES = [
-  "scripts/lib/catalog/",
-  "scripts/lib/choreography/",
-  "scripts/lib/compiler/",
-  "scripts/lib/composition/",
-  "scripts/lib/experimentation/",
-  "scripts/lib/intelligence/",
-  "scripts/lib/learning/",
-  "scripts/lib/lifecycle/",
-  "scripts/lib/originality/",
-  "scripts/lib/perception/",
-  "scripts/lib/planning/",
-  "scripts/lib/policy/",
-  "scripts/lib/procedural/",
-  "scripts/lib/providers/",
-  "scripts/lib/research/",
-  "scripts/lib/review/",
-  "scripts/lib/routing/",
-  "scripts/lib/selection/",
-  "scripts/lib/surgery/",
-];
 
 export const REQUIRED_PORTABLE_FILES = Object.freeze([
   "SKILL.md",
@@ -126,7 +61,7 @@ export const REQUIRED_PORTABLE_FILES = Object.freeze([
   "scripts/lib/assets/license-gate.mjs",
   "scripts/lib/assets/media-audit.mjs",
   "scripts/lib/verify/backend.mjs",
-  "scripts/lib/verify/probe-v3.mjs",
+  "scripts/lib/verify/probe.mjs",
   "scripts/lib/verify/a11y.mjs",
   "scripts/lib/verify/fonts-cdp.mjs",
   "scripts/lib/verify/perf.mjs",
@@ -197,13 +132,8 @@ function shaFile(filePath) {
   return createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
 }
 
-function isExcludedEntry(name, rel = "") {
-  if (EXCLUDED_NAMES.has(name)) return true;
-  if (name.endsWith(".tmp") || name.endsWith(".test.mjs")) return true;
-  if (rel && (EXCLUDED_REL_PATHS.has(rel) || EXCLUDED_REL_PREFIXES.some((p) => `${rel}/`.startsWith(p) || rel.startsWith(p)))) {
-    return true;
-  }
-  return false;
+function isExcludedEntry(name) {
+  return EXCLUDED_NAMES.has(name) || name.endsWith(".tmp") || name.endsWith(".test.mjs");
 }
 
 function copyTreeFiltered(srcDir, dstDir, relBase = "", manifest = [], excluded = []) {
@@ -213,7 +143,7 @@ function copyTreeFiltered(srcDir, dstDir, relBase = "", manifest = [], excluded 
     const dstPath = path.join(dstDir, entry);
     const rel = relBase ? `${relBase}/${entry}` : entry;
 
-    if (isExcludedEntry(entry, rel)) {
+    if (isExcludedEntry(entry)) {
       excluded.push({ path: rel, reason: "excluded_pattern" });
       continue;
     }
@@ -296,13 +226,6 @@ export function buildDistribution({ outDir = DIST_ROOT, createTarball = true } =
         p.includes("node_modules") ||
         p.endsWith("package-lock.json") ||
         p.endsWith("gallery.html") ||
-        p.includes(".alpha1-evidence") ||
-        p.includes(".alpha2-evidence") ||
-        p.includes(".alpha3-evidence") ||
-        p.includes(".alpha4-evidence") ||
-        p.includes(".alpha5-evidence") ||
-        p.includes(".alpha6-evidence") ||
-        p.includes(".alpha7-evidence") ||
         p.includes(".formforge/") ||
         p.endsWith(".test.mjs"),
     );
@@ -353,7 +276,6 @@ export function buildDistribution({ outDir = DIST_ROOT, createTarball = true } =
 
   const distManifest = {
     schemaVersion: DIST_SCHEMA_VERSION,
-    milestone: `v${pkg.version}`,
     name: pkg.name,
     version: pkg.version,
     sourceCommit: prov.sourceCommit,

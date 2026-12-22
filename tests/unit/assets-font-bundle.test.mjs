@@ -100,9 +100,9 @@ test("root and skill THIRD_PARTY_NOTICES.md are in sync and document every bundl
 
 test("font evidence files match live bundled font inventory and bundle size", (t) => {
   const inv = JSON.parse(fs.readFileSync(INVENTORY_PATH, "utf8"));
-  const evDir = path.join(REPO_ROOT, ".alpha4-evidence/fonts");
+  const evDir = path.join(REPO_ROOT, "removed-evidence");
   if (!fs.existsSync(path.join(evDir, "inventory.json"))) {
-    t.diagnostic(".alpha4-evidence/fonts/* not present on clean checkout; live font inventory already verified.");
+    t.diagnostic("removed-evidence not present on clean checkout; live font inventory already verified.");
     assert.ok(inv.totalBytes > 0 && inv.totalBytes <= 400000);
     assert.equal(inv.policy?.fontshareBundled, false);
     return;

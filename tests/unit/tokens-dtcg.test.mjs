@@ -217,7 +217,7 @@ describe("tokens/dtcg — alias resolution, three-layer generation, exports, and
   });
 });
 
-describe("ALPHA3-V1-003 regression: direction.brandSpine.typography wiring", () => {
+describe("LEGACY-V1-003 regression: direction.brandSpine.typography wiring", () => {
   it("reads typography strategy from direction.brandSpine.typography when config.typography is omitted", () => {
     const sys = generateTokenSystem({
       seed: "#3B6B8C",

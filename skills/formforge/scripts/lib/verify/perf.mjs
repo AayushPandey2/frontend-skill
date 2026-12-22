@@ -1,5 +1,5 @@
 /**
- * Formforge v6.0.0-alpha.5 — Lab Performance & Motion/Layout Pressure Verification.
+ * Formforge — Lab Performance & Motion/Layout Pressure Verification.
  *
  * - Pure ESM, Node.js >=18.18.0 compatible (zero `import.meta.dirname`).
  * - Collects Navigation Timing, Resource Timing, Paint entries, PerformanceObserver

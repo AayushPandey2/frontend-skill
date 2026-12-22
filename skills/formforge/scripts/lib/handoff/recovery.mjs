@@ -1,7 +1,7 @@
 /**
  * Checkpointed transactional mutation, crash recovery, fresh browser verification,
  * rollback conflict detection, and full adaptive two-agent CLI dispatch for
- * `ff handoff` (v6.0.0-alpha.7).
+ * `ff handoff` .
  *
  * - Zero third-party dependencies (Node.js >=18.18.0 ESM built-ins only).
  * - Never imports lib/surgery/*.
@@ -33,9 +33,9 @@ import {
   safeSlug,
 } from "../core/paths.mjs";
 import { ALLOWED_EXPERIMENT_VIEWPORTS, createBrowserBackend } from "../verify/backend.mjs";
-import { inspectResponsiveMatrix, runProbeV3 } from "../verify/probe-v3.mjs";
+import { inspectResponsiveMatrix, runProbeV3 } from "../verify/probe.mjs";
 import { runA11yVerification } from "../verify/a11y.mjs";
-import { acquireLocks, cleanupAbandonedLocks, getLockFilePath, inspectLockDetails, releaseLocks } from "./locks.mjs";
+import { acquireLocks, cleanupAbandonedLocks, getLockFilePath, releaseLocks } from "./locks.mjs";
 import {
   ELIGIBLE_PATCHABILITY_CLASSES,
   PATCHABILITY_CLASSES,
@@ -117,8 +117,6 @@ export const IMPLEMENTED_HANDOFF_SUBCOMMANDS = Object.freeze([
   "protect",
   "rollback",
 ]);
-
-export const FUTURE_ALPHA7_SUBCOMMANDS = Object.freeze([]);
 
 const BLOCKING_ISSUE_SEVERITIES = new Set(["BLOCKER", "CRITICAL", "MAJOR"]);
 
@@ -812,7 +810,7 @@ async function runLivePostPatchVerification({
       projectDir: projectRoot,
     });
 
-    // 3. Probe v3 interactive check
+    // 3. DOM probe interactive check
     await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
     const probeRes = await runProbeV3(page, {
       route: "/",
@@ -1635,7 +1633,7 @@ function handoffSummaryProjector(data) {
 }
 
 /**
- * CLI handler for `ff handoff <subcommand> ...` (v6.0.0-alpha.7).
+ * CLI handler for `ff handoff <subcommand> ...` .
  *
  * Implements all 16 subcommands:
  *   apply-patch, init, status, checkpoint, resume, enqueue, resolve, evaluate,
@@ -2454,7 +2452,7 @@ export async function runHandoffCommand(argv = []) {
     }
 
     // ------------------------------------------------------------------
-    // 16. apply-patch — Existing alpha.6 transactional apply (+ optional session link)
+    // 16. apply-patch — Transactional apply (+ optional session link)
     // ------------------------------------------------------------------
     const parsed = parseArgs(restArgv, {
       options: {

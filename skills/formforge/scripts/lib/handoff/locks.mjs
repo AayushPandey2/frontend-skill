@@ -1,5 +1,5 @@
 /**
- * Exclusive target lock management for Formforge v6.0.0-alpha.6 handoff transactions.
+ * Exclusive target lock management for Formforge handoff transactions.
  *
  * - Zero third-party dependencies (Node.js >=18.18.0 ESM built-ins + lib/core/* only).
  * - Deterministic lexicographic lock ordering to prevent deadlocks.

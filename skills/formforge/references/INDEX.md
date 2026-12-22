@@ -1,6 +1,6 @@
 # Formforge References Index
 
-Progressive-disclosure map for Formforge `v6.0.0-rc.1`. Always run `ff route --intent "<request>" --project <dir>` first and read only the returned `initialReads` (typically 1 workflow + 1 register) before expanding to `conditionalReads`.
+Progressive-disclosure map for Formforge. Always run `ff route --intent "<request>" --project <dir>` first and read only the returned `initialReads` (typically 1 workflow + 1 register) before expanding to `conditionalReads`.
 
 ## Workflows (`references/workflows/`)
 

@@ -85,7 +85,7 @@ test("compareSemver accurately evaluates >=18.18.0 boundaries", () => {
   assert.equal(compareSemver("invalid", "18.18.0"), null);
 });
 
-test("runDoctor reports runtime inspection, bundle integrity, native APIs, and alpha.2 command availability", async () => {
+test("runDoctor reports runtime inspection, bundle integrity, native APIs, and command availability", async () => {
   const tmpProject = makeTempDir();
   try {
     fs.writeFileSync(path.join(tmpProject, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");

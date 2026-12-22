@@ -5,7 +5,7 @@ import {
   SKIP_ROUTE_REASONS,
   discoverAndPrioritizeRoutes,
   validateMaxRoutes,
-} from "../../skills/formforge/scripts/lib/verify/probe-v3.mjs";
+} from "../../skills/formforge/scripts/lib/verify/probe.mjs";
 
 test("validateMaxRoutes removes hard 4-route cap, defaults to 8, and rejects invalid values with BAD_ARGS (exit 2)", () => {
   assert.equal(validateMaxRoutes(undefined), 8);

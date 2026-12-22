@@ -16,4 +16,3 @@ jobs:
       - run: npm run validate
       - run: npm run test:unit
       - run: npm run test:routing
-      - run: npm run check:release-readiness

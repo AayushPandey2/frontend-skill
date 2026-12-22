@@ -174,7 +174,7 @@ test("validateExperimentInput accepts valid multi-kind specs and rejects maxVari
           ],
         },
         {
-          id: "v3",
+          id: "var-c",
           changes: [
             {
               kind: "image-candidate",
@@ -454,7 +454,7 @@ test(
             ],
           },
           {
-            id: "v3-img-candidate",
+            id: "var-img-candidate",
             label: "Alternate Hero Image",
             changes: [
               {
@@ -472,7 +472,7 @@ test(
         baseUrl: server.baseUrl,
         projectDir: tmpProject,
         verificationTier: VERIFICATION_TIERS.LIVE_CDP,
-        buildIdentity: "build-alpha6",
+        buildIdentity: "build-test",
         testedRevision: "rev-head",
         probeFunctional: true,
         checkAccessibility: true,

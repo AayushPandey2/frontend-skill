@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "6.0.0-rc.1",
-  "description": "Formforge v6.0.0-alpha.7 verification quality gates, responsive viewports, TC-01..TC-06 bounds, RUV v3 similarity signals, experimentation parity bounds, CA-09 task budget profiles, and adaptive two-agent execution defaults.",
+  "schemaVersion": "1.0.0",
+  "description": "Formforge verification quality gates, responsive viewports, TC-01..TC-06 bounds, reference utilization similarity signals, experimentation parity bounds, CA-09 task budget profiles, and adaptive two-agent execution defaults.",
   "viewports": {
     "baseline": [
       { "width": 320, "height": 568, "label": "mobile-320" },

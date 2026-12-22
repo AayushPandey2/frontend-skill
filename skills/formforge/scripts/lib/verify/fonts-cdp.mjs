@@ -1,5 +1,5 @@
 /**
- * Formforge v6.0.0-alpha.5 — Rendered Fonts Verification via CDP.
+ * Formforge — Rendered Fonts Verification via CDP.
  *
  * - Pure ESM, Node.js >=18.18.0 compatible (zero `import.meta.dirname`).
  * - Compares declared CSS `font-family` + `document.fonts` loaded statuses +

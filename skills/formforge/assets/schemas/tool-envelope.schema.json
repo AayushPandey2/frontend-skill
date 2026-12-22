@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://formforge.dev/schemas/tool-envelope.schema.json",
   "title": "FormforgeToolEnvelope",
-  "description": "Canonical Formforge v6.0.0-alpha.1 tool output envelope (v1.1.0).",
+  "description": "Canonical Formforge tool output envelope.",
   "type": "object",
   "additionalProperties": false,
   "required": [

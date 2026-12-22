@@ -1,6 +1,5 @@
 {
   "schemaVersion": "1.0.0",
-  "milestone": "6.0.0-alpha.4",
   "updatedAt": "2026-12-17",
   "policyNote": "Canonical 8-category interaction-purpose component taxonomy for Formforge. Reuses local-bm25.mjs and assets/catalog/ without a second discovery engine. External component URLs are limited to verified documentation/registry roots; visualInspectionStatus is strictly honest (never fabricated).",
   "canonicalStates": [
@@ -1499,7 +1498,7 @@
       },
       "visualInspectionStatus": "METADATA_ONLY",
       "adaptationNotes": ["Match package adapter (@ark-ui/react, @ark-ui/vue, @ark-ui/svelte) to the detected project framework."],
-      "limitations": ["Metadata-only reference; no live registry endpoint verified in alpha.4."]
+      "limitations": ["Metadata-only reference; no live registry endpoint currently verified."]
     },
     {
       "id": "cand-ext-react-bits-animated-nav",

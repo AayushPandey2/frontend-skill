@@ -1,5 +1,5 @@
 /**
- * RUV v3 (Reference Utilization & Verification) Layer A Engine for Formforge v6.0.0-alpha.5.
+ * RUV (Reference Utilization & Verification) Layer A Engine for Formforge.
  *
  * - Layer A deterministic hygiene: inspects direction `selectedReferences[]`,
  *   visual manifest `assets[]`, `principle-record.mjs` records, external hotlink URLs,
@@ -511,7 +511,7 @@ function makeRuvIssue({
     target,
     expected,
     observed,
-    reproduction: [`Run RUV v3 Layer A verification on route ${route}`],
+    reproduction: [`Run RUV Layer A verification on route ${route}`],
     evidence,
     sourceLocations: [],
     criticalRequirement,
@@ -520,7 +520,7 @@ function makeRuvIssue({
 }
 
 /**
- * Evaluate Reference Utilization & Verification (RUV v3 Layer A).
+ * Evaluate Reference Utilization & Verification (RUV Layer A).
  *
  * @param {{
  *   route?: string,

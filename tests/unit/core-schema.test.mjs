@@ -179,7 +179,7 @@ describe("core/schema constrained JSON Schema validator", () => {
       offloaded: false,
       artifactPath: null,
       warnings: [],
-      data: { version: "6.0.0-alpha.1" },
+      data: { version: "1.0.0" },
     };
     assert.equal(validateEnvelope(validInline).valid, true);
 

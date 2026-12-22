@@ -31,7 +31,7 @@ Classify every hero or canvas background explicitly before sourcing imagery; **n
 
 ## Advisory Palette Compatibility
 
-- Reuse Formforge's alpha.3 OKLCH math (`scripts/lib/tokens/oklch.mjs`) to evaluate hue distance, lightness separation, and chroma harmony between sampled or declared background colors and semantic foreground tokens.
+- Reuse Formforge's OKLCH math (`scripts/lib/tokens/oklch.mjs`) to evaluate hue distance, lightness separation, and chroma harmony between sampled or declared background colors and semantic foreground tokens.
 - Record `paletteCompatibility` with `status: "ADVISORY"`, `surfacePolarity` (`LIGHT`, `DARK`, `MIXED`, or `UNKNOWN`), concrete `observations`, and `requiresVisualReview: true`. Never treat automated palette math as a substitute for inspecting real text legibility over photography or gradients (scrims, local luminance shifts, and edges require visual review).
 
 ## Bundled Fonts, Role Flexibility & Loading Strategy

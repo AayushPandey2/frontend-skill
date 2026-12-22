@@ -1,6 +1,5 @@
 {
   "schemaVersion": "1.0.0",
-  "milestone": "6.0.0-alpha.4",
   "policyNote": "Conservative, honest source registry. Endpoints are marked LIVE_SUPPORTED only where a public JSON, RSS, or sitemap format is publicly documented; lastVerifiedAt remains null until live-probed. Zero credentials are embedded.",
   "categories": [
     "website-inspiration",
@@ -385,7 +384,7 @@
       },
       "cachePolicy": "metadata-only",
       "ttlTier": "slow",
-      "notes": "No verified live registry endpoint in this milestone."
+      "notes": "No verified live registry endpoint currently."
     },
     {
       "id": "reka-ui",

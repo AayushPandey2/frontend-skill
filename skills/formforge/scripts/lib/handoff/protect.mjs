@@ -1,6 +1,6 @@
 /**
  * Target protection, CSS payload safety, static patchability classification,
- * and deterministic Patch Proposal export/validation for Formforge v6.0.0-alpha.6.
+ * and deterministic Patch Proposal export/validation for Formforge.
  *
  * - Zero third-party dependencies (Node.js >=18.18.0 ESM built-ins only).
  * - Never imports lib/surgery/*.
@@ -9,8 +9,8 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { EXIT_CODES, FormforgeError, badArgs } from "../core/errors.mjs";
-import { hashBufferSha256, hashFileSha256, writeJsonAtomic } from "../core/io.mjs";
+import { FormforgeError, badArgs } from "../core/errors.mjs";
+import { hashBufferSha256, writeJsonAtomic } from "../core/io.mjs";
 import {
   assertNotInSkillRoot,
   assertWritableProjectPath,

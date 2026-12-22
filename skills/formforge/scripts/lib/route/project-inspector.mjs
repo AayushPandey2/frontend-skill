@@ -1,5 +1,5 @@
 /**
- * Read-only static project inspector for Formforge v6.0.0-alpha.2.
+ * Read-only static project inspector for Formforge.
  *
  * - Zero third-party runtime dependencies (Node.js >=18.18.0 built-ins + lib/core/* only).
  * - NEVER executes project scripts, config files, or child processes.

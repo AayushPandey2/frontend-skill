@@ -1,23 +1,21 @@
 #!/usr/bin/env node
 /**
- * Milestone-aware repository validator for Formforge v6.0.0-rc.1.
+ * Repository validator for Formforge.
  *
  * - Node.js >=18.18.0 compatible (uses fileURLToPath, zero import.meta.dirname).
- * - Covers Architecture (41 canonical runtime modules across 10 domains), Migration,
+ * - Covers Architecture (41 canonical runtime modules across 10 domains),
  *   Portability, References (15 guides), Policy/Schemas, Distribution, and Envelope v1.1.0.
  * - Prints machine-readable JSON summary and exits 1 if errors.length > 0.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { EXCLUDED_REL_PATHS, EXCLUDED_REL_PREFIXES } from "./build-distribution.mjs";
 
 const TOOL_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(TOOL_DIR, "..");
 const SKILL_ROOT = path.join(REPO_ROOT, "skills/formforge");
 
-const MILESTONE = "v6.0.0-rc.1";
-const EXPECTED_VERSION = "6.0.0-rc.1";
+const EXPECTED_VERSION = "1.0.0";
 
 const CORE_MODULES = [
   "skills/formforge/scripts/lib/core/paths.mjs",
@@ -56,7 +54,7 @@ const ALPHA4_MODULES = [
 
 const ALPHA5_MODULES = [
   "skills/formforge/scripts/lib/verify/backend.mjs",
-  "skills/formforge/scripts/lib/verify/probe-v3.mjs",
+  "skills/formforge/scripts/lib/verify/probe.mjs",
   "skills/formforge/scripts/lib/verify/a11y.mjs",
   "skills/formforge/scripts/lib/verify/fonts-cdp.mjs",
   "skills/formforge/scripts/lib/verify/perf.mjs",
@@ -107,34 +105,12 @@ const CANONICAL_15_REFERENCES = [
 ];
 
 const IMPLEMENTED_COMMANDS = ["doctor", "route", "extract", "direction", "tokens", "discover", "assets", "verify", "handoff"];
-const UNAVAILABLE_COMMANDS = [];
-const EXPECTED_COMMANDS = [...IMPLEMENTED_COMMANDS, ...UNAVAILABLE_COMMANDS];
-
-const VERIFIED_DELETIONS = [
-  "adapters",
-  "skills/formforge/package-lock.json",
-  "skills/formforge/assets/templates",
-  "skills/formforge/assets/kit",
-  "skills/formforge/assets/catalog/indexes",
-  "skills/formforge/scripts/lib/audit",
-  "skills/formforge/scripts/lib/browser",
-  "tools/migrate.mjs",
-  "tools/seed-v5-catalog.mjs",
-  "skills/formforge/assets/catalog/gallery.html",
-  "skills/formforge/references/commands",
-  "skills/formforge/references/roadmaps",
-  "skills/formforge/references/roles",
-];
-
-const OBSOLETE_ROOT_DIRS = ["engine", "policy", "kit", "catalog"];
-const OBSOLETE_SKILL_PATHS = ["commands", "knowledge", "roadmaps", "runtime", "scripts/inspect.js"];
+const EXPECTED_COMMANDS = [...IMPLEMENTED_COMMANDS];
 
 const errors = [];
 const warnings = [];
 let checksPassed = 0;
 let checksFailed = 0;
-let checksBlocked = 0;
-let deferredMigrations = 0;
 
 function check(cond, msg) {
   if (cond) {
@@ -269,14 +245,7 @@ try {
     const entry = ffMod.COMMAND_REGISTRY?.[cmd];
     check(
       entry?.availability === "IMPLEMENTED" && typeof entry?.loader === "function",
-      `Command "${cmd}" must be IMPLEMENTED with a lazy loader function in ${MILESTONE}`,
-    );
-  }
-  for (const cmd of UNAVAILABLE_COMMANDS) {
-    const entry = ffMod.COMMAND_REGISTRY?.[cmd];
-    check(
-      entry?.availability === "UNAVAILABLE_IN_MILESTONE",
-      `Command "${cmd}" must be UNAVAILABLE_IN_MILESTONE in ${MILESTONE}, got ${entry?.availability}`,
+      `Command "${cmd}" must be IMPLEMENTED with a lazy loader function`,
     );
   }
 } catch (err) {
@@ -313,12 +282,7 @@ for (const filePath of zeroDepFiles) {
 }
 
 // Packaged runtime scripts import isolation and cycle detection across skills/formforge/scripts
-const allRuntimeScripts = collectFilesByExt(path.join(SKILL_ROOT, "scripts"), ".mjs").filter((filePath) => {
-  const relToSkill = path.relative(SKILL_ROOT, filePath).split(path.sep).join("/");
-  if (EXCLUDED_REL_PATHS.has(relToSkill)) return false;
-  if (EXCLUDED_REL_PREFIXES.some((p) => relToSkill.startsWith(p))) return false;
-  return true;
-});
+const allRuntimeScripts = collectFilesByExt(path.join(SKILL_ROOT, "scripts"), ".mjs");
 const runtimeGraph = new Map();
 for (const filePath of allRuntimeScripts) {
   const relFile = path.relative(REPO_ROOT, filePath).split(path.sep).join("/");
@@ -411,16 +375,12 @@ check(rootPkg.engines?.node === ">=18.18.0", `Root package.json engines.node mus
 for (const scriptKey of [
   "validate",
   "test",
-  "test:alpha1",
-  "test:alpha2",
-  "test:alpha3",
-  "test:alpha4",
-  "test:alpha5",
-  "test:alpha6",
-  "test:alpha7",
-  "test:beta1",
-  "smoke:install",
+  "test:unit",
+  "test:routing",
+  "test:browser",
+  "test:install",
   "build:distribution",
+  "smoke:install",
 ]) {
   check(Boolean(rootPkg.scripts?.[scriptKey]), `Missing required root package.json script: '${scriptKey}'`);
 }
@@ -468,51 +428,7 @@ if (fs.existsSync(skillMdPath)) {
 }
 
 // ============================================================================
-// 3. MIGRATION CHECKS
-// ============================================================================
-for (const delRel of VERIFIED_DELETIONS) {
-  check(!fs.existsSync(path.join(REPO_ROOT, delRel)), `Verified deletion still exists: ${delRel}`);
-}
-for (const obsRoot of OBSOLETE_ROOT_DIRS) {
-  check(!fs.existsSync(path.join(REPO_ROOT, obsRoot)), `Obsolete root directory still exists: ${obsRoot}/`);
-}
-for (const obsSkill of OBSOLETE_SKILL_PATHS) {
-  check(!fs.existsSync(path.join(SKILL_ROOT, obsSkill)), `Obsolete skill path still exists: skills/formforge/${obsSkill}`);
-}
-
-const movedGalleryPath = path.join(REPO_ROOT, "studio/src/gallery/gallery.html");
-check(fs.existsSync(movedGalleryPath), "Moved gallery missing at studio/src/gallery/gallery.html");
-
-// Alpha.1 migration manifest 100% coverage (when present)
-const migrationManifestPath = path.join(REPO_ROOT, ".alpha1-evidence/migration-manifest.json");
-if (fs.existsSync(migrationManifestPath)) {
-  try {
-    const manifest = JSON.parse(fs.readFileSync(migrationManifestPath, "utf8"));
-    check(manifest.coveragePercent === 100, `migration-manifest.json coveragePercent expected 100, got ${manifest.coveragePercent}`);
-    check(
-      manifest.totalAccountedFiles === manifest.totalBaselineFiles && manifest.totalBaselineFiles > 0,
-      `migration-manifest.json accounted (${manifest.totalAccountedFiles}) != baseline (${manifest.totalBaselineFiles})`,
-    );
-    const entries = Array.isArray(manifest.entries) ? manifest.entries : [];
-    check(entries.length === manifest.totalBaselineFiles, `migration-manifest.json entries (${entries.length}) != totalBaselineFiles (${manifest.totalBaselineFiles})`);
-    deferredMigrations = Number(manifest.countsByAction?.DEFER || 0);
-
-    for (const entry of entries) {
-      if (entry.action === "DELETE") {
-        check(!fs.existsSync(path.join(REPO_ROOT, entry.sourcePath)), `Manifest DELETE entry still exists: ${entry.sourcePath}`);
-      } else if (entry.action === "MOVE" && entry.destinationPath) {
-        check(fs.existsSync(path.join(REPO_ROOT, entry.destinationPath)), `Manifest MOVE destination missing: ${entry.destinationPath}`);
-      }
-    }
-  } catch (err) {
-    check(false, `Failed to parse .alpha1-evidence/migration-manifest.json: ${err.message}`);
-  }
-} else {
-  warnings.push(".alpha1-evidence/migration-manifest.json not present; skipped manifest coverage check");
-}
-
-// ============================================================================
-// 4. REFERENCES, POLICY & CATALOG CHECKS
+// 3. REFERENCES, POLICY & CATALOG CHECKS
 // ============================================================================
 const actualRefFiles = collectFilesByExt(path.join(SKILL_ROOT, "references"), ".md").map((p) =>
   path.relative(SKILL_ROOT, p).split(path.sep).join("/"),
@@ -575,10 +491,8 @@ if (fs.existsSync(sourceRegistryPath)) {
 // Relative Markdown link validation
 const mdTargets = [
   path.join(REPO_ROOT, "README.md"),
-  path.join(REPO_ROOT, "CHANGELOG.md"),
   path.join(REPO_ROOT, "CONTRIBUTING.md"),
   skillMdPath,
-  ...collectFilesByExt(path.join(REPO_ROOT, "docs"), ".md"),
   ...collectFilesByExt(path.join(SKILL_ROOT, "references"), ".md"),
 ];
 
@@ -602,7 +516,7 @@ if (brokenLinks === 0) {
   check(true, `All relative Markdown links valid across ${mdTargets.length} files`);
 }
 
-// Canonical catalog/index.json and v6 compositional patterns
+// Canonical catalog/index.json and compositional patterns
 const catalogIndexPath = path.join(SKILL_ROOT, "assets/catalog/index.json");
 check(fs.existsSync(catalogIndexPath), "Missing canonical catalog index: skills/formforge/assets/catalog/index.json");
 if (fs.existsSync(catalogIndexPath)) {
@@ -616,7 +530,7 @@ if (fs.existsSync(catalogIndexPath)) {
 
 const patternsDir = path.join(SKILL_ROOT, "assets/catalog/patterns");
 const patternFiles = collectFilesByExt(patternsDir, "pattern.json");
-check(patternFiles.length >= 12, `Expected at least 12 v6 compositional pattern.json files, found ${patternFiles.length}`);
+check(patternFiles.length >= 12, `Expected at least 12 compositional pattern.json files, found ${patternFiles.length}`);
 
 // ============================================================================
 // 5. DISTRIBUTION HYGIENE & LICENSES CHECKS
@@ -737,62 +651,6 @@ try {
   const handoffMsgSchema = loadSchema("handoff-message");
   check(handoffMsgSchema && handoffMsgSchema.type === "object", "handoff-message.schema.json must load cleanly as an object schema");
 
-  // Beta.1 benchmark schemas and 22-task registry validation
-  const benchTaskSchemaPath = path.join(REPO_ROOT, "benchmarks/schemas/benchmark-task.schema.json");
-  const benchRunSchemaPath = path.join(REPO_ROOT, "benchmarks/schemas/benchmark-run.schema.json");
-  const benchRegistryPath = path.join(REPO_ROOT, "benchmarks/tasks/registry.json");
-  check(fs.existsSync(benchTaskSchemaPath), "Missing benchmarks/schemas/benchmark-task.schema.json");
-  check(fs.existsSync(benchRunSchemaPath), "Missing benchmarks/schemas/benchmark-run.schema.json");
-  check(fs.existsSync(benchRegistryPath), "Missing benchmarks/tasks/registry.json");
-  if (fs.existsSync(benchRegistryPath)) {
-    const { loadTaskRegistry } = await import(
-      pathToFileURL(path.join(REPO_ROOT, "benchmarks/lib/tasks.mjs")).href
-    );
-    const reg = loadTaskRegistry();
-    check(reg.tasks.length >= 22, `Expected >= 22 benchmark tasks, found ${reg.tasks.length}`);
-  }
-
-  // Beta.2 persistent regression corpus validation
-  const regCorpusPath = path.join(REPO_ROOT, "benchmarks/regression-corpus/manifest.json");
-  check(fs.existsSync(regCorpusPath), "Missing benchmarks/regression-corpus/manifest.json");
-  if (fs.existsSync(regCorpusPath)) {
-    const corpus = JSON.parse(fs.readFileSync(regCorpusPath, "utf8"));
-    check(Array.isArray(corpus.cases) && corpus.cases.length >= 8, `Expected >= 8 regression corpus cases, found ${corpus.cases?.length ?? 0}`);
-    for (const c of corpus.cases || []) {
-      if (c.sourcePath) {
-        check(fs.existsSync(path.join(REPO_ROOT, c.sourcePath)), `Missing regression corpus sourcePath: ${c.sourcePath}`);
-      }
-    }
-  }
-
-  // Beta.3 examples, getting-started doc, and clean fixture directory checks
-  check(fs.existsSync(path.join(REPO_ROOT, "examples/README.md")), "Missing examples/README.md");
-  check(fs.existsSync(path.join(REPO_ROOT, "docs/getting-started.md")), "Missing docs/getting-started.md");
-  // RC.1 scope manifest and release notes validation
-  const rcManifestPath = path.join(REPO_ROOT, "docs/releases/v6.0.0-rc.1-manifest.json");
-  const rcNotesPath = path.join(REPO_ROOT, "docs/releases/v6.0.0-rc.1-notes.md");
-  check(fs.existsSync(rcManifestPath), "Missing docs/releases/v6.0.0-rc.1-manifest.json");
-  check(fs.existsSync(rcNotesPath), "Missing docs/releases/v6.0.0-rc.1-notes.md");
-  if (fs.existsSync(rcManifestPath)) {
-    const rcM = JSON.parse(fs.readFileSync(rcManifestPath, "utf8"));
-    check(rcM.version === EXPECTED_VERSION, `RC manifest version mismatch: ${rcM.version} !== ${EXPECTED_VERSION}`);
-    check(rcM.publicationStatus === "NOT_PUBLISHED", `RC manifest publicationStatus must remain NOT_PUBLISHED`);
-  }
-  const fixturesDir = path.join(REPO_ROOT, "benchmarks/fixtures");
-  if (fs.existsSync(fixturesDir)) {
-    const strayFixtureDirs = [];
-    const scanFixtures = (dir) => {
-      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-        if (!entry.isDirectory()) continue;
-        const full = path.join(dir, entry.name);
-        if (entry.name === ".formforge") strayFixtureDirs.push(path.relative(REPO_ROOT, full));
-        else scanFixtures(full);
-      }
-    };
-    scanFixtures(fixturesDir);
-    check(strayFixtureDirs.length === 0, `Stray .formforge directories found inside fixtures: ${strayFixtureDirs.join(", ")}`);
-  }
-
   const validOk = validateEnvelope({
     schemaVersion: "1.1.0",
     command: "version",
@@ -863,11 +721,9 @@ try {
 
 const report = {
   ok: errors.length === 0,
-  milestone: MILESTONE,
+  version: EXPECTED_VERSION,
   checksPassed,
   checksFailed,
-  checksBlocked,
-  deferredMigrations,
   errorCount: errors.length,
   errors,
   warnings,

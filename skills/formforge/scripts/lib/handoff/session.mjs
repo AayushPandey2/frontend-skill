@@ -1,7 +1,7 @@
 /**
  * Durable execution state, checkpointing, 9-step context recovery,
  * task-specific context reconstruction, completion, and sealing for
- * Formforge v6.0.0-alpha.7.
+ * Formforge.
  *
  * - Zero third-party dependencies (Node.js >=18.18.0 built-ins + lib/core/* only).
  * - Filesystem persistence under <project>/.formforge/handoff/.
@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { randomBytes } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { EXIT_CODES, FormforgeError, badArgs } from "../core/errors.mjs";
+import { EXIT_CODES, FormforgeError } from "../core/errors.mjs";
 import {
   hashBufferSha256,
   hashFileSha256,
@@ -177,7 +177,7 @@ export function captureWorkspaceSnapshot(projectRoot, scopedFiles = []) {
 }
 
 /**
- * Strictly read-only inspection of incomplete alpha.6 patch transactions under
+ * Strictly read-only inspection of incomplete patch transactions under
  * `<project>/.formforge/checkpoints/` without importing recovery.mjs (acyclic graph).
  */
 function inspectIncompleteTransactionRecords(projectRoot) {

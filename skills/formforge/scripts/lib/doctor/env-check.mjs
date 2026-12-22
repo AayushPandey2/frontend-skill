@@ -1,5 +1,5 @@
 /**
- * Formforge v6.0.0-alpha.4 Environment Detection & Host Compatibility (`ff doctor`).
+ * Formforge Environment Detection & Host Compatibility (`ff doctor`).
  *
  * - Zero third-party runtime dependencies (Node.js >=18.18.0 built-ins + lib/core/* only).
  * - Zero import-time filesystem writes and strictly read-only diagnostics.
@@ -146,7 +146,7 @@ const OPTIONAL_PACKAGES = Object.freeze([
 
 const OPTIONAL_BINARIES = Object.freeze(["cwebp", "avifenc"]);
 
-const ALPHA6_COMMAND_AVAILABILITY = Object.freeze({
+const COMMAND_AVAILABILITY = Object.freeze({
   doctor: "IMPLEMENTED",
   route: "IMPLEMENTED",
   extract: "IMPLEMENTED",
@@ -158,7 +158,7 @@ const ALPHA6_COMMAND_AVAILABILITY = Object.freeze({
   handoff: "IMPLEMENTED",
 });
 
-const ALPHA6_COMMAND_OPERATIONS = Object.freeze({
+const COMMAND_OPERATIONS = Object.freeze({
   verify: Object.freeze({
     inspect: "IMPLEMENTED",
     experiment: "IMPLEMENTED",
@@ -183,7 +183,6 @@ const ALPHA6_COMMAND_OPERATIONS = Object.freeze({
     done: "IMPLEMENTED",
     seal: "IMPLEMENTED",
   }),
-  plannedMilestoneForUnavailableOps: null,
 });
 
 const MAX_PATH_DIRS = 64;
@@ -447,7 +446,7 @@ function probePlaywrightCache(env, platform) {
 
 /**
  * Bounded browser capability detection.
- * Never downloads browsers, never launches a browser in alpha.2 (launchVerified is always false).
+ * Never downloads browsers, never launches a browser by default (launchVerified is always false).
  * @param {{ env?: Record<string, string | undefined>, platform?: string, providersPolicy?: Record<string, any> | null, warnings?: string[] }} [params]
  */
 export function detectBrowser({
@@ -1307,11 +1306,10 @@ export async function runDoctor({
     hostProvider,
     hostCapabilities,
     network,
-    commands: { ...ALPHA6_COMMAND_AVAILABILITY },
+    commands: { ...COMMAND_AVAILABILITY },
     commandOperations: {
-      verify: { ...ALPHA6_COMMAND_OPERATIONS.verify },
-      handoff: { ...ALPHA6_COMMAND_OPERATIONS.handoff },
-      plannedMilestoneForUnavailableOps: ALPHA6_COMMAND_OPERATIONS.plannedMilestoneForUnavailableOps,
+      verify: { ...COMMAND_OPERATIONS.verify },
+      handoff: { ...COMMAND_OPERATIONS.handoff },
     },
     warnings,
   };

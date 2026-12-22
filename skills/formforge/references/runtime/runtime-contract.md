@@ -1,4 +1,4 @@
-# Runtime Contract (`v6.0.0-rc.1`)
+# Runtime Contract
 
 Formforge is a portable, zero-dependency Node.js (`>=18.18.0`) CLI and skill bundle rooted at `skills/formforge/`.
 
@@ -16,7 +16,7 @@ Formforge is a portable, zero-dependency Node.js (`>=18.18.0`) CLI and skill bun
 - `3` — Blocked: missing/corrupt session state, incompatible schema version, lock contention, active/uncertain locks, workspace drift requiring confirmation, mandatory runtime prerequisite failure, skill immutability violation (`SKILL_IMMUTABILITY_VIOLATION`), symlink escape (`PATH_OUTSIDE_PROJECT`), or protected existing file (`EXISTING_FILE_PROTECTED`).
 - `4` — Unexpected internal error (`INTERNAL_ERROR`).
 
-## Milestone Command Availability (`v6.0.0-rc.1`)
+## Command Availability
 
 All 9 top-level commands are `IMPLEMENTED`:
 - `doctor`, `route`, `extract`, `direction` (`compose|validate|diverge`), `tokens` (`generate|verify`), `discover` (`list|get|search`), `assets` (`audit`), `verify` (`--inspect`, `--experiment`, `--contact-sheet`, `--export-patch`, `--sarif`).

@@ -1,5 +1,5 @@
 /**
- * Objective copy hygiene linter for Formforge v6.0.0-alpha.5 (`ff verify`).
+ * Objective copy hygiene linter for Formforge (`ff verify`).
  *
  * - Detects Lorem ipsum, unresolved template expressions (`{{...}}`, `${...}`,
  *   `[INSERT ...]`, `TODO:` / `FIXME:`), empty interactive/CTA labels, and missing
