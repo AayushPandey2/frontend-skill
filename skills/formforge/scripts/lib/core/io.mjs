@@ -96,7 +96,7 @@ export function hashFileSha256(filePath) {
 }
 
 /**
- * Legacy v5 export: Read a UTF-8 text file.
+ * Compatibility export: Read a UTF-8 text file.
  * @param {string} filePath
  * @returns {string}
  */
@@ -228,7 +228,7 @@ export function writeJsonAtomic(filePath, data, options = {}) {
 }
 
 /**
- * Legacy v5 export: Atomically write text, Buffer, or JSON-serializable content.
+ * Compatibility export: Atomically write text, Buffer, or JSON-serializable content.
  * @param {string} filePath
  * @param {string | Buffer | unknown} content
  * @param {{ projectDir?: string | null, allowSkillMutation?: boolean }} [options]
@@ -268,7 +268,7 @@ export function writeAtomic(filePath, content, options = {}) {
 }
 
 /**
- * Legacy v5 export: Append a JSONL record to a file.
+ * Compatibility export: Append a JSONL record to a file.
  * @param {string} filePath
  * @param {unknown} record
  * @param {{ projectDir?: string | null, allowSkillMutation?: boolean }} [options]
@@ -282,7 +282,7 @@ export function appendJsonl(filePath, record, options = {}) {
 }
 
 /**
- * Legacy v5 export: Ensure a directory exists recursively.
+ * Compatibility export: Ensure a directory exists recursively.
  * @param {string} dirPath
  * @param {{ projectDir?: string | null, allowSkillMutation?: boolean }} [options]
  * @returns {string}

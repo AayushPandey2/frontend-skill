@@ -31,7 +31,7 @@ Classify every hero or canvas background explicitly before sourcing imagery; **n
 
 ## Advisory Palette Compatibility
 
-- Reuse Formforge's alpha.3 OKLCH math (`scripts/lib/tokens/oklch.mjs`) to evaluate hue distance, lightness separation, and chroma harmony between sampled or declared background colors and semantic foreground tokens.
+- Reuse Formforge's OKLCH math (`scripts/lib/tokens/oklch.mjs`) to evaluate hue distance, lightness separation, and chroma harmony between sampled or declared background colors and semantic foreground tokens.
 - Record `paletteCompatibility` with `status: "ADVISORY"`, `surfacePolarity` (`LIGHT`, `DARK`, `MIXED`, or `UNKNOWN`), concrete `observations`, and `requiresVisualReview: true`. Never treat automated palette math as a substitute for inspecting real text legibility over photography or gradients (scrims, local luminance shifts, and edges require visual review).
 
 ## Bundled Fonts, Role Flexibility & Loading Strategy
@@ -57,7 +57,7 @@ Classify every hero or canvas background explicitly before sourcing imagery; **n
 - Synthesize themes directly from the domain, Brand Spine, 8 design dimensions, surface polarity, typography roles, and background class — **never** select from cliché preset labels (`dark-modern`, `premium-purple`, `cyber-neon`, `clean-minimal`) and **never** emit a deterministic numeric "beauty score".
 - Coherence checklist before handoff:
   1. Background class serves task legibility (no gratuitous wallpaper on dense operational or reading views).
-  2. Focal-point and safe-zone crops hold across desktop, tablet, and mobile viewports.
+  2. Focal-point and safe-zone crops hold across desktop, tablet, and mobile viewports (verify via `--contact-sheet` + full-res inspection).
   3. Text overlays and scrims pass normative WCAG 2.2 contrast and visual review.
   4. Font licenses, subsets, fallback metrics, and bundle budgets are verified.
   5. Every section has a distinct task purpose with active, domain-authentic copy and verb-object controls ("Save changes", not "Submit").

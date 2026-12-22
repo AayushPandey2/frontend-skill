@@ -1,5 +1,5 @@
 /**
- * Creative Direction Composer, Validator, and CLI Handler for Formforge v6.0.0-alpha.3.
+ * Creative Direction Composer, Validator, and CLI Handler for Formforge.
  *
  * - Node.js >=18.18.0 ESM ONLY, zero third-party runtime dependencies.
  * - Structures, composes, validates, and resolves precedence across coding-agent supplied
@@ -82,8 +82,8 @@ const DEFAULT_ROUTER_DIMENSIONS = Object.freeze({
 });
 
 /**
- * Compatibility mapping from alpha.2 router prior vocabularies (`assets/policy/routing.json`)
- * to canonical alpha.3 `DESIGN_DIMENSIONS` enum values.
+ * Compatibility mapping from router prior vocabularies (`assets/policy/routing.json`)
+ * to canonical `DESIGN_DIMENSIONS` enum values.
  */
 const ROUTER_DIMENSION_VALUE_MAP = Object.freeze({
   density: Object.freeze({
@@ -127,16 +127,21 @@ const ROUTER_DIMENSION_VALUE_MAP = Object.freeze({
 
 /**
  * Normalize Layer 6 `routerDefaults` from `ff route` (`routing.json`) into canonical
- * alpha.3 `DESIGN_DIMENSIONS` values. Unknown or invalid values are left untouched so
+ * `DESIGN_DIMENSIONS` values. Unknown or invalid values are left untouched so
  * downstream validation still surfaces them cleanly.
  *
  * @param {unknown} rawDefaults
  * @returns {Record<string, unknown>}
  */
+const CANONICAL_DIMENSION_SET = new Set(Object.keys(DESIGN_DIMENSIONS));
+
 export function normalizeRouterDimensionDefaults(rawDefaults) {
   if (!isPlainObject(rawDefaults)) return {};
   const normalized = {};
   for (const [dimName, rawVal] of Object.entries(rawDefaults)) {
+    if (dimName === "nonBinding" || !CANONICAL_DIMENSION_SET.has(dimName)) {
+      if (dimName === "nonBinding") continue;
+    }
     const extracted = isPlainObject(rawVal) && typeof rawVal.value === "string" ? rawVal.value : rawVal;
     if (typeof extracted !== "string") {
       normalized[dimName] = extracted;
@@ -1049,6 +1054,7 @@ function buildExistingDesignProvenance(extractedDesign, projectDir) {
     try {
       const runtime = getRuntimePaths(projectDir);
       const candidates = [
+        path.join(runtime.artifacts, "extracted-design.json"),
         path.join(runtime.root, "design-inventory.json"),
         path.join(runtime.root, "extracted-design.json"),
       ];
@@ -1069,21 +1075,38 @@ function buildExistingDesignProvenance(extractedDesign, projectDir) {
 
   if (!sourceObj) return null;
 
+  const extractStringList = (arr) =>
+    Array.isArray(arr)
+      ? arr
+          .map((item) =>
+            typeof item === "string"
+              ? item
+              : isPlainObject(item) && typeof item.value === "string"
+                ? item.value
+                : null,
+          )
+          .filter((v) => typeof v === "string" && v.trim().length > 0)
+      : [];
+
   const observedColors = Array.isArray(sourceObj.observedColors)
-    ? [...sourceObj.observedColors]
-    : Array.isArray(sourceObj.colors)
-      ? [...sourceObj.colors]
-      : Array.isArray(sourceObj.palette)
-        ? [...sourceObj.palette]
-        : [];
+    ? extractStringList(sourceObj.observedColors)
+    : Array.isArray(sourceObj.colors?.observedPalette)
+      ? extractStringList(sourceObj.colors.observedPalette)
+      : Array.isArray(sourceObj.colors)
+        ? extractStringList(sourceObj.colors)
+        : Array.isArray(sourceObj.palette)
+          ? extractStringList(sourceObj.palette)
+          : [];
 
   const observedFonts = Array.isArray(sourceObj.observedFonts)
-    ? [...sourceObj.observedFonts]
-    : Array.isArray(sourceObj.fonts)
-      ? [...sourceObj.fonts]
-      : Array.isArray(sourceObj.typography?.families)
-        ? [...sourceObj.typography.families]
-        : [];
+    ? extractStringList(sourceObj.observedFonts)
+    : Array.isArray(sourceObj.typography?.fontFamilies)
+      ? extractStringList(sourceObj.typography.fontFamilies)
+      : Array.isArray(sourceObj.fonts)
+        ? extractStringList(sourceObj.fonts)
+        : Array.isArray(sourceObj.typography?.families)
+          ? extractStringList(sourceObj.typography.families)
+          : [];
 
   return {
     source: sourceLabel || "extracted-design",

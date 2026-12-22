@@ -45,7 +45,7 @@ function writeFile(root, relPath, content) {
   return full;
 }
 
-describe("Formforge v6.0.0-alpha.2 Design Extraction (lib/extract/design-doc.mjs)", () => {
+describe("Formforge Design Extraction (lib/extract/design-doc.mjs)", () => {
   it("extracts conventional CSS, @font-face, shadows, spacing counts, motion, prefers-reduced-motion, and exact 1-based line numbers", async () => {
     const tmp = makeTempProject("ff-extract-css-");
     try {

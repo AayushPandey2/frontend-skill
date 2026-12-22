@@ -1,5 +1,5 @@
 /**
- * Strict, zero-dependency CLI argument parser for Formforge v6.0.0-alpha.1.
+ * Strict, zero-dependency CLI argument parser for Formforge.
  *
  * Supports:
  * - --flag value

@@ -2,14 +2,15 @@
 
 Formforge includes and adapts open-source mechanisms and assets under permissive licenses.
 
-## Runtime Dependencies & Standards
-- **Playwright** (`playwright`, Apache-2.0, Copyright Microsoft Corporation)
-- **axe-core** (`axe-core`, MPL-2.0 runtime dependency, Deque Systems, Inc.)
-- **Ajv & ajv-formats** (`ajv`, `ajv-formats`, MIT, Evgeny Poberezkin)
-- **PostCSS** (`postcss`, MIT, Andrey Sitnik)
+## Runtime Dependencies & Optional Peer Integrations
+- **Zero mandatory runtime dependencies** (`skills/formforge/package.json` declares `"dependencies": {}`).
+- **Optional peer integrations** (never auto-installed; declared via `peerDependenciesMeta` as optional):
+  - **Playwright Core** (`playwright-core`, Apache-2.0, Copyright Microsoft Corporation)
+  - **axe-core** (`axe-core`, MPL-2.0, Deque Systems, Inc.)
 
 ## Inspected Skill & Design System References
-- **Taste Skill** (https://github.com/Leonxlnx/taste-skill, commit `952435f63acece7d2fcb4b4d3c1786c1c43603e0`, MIT License, Copyright (c) 2026 Leonxlnx): OKLab conversion math adapted in `assets/kit/primitives/shared.mjs` and inspection/choreography mechanisms adapted in `scripts/lib/`.
+- **Taste Skill** (https://github.com/Leonxlnx/taste-skill, commit `952435f63acece7d2fcb4b4d3c1786c1c43603e0`, MIT License, Copyright (c) 2026 Leonxlnx): OKLab conversion math adapted in `scripts/lib/tokens/oklch.mjs` and inspection/choreography mechanisms adapted in `scripts/lib/`.
+- **Lucide-inspired UI Icon Geometry** (`skills/formforge/assets/catalog/icons/icn-ui-core-set/`, ISC License, Copyright (c) 2026 Formforge — inspired by Lucide ISC geometry; see `provenance.json`).
 - **Impeccable** (https://github.com/pbakaus/impeccable, commit `f62fb69834780a3794a15656a1121ed51e915c05`, Apache-2.0): workflow mode routing, critique structure, and visual overlay presentation concepts.
 - **Anthropic frontend-design** (https://github.com/anthropics/skills/tree/main/skills/frontend-design, commit `c82f95bc9d46711013adb11f692bcd915f559ce0`, Apache-2.0): two-pass art direction and active-voice microcopy concepts.
 

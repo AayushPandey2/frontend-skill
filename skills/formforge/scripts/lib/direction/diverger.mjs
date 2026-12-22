@@ -1,5 +1,5 @@
 /**
- * Structural divergence evaluator and scope-aware exploration policy for Formforge v6.0.0-alpha.3.
+ * Structural divergence evaluator and scope-aware exploration policy for Formforge.
  *
  * - Node.js >=18.18.0 ESM ONLY, zero third-party runtime dependencies.
  * - Evaluates structural divergence strictly across non-color structural feature groups.

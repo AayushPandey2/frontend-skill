@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "milestone": "6.0.0-alpha.4",
+  "schemaVersion": "1.0.0",
   "verifiedAt": "2026-12-17",
   "unitConvention": "decimal-kilobytes (1 KB = 1000 bytes)",
   "maxTotalBytes": 400000,

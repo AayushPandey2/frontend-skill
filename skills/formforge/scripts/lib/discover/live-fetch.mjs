@@ -1,6 +1,6 @@
 /**
  * Opt-in live source fetching, source-registry validation, bounded caching,
- * TC-05 degradation telemetry, and `ff discover` CLI handler for Formforge v6.0.0-alpha.3.
+ * TC-05 degradation telemetry, and `ff discover` CLI handler for Formforge.
  *
  * - Node.js >=18.18.0 ESM only, zero third-party runtime dependencies.
  * - Opt-in ONLY (`--live`): never performs network I/O without `--live`.
@@ -15,6 +15,10 @@ import { hashBufferSha256, readJson, writeJsonAtomic } from "../core/io.mjs";
 import { ArgParseError, parseArgs } from "../core/args.mjs";
 import { EXIT_CODES, buildEnvelope, buildErrorEnvelope, createTimer } from "../core/contract.mjs";
 import { FormforgeError, badArgs } from "../core/errors.mjs";
+import {
+  createPrincipleRecord,
+  validatePrincipleRecord,
+} from "./principle-record.mjs";
 import {
   deduplicateCandidates,
   getLocalCatalogItem,
@@ -533,7 +537,7 @@ async function boundedFetch({ url, source, expectedFormat, timeoutMs, maxBytes, 
         redirect: "manual",
         signal: controller.signal,
         headers: {
-          "user-agent": "Formforge-Discovery/6.0.0-alpha.3",
+          "user-agent": "Formforge-Discovery/1.0.0",
           "accept": expectedFormat === "json"
             ? "application/json"
             : "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9",
@@ -1313,6 +1317,38 @@ export async function runDiscoverCommand(argv = [], opts = {}) {
         ]).slice(0, Number(parsed.options.limit));
       }
 
+      const principleRecords = mergedResults.slice(0, 5).map((item) => {
+        const record = createPrincipleRecord({
+          id: item.id,
+          title: item.title || item.id,
+          purpose: String(parsed.options.purpose || "DESIGN_PRINCIPLE"),
+          utilizationStatus: "DISCOVERED",
+          sourceId: item.sourceId || "formforge-local-catalog",
+          sourceName: item.sourceName || item.sourceTier || "local-catalog",
+          category: item.category || "patterns",
+          canonicalUrl: item.url || item.sourceUrl || null,
+          license: item.license || "MIT",
+          retrievedAt: item.retrievedAt || null,
+          retrievedMetadata: [
+            item.summary || item.description || `Discovered candidate ${item.id}`,
+          ].filter(Boolean),
+          problemSolved: item.summary || item.title || `Design pattern ${item.id}`,
+          applicableRegisters: Array.isArray(item.applicableRegisters) && item.applicableRegisters.length > 0
+            ? item.applicableRegisters
+            : ["persuasive-marketing", "operational-dense", "editorial-read", "expressive-showcase", "transactional-commerce"],
+          whenAppropriate: Array.isArray(item.whenAppropriate) && item.whenAppropriate.length > 0
+            ? item.whenAppropriate
+            : [`Matches query: ${localResult.query}`],
+          whenInappropriate: Array.isArray(item.whenInappropriate) && item.whenInappropriate.length > 0
+            ? item.whenInappropriate
+            : ["Do not copy mechanically without adapting to Brand Spine and tokens"],
+          adaptationNotes: [],
+          visualInspectionPerformed: false,
+        });
+        const v = validatePrincipleRecord(record);
+        return v.valid ? record : null;
+      }).filter(Boolean);
+
       const envelope = await buildEnvelope({
         command: "discover",
         ok: true,
@@ -1327,6 +1363,7 @@ export async function runDiscoverCommand(argv = [], opts = {}) {
           framework: localResult.framework,
           projectContext: localResult.projectContext,
           results: mergedResults,
+          principleRecords,
           telemetry,
           hostProviderHandoffs,
         },

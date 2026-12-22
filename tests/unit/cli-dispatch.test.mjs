@@ -43,7 +43,7 @@ function parseSingleEnvelope(rawStdout) {
 
 describe("CLI dispatcher (ff.mjs & scripts/formforge.mjs)", () => {
   it("exports exact CLI_VERSION, COMMAND_AVAILABILITY, and 9 planned commands in COMMAND_REGISTRY", () => {
-    assert.equal(CLI_VERSION, "6.0.0-alpha.4");
+    assert.equal(CLI_VERSION, "1.0.0");
     assert.deepEqual(COMMAND_AVAILABILITY, {
       IMPLEMENTED: "IMPLEMENTED",
       LEGACY_COMPATIBLE: "LEGACY_COMPATIBLE",
@@ -51,31 +51,25 @@ describe("CLI dispatcher (ff.mjs & scripts/formforge.mjs)", () => {
       ENVIRONMENT_BLOCKED: "ENVIRONMENT_BLOCKED",
     });
 
-    const expectedMilestones = {
-      doctor: { milestone: "v6.0.0-alpha.2", implemented: true },
-      route: { milestone: "v6.0.0-alpha.2", implemented: true },
-      extract: { milestone: "v6.0.0-alpha.2", implemented: true },
-      direction: { milestone: "v6.0.0-alpha.3", implemented: true },
-      tokens: { milestone: "v6.0.0-alpha.3", implemented: true },
-      discover: { milestone: "v6.0.0-alpha.3", implemented: true },
-      assets: { milestone: "v6.0.0-alpha.4", implemented: true },
-      verify: { milestone: "v6.0.0-alpha.5", implemented: false },
-      handoff: { milestone: "v6.0.0-alpha.6", implemented: false },
-    };
+    const expectedCommands = [
+      "doctor",
+      "route",
+      "extract",
+      "direction",
+      "tokens",
+      "discover",
+      "assets",
+      "verify",
+      "handoff",
+    ];
 
-    assert.deepEqual(Object.keys(COMMAND_REGISTRY), Object.keys(expectedMilestones));
-    for (const [name, spec] of Object.entries(expectedMilestones)) {
+    assert.deepEqual(Object.keys(COMMAND_REGISTRY), expectedCommands);
+    for (const name of expectedCommands) {
       const entry = COMMAND_REGISTRY[name];
       assert.equal(entry.name, name);
-      assert.equal(entry.plannedMilestone, spec.milestone);
       assert.equal(typeof entry.summary, "string");
-      if (spec.implemented) {
-        assert.equal(entry.availability, COMMAND_AVAILABILITY.IMPLEMENTED);
-        assert.equal(typeof entry.loader, "function");
-      } else {
-        assert.equal(entry.availability, COMMAND_AVAILABILITY.UNAVAILABLE_IN_MILESTONE);
-        assert.equal(entry.loader, null);
-      }
+      assert.equal(entry.availability, COMMAND_AVAILABILITY.IMPLEMENTED);
+      assert.equal(typeof entry.loader, "function");
     }
   });
 
@@ -98,28 +92,27 @@ describe("CLI dispatcher (ff.mjs & scripts/formforge.mjs)", () => {
     const verEnv = parseSingleEnvelope(capVer.getStdout());
     assert.equal(verEnv.ok, true);
     assert.equal(verEnv.command, "version");
-    assert.equal(verEnv.data.version, "6.0.0-alpha.4");
+    assert.equal(verEnv.data.version, "1.0.0");
   });
 
   it("supports --json=false human-readable output", async () => {
     const capHelp = createCaptureStreams();
     const helpCode = await runCli(["--help", "--json=false"], capHelp.streams);
     assert.equal(helpCode, 0);
-    assert.match(capHelp.getStdout(), /Formforge CLI v6\.0\.0-alpha\.4/);
+    assert.match(capHelp.getStdout(), /Formforge CLI/);
     assert.match(capHelp.getStdout(), /doctor/);
     assert.equal(capHelp.getStderr(), "");
 
     const capVer = createCaptureStreams();
     const verCode = await runCli(["--version", "--json=false"], capVer.streams);
     assert.equal(verCode, 0);
-    assert.match(capVer.getStdout(), /6\.0\.0-alpha\.4/);
+    assert.match(capVer.getStdout(), /1\.0\.0/);
 
     const capErr = createCaptureStreams();
-    const errCode = await runCli(["verify", "--json=false"], capErr.streams);
+    const errCode = await runCli(["handoff", "status", "--project", os.tmpdir(), "--json=false"], capErr.streams);
     assert.equal(errCode, 3);
     assert.equal(capErr.getStdout(), "");
-    assert.match(capErr.getStderr(), /NOT_IMPLEMENTED_IN_MILESTONE/);
-    assert.match(capErr.getStderr(), /v6\.0\.0-alpha\.5/);
+    assert.match(capErr.getStderr(), /MISSING_SESSION/);
   });
 
   it("returns BAD_ARGS (exitCode 2) for unknown commands and invalid flags", async () => {
@@ -134,21 +127,16 @@ describe("CLI dispatcher (ff.mjs & scripts/formforge.mjs)", () => {
     }
   });
 
-  it("returns NOT_IMPLEMENTED_IN_MILESTONE (exitCode 3) for the 2 unavailable future commands", async () => {
-    for (const [name, entry] of Object.entries(COMMAND_REGISTRY)) {
-      if (entry.availability !== COMMAND_AVAILABILITY.UNAVAILABLE_IN_MILESTONE) continue;
-      const cap = createCaptureStreams();
-      const code = await runCli([name], cap.streams);
-      assert.equal(code, 3);
-      assert.equal(cap.getStderr(), "");
-      const env = parseSingleEnvelope(cap.getStdout());
-      assert.equal(env.ok, false);
-      assert.equal(env.exitCode, 3);
-      assert.equal(env.command, name);
-      assert.equal(env.data.error.code, "NOT_IMPLEMENTED_IN_MILESTONE");
-      assert.equal(env.data.availability, COMMAND_AVAILABILITY.UNAVAILABLE_IN_MILESTONE);
-      assert.equal(env.data.plannedMilestone, entry.plannedMilestone);
-    }
+  it("returns MISSING_SESSION (exitCode 3) for handoff status without an active session", async () => {
+    const cap = createCaptureStreams();
+    const code = await runCli(["handoff", "status", "--project", os.tmpdir()], cap.streams);
+    assert.equal(code, 3);
+    assert.equal(cap.getStderr(), "");
+    const env = parseSingleEnvelope(cap.getStdout());
+    assert.equal(env.ok, false);
+    assert.equal(env.exitCode, 3);
+    assert.equal(env.command, "handoff");
+    assert.equal(env.data.error.code, "MISSING_SESSION");
   });
 
   it("executes cleanly as a subprocess via ff.mjs, symlinked ff.mjs, and scripts/formforge.mjs", (t) => {
@@ -156,15 +144,14 @@ describe("CLI dispatcher (ff.mjs & scripts/formforge.mjs)", () => {
     assert.equal(direct.status, 0);
     assert.equal(direct.stderr, "");
     const directEnv = parseSingleEnvelope(direct.stdout);
-    assert.equal(directEnv.data.version, "6.0.0-alpha.4");
+    assert.equal(directEnv.data.version, "1.0.0");
 
-    const forwarder = spawnSync(process.execPath, [ROOT_FORWARDER, "verify"], { encoding: "utf8" });
+    const forwarder = spawnSync(process.execPath, [ROOT_FORWARDER, "handoff", "status", "--project", os.tmpdir()], { encoding: "utf8" });
     assert.equal(forwarder.status, 3);
     assert.equal(forwarder.stderr, "");
     const forwarderEnv = parseSingleEnvelope(forwarder.stdout);
-    assert.equal(forwarderEnv.command, "verify");
-    assert.equal(forwarderEnv.data.error.code, "NOT_IMPLEMENTED_IN_MILESTONE");
-    assert.equal(forwarderEnv.data.plannedMilestone, "v6.0.0-alpha.5");
+    assert.equal(forwarderEnv.command, "handoff");
+    assert.equal(forwarderEnv.data.error.code, "MISSING_SESSION");
 
     // Verify symlink execution guard via fs.realpathSync
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ff-symlink-"));
@@ -174,12 +161,12 @@ describe("CLI dispatcher (ff.mjs & scripts/formforge.mjs)", () => {
     const viaLink = spawnSync(process.execPath, [linkPath, "--version"], { encoding: "utf8" });
     assert.equal(viaLink.status, 0);
     const linkEnv = parseSingleEnvelope(viaLink.stdout);
-    assert.equal(linkEnv.data.version, "6.0.0-alpha.4");
+    assert.equal(linkEnv.data.version, "1.0.0");
 
     // Verify importing ff.mjs does NOT execute CLI
     const importCheck = spawnSync(
       process.execPath,
-      ["--input-type=module", "-e", `import { CLI_VERSION } from ${JSON.stringify(FF_BIN)}; if (CLI_VERSION !== "6.0.0-alpha.4") process.exit(9);`],
+      ["--input-type=module", "-e", `import { CLI_VERSION } from ${JSON.stringify(FF_BIN)}; if (CLI_VERSION !== "1.0.0") process.exit(9);`],
       { encoding: "utf8" },
     );
     assert.equal(importCheck.status, 0);

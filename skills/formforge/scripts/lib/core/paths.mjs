@@ -72,6 +72,12 @@ function canonicalizeInternal(absPath, depth) {
           : resolvedLink;
         return canonicalizeInternal(combined, depth + 1);
       }
+      if (err && err.code === "ELOOP") {
+        throw badArgs(`Symbolic link loop detected while resolving path: ${absPath}`, {
+          path: absPath,
+          code: "ELOOP",
+        });
+      }
       throw err;
     }
   }
@@ -201,7 +207,7 @@ export function assertWritableProjectPath(projectDir, targetPath, opts = {}) {
 }
 
 /**
- * Legacy v5 export: Resolve a target path inside a base directory and block traversal or symlink escape.
+ * Compatibility export: Resolve a target path inside a base directory and block traversal or symlink escape.
  * @param {string} baseDir
  * @param {string} targetRelOrAbs
  * @param {{ allowSymlink?: boolean, mustExist?: boolean }} [opts]
@@ -215,12 +221,9 @@ export function resolveInside(baseDir, targetRelOrAbs, opts = {}) {
   if (rel === ".." || rel.startsWith(".." + path.sep) || path.isAbsolute(rel)) {
     throw badArgs(`Path escapes configured root: ${targetRelOrAbs}`, { baseAbs, resolved });
   }
-  if (!opts.allowSymlink && fs.existsSync(resolved)) {
-    const baseReal = fs.existsSync(baseAbs) ? fs.realpathSync(baseAbs) : baseAbs;
-    const real = fs.realpathSync(resolved);
-    const realRel = path.relative(baseReal, real);
-    if (realRel === ".." || realRel.startsWith(".." + path.sep) || path.isAbsolute(realRel)) {
-      throw badArgs(`Symlink target escapes configured root: ${targetRelOrAbs}`, { baseReal, real });
+  if (!opts.allowSymlink) {
+    if (!isPathInside(baseAbs, resolved, { resolveSymlinks: true })) {
+      throw badArgs(`Symlink target escapes configured root: ${targetRelOrAbs}`, { baseAbs, resolved });
     }
   }
   if (opts.mustExist && !fs.existsSync(resolved)) {
@@ -252,8 +255,9 @@ export function projectWorkspaceDir(projectRoot) {
 }
 
 export function runDir(projectRoot, runId) {
-  if (!/^[a-zA-Z0-9._-]+$/.test(String(runId || ""))) {
+  const s = String(runId || "");
+  if (!/^[a-zA-Z0-9._-]+$/.test(s) || s === "." || s === ".." || s.includes("..")) {
     throw badArgs(`Invalid run ID: ${runId}`);
   }
-  return resolveInside(projectWorkspaceDir(projectRoot), path.join("runs", runId));
+  return resolveInside(projectWorkspaceDir(projectRoot), path.join("runs", s));
 }

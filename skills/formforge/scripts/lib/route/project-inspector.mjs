@@ -1,5 +1,5 @@
 /**
- * Read-only static project inspector for Formforge v6.0.0-alpha.2.
+ * Read-only static project inspector for Formforge.
  *
  * - Zero third-party runtime dependencies (Node.js >=18.18.0 built-ins + lib/core/* only).
  * - NEVER executes project scripts, config files, or child processes.
@@ -8,7 +8,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { resolveProjectRoot } from "../core/paths.mjs";
+import { isPathInside, resolveProjectRoot } from "../core/paths.mjs";
 
 export const DEFAULT_SCAN_LIMITS = Object.freeze({
   maxFiles: 500,
@@ -591,6 +591,7 @@ function discoverCandidateApps(rootDir, patterns) {
   const searchRoots = new Set();
 
   for (const pat of patterns) {
+    if (typeof pat !== "string") continue;
     const cleaned = pat.replace(/\/\*+$/, "").replace(/^\.\//, "").replace(/\/$/, "");
     if (!cleaned || cleaned.includes("*")) continue;
     searchRoots.add(cleaned);
@@ -605,6 +606,13 @@ function discoverCandidateApps(rootDir, patterns) {
 
   for (const baseRel of searchRoots) {
     const baseAbs = path.join(rootDir, baseRel);
+    let insideBase = false;
+    try {
+      insideBase = isPathInside(rootDir, baseAbs, { resolveSymlinks: true });
+    } catch {
+      continue;
+    }
+    if (!insideBase) continue;
     let stat;
     try {
       stat = fs.lstatSync(baseAbs);
@@ -623,6 +631,11 @@ function discoverCandidateApps(rootDir, patterns) {
     for (const entry of entries) {
       if (entry.isSymbolicLink() || !entry.isDirectory()) continue;
       if (EXCLUDED_DIR_SET.has(entry.name)) continue;
+      try {
+        if (!isPathInside(rootDir, path.join(baseAbs, entry.name), { resolveSymlinks: true })) continue;
+      } catch {
+        continue;
+      }
 
       const appAbs = path.join(baseAbs, entry.name);
       const appRel = toPosix(path.join(baseRel, entry.name));

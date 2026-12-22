@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Explicit root CLI forwarder for Formforge v6.0.0-alpha.1.
- * Delegates to skills/formforge/scripts/ff.mjs#runCli with structured error fallback.
+ * Root CLI forwarder for Formforge.
+ * Delegates all commands to skills/formforge/scripts/ff.mjs#runCli.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -22,8 +22,7 @@ function isDirectExecution() {
 
 if (isDirectExecution()) {
   try {
-    const exitCode = await runCli(process.argv.slice(2));
-    process.exitCode = exitCode;
+    process.exitCode = await runCli(process.argv.slice(2));
   } catch (err) {
     const envelope = buildErrorEnvelope({
       command: "ff",

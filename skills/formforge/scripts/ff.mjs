@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Formforge v6.0.0-alpha.4 canonical CLI dispatcher.
+ * Formforge canonical CLI dispatcher.
  *
  * - Zero third-party dependencies (Node.js >=18.18.0 built-ins only).
  * - Zero import-time filesystem writes and zero CLI execution on module import.
@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ArgParseError, parseArgs } from "./lib/core/args.mjs";
+import { FormforgeError } from "./lib/core/errors.mjs";
 import {
   EXIT_CODES,
   SCHEMA_VERSION,
@@ -18,7 +19,32 @@ import {
 } from "./lib/core/contract.mjs";
 import { validateEnvelope } from "./lib/core/schema.mjs";
 
-export const CLI_VERSION = "6.0.0-alpha.4";
+export const CLI_VERSION = "1.0.0";
+
+const SUBCOMMAND_LISTS = Object.freeze({
+  direction: ["compose", "validate", "diverge"],
+  tokens: ["generate", "verify"],
+  discover: ["list", "get", "search"],
+  assets: ["audit"],
+  handoff: [
+    "init",
+    "status",
+    "checkpoint",
+    "resume",
+    "enqueue",
+    "resolve",
+    "evaluate",
+    "budget",
+    "stop",
+    "done",
+    "seal",
+    "apply-patch",
+    "lock",
+    "unlock",
+    "protect",
+    "rollback",
+  ],
+});
 
 export const COMMAND_AVAILABILITY = Object.freeze({
   IMPLEMENTED: "IMPLEMENTED",
@@ -28,34 +54,30 @@ export const COMMAND_AVAILABILITY = Object.freeze({
 });
 
 /**
- * Exact 9 planned Formforge v6 commands with milestone availability metadata.
+ * Exact 9 Formforge commands.
  */
 export const COMMAND_REGISTRY = Object.freeze({
   doctor: Object.freeze({
     name: "doctor",
     availability: COMMAND_AVAILABILITY.IMPLEMENTED,
-    plannedMilestone: "v6.0.0-alpha.2",
     summary: "Run environment, toolchain, and project readiness diagnostics.",
     loader: () => import("./lib/doctor/env-check.mjs").then((m) => m.runDoctorCommand),
   }),
   route: Object.freeze({
     name: "route",
     availability: COMMAND_AVAILABILITY.IMPLEMENTED,
-    plannedMilestone: "v6.0.0-alpha.2",
     summary: "Classify workflow mode, surface register, budget, and progressive L2 reads.",
     loader: () => import("./lib/route/classifier.mjs").then((m) => m.runRouteCommand),
   }),
   extract: Object.freeze({
     name: "extract",
     availability: COMMAND_AVAILABILITY.IMPLEMENTED,
-    plannedMilestone: "v6.0.0-alpha.2",
     summary: "Statically extract existing project tokens, typography, and component inventory.",
     loader: () => import("./lib/extract/design-doc.mjs").then((m) => m.runExtractCommand),
   }),
   direction: Object.freeze({
     name: "direction",
     availability: COMMAND_AVAILABILITY.IMPLEMENTED,
-    plannedMilestone: "v6.0.0-alpha.3",
     summary: "Compose, validate, and evaluate structural divergence for design directions (compose|validate|diverge).",
     subcommands: Object.freeze(["compose", "validate", "diverge"]),
     loader: () => import("./lib/direction/composer.mjs").then((m) => m.runDirectionCommand),
@@ -63,7 +85,6 @@ export const COMMAND_REGISTRY = Object.freeze({
   tokens: Object.freeze({
     name: "tokens",
     availability: COMMAND_AVAILABILITY.IMPLEMENTED,
-    plannedMilestone: "v6.0.0-alpha.3",
     summary: "Generate OKLCH/DTCG/CSS/Tailwind v4 tokens and verify WCAG/APCA contrast (generate|verify).",
     subcommands: Object.freeze(["generate", "verify"]),
     loader: () => import("./lib/tokens/dtcg.mjs").then((m) => m.runTokensCommand),
@@ -71,7 +92,6 @@ export const COMMAND_REGISTRY = Object.freeze({
   discover: Object.freeze({
     name: "discover",
     availability: COMMAND_AVAILABILITY.IMPLEMENTED,
-    plannedMilestone: "v6.0.0-alpha.3",
     summary: "Search local catalog patterns and opt-in approved live sources (list|get|search).",
     subcommands: Object.freeze(["list", "get", "search"]),
     loader: () => import("./lib/discover/live-fetch.mjs").then((m) => m.runDiscoverCommand),
@@ -79,24 +99,39 @@ export const COMMAND_REGISTRY = Object.freeze({
   assets: Object.freeze({
     name: "assets",
     availability: COMMAND_AVAILABILITY.IMPLEMENTED,
-    plannedMilestone: "v6.0.0-alpha.4",
     summary: "Audit visual manifests, binary formats, licenses, budgets, duplicates, and responsive variants (audit).",
     subcommands: Object.freeze(["audit"]),
     loader: () => import("./lib/assets/media-audit.mjs").then((m) => m.runAssetsCommand),
   }),
   verify: Object.freeze({
     name: "verify",
-    availability: COMMAND_AVAILABILITY.UNAVAILABLE_IN_MILESTONE,
-    plannedMilestone: "v6.0.0-alpha.5",
-    summary: "Run automated browser, visual, layout, and policy verification gates.",
-    loader: null,
+    availability: COMMAND_AVAILABILITY.IMPLEMENTED,
+    summary: "Run browser/static verification, live --inspect, --experiment, --contact-sheet, --export-patch, and SARIF 2.1.0.",
+    loader: () => import("./lib/verify/backend.mjs").then((m) => m.runVerifyCommand),
   }),
   handoff: Object.freeze({
     name: "handoff",
-    availability: COMMAND_AVAILABILITY.UNAVAILABLE_IN_MILESTONE,
-    plannedMilestone: "v6.0.0-alpha.6",
-    summary: "Produce final audit bundles, evidence ledgers, and engineering handoff.",
-    loader: null,
+    availability: COMMAND_AVAILABILITY.IMPLEMENTED,
+    summary: "Adaptive two-agent execution controller, convergence/budget tracking, context recovery, and transactional patch persistence.",
+    subcommands: Object.freeze([
+      "apply-patch",
+      "init",
+      "status",
+      "checkpoint",
+      "resume",
+      "enqueue",
+      "resolve",
+      "evaluate",
+      "budget",
+      "stop",
+      "done",
+      "seal",
+      "lock",
+      "unlock",
+      "protect",
+      "rollback",
+    ]),
+    loader: () => import("./lib/handoff/recovery.mjs").then((m) => m.runHandoffCommand),
   }),
 });
 
@@ -124,10 +159,7 @@ function formatHumanHelp() {
   ];
 
   for (const entry of Object.values(COMMAND_REGISTRY)) {
-    const status =
-      entry.availability === COMMAND_AVAILABILITY.IMPLEMENTED
-        ? "IMPLEMENTED"
-        : `${entry.availability} (planned: ${entry.plannedMilestone})`;
+    const status = entry.availability;
     lines.push(`  ${entry.name.padEnd(11)} ${entry.summary} [${status}]`);
   }
   return `${lines.join("\n")}\n`;
@@ -151,9 +183,12 @@ function formatHumanError(envelope) {
     envelope?.data?.reason ||
     (Array.isArray(envelope?.data?.errors) && envelope.data.errors[0]?.message) ||
     "An error occurred";
-  const milestone = envelope?.data?.plannedMilestone || err?.details?.plannedMilestone;
-  const suffix = milestone && !message.includes(milestone) ? ` (planned for ${milestone})` : "";
-  return `[${code}] ${message}${suffix}\n`;
+  const cmd = envelope?.command;
+  const hint =
+    code === "BAD_ARGS" && cmd && Object.prototype.hasOwnProperty.call(COMMAND_REGISTRY, cmd)
+      ? `\nHint: Run "ff ${cmd} --help --json=false" for usage and examples.`
+      : "";
+  return `[${code}] ${message}${hint}\n`;
 }
 
 /**
@@ -177,9 +212,25 @@ function formatHumanCommandResult(commandName, envelope) {
       `Node.js: ${data.runtime?.nodeVersion || process.version} (${nodeStatus})`,
       `Skill bundle: ${skillStatus}`,
     ];
+    if (data.browser && typeof data.browser === "object") {
+      const bStatus = data.browser.status || "UNKNOWN";
+      const bDetail = data.browser.executablePath
+        ? `${bStatus} (${data.browser.executablePath})`
+        : bStatus === "NOT_FOUND"
+          ? `${bStatus} — set CHROME_PATH or run "npx playwright install chromium"`
+          : bStatus;
+      lines.push(`Browser: ${bDetail}`);
+    }
+    const pkgs = data.optionalDependencies?.packages;
+    if (pkgs && typeof pkgs === "object") {
+      const pw = pkgs["playwright-core"]?.status || pkgs.playwright?.status || "NOT_FOUND";
+      const axe = pkgs["axe-core"]?.status || "NOT_FOUND";
+      lines.push(`Optional Peers: playwright-core=${pw}, axe-core=${axe}`);
+    }
     if (envelope.warnings?.length) {
       lines.push(`Warnings (${envelope.warnings.length}): ${envelope.warnings.join("; ")}`);
     }
+    lines.push('Next: ff route --intent "<request>" --project <dir>');
     return `${lines.join("\n")}\n`;
   }
 
@@ -275,6 +326,107 @@ function formatHumanCommandResult(commandName, envelope) {
     if (envelope.offloaded && envelope.artifactPath) {
       lines.push(`Artifact: ${envelope.artifactPath}`);
     }
+    return `${lines.join("\n")}\n`;
+  }
+
+  if (commandName === "verify") {
+    if (data.mode === "inspect") {
+      const lines = [
+        `Formforge Verify:inspect — Tier: ${data.verificationTier || "unknown"}`,
+        `Inspection: ${data.inspectionId || "unknown"} | Route: ${data.route || "/"} | Issues: ${data.diagnosticIssues?.length ?? data.diagnosticIssueCount ?? 0}`,
+      ];
+      if (data.artifactPath) lines.push(`Artifact: ${data.artifactPath}`);
+      return `${lines.join("\n")}\n`;
+    }
+    if (data.mode === "experiment") {
+      const lines = [
+        `Formforge Verify:experiment — Tier: ${data.verificationTier || "unknown"}`,
+        `Experiment: ${data.experimentId || "unknown"} | Revert Clean: ${Boolean(data.revertAllClean)} | Status: ${data.sessionStatus || "UNKNOWN"}`,
+      ];
+      if (data.contactSheetPath) lines.push(`Contact Sheet: ${data.contactSheetPath}`);
+      if (data.experimentArtifactPath) lines.push(`Artifact: ${data.experimentArtifactPath}`);
+      if (data.patchProposalPath) lines.push(`Patch Proposal (${data.patchability}): ${data.patchProposalPath}`);
+      return `${lines.join("\n")}\n`;
+    }
+    if (data.mode === "contact-sheet") {
+      const lines = [
+        `Formforge Verify:contact-sheet — Tier: ${data.verificationTier || "unknown"}`,
+        `Contact Sheet: ${data.contactSheetPath || "none"} | Rows: ${data.rowCount ?? 0} | Cells: ${data.cellCount ?? 0}`,
+      ];
+      return `${lines.join("\n")}\n`;
+    }
+    const cov = data.coverage || {};
+    const counts = data.issueCounts || {
+      total: Array.isArray(data.issues) ? data.issues.length : 0,
+      confirmed: Array.isArray(data.issues) ? data.issues.filter((i) => i.status === "CONFIRMED").length : 0,
+    };
+    const lines = [
+      `Formforge Verify — Tier: ${data.verificationTier || "unknown"}`,
+      `Result: ${envelope.ok ? "PASS" : "FAIL"} | Issues: ${counts.total ?? 0} (${counts.confirmed ?? 0} confirmed) | Routes Tested: ${cov.routesTestedCount ?? (data.routesTested?.length || 0)}`,
+    ];
+    const shotCount =
+      typeof data.screenshotCount === "number"
+        ? data.screenshotCount
+        : Array.isArray(data.screenshots)
+          ? data.screenshots.length
+          : null;
+    if (shotCount !== null) {
+      lines.push(`Screenshots: ${shotCount}`);
+    }
+    if (Array.isArray(data.limitations) && data.limitations.length > 0) {
+      lines.push(`Limitations / Unverified (${data.limitations.length}): ${data.limitations.slice(0, 3).join(" | ")}`);
+    }
+    if (data.sarifPath) {
+      lines.push(`SARIF: ${data.sarifPath}`);
+    }
+    if (envelope.offloaded && envelope.artifactPath) {
+      lines.push(`Artifact: ${envelope.artifactPath}`);
+    }
+    return `${lines.join("\n")}\n`;
+  }
+
+  if (commandName === "handoff") {
+    const sub = data.subcommand || "unknown";
+    if (sub === "apply-patch") {
+      const lines = [
+        `Formforge Handoff:${sub} (v${CLI_VERSION})`,
+        `Status: ${data.status || (envelope.ok ? "COMMITTED" : "FAILED")} | Transaction: ${data.transactionId || "none"} | Mutated: ${Boolean(data.mutated)}`,
+      ];
+      if (data.checkpointDir) lines.push(`Checkpoint: ${data.checkpointDir}`);
+      return `${lines.join("\n")}\n`;
+    }
+    const lines = [`Formforge Handoff:${sub} (v${CLI_VERSION})`];
+    if (data.taskId) lines.push(`Task: ${data.taskId} | State: ${data.state || "unknown"} | Mode: ${data.executionMode || "unknown"}`);
+    if (data.decision) lines.push(`Decision: ${data.decision} -> ${data.recommendedNextState || data.state || "unknown"}`);
+    if (data.status && !data.decision) lines.push(`Status: ${data.status}${data.code ? ` (${data.code})` : ""}`);
+    if (["status", "done", "seal", "resume"].includes(sub)) {
+      const openCount = data.issueSummary?.openCount ?? data.openIssues?.length ?? (Array.isArray(data.issues) ? data.issues.filter((i) => i.status !== "VERIFIED_RESOLVED").length : null);
+      const resolvedCount = data.issueSummary?.resolvedCount ?? data.resolvedIssues?.length ?? (Array.isArray(data.issues) ? data.issues.filter((i) => i.status === "VERIFIED_RESOLVED").length : null);
+      if (openCount !== null || resolvedCount !== null) {
+        lines.push(`Issues: ${openCount ?? 0} open, ${resolvedCount ?? 0} resolved`);
+      }
+      if (Array.isArray(data.scopedFiles) && data.scopedFiles.length > 0) {
+        const preview = data.scopedFiles.slice(0, 5).join(", ");
+        const extra = data.scopedFiles.length > 5 ? ` (+${data.scopedFiles.length - 5} more)` : "";
+        lines.push(`Scoped Files (${data.scopedFiles.length}): ${preview}${extra}`);
+      }
+      const unavail = [];
+      const measured = data.budget?.measured || data.resourceReport?.measuredConsumption;
+      if (measured && typeof measured === "object") {
+        for (const [k, v] of Object.entries(measured)) {
+          if (v === "UNAVAILABLE" || v === null) unavail.push(k);
+        }
+      }
+      if (unavail.length > 0) {
+        lines.push(`Unavailable Metrics: ${unavail.join(", ")}`);
+      }
+      if (data.nextAction || data.recommendedNextAction) {
+        lines.push(`Next Action: ${data.nextAction || data.recommendedNextAction}`);
+      }
+    }
+    if (data.checkpointId) lines.push(`Checkpoint: ${data.checkpointId}`);
+    if (data.sealPath) lines.push(`Seal: ${data.sealPath}`);
+    if (data.stopReason) lines.push(`Stop Reason: ${data.stopReason}`);
     return `${lines.join("\n")}\n`;
   }
 
@@ -422,7 +574,6 @@ export async function runCli(argv = [], ioStreams = {}) {
         data: {
           version: CLI_VERSION,
           schemaVersion: SCHEMA_VERSION,
-          milestone: `v${CLI_VERSION}`,
           nodeVersion: process.version,
         },
       });
@@ -439,7 +590,6 @@ export async function runCli(argv = [], ioStreams = {}) {
       const commands = Object.values(COMMAND_REGISTRY).map((entry) => ({
         name: entry.name,
         availability: entry.availability,
-        plannedMilestone: entry.plannedMilestone,
         summary: entry.summary,
         ...(entry.subcommands ? { subcommands: [...entry.subcommands] } : {}),
       }));
@@ -482,23 +632,21 @@ export async function runCli(argv = [], ioStreams = {}) {
 
     const entry = COMMAND_REGISTRY[command];
 
-    // Command unavailable in current alpha.4 milestone
+    // Command unavailable
     if (entry.availability === COMMAND_AVAILABILITY.UNAVAILABLE_IN_MILESTONE) {
       const envelope = buildErrorEnvelope({
         command: entry.name,
         code: "NOT_IMPLEMENTED_IN_MILESTONE",
-        message: `Command "${entry.name}" is not implemented in Formforge v${CLI_VERSION} (planned for ${entry.plannedMilestone}).`,
+        message: `Command "${entry.name}" is not implemented in Formforge.`,
         exitCode: EXIT_CODES.BLOCKED,
         durationMs: timer.elapsedMs(),
         details: {
           command: entry.name,
           availability: entry.availability,
-          plannedMilestone: entry.plannedMilestone,
           helpRequested: trailingHelp,
         },
       });
       envelope.data.availability = entry.availability;
-      envelope.data.plannedMilestone = entry.plannedMilestone;
       return emitOutput(envelope, { jsonMode, stdout, stderr });
     }
 
@@ -513,11 +661,9 @@ export async function runCli(argv = [], ioStreams = {}) {
         details: {
           command: entry.name,
           availability: entry.availability,
-          plannedMilestone: entry.plannedMilestone,
         },
       });
       envelope.data.availability = entry.availability;
-      envelope.data.plannedMilestone = entry.plannedMilestone;
       return emitOutput(envelope, { jsonMode, stdout, stderr });
     }
 
@@ -527,37 +673,98 @@ export async function runCli(argv = [], ioStreams = {}) {
         doctor: {
           usage: "ff doctor [--project <dir>] [--check-loopback] [--json]",
           options: ["--project <dir>", "--check-loopback", "--json"],
+          examples: [
+            "ff doctor --project . --json=false",
+            "ff doctor --check-loopback --json",
+          ],
         },
         route: {
           usage: "ff route --intent \"<request>\" [--project <dir>] [--json]",
           options: ["--intent <text>", "--project <dir>", "--json"],
+          examples: [
+            'ff route --intent "Build a SaaS landing page" --project . --json=false',
+            'ff route --intent "Fix button padding" --project .',
+          ],
         },
         extract: {
           usage: "ff extract --project <dir> [--out <path>] [--overwrite] [--json]",
           options: ["--project <dir>", "--out <path>", "--overwrite", "--json"],
+          examples: [
+            "ff extract --project . --json=false",
+            "ff extract --project ./app --overwrite",
+          ],
         },
         direction: {
           usage: "ff direction <compose|validate|diverge> --input <file> [--project <dir>] [--scope <scope>] [--budget <standard|tight>] [--out <file>] [--json]",
-          subcommands: ["compose", "validate", "diverge"],
+          subcommands: SUBCOMMAND_LISTS.direction,
           options: ["--input <file>", "--project <dir>", "--scope <scope>", "--budget <standard|tight>", "--out <file>", "--json"],
+          examples: [
+            "ff direction validate --input .formforge/design-direction.json --project .",
+            "ff direction compose --input brief.json --scope greenfield --project .",
+          ],
         },
         tokens: {
           usage: "ff tokens <generate|verify> [--seed <hex> | --input <file>] [--project <dir>] [--format <css|dtcg|tailwind-v4|all>] [--theme <both|light|dark>] [--preserve-brand] [--target-level <AA|AAA>] [--json]",
-          subcommands: ["generate", "verify"],
+          subcommands: SUBCOMMAND_LISTS.tokens,
           options: ["--seed <hex>", "--input <file>", "--project <dir>", "--format <css|dtcg|tailwind-v4|all>", "--theme <both|light|dark>", "--preserve-brand", "--name <prefix>", "--out <dir>", "--direction <file>", "--target-level <AA|AAA>", "--json"],
+          examples: [
+            'ff tokens generate --seed "#2563eb" --project . --format all --json=false',
+            "ff tokens verify --input .formforge/generated-tokens/tokens.dtcg.json --target-level AA",
+          ],
         },
         discover: {
           usage: "ff discover <list|get|search> [--query \"<query>\" | --id <id>] [--project <dir>] [--live] [--mode <register>] [--purpose <purpose>] [--framework <fw>] [--cache-ttl <days>] [--limit <n>] [--json]",
-          subcommands: ["list", "get", "search"],
+          subcommands: SUBCOMMAND_LISTS.discover,
           options: ["--query <text>", "--id <id>", "--project <dir>", "--live", "--category <cat>", "--mode <register>", "--purpose <purpose>", "--framework <fw>", "--cache-ttl <days>", "--limit <n>", "--json"],
+          examples: [
+            'ff discover search --query "pricing" --project . --json=false',
+            "ff discover list --category hero --limit 5",
+          ],
         },
         assets: {
           usage: "ff assets <audit> --manifest <path> [--project <dir>] [--json]",
-          subcommands: ["audit"],
+          subcommands: SUBCOMMAND_LISTS.assets,
           options: ["--manifest <path>", "--project <dir>", "--json"],
+          examples: [
+            "ff assets audit --manifest visual-manifest.json --project . --json=false",
+          ],
+        },
+        verify: {
+          usage: "ff verify [--url <url> | --dir <dir> | --static-only] [--inspect [--target <sel>] [--overlays]] [--experiment <file> [--selection <file>] [--export-patch <id>]] [--contact-sheet] [--project <dir>] [--direction <file>] [--manifest <file>] [--routes <list>] [--max-routes <n>] [--settle-timeout-ms <ms>] [--full-matrix] [--sarif] [--cdp-url <ws>] [--json]",
+          options: ["--url <url>", "--dir <dir>", "--project <dir>", "--inspect", "--target <selector>", "--overlays", "--experiment <file>", "--contact-sheet", "--export-patch <variantId>", "--selection <file>", "--direction <file>", "--manifest <file>", "--routes <list>", "--max-routes <n>", "--settle-timeout-ms <ms>", "--full-matrix", "--static-only", "--sarif", "--cdp-url <ws>", "--backend <auto|playwright|cdp>", "--screenshots", "--json"],
+          examples: [
+            "ff verify --static-only --project . --json=false",
+            "ff verify --url http://127.0.0.1:4173 --project . --full-matrix --sarif",
+          ],
+        },
+        handoff: {
+          usage: "ff handoff <init|status|checkpoint|resume|enqueue|resolve|evaluate|budget|stop|done|seal|apply-patch|lock|unlock|protect|rollback> [options] [--project <dir>] [--json]",
+          subcommands: SUBCOMMAND_LISTS.handoff,
+          options: [
+            "--project <dir>",
+            "--task-id <id>",
+            "--issue-id <id>",
+            "--intent <text>",
+            "--scope <scope>",
+            "--budget <profile>",
+            "--input <file>",
+            "--actor <builder|critic>",
+            "--execution-mode <mode>",
+            "--checkpoint <id>",
+            "--acknowledge-drift",
+            "--record <file>",
+            "--reallocate <file>",
+            "--url <url>",
+            "--dir <dir>",
+            "--json",
+          ],
+          examples: [
+            'ff handoff init --intent "Redesign hero" --project . --json=false',
+            "ff handoff status --project . --json=false",
+          ],
         },
       };
-      const meta = usageMap[entry.name] || { usage: `ff ${entry.name} [options]`, options: ["--json"] };
+      const meta = usageMap[entry.name] || { usage: `ff ${entry.name} [options]`, options: ["--json"], examples: [] };
       const helpEnv = await buildEnvelope({
         command: entry.name,
         ok: true,
@@ -570,14 +777,17 @@ export async function runCli(argv = [], ioStreams = {}) {
           usage: meta.usage,
           ...(meta.subcommands ? { subcommands: meta.subcommands } : {}),
           options: meta.options,
+          examples: meta.examples,
           version: CLI_VERSION,
         },
       });
+      const examplesBlock =
+        meta.examples.length > 0 ? `\nExamples:\n${meta.examples.map((ex) => `  ${ex}`).join("\n")}\n` : "";
       return emitOutput(helpEnv, {
         jsonMode,
         stdout,
         stderr,
-        humanText: `${meta.usage}\n${entry.summary}\nOptions: ${meta.options.join(", ")}\n`,
+        humanText: `${meta.usage}\n${entry.summary}\nOptions: ${meta.options.join(", ")}\n${examplesBlock}`,
       });
     }
 
@@ -586,8 +796,36 @@ export async function runCli(argv = [], ioStreams = {}) {
       throw new Error(`Command "${entry.name}" is marked ${entry.availability} but has no loader`);
     }
 
+    // Strip leading global --json flags for subcommand-based commands so
+    // `ff tokens --json=false` reports "Missing tokens subcommand" cleanly.
+    let dispatchArgv = commandArgv;
+    if (Object.prototype.hasOwnProperty.call(SUBCOMMAND_LISTS, entry.name)) {
+      const stripped = [];
+      let seenNonJson = false;
+      for (const token of commandArgv) {
+        if (!seenNonJson && (token === "--json" || token === "--json=true" || token === "--json=false")) {
+          continue;
+        }
+        seenNonJson = true;
+        stripped.push(token);
+      }
+      dispatchArgv = stripped;
+      if (dispatchArgv.length === 0) {
+        const expected = SUBCOMMAND_LISTS[entry.name];
+        const missingEnv = buildErrorEnvelope({
+          command: entry.name,
+          code: "BAD_ARGS",
+          message: `Missing ${entry.name} subcommand. Expected one of: ${expected.join(", ")}. Run "ff ${entry.name} --help" for examples.`,
+          exitCode: EXIT_CODES.BAD_ARGS,
+          durationMs: timer.elapsedMs(),
+          details: { command: entry.name, expectedSubcommands: expected },
+        });
+        return emitOutput(missingEnv, { jsonMode, stdout, stderr });
+      }
+    }
+
     const handler = await entry.loader();
-    const result = await handler(commandArgv, { stdout, stderr, jsonMode });
+    const result = await handler(dispatchArgv, { stdout, stderr, jsonMode });
     const envelope =
       result && typeof result === "object" && result.envelope
         ? result.envelope
@@ -615,6 +853,19 @@ export async function runCli(argv = [], ioStreams = {}) {
         exitCode: EXIT_CODES.BAD_ARGS,
         durationMs: timer.elapsedMs(),
         details: err.details,
+      });
+      return emitOutput(envelope, { jsonMode, stdout, stderr });
+    }
+
+    if (err instanceof FormforgeError) {
+      const codeNum = Number.isInteger(err.exitCode) ? err.exitCode : EXIT_CODES.INTERNAL_ERROR;
+      const envelope = buildErrorEnvelope({
+        command: "ff",
+        code: err.code || "INTERNAL_ERROR",
+        message: err.message,
+        exitCode: codeNum,
+        durationMs: timer.elapsedMs(),
+        details: err.details || {},
       });
       return emitOutput(envelope, { jsonMode, stdout, stderr });
     }

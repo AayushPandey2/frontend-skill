@@ -1,5 +1,5 @@
 /**
- * Deliberately constrained, zero-dependency JSON Schema validator for Formforge v6.0.0-alpha.1.
+ * Deliberately constrained, zero-dependency JSON Schema validator for Formforge.
  *
  * - Node.js >=18.18.0 compatible (uses fileURLToPath, never import.meta.dirname).
  * - Rejects any unsupported validation keyword explicitly with SchemaDefinitionError.

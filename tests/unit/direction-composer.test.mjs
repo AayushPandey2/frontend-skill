@@ -633,8 +633,8 @@ test("CLI runDirectionCommand supports --help, compose, validate (zero writes), 
   }
 });
 
-test("ALPHA3-V1-001 regression: alpha.2 routing.json routerDefaults normalize cleanly into alpha.3 dimensions", () => {
-  const alpha2Priors = {
+test("LEGACY-V1-001 regression: routing.json routerDefaults normalize cleanly into dimensions", () => {
+  const routerPriors = {
     density: "compact",
     editorialCharacter: "literary",
     immersion: "full-bleed",
@@ -644,7 +644,7 @@ test("ALPHA3-V1-001 regression: alpha.2 routing.json routerDefaults normalize cl
     mediaProminence: "hero-dominant",
     motionIntensity: "choreographed",
   };
-  const normalized = normalizeRouterDimensionDefaults(alpha2Priors);
+  const normalized = normalizeRouterDimensionDefaults(routerPriors);
   assert.deepEqual(normalized, {
     density: "dense",
     editorialCharacter: "high",

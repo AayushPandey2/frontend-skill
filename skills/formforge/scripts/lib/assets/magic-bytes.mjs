@@ -1,5 +1,5 @@
 /**
- * Zero-dependency, bounded binary header and magic-byte inspector for Formforge v6.0.0-alpha.4.
+ * Zero-dependency, bounded binary header and magic-byte inspector for Formforge.
  *
  * - Uses native node:fs (openSync/readSync/closeSync) bounded to <= 128 KB and Buffer only.
  * - Never performs full pixel decoding or font glyph decompression (`headerOnlyInspection: true`).

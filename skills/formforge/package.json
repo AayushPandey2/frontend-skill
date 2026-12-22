@@ -1,6 +1,6 @@
 {
   "name": "formforge-skill",
-  "version": "6.0.0-alpha.4",
+  "version": "1.0.0",
   "description": "Portable zero-dependency frontend design architecture, selection, compilation, and browser-verified audit runtime.",
   "license": "MIT",
   "type": "module",
@@ -21,7 +21,8 @@
     "tokens": "node ./scripts/ff.mjs tokens",
     "discover": "node ./scripts/ff.mjs discover",
     "assets": "node ./scripts/ff.mjs assets",
-    "verify": "node ./scripts/ff.mjs verify"
+    "verify": "node ./scripts/ff.mjs verify",
+    "handoff": "node ./scripts/ff.mjs handoff"
   },
   "dependencies": {},
   "peerDependencies": {

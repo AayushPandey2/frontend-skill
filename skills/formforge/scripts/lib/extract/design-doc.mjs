@@ -1,5 +1,5 @@
 /**
- * Formforge v6.0.0-alpha.2 Design Extraction and Existing-Project Intelligence Engine.
+ * Formforge Design Extraction and Existing-Project Intelligence Engine.
  *
  * - Zero third-party runtime dependencies (Node.js >=18.18.0 built-ins + lib/core/* only).
  * - Strictly read-only static analysis: NEVER executes arbitrary project JS/TS/config files.
@@ -416,6 +416,10 @@ function scanProjectFiles(projectRoot, customLimits = null) {
       }
 
       if (stat.isDirectory()) {
+        if (coverage.scannedFiles >= limits.maxFiles) {
+          coverage.truncatedByMaxFiles = true;
+          continue;
+        }
         walk(full, depth + 1);
         continue;
       }
@@ -871,8 +875,8 @@ function parseDesignTokenJson(file) {
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
 
   const entries = [];
-  function walkObj(obj, keyPath) {
-    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return;
+  function walkObj(obj, keyPath, depth = 0) {
+    if (depth > 64 || !obj || typeof obj !== "object" || Array.isArray(obj)) return;
     if (Object.prototype.hasOwnProperty.call(obj, "$value") || Object.prototype.hasOwnProperty.call(obj, "value")) {
       const val = obj.$value ?? obj.value;
       const type = obj.$type ?? obj.type ?? null;
@@ -897,12 +901,12 @@ function parseDesignTokenJson(file) {
           line: findJsonKeyLine(file.content, file.lineStarts, k, String(v)),
         });
       } else if (v && typeof v === "object" && !Array.isArray(v)) {
-        walkObj(v, [...keyPath, k]);
+        walkObj(v, [...keyPath, k], depth + 1);
       }
     }
   }
 
-  walkObj(parsed, []);
+  walkObj(parsed, [], 0);
   return entries.length > 0 ? entries : null;
 }
 
@@ -2313,7 +2317,7 @@ export async function extractDesign({
 }
 
 /**
- * Backward-compatible synchronous wrapper for legacy v5 `formforge.mjs extract-design`.
+ * Backward-compatible synchronous wrapper for `extract-design`.
  * Defaults output to `<project>/.formforge/extracted-design/DESIGN.md` to protect
  * any existing user-authored `<project>/DESIGN.md`.
  * @param {{ projectRoot: string, outPath?: string | null, overwrite?: boolean }} [options]

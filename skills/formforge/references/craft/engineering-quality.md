@@ -7,7 +7,8 @@ WCAG 2.2 AA accessibility, responsive/mobile/i18n resilience, visual asset integ
 - Maintain visible `:focus-visible` outlines, logical `Tab` order, skip-to-content links on multi-section pages, and `Escape` dismissal with focus restoration on modals, dialogs, and drawers.
 - Provide unique accessible names on every interactive control, form field (`<label for>`), landmark (`<header>`, `<nav>`, `<main>`, `<footer>`), and informative SVG.
 - Keep all functionality operable by keyboard alone without hover-only disclosures or motion dependencies.
-- Use `ff tokens verify --target-level AA` for normative static WCAG 2.2 contrast validation (APCA is advisory only); treat automated `axe-core` checks as baseline evidence, never complete conformance proof.
+- Use `ff tokens verify --target-level AA` for normative static WCAG 2.2 contrast validation (APCA is advisory only) and `ff verify --url <url>` (or `--inspect`) for rendered browser, keyboard, focus, reduced-motion, and `axe-core` evidence (baseline evidence only, never complete conformance proof).
+- Persist validated CSS/token improvements only via `ff verify --export-patch` + `ff handoff apply-patch` (checkpointed `O_EXCL` locks, `MAD <= 3.0` parity, and conflict-aware rollback).
 
 ## Responsive, Mobile & i18n Resilience
 

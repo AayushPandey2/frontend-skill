@@ -1,6 +1,6 @@
 /**
  * Local BM25 retrieval engine, existing-project-first discovery, purpose-aware
- * hybrid filtering, and candidate deduplication for Formforge v6.0.0-alpha.3.
+ * hybrid filtering, and candidate deduplication for Formforge.
  *
  * - Node.js >=18.18.0 ESM only, zero third-party runtime dependencies.
  * - Deterministic tie-breaking by stable `id`.
@@ -297,7 +297,7 @@ let cachedCatalogItems = null;
 let cachedCatalogIndex = null;
 
 /**
- * Load all accepted local catalog items (legacy v5 index + v6 compositional patterns).
+ * Load all accepted local catalog items (catalog index + compositional patterns).
  * Cached in-memory for deterministic repeated queries.
  * @returns {Array<Record<string, any>>}
  */
@@ -309,7 +309,7 @@ function loadLocalCatalogDocuments() {
   const docs = [];
   const seenIds = new Set();
 
-  // 1. Load v6 compositional patterns from assets/catalog/patterns/**/pattern.json
+  // 1. Load compositional patterns from assets/catalog/patterns/**/pattern.json
   const patternsRoot = path.join(CATALOG_ROOT, "patterns");
   if (fs.existsSync(patternsRoot)) {
     const entries = fs.readdirSync(patternsRoot, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
@@ -335,7 +335,7 @@ function loadLocalCatalogDocuments() {
     }
   }
 
-  // 2. Load legacy v5 catalog items from assets/catalog/index.json
+  // 2. Load catalog items from assets/catalog/index.json
   const indexPath = path.join(CATALOG_ROOT, "index.json");
   if (fs.existsSync(indexPath)) {
     const idx = readJson(indexPath);

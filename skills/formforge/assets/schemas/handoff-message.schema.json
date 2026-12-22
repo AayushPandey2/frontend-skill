@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://formforge.dev/schemas/handoff-message.schema.json",
+  "title": "FormforgeHandoffMessage",
+  "description": "Constrained JSON Schema for Formforge structured two-agent handoff messages (compatible with lib/core/schema.mjs).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "messageType",
+    "taskId",
+    "actor",
+    "createdAt",
+    "payload"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "messageType": {
+      "type": "string",
+      "enum": [
+        "CRITIC_REPORT",
+        "BUILDER_RESPONSE",
+        "CRITIC_VERIFICATION"
+      ]
+    },
+    "taskId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+    },
+    "actor": {
+      "type": "string",
+      "enum": [
+        "builder",
+        "critic",
+        "controller",
+        "human"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

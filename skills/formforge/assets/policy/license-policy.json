@@ -1,6 +1,5 @@
 {
   "schemaVersion": "1.0.0",
-  "milestone": "6.0.0-alpha.4",
   "disclaimer": "Engineering policy classification for Formforge asset governance. This policy is operational guidance, not legal advice.",
   "canonicalTiers": [
     "PERMISSIVE_OSS",

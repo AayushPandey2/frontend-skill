@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "6.0.0",
+  "schemaVersion": "1.0.0",
   "id": "pat-responsive-carousel",
   "category": "patterns",
   "family": "compositional-pattern",

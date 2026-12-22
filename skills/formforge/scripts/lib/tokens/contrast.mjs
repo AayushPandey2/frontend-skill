@@ -1,6 +1,6 @@
 /**
  * Normative WCAG 2.x and Advisory APCA (W3 0.0.98G-4g) contrast evaluation
- * for Formforge v6.0.0-alpha.3.
+ * for Formforge.
  *
  * - WCAG 2.x is normative and evaluated at full floating-point precision
  *   (never rounding a failing ratio such as 4.496 into a passing 4.5).

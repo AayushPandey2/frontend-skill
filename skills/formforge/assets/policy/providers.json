@@ -1,6 +1,5 @@
 {
   "schemaVersion": "1.0.0",
-  "milestone": "6.0.0-alpha.4",
   "capabilityPolicy": {
     "defaultStatus": "UNKNOWN",
     "defaultSource": "not-declared",
@@ -131,8 +130,7 @@
     "chromium": {
       "requiredForCore": false,
       "requiredForMilestones": [
-        "v6.0.0-alpha.5"
-      ],
+        ],
       "envVars": [
         "CHROME_PATH"
       ],
@@ -157,15 +155,14 @@
         "chromium",
         "chromium_headless_shell"
       ],
-      "launchVerificationMode": "unverified-in-alpha.2"
+      "launchVerificationMode": "deferred-to-verify"
     }
   },
   "assetProviders": {
     "browserAutomation": {
       "requiredForCore": false,
       "requiredForMilestones": [
-        "v6.0.0-alpha.5"
-      ],
+        ],
       "packages": [
         "playwright-core",
         "playwright",
@@ -175,8 +172,7 @@
     "imageLibraries": {
       "requiredForCore": false,
       "requiredForMilestones": [
-        "v6.0.0-alpha.4"
-      ],
+        ],
       "packages": [
         "sharp",
         "jimp"
@@ -185,8 +181,7 @@
     "cliEncoders": {
       "requiredForCore": false,
       "requiredForMilestones": [
-        "v6.0.0-alpha.4"
-      ],
+        ],
       "binaries": [
         "cwebp",
         "avifenc"

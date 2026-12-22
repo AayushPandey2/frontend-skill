@@ -1,6 +1,6 @@
 /**
  * Local visual asset integrity, budget, deduplication, and license auditor
- * for Formforge v6.0.0-alpha.4 (`ff assets audit`).
+ * for Formforge (`ff assets audit`).
  *
  * - Strictly local & read-only: ZERO remote HTTP fetches, ZERO source/asset mutations.
  * - Enforces project boundary & symlink escape rejection via core/paths.mjs.

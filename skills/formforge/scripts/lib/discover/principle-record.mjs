@@ -1,6 +1,6 @@
 /**
  * Design principle record creation, validation, and pre-implementation
- * reference utilization planning for Formforge v6.0.0-alpha.3.
+ * reference utilization planning for Formforge.
  *
  * - Explicitly separates directly observed info vs retrieved source metadata
  *   vs agent-generated interpretation.
