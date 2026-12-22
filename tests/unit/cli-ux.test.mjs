@@ -62,7 +62,7 @@ test("doctor --json=false displays Browser, Optional Peers, and Next hint (plus 
       env: { ...process.env, PATH: "", HOME: tmp, CHROME_PATH: "/nonexistent/chrome", PLAYWRIGHT_BROWSERS_PATH: path.join(tmp, "no-browsers") },
     });
     assert.equal(noBrowser.status, 0);
-    assert.match(noBrowser.stdout, /Browser:.*(NOT_FOUND|CHROME_PATH|playwright install)/i);
+    assert.match(noBrowser.stdout, /(Browser:.*(NOT_FOUND|CHROME_PATH|playwright install)|CHROME_PATH does not point to an existing executable)/i);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

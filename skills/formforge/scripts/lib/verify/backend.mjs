@@ -1003,7 +1003,7 @@ export async function launchChromiumCdp(opts = {}) {
 
     if (ownsProfileDir) {
       try {
-        fs.rmSync(profileDir, { recursive: true, force: true });
+        fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
       } catch {
         // Best-effort profile cleanup
       }

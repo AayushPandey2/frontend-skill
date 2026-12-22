@@ -39,7 +39,8 @@ function startViteServer(viteDir) {
 
     const checkUrl = (chunk) => {
       logs += chunk.toString();
-      const m = logs.match(/http:\/\/127\.0\.0\.1:(\d+)/);
+      const plainLogs = logs.replace(/\x1b\[[0-9;]*m/g, "");
+      const m = plainLogs.match(/http:\/\/127\.0\.0\.1:(\d+)/);
       if (m) {
         clearTimeout(timer);
         resolve({ proc, url: `http://127.0.0.1:${m[1]}` });
